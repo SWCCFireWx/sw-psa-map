@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-11-30T19:41Z",
+  "created": "2026-12-01T03:24Z",
   "models": [
    {
     "model": "AIFS",
@@ -8,27 +8,27 @@
    },
    {
     "model": "GEFS",
-    "init": "2026-11-30T12Z"
+    "init": "2026-11-30T18Z"
    },
    {
     "model": "GFS",
-    "init": "2026-11-30T12Z"
+    "init": "2026-11-30T18Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-11-30T12Z"
+    "init": "2026-12-01T00Z"
    },
    {
     "model": "IFS",
-    "init": "2026-11-30T00Z"
+    "init": "2026-11-30T12Z"
    },
    {
     "model": "NBM",
-    "init": "2026-11-30T13Z"
+    "init": "2026-12-01T01Z"
    },
    {
     "model": "RAP",
-    "init": "2026-11-30T15Z"
+    "init": "2026-11-30T21Z"
    }
   ],
   "method": "Median of available models per PSA-day; spread = model min/max."
@@ -73,6 +73,7 @@
     "why": [
      "ERC 18.3 (fcst) is about the 30th percentile -> green.",
      "Fuel moisture: 100-hr 14.6%, 1000-hr 17.7%; KBDI 7.0.",
+     "Wetting rain (0.26\" today, 0.04\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 30
@@ -84,6 +85,7 @@
     "why": [
      "ERC 18.3 (fcst) is about the 30th percentile -> green.",
      "Fuel moisture: 100-hr 15.5%, 1000-hr 17.8%; KBDI 1.5.",
+     "Wetting rain (0\" today, 0.26\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 30
@@ -95,7 +97,7 @@
     "why": [
      "ERC 18 (fcst) is about the 29th percentile -> green.",
      "Fuel moisture: 100-hr 16.6%, 1000-hr 17.7%; KBDI 1.5.",
-     "Wetting rain (0.29\" today, 0\" yesterday) -> green.",
+     "Wetting rain (0.3\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 29
@@ -107,7 +109,7 @@
     "why": [
      "ERC 15.7 (fcst) is about the 25th percentile -> green.",
      "Fuel moisture: 100-hr 17.3%, 1000-hr 17.8%; KBDI 1.5.",
-     "Wetting rain (0.2\" today, 0.29\" yesterday) -> green.",
+     "Wetting rain (0.12\" today, 0.3\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 25
@@ -143,6 +145,7 @@
     "why": [
      "ERC 30.4 (fcst) is about the 32nd percentile -> green.",
      "Fuel moisture: 100-hr 12.3%, 1000-hr 15.4%; KBDI 69.8.",
+     "Wetting rain (0.28\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 32
@@ -154,7 +157,7 @@
     "why": [
      "ERC 18.5 (fcst) is about the 19th percentile -> green.",
      "Fuel moisture: 100-hr 13.5%, 1000-hr 15.8%; KBDI 58.9.",
-     "Wetting rain (0.48\" today, 0.23\" yesterday) -> green.",
+     "Wetting rain (0.71\" today, 0.28\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 19
@@ -166,7 +169,7 @@
     "why": [
      "ERC 21.9 (fcst) is about the 23rd percentile -> green.",
      "Fuel moisture: 100-hr 18.7%, 1000-hr 15.9%; KBDI 41.4.",
-     "Wetting rain (0\" today, 0.48\" yesterday) -> green.",
+     "Wetting rain (0.01\" today, 0.71\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 23
@@ -224,7 +227,7 @@
     "why": [
      "ERC 29.7 (fcst) is about the 22nd percentile -> green.",
      "Fuel moisture: 100-hr 13.7%, 1000-hr 15.3%; KBDI 543.0.",
-     "Wetting rain (0.28\" today, 0\" yesterday) -> green.",
+     "Wetting rain (0.29\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 22
@@ -236,7 +239,7 @@
     "why": [
      "ERC 19.2 (fcst) is about the 15th percentile -> green.",
      "Fuel moisture: 100-hr 16.2%, 1000-hr 15.7%; KBDI 532.8.",
-     "Wetting rain (0.16\" today, 0.28\" yesterday) -> green.",
+     "Wetting rain (0.18\" today, 0.29\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 15
@@ -395,7 +398,7 @@
     "why": [
      "ERC 15.2 (fcst) is about the 25th percentile -> green.",
      "Fuel moisture: 100-hr 14.6%, 1000-hr 18.2%; KBDI 13.3.",
-     "Wetting rain (0.75\" today, 0.02\" yesterday) -> green.",
+     "Wetting rain (0.84\" today, 0.04\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 25
@@ -407,7 +410,7 @@
     "why": [
      "ERC 14.6 (fcst) is about the 24th percentile -> green.",
      "Fuel moisture: 100-hr 16.8%, 1000-hr 18.2%; KBDI 0.0.",
-     "Wetting rain (0\" today, 0.75\" yesterday) -> green.",
+     "Wetting rain (0.01\" today, 0.84\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 24
@@ -430,7 +433,6 @@
     "why": [
      "ERC 14 (fcst) is about the 23rd percentile -> green.",
      "Fuel moisture: 100-hr 18.8%, 1000-hr 18.3%; KBDI 0.4.",
-     "Wetting rain (0.31\" today, 0.07\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 23
@@ -442,7 +444,6 @@
     "why": [
      "ERC 14.2 (fcst) is about the 23rd percentile -> green.",
      "Fuel moisture: 100-hr 19.1%, 1000-hr 18.3%; KBDI 0.1.",
-     "Wetting rain (0\" today, 0.31\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 23
@@ -478,7 +479,7 @@
     "why": [
      "ERC 16.6 (fcst) is about the 16th percentile -> green.",
      "Fuel moisture: 100-hr 14.6%, 1000-hr 17.2%; KBDI 120.6.",
-     "Wetting rain (1.17\" today, 0.07\" yesterday) -> green.",
+     "Wetting rain (1.17\" today, 0.06\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 16
@@ -490,7 +491,7 @@
     "why": [
      "ERC 18.9 (fcst) is about the 18th percentile -> green.",
      "Fuel moisture: 100-hr 19.7%, 1000-hr 17.4%; KBDI 57.0.",
-     "Wetting rain (0.02\" today, 1.17\" yesterday) -> green.",
+     "Wetting rain (0.03\" today, 1.17\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 18
@@ -559,7 +560,7 @@
     "why": [
      "ERC 26.1 (fcst) is about the 30th percentile -> green.",
      "Fuel moisture: 100-hr 12.5%, 1000-hr 16.1%; KBDI 135.5.",
-     "Wetting rain (0.66\" today, 0\" yesterday) -> green.",
+     "Wetting rain (0.84\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 30
@@ -571,7 +572,7 @@
     "why": [
      "ERC 20.4 (fcst) is about the 24th percentile -> green.",
      "Fuel moisture: 100-hr 17.7%, 1000-hr 16.2%; KBDI 82.5.",
-     "Wetting rain (0.04\" today, 0.66\" yesterday) -> green.",
+     "Wetting rain (0.03\" today, 0.84\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 24
@@ -640,6 +641,7 @@
     "why": [
      "ERC 25.2 (fcst) is about the 39th percentile -> green.",
      "Fuel moisture: 100-hr 14.8%, 1000-hr 17.3%; KBDI 23.8.",
+     "Wetting rain (0.32\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 39
@@ -651,6 +653,7 @@
     "why": [
      "ERC 16 (fcst) is about the 25th percentile -> green.",
      "Fuel moisture: 100-hr 15.1%, 1000-hr 17.5%; KBDI 20.2.",
+     "Wetting rain (0.01\" today, 0.32\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 25
@@ -719,7 +722,7 @@
     "why": [
      "ERC 27.3 (fcst) is about the 43rd percentile -> green.",
      "Fuel moisture: 100-hr 13.2%, 1000-hr 16.7%; KBDI 23.3.",
-     "Wetting rain (0.55\" today, 0\" yesterday) -> green.",
+     "Wetting rain (0.72\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 43
@@ -731,7 +734,7 @@
     "why": [
      "ERC 17.9 (fcst) is about the 28th percentile -> green.",
      "Fuel moisture: 100-hr 14.7%, 1000-hr 16.8%; KBDI 4.4.",
-     "Wetting rain (0.02\" today, 0.55\" yesterday) -> green.",
+     "Wetting rain (0.02\" today, 0.72\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 28
@@ -800,6 +803,7 @@
     "why": [
      "ERC 30 (fcst) is about the 32nd percentile -> green.",
      "Fuel moisture: 100-hr 12.9%, 1000-hr 16.1%; KBDI 180.2.",
+     "Wetting rain (0.34\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 32
@@ -811,6 +815,7 @@
     "why": [
      "ERC 25.8 (fcst) is about the 27th percentile -> green.",
      "Fuel moisture: 100-hr 13.4%, 1000-hr 16.1%; KBDI 173.3.",
+     "Wetting rain (0.03\" today, 0.34\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 27
@@ -1247,8 +1252,8 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "Today brings gusts of 35 mph or more in central AZ and northern, central and southern NM, peaking near 49 mph, and minimum humidity of 15% or lower in southeast AZ and northeast and central NM. Tuesday brings gusts of 35 mph or more in much of AZ, peaking near 48 mph, minimum humidity of 15% or lower in northern NM, and wetting rain in west-central and southwest AZ. Wednesday brings gusts under 35 mph, minimum humidity of 29-76%, and wetting rain across most of the Southwest. Thursday brings gusts of 35 mph or more in northeast NM, peaking near 38 mph, and minimum humidity of 38-59%.",
-  "Friday brings gusts under 35 mph, minimum humidity of 36-72%, and wetting rain in northern and west-central AZ. Saturday brings gusts of 35 mph or more in central AZ and central and southern NM, peaking near 36 mph, minimum humidity of 37-60%, and wetting rain in much of AZ and northern and central NM. Sunday brings gusts of 35 mph or more in northern and southeast NM, peaking near 45 mph, and minimum humidity of 28-55%. Temperatures cool through the period."
+  "Today brings gusts of 35 mph or more in northern and southern NM, peaking near 46 mph, and minimum humidity of 15% or lower in southeast AZ. Tuesday brings gusts of 35 mph or more in much of AZ, peaking near 49 mph, minimum humidity of 15% or lower in northern NM, and wetting rain in west-central and southwest AZ. Wednesday brings gusts of 35 mph or more in southeast AZ and southern NM, peaking near 38 mph, minimum humidity of 29-76%, scattered thunderstorms in central AZ, and wetting rain across most of the Southwest.",
+  "Thursday brings gusts of 35 mph or more in northeast, central and southern NM, peaking near 40 mph, and minimum humidity of 36-62%. Friday brings gusts of 35 mph or more in northern and central AZ, peaking near 38 mph, minimum humidity of 36-73%, and wetting rain in northern and west-central AZ. Saturday brings gusts of 35 mph or more in northeast and southern NM, peaking near 40 mph, minimum humidity of 36-58%, and wetting rain in northern and central AZ and northern and central NM. Sunday brings gusts of 35 mph or more in northeast NM, peaking near 46 mph, and minimum humidity of 30-55%. Temperatures cool through the period."
  ],
  "fires": [],
  "thresholds": {
@@ -1312,29 +1317,29 @@
     "label": "Minimum RH",
     "unit": "%",
     "days": [
-     "maps/rh_d1.png",
-     "maps/rh_d2.png",
      null,
+     "maps/rh_d2.png",
+     "maps/rh_d3.png",
      null,
      null,
      null,
      null
     ],
-    "source": "NBM 2026-11-30T13Z"
+    "source": "NBM 2026-12-01T01Z"
    },
    "gust": {
     "label": "Peak wind gust",
     "unit": "mph",
     "days": [
-     "maps/gust_d1.png",
-     "maps/gust_d2.png",
      null,
+     "maps/gust_d2.png",
+     "maps/gust_d3.png",
      null,
      null,
      null,
      null
     ],
-    "source": "NBM 2026-11-30T13Z"
+    "source": "NBM 2026-12-01T01Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -1348,7 +1353,7 @@
      "maps/dlp_d6.png",
      "maps/dlp_d7.png"
     ],
-    "source": "GFS 2026-11-30T12Z"
+    "source": "GFS 2026-11-30T18Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -1356,21 +1361,21 @@
     "days": [
      "maps/qpf_d1.png",
      "maps/qpf_d2.png",
-     null,
+     "maps/qpf_d3.png",
      null,
      null,
      null,
      null
     ],
-    "source": "NBM 2026-11-30T13Z",
+    "source": "NBM 2026-12-01T01Z",
     "total": "maps/qpf_total.png"
    }
   },
-  "source": "NBM 2026-11-30T13Z",
+  "source": "NBM 2026-12-01T01Z",
   "featured": {
-   "field": "rh",
-   "day": 0,
-   "caption": "Minimum RH on the driest day"
+   "field": "qpf",
+   "day": "total",
+   "caption": "7-day precipitation"
   }
  }
 }
