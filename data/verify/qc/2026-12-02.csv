@@ -1,5 +1,12 @@
-station,name,psa,date,var,value,reason,kept,net,neighbors,nb,checked
-GCN,Grand Canyon Park,SW01,2026-12-02,minrh,76.02,76 vs 26 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02
-P33,Wilcox,SW06S,2026-12-02,minrh,58.78,59 vs 17 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02
-PAN,Payson,SW06N,2026-12-02,minrh,93.35,93 vs 27 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02
-PRC,Prescott/Love Fld,SW02,2026-12-02,minrh,76.21,76 vs 22 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+21005,Columbine,SW06S,2026-12-02,minrh,100.0,100 vs 53 at 5 nearby stations,False,53.0,,,2026-12-02
+292001,Beaverhead,SW08,2026-12-02,minrh,87.0,87 vs 49 at 5 nearby stations,False,49.3,,,2026-12-02
+292103,Bosque,SW09,2026-12-02,minrh,85.0,85 vs 45 at 7 nearby stations,False,45.0,,,2026-12-02
+21302,Hopkins,SW06S,2026-12-02,gust,102.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-02
+417103,The Bowl,SW12,2026-12-02,gust,104.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-02
+21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 52 at 6 nearby stations,False,52.0,RAWS,,2026-12-02
+21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 52 at 5 nearby stations,False,51.8,RAWS,,2026-12-02
+21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 55 at 8 nearby stations,False,55.4,RAWS,,2026-12-02
+GCN,Grand Canyon Park,SW01,2026-12-02,minrh,76.02,76 vs 26 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-02
+PAN,Payson,SW06N,2026-12-02,minrh,93.35,93 vs 27 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-02
+PRC,Prescott/Love Fld,SW02,2026-12-02,minrh,76.21,76 vs 22 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-02

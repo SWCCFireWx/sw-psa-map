@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T19:27Z",
+ "updated": "2026-12-02T19:41Z",
  "window_days": 30,
  "vars": {},
  "weights": {},
@@ -248,9 +248,15 @@
  "official": {},
  "area": {},
  "bias_area": {},
- "network": {},
+ "network": {
+  "stations": 212,
+  "raws": 132,
+  "asos": 80,
+  "days": 10
+ },
  "notes": [
   "Verification starts once forecasts and station observations have been saved for a few days; the first numbers show up after about a week.",
+  "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS).",
   "SW03 averages a single station, so one bad reading moves the whole PSA."
  ],
  "qc": {
