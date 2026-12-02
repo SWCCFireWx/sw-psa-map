@@ -1,2 +1,2 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-417103,The Bowl,SW12,2026-11-28,gust,183.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-02
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+417103,The Bowl,SW12,2026-11-28,gust,183.0,outside the possible range (0 to 100),False,,RAWS,2026-12-02

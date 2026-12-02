@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-02T19:41Z",
+  "created": "2026-12-02T20:16Z",
   "models": [
    {
     "model": "AIFS",
@@ -24,7 +24,7 @@
    },
    {
     "model": "HRRR",
-    "init": "2026-12-02T12Z"
+    "init": "2026-12-02T18Z"
    },
    {
     "model": "IFS",
@@ -57,11 +57,15 @@
  "outlook": {
   "SW01": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 17.7 (obs) is about the 19th percentile -> green.",
+     "Fuel moisture: 100-hr 13.8%, 1000-hr 17.3%; KBDI 12.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 19
    },
    {
     "category": "green",
@@ -132,11 +136,16 @@
   ],
   "SW02": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 18.3 (obs) is about the 7th percentile -> green.",
+     "Fuel moisture: 100-hr 11.8%, 1000-hr 15.2%; KBDI 4.7.",
+     "Wetting rain (0.41\" today, 0\" yesterday) -> green.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 7
    },
    {
     "category": "green",
@@ -208,11 +217,15 @@
   ],
   "SW03": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 23.2 (obs) is about the 7th percentile -> green.",
+     "Fuel moisture: 100-hr 14.2%, 1000-hr 12.9%; KBDI 650.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 7
    },
    {
     "category": "green",
@@ -283,11 +296,15 @@
   ],
   "SW04": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 27.8 (obs) is about the 39th percentile -> green.",
+     "Fuel moisture: 100-hr 13.9%, 1000-hr 17.2%; KBDI 3.7.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 39
    },
    {
     "category": "green",
@@ -358,11 +375,16 @@
   ],
   "SW05": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 20.1 (obs) is about the 19th percentile -> green.",
+     "Fuel moisture: 100-hr 13.5%, 1000-hr 17.2%; KBDI 13.3.",
+     "Wetting rain (0.32\" today, 0\" yesterday) -> green.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 19
    },
    {
     "category": "green",
@@ -371,7 +393,7 @@
     "why": [
      "ERC 14.5 (fcst) is about the 11th percentile -> green.",
      "Fuel moisture: 100-hr 16.5%, 1000-hr 18.4%; KBDI 0.0.",
-     "Wetting rain (0\" today, 0.33\" yesterday) -> green.",
+     "Wetting rain (0\" today, 0.32\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 11
@@ -434,11 +456,16 @@
   ],
   "SW06N": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 26.9 (obs) is about the 11th percentile -> green.",
+     "Fuel moisture: 100-hr 13.6%, 1000-hr 16.1%; KBDI 56.0.",
+     "Wetting rain (0.7\" today, 0\" yesterday) -> green.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 11
    },
    {
     "category": "green",
@@ -510,11 +537,16 @@
   ],
   "SW06S": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 30.6 (obs) is about the 27th percentile -> green.",
+     "Fuel moisture: 100-hr 11.7%, 1000-hr 15.5%; KBDI 217.0.",
+     "Wetting rain (0.27\" today, 0\" yesterday) -> green.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 27
    },
    {
     "category": "green",
@@ -586,11 +618,16 @@
   ],
   "SW07": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 29.2 (obs) is about the 37th percentile -> green.",
+     "Fuel moisture: 100-hr 13.3%, 1000-hr 16.6%; KBDI 24.0.",
+     "Wetting rain (0.28\" today, 0\" yesterday) -> green.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 37
    },
    {
     "category": "green",
@@ -662,11 +699,16 @@
   ],
   "SW08": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 26.9 (obs) is about the 26th percentile -> green.",
+     "Fuel moisture: 100-hr 12.6%, 1000-hr 16.1%; KBDI 14.2.",
+     "Wetting rain (0.63\" today, 0\" yesterday) -> green.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 26
    },
    {
     "category": "green",
@@ -738,11 +780,16 @@
   ],
   "SW09": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 32.6 (obs) is about the 14th percentile -> green.",
+     "Fuel moisture: 100-hr 12.2%, 1000-hr 15.3%; KBDI 183.3.",
+     "Wetting rain (0.28\" today, 0\" yesterday) -> green.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 14
    },
    {
     "category": "green",
@@ -814,11 +861,15 @@
   ],
   "SW10": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 23.8 (obs) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 16.3%, 1000-hr 18.4%; KBDI 8.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 32
    },
    {
     "category": "green",
@@ -889,11 +940,15 @@
   ],
   "SW11": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 29.1 (obs) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 12.9%, 1000-hr 16.3%; KBDI 31.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 17
    },
    {
     "category": "green",
@@ -964,11 +1019,15 @@
   ],
   "SW12": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 32.9 (obs) is about the 40th percentile -> green.",
+     "Fuel moisture: 100-hr 11.9%, 1000-hr 15.5%; KBDI 19.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 40
    },
    {
     "category": "green",
@@ -1039,11 +1098,15 @@
   ],
   "SW13": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 24.1 (obs) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 14.1%, 1000-hr 17.4%; KBDI 49.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
    },
    {
     "category": "green",
@@ -1114,11 +1177,15 @@
   ],
   "SW14N": [
    {
-    "category": "nodata",
+    "category": "green",
     "trigger": null,
+    "all_triggers": [],
     "why": [
-     "No ERC for this PSA-day."
-    ]
+     "ERC 29.9 (obs) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 12.5%, 1000-hr 16.5%; KBDI 35.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 16
    },
    {
     "category": "green",
@@ -1190,8 +1257,8 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over parts of Arizona and New Mexico and a good chance of wetting rain across the Southwest. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 30 to 40 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains. Friday should bring gusts of 30 to 40 mph over northern Arizona and a few light showers over much of Arizona.",
-  "Saturday brings gusts of 30 to 40 mph over the south-central New Mexico mountains and a good chance of wetting rain over the northwest New Mexico mountains. Temperatures run well below normal. Sunday through Tuesday look to bring gusts of 35 to 45 mph over the northeast New Mexico plains. A cooling trend takes hold late in the period."
+  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over southern New Mexico, the Mogollon Rim and southeast Arizona and a good chance of wetting rain across the Southwest. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains. Friday should bring gusts of 30 to 40 mph over northwest Arizona and a few light showers over much of Arizona.",
+  "Saturday brings gusts of 30 to 40 mph over the south-central New Mexico mountains and a few light showers over the central and northern mountains and the Rim country and White Mountains. Temperatures run well below normal. Sunday through Tuesday look to bring gusts of 35 to 45 mph over the northeast New Mexico plains. A cooling trend takes hold late in the period."
  ],
  "fires": [],
  "psa_meta": {
@@ -1414,11 +1481,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-02T19:29Z"
+  "created": "2026-12-02T20:06Z"
  },
  "official": {
   "issued": "2026-12-01",
-  "fetched": "2026-12-02 12:29 UTC-07:00",
+  "fetched": "2026-12-02 13:06 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -1978,7 +2045,7 @@
   }
  },
  "verification": {
-  "updated": "2026-12-02T19:41Z",
+  "updated": "2026-12-02T20:16Z",
   "window_days": 30,
   "vars": {},
   "weights": {},
@@ -1997,7 +2064,7 @@
     {
      "id": "20212",
      "name": "Dry Park",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "20213",
@@ -2019,7 +2086,7 @@
     {
      "id": "20509",
      "name": "Stanton",
-     "reporting": 90
+     "reporting": 100
     }
    ],
    "SW03": [
@@ -2033,12 +2100,12 @@
     {
      "id": "20402",
      "name": "Piney Hill",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "290101",
      "name": "Washington Pass",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "290102",
@@ -2055,12 +2122,12 @@
     {
      "id": "20301",
      "name": "Heber",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "20303",
      "name": "Lakeside",
-     "reporting": 90
+     "reporting": 100
     }
    ],
    "SW06N": [
@@ -2079,12 +2146,12 @@
     {
      "id": "21005",
      "name": "Columbine",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "21007",
      "name": "Muleshoe",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "21202",
@@ -2133,19 +2200,19 @@
     {
      "id": "292009",
      "name": "Pelona",
-     "reporting": 90
+     "reporting": 100
     }
    ],
    "SW09": [
     {
      "id": "292103",
      "name": "Bosque",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "292702",
      "name": "Hachita Valley/Hatchett",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "292903",
@@ -2174,53 +2241,53 @@
     {
      "id": "292102",
      "name": "Chupadera",
-     "reporting": 90
+     "reporting": 100
     }
    ],
    "SW12": [
     {
      "id": "292203",
      "name": "Smokey Bear",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "293002",
      "name": "Mayhill",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "293003",
      "name": "Mescal",
-     "reporting": 90
+     "reporting": 100
     }
    ],
    "SW13": [
     {
      "id": "418701",
      "name": "Cedar",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "292301",
      "name": "Eight Mile",
-     "reporting": 90
+     "reporting": 100
     }
    ],
    "SW14N": [
     {
      "id": "292301",
      "name": "Eight Mile",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "293101",
      "name": "Batdraw",
-     "reporting": 90
+     "reporting": 100
     },
     {
      "id": "293104",
      "name": "Caprock",
-     "reporting": 90
+     "reporting": 100
     }
    ]
   },

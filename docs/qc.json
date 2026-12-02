@@ -2,43 +2,14 @@
  "checked": "2026-12-02",
  "flags": [
   {
-   "station": "PRC",
-   "name": "Prescott/Love Fld",
-   "psa": "SW02",
+   "station": "45801",
+   "name": "Senator Wash",
+   "psa": "SW03",
    "date": "2026-12-02",
-   "var": "minrh",
-   "value": 76.21,
-   "reason": "76 vs 22 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "PAN",
-   "name": "Payson",
-   "psa": "SW06N",
-   "date": "2026-12-02",
-   "var": "minrh",
-   "value": 93.35,
-   "reason": "93 vs 27 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-02",
-   "var": "minrh",
-   "value": 76.02,
-   "reason": "76 vs 26 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
+   "var": "bi",
+   "value": 8.03,
+   "reason": "jumped -31 in a day while nearby stations changed +0",
+   "kept": false
   },
   {
    "station": "417103",
@@ -71,7 +42,8 @@
    "value": 87.0,
    "reason": "87 vs 49 at 5 nearby stations",
    "kept": false,
-   "neighbors": 49.3
+   "neighbors": 49.3,
+   "net": "RAWS"
   },
   {
    "station": "21302",
@@ -93,7 +65,7 @@
    "value": 100.0,
    "reason": "100 vs 55 at 8 nearby stations",
    "kept": false,
-   "neighbors": 55.4,
+   "neighbors": 55.3,
    "net": "RAWS"
   },
   {
@@ -103,9 +75,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 52 at 5 nearby stations",
+   "reason": "100 vs 50 at 6 nearby stations",
    "kept": false,
-   "neighbors": 51.8,
+   "neighbors": 50.5,
    "net": "RAWS"
   },
   {
@@ -115,9 +87,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 94.0,
-   "reason": "94 vs 52 at 6 nearby stations",
+   "reason": "94 vs 52 at 7 nearby stations",
    "kept": false,
-   "neighbors": 52.0,
+   "neighbors": 51.8,
    "net": "RAWS"
   },
   {
@@ -127,9 +99,55 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 53 at 5 nearby stations",
+   "reason": "100 vs 44 at 7 nearby stations",
    "kept": false,
-   "neighbors": 53.0
+   "neighbors": 44.0
+  },
+  {
+   "station": "20508",
+   "name": "Humbug Creek",
+   "psa": "SW02",
+   "date": "2026-12-02",
+   "var": "gust",
+   "value": 80.0,
+   "reason": "80 vs 41 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 40.6,
+   "net": "RAWS"
+  },
+  {
+   "station": "20312",
+   "name": "Hopi",
+   "psa": "SW04",
+   "date": "2026-12-02",
+   "var": "minrh",
+   "value": 40.0,
+   "reason": "40 vs 83 at 7 nearby stations",
+   "kept": false,
+   "neighbors": 83.0,
+   "net": "RAWS"
+  },
+  {
+   "station": "20307",
+   "name": "Navajo Monument",
+   "psa": "SW04",
+   "date": "2026-12-02",
+   "var": "minrh",
+   "value": 43.0,
+   "reason": "43 vs 84 at 5 nearby stations",
+   "kept": false,
+   "neighbors": 84.0,
+   "net": "RAWS"
+  },
+  {
+   "station": "20115",
+   "name": "Moss Basin",
+   "psa": "SW02",
+   "date": "2026-12-02",
+   "var": "bi",
+   "value": 0.0,
+   "reason": "jumped -30 in a day while nearby stations changed +0",
+   "kept": false
   },
   {
    "station": "RYN",
@@ -186,6 +204,18 @@
    "kept": false,
    "neighbors": 27.9,
    "net": "RAWS"
+  },
+  {
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
+   "date": "2026-11-30",
+   "var": "wind",
+   "value": 35.67,
+   "reason": "36 vs 12 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 12.5,
+   "net": "ASOS"
   },
   {
    "station": "417103",
@@ -490,6 +520,6 @@
    "psa": "SW11"
   }
  ],
- "n": 41,
+ "n": 44,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

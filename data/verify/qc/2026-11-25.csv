@@ -1,4 +1,4 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-CMR,Williams,SW05,2026-11-25,gust,12.66,gust below the sustained wind (15 mph),False,,ASOS,,2026-12-02
-417103,The Bowl,SW12,2026-11-25,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,,2026-12-02
-417103,The Bowl,SW12,2026-11-25,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,,2026-12-02
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+CMR,Williams,SW05,2026-11-25,gust,12.66,gust below the sustained wind (15 mph),False,,ASOS,2026-12-02
+417103,The Bowl,SW12,2026-11-25,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,2026-12-02
+417103,The Bowl,SW12,2026-11-25,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,2026-12-02
