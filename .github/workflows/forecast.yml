@@ -87,7 +87,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [HRRR, RAP, NAMNEST, NBM, GFS, GEFS, IFS, AIFS]
+        model: [HRRR, RAP, RRFS, NBM, GFS, GEFS, IFS, AIFS, AIGFS, AIGEFS]
     steps:
       - name: Skip models not requested
         id: want
@@ -218,3 +218,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
