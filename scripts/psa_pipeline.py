@@ -63,7 +63,7 @@ VAR_NAME = {"tmax": "high temperatures", "minrh": "minimum humidity", "wind": "s
 GRIB = {
     "t2": r":TMP:2 m above ground", "rh2": r":RH:2 m above ground", "d2": r":DPT:2 m above ground",
     "u10": r":UGRD:10 m above ground", "v10": r":VGRD:10 m above ground", "gust": r":GUST:surface",
-    "cape": r":CAPE:surface", "mucape": r":CAPE:(255|180)-0 mb above ground",
+    "cape": r":CAPE:surface", "mucape": r":CAPE:255-0 mb above ground",
     "t700": r":TMP:700 mb", "t500": r":TMP:500 mb",
     "z700": r":HGT:700 mb", "z500": r":HGT:500 mb", "apcp": r":APCP:surface:",
 }
@@ -79,15 +79,23 @@ NBM = {
     "apcp": r":APCP:surface:\d+-\d+ hour acc fcst:$",
 }
 H3 = list(range(0, 61, 3))
+# (product, pattern) pulls a field from a second product of the same run
+AI_NOAA = {"t2": r":TMP:2 m above ground", "u10": r":UGRD:10 m above ground", "v10": r":VGRD:10 m above ground",
+           "apcp": r":APCP:surface:", "t700": ("pres", r":TMP:700 mb"), "t500": ("pres", r":TMP:500 mb"),
+           "z700": ("pres", r":HGT:700 mb"), "z500": ("pres", r":HGT:500 mb")}
 MODELS = {
     "HRRR":    (dict(model="hrrr", product="sfc"), list(range(0, 49)), GRIB, 1),
     "RAP":     (dict(model="rap", product="awp130pgrb"), list(range(0, 52, 3)), GRIB, 1),
-    "NAMNEST": (dict(model="nam", product="conusnest.hiresf"), H3, GRIB, 6),
+    # RRFS replaced the NAM (and NAM nest) on Nov 3, 2026: 3 km, 84 h at 00/06/12/18Z. Read directly from NCEP.
+    "RRFS":    (dict(model="rrfs"), list(range(0, 37)) + list(range(39, 85, 3)), GRIB, 6),
     "NBM":     (dict(model="nbm", product="co"), list(range(1, 37)) + list(range(39, 169, 3)), NBM, 1),
     "GFS":     (dict(model="gfs", product="pgrb2.0p25"), list(range(0, 121, 3)) + list(range(126, 181, 6)), GRIB, 6),
     "GEFS":    (dict(model="gefs", product="atmos.5", member="mean"), list(range(0, 181, 6)), GRIB, 6),
     "IFS":     (dict(model="ifs", product="oper"), list(range(0, 145, 3)) + list(range(150, 181, 6)), ECMWF, 6),
     "AIFS":    (dict(model="aifs", product="oper"), list(range(0, 181, 6)), ECMWF, 6),
+    # NOAA's AI global models (Dec 2025). Temperature, wind and the 700-500 mb lapse rate only: no humidity or gusts.
+    "AIGFS":   (dict(model="aigfs", product="sfc"), list(range(0, 181, 6)), AI_NOAA, 6),
+    "AIGEFS":  (dict(model="aigefs", product="sfc", member="avg"), list(range(0, 181, 6)), AI_NOAA, 6),
 }
 MS_TO_MPH, MM_TO_IN = 2.23694, 1 / 25.4
 GRID_MODELS = ("NBM", "GFS")      # these also save daily gridded fields for the discussion maps
@@ -208,7 +216,12 @@ def fetch_field(H, pattern):
         return None
     if isinstance(ds, list):
         ds = ds[0]
-    return crop(ds[list(ds.data_vars)[0]].squeeze())
+    da = ds[list(ds.data_vars)[0]].squeeze()
+    # a pattern that matched several levels comes back with an extra dimension: keep the largest value (e.g. CAPE layers)
+    extra = [d for d in da.dims if d not in ("latitude", "longitude", "x", "y", "values")]
+    if extra and da.ndim > 2:
+        da = da.max(dim=extra)
+    return crop(da)
 
 
 def rh_from_t_td(t_k, td_k):
@@ -224,7 +237,7 @@ def vpd_hpa(t_k, rh):
 # Which cycles to use: (every N hours, first cycle hour, hours after cycle before it is usually posted).
 # HRRR 00/06/12/18Z and RAP 03/09/15/21Z run long (48-51 h); NBM 01/07/13/19Z are the full runs;
 # ECMWF open data 06/18Z stop at day 4, so IFS/AIFS use 00/12Z.
-CYCLES = {"HRRR": (6, 0, 2), "RAP": (6, 3, 2), "NBM": (6, 1, 2), "NAMNEST": (6, 0, 4),
+CYCLES = {"HRRR": (6, 0, 2), "RAP": (6, 3, 2), "NBM": (6, 1, 2), "RRFS": (6, 0, 3), "AIGFS": (6, 0, 6), "AIGEFS": (6, 0, 7),
           "GFS": (6, 0, 5), "GEFS": (6, 0, 6), "IFS": (12, 0, 6), "AIFS": (12, 0, 6)}
 
 
@@ -232,6 +245,103 @@ def latest_init(name, now):
     step, off, lag = CYCLES[name]
     t = (now - timedelta(hours=lag)).replace(minute=0, second=0, microsecond=0)
     return t - timedelta(hours=(t.hour - off) % step)
+
+
+class DirectGrib:
+    """Minimal stand-in for a Herbie object for models Herbie can't find yet (RRFS v1 operational).
+    Reads the wgrib2 .idx, downloads only the wanted messages (byte ranges, adjacent ones merged) and opens them with cfgrib."""
+    SOURCES = {"RRFS": ["https://noaa-rrfs-pds.s3.amazonaws.com/rrfs.{d}/{c}/rrfs.t{c}z.prslev.3km.f{f:03d}.conus.grib2",
+                        "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/prod/rrfs.{d}/{c}/rrfs.t{c}z.prslev.3km.f{f:03d}.conus.grib2"]}
+    _src_ok = {}
+
+    def __init__(self, name, init, fxx):
+        self.name, self.grib, self.idx, self.msgs, self.cache = name, None, None, [], {}
+        d, c = init.strftime("%Y%m%d"), init.strftime("%H")
+        order = sorted(self.SOURCES[name], key=lambda u: 0 if DirectGrib._src_ok.get(name) == u else 1)
+        for tpl in order:
+            url = tpl.format(d=d, c=c, f=fxx)
+            try:
+                txt = _http(url + ".idx", timeout=60, tries=2)
+            except Exception:
+                continue
+            lines = [l for l in txt.splitlines() if l.count(":") >= 6]
+            if not lines:
+                continue
+            self.grib, DirectGrib._src_ok[name] = url, tpl
+            for i, l in enumerate(lines):
+                parts = l.split(":")
+                start = int(parts[1])
+                end = int(lines[i + 1].split(":")[1]) - 1 if i + 1 < len(lines) else None
+                self.msgs.append((":" + ":".join(parts[3:]), start, end))
+            break
+
+    def prefetch(self, patterns):
+        """Download every message any pattern needs, merging neighbors into one request."""
+        import time
+        want = sorted({k for p in patterns for k in self._match(p)})
+        runs, cur = [], []
+        for k in want:
+            if cur and k == cur[-1] + 1:
+                cur.append(k)
+            else:
+                if cur:
+                    runs.append(cur)
+                cur = [k]
+        if cur:
+            runs.append(cur)
+        for run in runs:
+            a, b = self.msgs[run[0]][1], self.msgs[run[-1]][2]
+            for t in range(3):
+                try:
+                    req = urllib.request.Request(self.grib, headers={"Range": f"bytes={a}-{'' if b is None else b}",
+                                                                     "User-Agent": "sw-psa-map"})
+                    with urllib.request.urlopen(req, timeout=180) as r:
+                        blob = r.read()
+                    break
+                except Exception as e:
+                    if t == 2:
+                        print(f"[{self.name}] download failed: {e}", flush=True)
+                        blob = None
+                    time.sleep(3 * (t + 1))
+            if blob is None:
+                continue
+            for k in run:
+                s0, s1 = self.msgs[k][1] - a, (None if self.msgs[k][2] is None else self.msgs[k][2] - a + 1)
+                self.cache[k] = blob[s0:s1]
+            if "nomads" in self.grib:
+                time.sleep(0.6)            # NOMADS limits how fast one address may ask
+
+    def _match(self, pattern):
+        hits = [i for i, (txt, _, _) in enumerate(self.msgs) if re.search(pattern, txt)]
+        acc = [i for i in hits if ":0-" in self.msgs[i][0]]      # accumulations: the run total
+        return (acc or hits)[:1]
+
+    def xarray(self, pattern, remove_grib=True):
+        import tempfile
+        import cfgrib
+        ks = self._match(pattern)
+        if not ks:
+            raise ValueError(f"no GRIB message matches {pattern}")
+        if any(k not in self.cache for k in ks):
+            self.prefetch([pattern])
+        with tempfile.NamedTemporaryFile(suffix=".grib2", delete=False) as fh:
+            for k in ks:
+                fh.write(self.cache.get(k, b""))
+            path = fh.name
+        try:
+            dss = cfgrib.open_datasets(path, backend_kwargs={"indexpath": ""})
+            out = [d.load() for d in dss]
+        finally:
+            os.remove(path)
+        return out[0] if len(out) == 1 else out
+
+
+def make_herbie(name, init, fxx, kw):
+    """Herbie for most models; the direct reader where Herbie has no current template."""
+    if name in DirectGrib.SOURCES:
+        return DirectGrib(name, init.replace(tzinfo=None) if init.tzinfo else init, fxx)
+    from herbie import Herbie
+    return Herbie(init.replace(tzinfo=None), fxx=fxx, verbose=False, **kw)
 
 
 def pick_init(name, kw, hours, days, first):
@@ -242,7 +352,7 @@ def pick_init(name, kw, hours, days, first):
         init = first - timedelta(hours=step * k)
         need = [f for f in hours if (init + timedelta(hours=f)).astimezone(MST).date() <= days[-1]]
         try:
-            if need and Herbie(init.replace(tzinfo=None), fxx=need[-1], verbose=False, **kw).grib is not None:
+            if need and make_herbie(name, init, need[-1], kw).grib is not None:
                 return init
         except Exception:
             pass
@@ -266,7 +376,7 @@ DLP_ECMWF = {
     "q850": ":q:850:", "q700": ":q:700:", "q600": ":q:600:", "q500": ":q:500:",
     "u700": ":u:700:", "v700": ":v:700:", "u500": ":u:500:", "v500": ":v:500:", "u300": ":u:300:", "v300": ":v:300:",
 }
-DLP_MODELS = {"HRRR": DLP_GRIB, "RAP": DLP_GRIB, "NAMNEST": DLP_GRIB, "GFS": DLP_GRIB, "IFS": DLP_ECMWF, "AIFS": DLP_ECMWF}
+DLP_MODELS = {"HRRR": DLP_GRIB, "RAP": DLP_GRIB, "RRFS": DLP_GRIB, "GFS": DLP_GRIB, "IFS": DLP_ECMWF, "AIFS": DLP_ECMWF}
 DLP_DEFAULTS = {"dlp_cape": 150,                                     # MUCAPE (or surface CAPE) for storms
                 "dlp_pwat_dry_in": 0.60, "dlp_pwat_in": 0.80,
                 "dlp_td_low_f": 35, "dlp_td_high_f": 50,              # surface dewpoints in the 35-50 F range...
@@ -551,7 +661,7 @@ def cmd_model(a):
         if local.date() > days[-1]:
             break
         try:
-            H = Herbie(init.replace(tzinfo=None), fxx=f, verbose=False, **kw)
+            H = make_herbie(name, init, f, kw)
             if H.grib is None:
                 continue
         except Exception:
@@ -559,7 +669,21 @@ def cmd_model(a):
         want = dict(search)
         if dlp_search and local.hour in AFTERNOON:
             want.update(dlp_search)
-        fld = {k: fetch_field(H, p) for k, p in want.items()}
+        if hasattr(H, "prefetch"):
+            H.prefetch([p for p in want.values() if not isinstance(p, tuple)])
+        alt, fld = {}, {}
+        for k, p in want.items():
+            if isinstance(p, tuple):            # field from another product of the same run
+                prod, pat = p
+                if prod not in alt:
+                    try:
+                        alt[prod] = make_herbie(name, init, f, {**kw, "product": prod})
+                    except Exception:
+                        alt[prod] = None
+                Hp = alt[prod]
+                fld[k] = fetch_field(Hp, pat) if Hp is not None and Hp.grib is not None else None
+            else:
+                fld[k] = fetch_field(H, p)
         base = next((v for v in fld.values() if v is not None), None)
         if base is None:
             continue
@@ -587,6 +711,11 @@ def cmd_model(a):
                 sl = (slice(rr.min(), rr.max() + 1, step_px), slice(cc.min(), cc.max() + 1, step_px))
                 grid.update(box=sl, sub_step=step_px, lat=lat[sl].astype("float32"), lon=lon[sl].astype("float32"))
         g = {k: (None if v is None else np.asarray(v.values, dtype=float)) for k, v in fld.items()}
+        shp = np.shape(np.asarray(base.values))
+        for k, v in list(g.items()):          # a field on a different grid or with extra levels is skipped, not fatal
+            if v is not None and np.shape(v) != shp:
+                print(f"[{name}] f{f:03d}: skipped {k} (shape {np.shape(v)} vs {shp})", flush=True)
+                g[k] = None
 
         wspd = np.hypot(g["u10"], g["v10"]) if g.get("u10") is not None and g.get("v10") is not None else g.get("wspd")
         rh = g.get("rh2")
@@ -656,7 +785,7 @@ def cmd_model(a):
                 ii = stpts[psa]
                 sv = lambda arr, f=lambda x: x: None if arr is None else float(np.nanmean(f(arr[ii])))
                 st = dict(st_wind=sv(wspd, lambda x: x * MS_TO_MPH),
-                          st_gust=sv(g.get("gust") if g.get("gust") is not None else wspd, lambda x: x * MS_TO_MPH),
+                          st_gust=sv(g.get("gust"), lambda x: x * MS_TO_MPH),
                           st_minrh=sv(rh), st_tmax=sv(g.get("t2"), lambda x: (x - 273.15) * 9 / 5 + 32),
                           st_td=sv(tdf), st_qpf=sv(step_precip))
             recs.append(dict(**st, td=None if tdf is None else float(np.nanmedian(tdf[mk])),

@@ -1,4 +1,4 @@
-herbie-data>=2025.1.0
+herbie-data>=2026.3.0
 cfgrib
 eccodes
 xarray

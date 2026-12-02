@@ -14,7 +14,7 @@ A GitHub Pages map of the 15 current Southwest Predictive Service Areas (SW01–
 
 **It runs itself. You do not need to edit any files.** Twice a day (5:45 am and 11:30 pm MST; 6:45 am and 12:30 am in daylight time) GitHub Actions:
 
-1. Runs every model Herbie can reach (HRRR, RAP, NAM nest, NBM, GFS, GEFS mean, ECMWF IFS and AIFS) and blends them for each PSA and day with a skill-weighted median, after removing each model's recent bias (see Verification).
+1. Runs 10 models (HRRR, RAP, RRFS, NBM, GFS, GEFS mean, ECMWF IFS and AIFS, and NOAA's AI models AIGFS and AIGEFS mean) and blends them for each PSA and day with a skill-weighted median, after removing each model's recent bias (see Verification).
 2. Pulls FEMS daily values for the SWCC SIG stations: NFDRS (ERC, BI, IC, SC, 1/10/100/1000-hr fuel moisture, KBDI, herbaceous and woody fuel moisture, GSI) and weather (max temp, min RH, dewpoint, wind, gust, rain), and computes VPD.
 3. Counts active wildfires (100+ acres, not fully contained) in each PSA from the NIFC WFIGS incident service.
 4. Colors every PSA-day, writes a one- or two-paragraph discussion, draws maps (PSA outlook, minimum RH, peak gusts, precipitation) with PSA outlines, and publishes the site.
@@ -45,9 +45,23 @@ The first Forecast run also builds the climatology, so it takes about 5 minutes 
 | ERC and BI percentiles | SWCC 8/25 breakpoints (10th-97th) | In `config/thresholds.json` |
 | PSA boundaries | NWCG 7-Day Significant Fire Potential map service (current 15 PSAs) | Refreshed every run; the last good copy is kept if NWCG is down |
 
+## Models
+
+| Model | Grid | Length used | Notes |
+|---|---|---|---|
+| HRRR | 3 km | 48 h | |
+| RAP | 13 km | 51 h | |
+| RRFS | 3 km | 84 h | Replaced the NAM and NAM nest on Nov 3, 2026. Read straight from NCEP (AWS first, then NOMADS), because Herbie's RRFS template points at the old prototype files. |
+| NBM | 2.5 km | 7 days | |
+| GFS, GEFS mean | 0.25° / 0.5° | 7 days | |
+| ECMWF IFS, AIFS | 0.25° | 7 days | |
+| AIGFS, AIGEFS mean | 0.25° | 7 days | NOAA's AI models. They give temperature, 10 m wind and the 700-500 mb lapse rate only (no humidity or gusts), so they only vote on those. |
+
+Each model votes only on the values it has. A model that fails one run is simply left out of that blend.
+
 ## Dry lightning potential
 
-Storms need MUCAPE (or surface CAPE) of 150 J/kg or more. Each afternoon grid point (HRRR, RAP, NAM nest, GFS, IFS, AIFS) then scores 0-10:
+Storms need MUCAPE (or surface CAPE) of 150 J/kg or more. Each afternoon grid point (HRRR, RAP, RRFS, GFS, IFS, AIFS) then scores 0-10:
 
 | Ingredient | Points |
 |---|---|
