@@ -1,4 +1,258 @@
 {
-  "_note": "Optional. List the FEMS/WIMS station ids for a PSA to use instead of every NFDRS station inside its boundary.",
-  "SW01": [], "SW02": [], "SW03": [], "SW04": [], "SW05": [], "SW06N": [], "SW06S": [], "SW07": [], "SW08": [], "SW09": [], "SW10": [], "SW11": [], "SW12": [], "SW13": [], "SW14N": []
+ "_note": "SWCC SIG (fuel model Y) stations per PSA from 2026_FEMS_NFDRSy_Processing_v2. The PSA value is the plain average of these stations, like the spreadsheet. Edit a list to change it; an empty list falls back to every NFDRS station inside the PSA.",
+ "_source": "2026_FEMS_NFDRSy_Processing_v2_USE_ON_DESKTOP.xlsx, tab 'Calc PSA Average ERCy&BI'",
+ "SW01": {
+  "description": "NW AZ",
+  "sig_acres": 100,
+  "stations": [
+   {
+    "id": "20207",
+    "name": "Tusayan"
+   },
+   {
+    "id": "20212",
+    "name": "Dry Park"
+   },
+   {
+    "id": "20213",
+    "name": "Frazier Wells"
+   }
+  ]
+ },
+ "SW02": {
+  "description": "West-Central AZ",
+  "sig_acres": 300,
+  "stations": [
+   {
+    "id": "20115",
+    "name": "Moss Basin"
+   },
+   {
+    "id": "20501",
+    "name": "Iron Springs"
+   },
+   {
+    "id": "20509",
+    "name": "Stanton"
+   }
+  ]
+ },
+ "SW03": {
+  "description": "SW AZ",
+  "sig_acres": 300,
+  "stations": [
+   {
+    "id": "45801",
+    "name": "Senator Wash"
+   }
+  ]
+ },
+ "SW04": {
+  "description": "4 Corners Area",
+  "sig_acres": 100,
+  "stations": [
+   {
+    "id": "20402",
+    "name": "Piney Hill"
+   },
+   {
+    "id": "290101",
+    "name": "Washington Pass"
+   },
+   {
+    "id": "290102",
+    "name": "Albino"
+   }
+  ]
+ },
+ "SW05": {
+  "description": "Western Mogollon Rim",
+  "sig_acres": 50,
+  "stations": [
+   {
+    "id": "20209",
+    "name": "Flagstaff"
+   },
+   {
+    "id": "20301",
+    "name": "Heber"
+   },
+   {
+    "id": "20303",
+    "name": "Lakeside"
+   }
+  ]
+ },
+ "SW06N": {
+  "description": "Central AZ/PHX Metro",
+  "sig_acres": 500,
+  "stations": [
+   {
+    "id": "20601",
+    "name": "Globe"
+   },
+   {
+    "id": "20606",
+    "name": "Tonto Basin"
+   }
+  ]
+ },
+ "SW06S": {
+  "description": "SE AZ",
+  "sig_acres": 100,
+  "stations": [
+   {
+    "id": "21005",
+    "name": "Columbine"
+   },
+   {
+    "id": "21007",
+    "name": "Muleshoe"
+   },
+   {
+    "id": "21202",
+    "name": "Saguaro"
+   },
+   {
+    "id": "21206",
+    "name": "Sasabe"
+   }
+  ]
+ },
+ "SW07": {
+  "description": "NW NM Mtns.",
+  "sig_acres": 100,
+  "stations": [
+   {
+    "id": "290702",
+    "name": "Jemez"
+   },
+   {
+    "id": "290801",
+    "name": "Tower"
+   },
+   {
+    "id": "291302",
+    "name": "Grants"
+   }
+  ]
+ },
+ "SW08": {
+  "description": "White Mtns./Gila",
+  "sig_acres": 300,
+  "stations": [
+   {
+    "id": "20401",
+    "name": "Alpine"
+   },
+   {
+    "id": "292001",
+    "name": "Beaverhead"
+   },
+   {
+    "id": "292008",
+    "name": "Slaughter"
+   },
+   {
+    "id": "292009",
+    "name": "Pelona"
+   }
+  ]
+ },
+ "SW09": {
+  "description": "South/Central NM Lowlands",
+  "sig_acres": 300,
+  "stations": [
+   {
+    "id": "292103",
+    "name": "Bosque"
+   },
+   {
+    "id": "292702",
+    "name": "Hachita Valley/Hatchett"
+   },
+   {
+    "id": "292903",
+    "name": "Dripping Springs"
+   }
+  ]
+ },
+ "SW10": {
+  "description": "Sangre de Cristos",
+  "sig_acres": 100,
+  "stations": [
+   {
+    "id": "290210",
+    "name": "Truchas"
+   },
+   {
+    "id": "291202",
+    "name": "Pecos"
+   }
+  ]
+ },
+ "SW11": {
+  "description": "Central NM Mtns & Plains",
+  "sig_acres": 100,
+  "stations": [
+   {
+    "id": "291501",
+    "name": "Mountainair"
+   },
+   {
+    "id": "292102",
+    "name": "Chupadera"
+   }
+  ]
+ },
+ "SW12": {
+  "description": "South-Central NM Mtns",
+  "sig_acres": 100,
+  "stations": [
+   {
+    "id": "292203",
+    "name": "Smokey Bear"
+   },
+   {
+    "id": "293002",
+    "name": "Mayhill"
+   },
+   {
+    "id": "293003",
+    "name": "Mescal"
+   }
+  ]
+ },
+ "SW13": {
+  "description": "NE & E-Central NM Plains",
+  "sig_acres": 2000,
+  "stations": [
+   {
+    "id": "418701",
+    "name": "Cedar"
+   },
+   {
+    "id": "292301",
+    "name": "Eight Mile"
+   }
+  ]
+ },
+ "SW14N": {
+  "description": "SE NM Plains",
+  "sig_acres": 2000,
+  "stations": [
+   {
+    "id": "292301",
+    "name": "Eight Mile"
+   },
+   {
+    "id": "293101",
+    "name": "Batdraw"
+   },
+   {
+    "id": "293104",
+    "name": "Caprock"
+   }
+  ]
+ }
 }

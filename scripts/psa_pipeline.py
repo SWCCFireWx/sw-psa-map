@@ -47,12 +47,24 @@ SW_BBOX = (-115.5, -102.5, 30.5, 37.8)
 SW_PSAS = ["SW01", "SW02", "SW03", "SW04", "SW05", "SW06N", "SW06S", "SW07",
            "SW08", "SW09", "SW10", "SW11", "SW12", "SW13", "SW14N"]   # current (2025) Southwest PSAs
 FIELDS = ["wind", "gust", "minrh", "tmax", "qpf", "thunder", "lapse", "hdwi",
-          "pwat", "cbase", "dcape", "motion", "dlp_mod", "dlp_high"]
+          "pwat", "cbase", "dcape", "motion", "dlp_mod", "dlp_high", "dpd", "dpd700", "mucape", "td", "qpf90",
+          "vpd", "st_wind", "st_gust", "st_minrh", "st_tmax", "st_td", "st_qpf"]
+# variable: (model station-point column, observed column, unit, blend fields it corrects)
+VERIFY_VARS = {"tmax": ("st_tmax", "tmax", "°F", ["tmax", "st_tmax"]),
+               "minrh": ("st_minrh", "minrh", "%", ["minrh", "st_minrh"]),
+               "wind": ("st_wind", "wind", "mph", ["wind", "st_wind"]),
+               "gust": ("st_gust", "gust", "mph", ["gust", "st_gust"]),
+               "td": ("st_td", "td", "°F", ["td", "st_td"]),
+               "qpf": ("st_qpf", "precip", "in", [])}
+VERIFY_CAPS = {"tmax": 8, "minrh": 10, "wind": 10, "gust": 12, "td": 8}
+VAR_NAME = {"tmax": "high temperatures", "minrh": "minimum humidity", "wind": "sustained winds", "gust": "gusts",
+            "td": "dewpoints", "qpf": "rainfall"}
 
 GRIB = {
     "t2": r":TMP:2 m above ground", "rh2": r":RH:2 m above ground", "d2": r":DPT:2 m above ground",
     "u10": r":UGRD:10 m above ground", "v10": r":VGRD:10 m above ground", "gust": r":GUST:surface",
-    "cape": r":CAPE:surface", "t700": r":TMP:700 mb", "t500": r":TMP:500 mb",
+    "cape": r":CAPE:surface", "mucape": r":CAPE:(255|180)-0 mb above ground",
+    "t700": r":TMP:700 mb", "t500": r":TMP:500 mb",
     "z700": r":HGT:700 mb", "z500": r":HGT:500 mb", "apcp": r":APCP:surface:",
 }
 ECMWF = {
@@ -62,6 +74,7 @@ ECMWF = {
 }
 NBM = {
     "t2": r":TMP:2 m above ground:\d+ hour fcst:$", "rh2": r":RH:2 m above ground:\d+ hour fcst:$",
+    "d2": r":DPT:2 m above ground:\d+ hour fcst:$",
     "wspd": r":WIND:10 m above ground:\d+ hour fcst:$", "gust": r":GUST:10 m above ground:\d+ hour fcst:$",
     "apcp": r":APCP:surface:\d+-\d+ hour acc fcst:$",
 }
@@ -254,9 +267,20 @@ DLP_ECMWF = {
     "u700": ":u:700:", "v700": ":v:700:", "u500": ":u:500:", "v500": ":v:500:", "u300": ":u:300:", "v300": ":v:300:",
 }
 DLP_MODELS = {"HRRR": DLP_GRIB, "RAP": DLP_GRIB, "NAMNEST": DLP_GRIB, "GFS": DLP_GRIB, "IFS": DLP_ECMWF, "AIFS": DLP_ECMWF}
-DLP_DEFAULTS = {"dlp_cape": 150, "dlp_pwat_dry_in": 0.60, "dlp_pwat_in": 0.80, "dlp_base_high_ft": 10000,
-                "dlp_base_ft": 8000, "dlp_dcape_high": 1200, "dlp_dcape": 800, "dlp_motion_fast_kt": 20,
-                "dlp_motion_kt": 15, "dlp_area_pct": 15, "dlp_low_area_pct": 5}
+DLP_DEFAULTS = {"dlp_cape": 150,                                     # MUCAPE (or surface CAPE) for storms
+                "dlp_pwat_dry_in": 0.60, "dlp_pwat_in": 0.80,
+                "dlp_td_low_f": 35, "dlp_td_high_f": 50,              # surface dewpoints in the 35-50 F range...
+                "dlp_dpd_high_f": 40, "dlp_dpd_f": 30,                # ...with a 40-50 F dewpoint depression
+                "dlp_dpd700_high_c": 15, "dlp_dpd700_c": 10,          # 700 mb dewpoint depression
+                "dlp_lapse_high": 8.0, "dlp_lapse": 7.5,              # 700-500 mb lapse rate, C/km
+                "dlp_dcape_high": 1200, "dlp_dcape": 800,
+                "dlp_motion_fast_kt": 20, "dlp_motion_kt": 15,
+                "dlp_score_mod": 4, "dlp_score_high": 6,              # out of 10
+                "dlp_area_pct": 15, "dlp_low_area_pct": 5,
+                "dlp_storm_cov_pct": 15, "dlp_storm_qpf_in": 0.10,    # storms over 15%+ with under 0.10 in of rain
+                "dlp_hot_dry_days": 2, "dlp_hot_dry_rh": 15,          # after hot/dry days
+                "dlp_monsoon_td_f": 52, "dlp_monsoon_days": 3,        # dewpoints 50-55 F+ for several days = monsoon
+                "dlp_onset_rise_f": 2.0}                              # F per day rise that marks onset/transition
 RD, CPD, LV, EPS = 287.04, 1004.0, 2.5e6, 0.622
 
 
@@ -347,52 +371,73 @@ def dcape(levels, psfc, t2, td2):
 
 
 def dry_lightning(g, cfg, ecmwf=False):
-    """Per-gridpoint dry lightning ingredients and score from one afternoon model step.
-    Returns dict of arrays: pwat (in), cbase (ft AGL), dcape (J/kg), motion (kt), score (0-7, NaN where no storms)."""
+    """Per-gridpoint dry lightning ingredients and a 0-10 score from one afternoon model step.
+    Storms need MUCAPE (or surface CAPE) >= dlp_cape. Points:
+      PWAT <= 0.60 in: 2, <= 0.80: 1
+      surface Td 35-50 F with T-Td >= 40 F: 2; T-Td >= 30 F: 1      (high-based storms)
+      700 mb T-Td >= 15 C: 2, >= 10 C: 1
+      700-500 mb lapse rate >= 8.0 C/km: 1, >= 7.5: 0.5
+      DCAPE >= 1200 J/kg: 2, >= 800: 1
+      storm motion >= 20 kt: 1, >= 15 kt: 0.5"""
     c = {**DLP_DEFAULTS, **{k: v for k, v in (cfg or {}).items() if k.startswith("dlp_")}}
     t2 = g.get("t2")
-    if t2 is None or g.get("cape") is None:
+    cape = g.get("cape")
+    if g.get("mucape") is not None:
+        cape = g["mucape"] if cape is None else np.fmax(cape, g["mucape"])
+    if t2 is None or cape is None:
         return None
     td2 = g.get("d2")
     if td2 is None and g.get("rh2") is not None:
         td2 = _td_from_rh(t2, g["rh2"])
     if td2 is None:
         return None
-    out = {}
+    td2 = np.minimum(td2, t2)
+    out = {"mucape": cape}
     out["cbase"] = np.clip(125.0 * (t2 - td2), 0, None) * 3.281                 # LCL height AGL, ft
+    tdf = (td2 - 273.15) * 9 / 5 + 32
+    out["td"] = tdf
+    out["dpd"] = (t2 - td2) * 9 / 5                                            # F
     if g.get("pwat") is not None:
         out["pwat"] = g["pwat"] / 25.4                                            # kg/m2 = mm -> in
+    levels = {}
+    for pp in (850, 700, 600, 500):
+        t = g.get(f"t{pp}")
+        if t is None:
+            continue
+        td = g.get(f"td{pp}")
+        if td is None and g.get(f"rh{pp}") is not None:
+            td = _td_from_rh(t, g[f"rh{pp}"])
+        if td is None and g.get(f"q{pp}") is not None:
+            td = _td_from_q(g[f"q{pp}"], pp)
+        if td is not None:
+            levels[pp] = (t, np.minimum(td, t))
+    if 700 in levels:
+        out["dpd700"] = levels[700][0] - levels[700][1]
+    if g.get("t700") is not None and g.get("t500") is not None:
+        dz = (g["z500"] - g["z700"]) / 1000.0 if g.get("z700") is not None and g.get("z500") is not None else 2.7
+        out["lapse"] = (g["t700"] - g["t500"]) / dz
     psfc = g.get("psfc")
-    if psfc is not None:
-        psfc = psfc / 100.0
-        levels = {}
-        for pp in (850, 700, 600, 500):
-            t = g.get(f"t{pp}")
-            if t is None:
-                continue
-            td = g.get(f"td{pp}")
-            if td is None and g.get(f"rh{pp}") is not None:
-                td = _td_from_rh(t, g[f"rh{pp}"])
-            if td is None and g.get(f"q{pp}") is not None:
-                td = _td_from_q(g[f"q{pp}"], pp)
-            if td is not None:
-                levels[pp] = (t, np.minimum(td, t))
-        if 700 in levels and 500 in levels:
-            out["dcape"] = dcape(levels, psfc, t2, np.minimum(td2, t2))
+    if psfc is not None and 700 in levels and 500 in levels:
+        out["dcape"] = dcape(levels, psfc / 100.0, t2, td2)
     us = [(g.get(f"u{pp}"), g.get(f"v{pp}")) for pp in (700, 500, 300 if g.get("u300") is not None else 250)]
     us = [(u, v) for u, v in us if u is not None and v is not None]
     if len(us) >= 2:
         out["motion"] = np.hypot(np.mean([u for u, _ in us], axis=0), np.mean([v for _, v in us], axis=0)) * 1.944
-    storms = g["cape"] >= c["dlp_cape"]
+    pts = lambda x, hi, lo, ph=2, pl=1: np.where(x >= hi, ph, np.where(x >= lo, pl, 0))
     score = np.zeros_like(t2)
     if "pwat" in out:
         score += np.where(out["pwat"] <= c["dlp_pwat_dry_in"], 2, np.where(out["pwat"] <= c["dlp_pwat_in"], 1, 0))
-    score += np.where(out["cbase"] >= c["dlp_base_high_ft"], 2, np.where(out["cbase"] >= c["dlp_base_ft"], 1, 0))
+    band = (tdf >= c["dlp_td_low_f"]) & (tdf <= c["dlp_td_high_f"])
+    score += np.where(band & (out["dpd"] >= c["dlp_dpd_high_f"]), 2, np.where(out["dpd"] >= c["dlp_dpd_f"], 1, 0))
+    if "dpd700" in out:
+        score += pts(out["dpd700"], c["dlp_dpd700_high_c"], c["dlp_dpd700_c"])
+    if "lapse" in out:
+        score += pts(out["lapse"], c["dlp_lapse_high"], c["dlp_lapse"], 1, 0.5)
     if "dcape" in out:
-        score += np.where(out["dcape"] >= c["dlp_dcape_high"], 2, np.where(out["dcape"] >= c["dlp_dcape"], 1, 0))
+        score += pts(out["dcape"], c["dlp_dcape_high"], c["dlp_dcape"])
     if "motion" in out:
-        score += np.where(out["motion"] >= c["dlp_motion_fast_kt"], 1, np.where(out["motion"] >= c["dlp_motion_kt"], 0.5, 0))
-    out["score"] = np.where(storms, score, np.nan)
+        score += pts(out["motion"], c["dlp_motion_fast_kt"], c["dlp_motion_kt"], 1, 0.5)
+    out["score"] = np.where(cape >= c["dlp_cape"], score, np.nan)
     return out
 
 
@@ -410,16 +455,72 @@ def dlp_level(mod_pct, high_pct, cfg=None):
     return 0
 
 
-def _dlp_psa(dl, mk):
+def dlp_psa_levels(rec, cfg, hist, days, hot_day=90):
+    """Dry lightning level per day for one PSA, adding three rules to the gridded score:
+      - storms over dlp_storm_cov_pct of the PSA with under dlp_storm_qpf_in of rain (90th pct) after
+        dlp_hot_dry_days hot/dry days -> at least Moderate (High if the gridded score is already Moderate)
+      - monsoon onset/transition: dewpoints climbing dlp_onset_rise_f per day through the 40s into the 50s -> up one level
+      - monsoon established: dewpoints at or above dlp_monsoon_td_f for dlp_monsoon_days days -> down one level"""
+    c = {**DLP_DEFAULTS, **{k: v for k, v in (cfg or {}).items() if k.startswith("dlp_")}}
+    g = lambda f, i: (rec.get(f) or [None] * 7)[i]
+    past = sorted(d for d in hist if d < days[0])[-5:]
+    # dewpoint, max temp and min RH series: observed past days, then the forecast at the stations
+    td = [hist[d].get("obs_td") for d in past] + [g("st_td", i) if g("st_td", i) is not None else g("td", i) for i in range(7)]
+    tx = [hist[d].get("obs_tmax") for d in past] + [g("st_tmax", i) for i in range(7)]
+    rh = [hist[d].get("obs_minrh") for d in past] + [g("st_minrh", i) for i in range(7)]
+    n0 = len(past)
+    levels, mons, whys = [], [], []
+    for i in range(7):
+        k = n0 + i
+        why = []
+        mod, high = g("dlp_mod", i), g("dlp_high", i)
+        lv = dlp_level(mod, high, cfg) if (mod is not None or high is not None) else None
+        th, q90 = g("thunder", i), g("qpf90", i)
+        hd = sum(1 for j in range(max(0, k - 3), k)
+                 if (tx[j] is not None and tx[j] >= hot_day) or (rh[j] is not None and rh[j] <= c["dlp_hot_dry_rh"]))
+        if th is not None and th >= c["dlp_storm_cov_pct"] and q90 is not None and q90 < c["dlp_storm_qpf_in"] \
+                and hd >= c["dlp_hot_dry_days"]:
+            new = 3 if (lv or 0) >= 2 else 2
+            if (lv or 0) < new:
+                why.append("storms with little rain after hot, dry days")
+                lv = new
+        mon = None
+        win = [t for t in td[max(0, k - c["dlp_monsoon_days"] + 1):k + 1] if t is not None]
+        if len(win) >= c["dlp_monsoon_days"] and min(win) >= c["dlp_monsoon_td_f"]:
+            mon = "established"
+        else:
+            pts = [(j, td[j]) for j in range(max(0, k - 3), k + 1) if td[j] is not None]
+            if len(pts) >= 3 and td[k] is not None and 40 <= td[k] <= 56:
+                slope = np.polyfit([x for x, _ in pts], [y for _, y in pts], 1)[0]
+                if slope >= c["dlp_onset_rise_f"]:
+                    mon = "onset"
+        if lv is not None:
+            if mon == "onset" and lv >= 1 and lv < 3:
+                lv += 1
+                why.append("dewpoints climbing toward monsoon levels")
+            elif mon == "established" and lv >= 1:
+                lv -= 1
+                why.append("monsoon moisture in place, storms wetter")
+        levels.append(lv)
+        mons.append(mon)
+        whys.append(why)
+    rec["dlp"], rec["monsoon"], rec["dlp_why"] = levels, mons, whys
+    rec["td_trend"] = td[n0 - min(n0, 5):]
+
+
+def _dlp_psa(dl, mk, cfg=None):
     """PSA summary of one step's dry lightning fields."""
     if dl is None or mk is None or not mk.any():
         return {}
-    sc = dl["score"][mk]
+    c = {**DLP_DEFAULTS, **{k: v for k, v in (cfg or {}).items() if k.startswith("dlp_")}}
+    sc = np.nan_to_num(dl["score"][mk], nan=0)
     q = lambda k, f: None if k not in dl else float(f(dl[k][mk]))
-    return {"pwat": q("pwat", np.nanmedian), "cbase": q("cbase", np.nanmedian), "dcape": q("dcape", lambda x: np.nanpercentile(x, 90)),
-            "motion": q("motion", np.nanmedian),
-            "dlp_mod": float(np.mean(np.nan_to_num(sc, nan=0) >= 3) * 100),
-            "dlp_high": float(np.mean(np.nan_to_num(sc, nan=0) >= 5) * 100)}
+    p90 = lambda x: np.nanpercentile(x, 90)
+    return {"pwat": q("pwat", np.nanmedian), "cbase": q("cbase", np.nanmedian), "dcape": q("dcape", p90),
+            "motion": q("motion", np.nanmedian), "mucape": q("mucape", p90), "dpd": q("dpd", np.nanmedian),
+            "dpd700": q("dpd700", np.nanmedian),
+            "dlp_mod": float(np.mean(sc >= c["dlp_score_mod"]) * 100),
+            "dlp_high": float(np.mean(sc >= c["dlp_score_high"]) * 100)}
 
 
 def cmd_model(a):
@@ -441,6 +542,9 @@ def cmd_model(a):
     save_grids = name in GRID_MODELS
     grid = {"box": None, "rh": {}, "gust": {}, "qpf": {}, "dlp": {}}
     sub = None                                     # Southwest crop of the model grid
+    stpts = {}                                     # PSA -> grid indices of its SIG stations
+    acc = {}                                       # date -> accumulated precip on the crop (in)
+    stations = json.load(open(a.stations_file)) if os.path.exists(a.stations_file) else {}
     for f in hours:
         valid = init + timedelta(hours=f)
         local = valid.astimezone(MST)
@@ -465,6 +569,15 @@ def cmd_model(a):
                 lon, lat = np.meshgrid(lon, lat)
             lon = np.where(lon > 180, lon - 360, lon)
             masks = {k: shapely.contains_xy(g, lon, lat) for k, g in psas.items()}
+            coslat = np.cos(np.radians(34.0))
+            for p in SW_PSAS:
+                ix = []
+                for x in stations.get(p, []):
+                    if "lat" in x:
+                        d2 = (lat - x["lat"]) ** 2 + ((lon - x["lon"]) * coslat) ** 2
+                        ix.append(np.unravel_index(np.nanargmin(d2), lat.shape))
+                if ix:
+                    stpts[p] = tuple(np.array(v) for v in zip(*ix))
             lo0, lo1, la0, la1 = SW_BBOX
             inb = (lon >= lo0) & (lon <= lo1) & (lat >= la0) & (lat <= la1)
             rr, cc = np.where(inb)
@@ -484,6 +597,13 @@ def cmd_model(a):
             dz = (g["z500"] - g["z700"]) / 1000.0 if g.get("z700") is not None and g.get("z500") is not None else 2.7
             lapse = (g["t700"] - g["t500"]) / dz
         hdwi = vpd_hpa(g["t2"], rh) * wspd if g.get("t2") is not None and rh is not None and wspd is not None else None
+        td2 = g.get("d2")
+        if td2 is None and g.get("t2") is not None and rh is not None:
+            td2 = _td_from_rh(g["t2"], rh)
+        tdf = None if td2 is None else (np.minimum(td2, g["t2"]) - 273.15) * 9 / 5 + 32
+        cape = g.get("cape")
+        if g.get("mucape") is not None:
+            cape = g["mucape"] if cape is None else np.fmax(cape, g["mucape"])
 
         dl = None
         if dlp_search and local.hour in AFTERNOON and sub is not None:
@@ -503,6 +623,10 @@ def cmd_model(a):
                 cum[s1] = total
                 step_precip = (total - (last_total if last_total is not None else 0)) * MM_TO_IN
                 last_total = total
+
+        if step_precip is not None and sub is not None:
+            dk0 = local.date().isoformat()
+            acc[dk0] = acc.get(dk0, 0) + np.clip(step_precip[sub], 0, None)
 
         if save_grids:
             sl, dk = grid["box"], local.date().isoformat()
@@ -524,10 +648,19 @@ def cmd_model(a):
                 continue
             q = lambda arr, p: None if arr is None else float(np.nanpercentile(arr[mk], p))
             thunder = None
-            if g.get("cape") is not None:
+            if cape is not None:
                 wet = (step_precip[mk] > 0.005) if step_precip is not None else True
-                thunder = float(np.mean((g["cape"][mk] >= 250) & wet) * 100)
-            recs.append(dict(
+                thunder = float(np.mean((cape[mk] >= 250) & wet) * 100)
+            st = {}
+            if psa in stpts:
+                ii = stpts[psa]
+                sv = lambda arr, f=lambda x: x: None if arr is None else float(np.nanmean(f(arr[ii])))
+                st = dict(st_wind=sv(wspd, lambda x: x * MS_TO_MPH),
+                          st_gust=sv(g.get("gust") if g.get("gust") is not None else wspd, lambda x: x * MS_TO_MPH),
+                          st_minrh=sv(rh), st_tmax=sv(g.get("t2"), lambda x: (x - 273.15) * 9 / 5 + 32),
+                          st_td=sv(tdf), st_qpf=sv(step_precip))
+            recs.append(dict(**st, td=None if tdf is None else float(np.nanmedian(tdf[mk])),
+                             mucape=None if cape is None else float(np.nanpercentile(cape[mk], 90)),
                 psa=psa, date=local.date(), hour=local.hour,
                 wind=None if wspd is None else q(wspd, 90) * MS_TO_MPH,
                 gust=None if g.get("gust") is None else q(g["gust"], 90) * MS_TO_MPH,
@@ -535,11 +668,13 @@ def cmd_model(a):
                 tmax=None if g.get("t2") is None else (q(g["t2"], 90) - 273.15) * 9 / 5 + 32,
                 qpf=None if step_precip is None else float(np.nanmedian(step_precip[mk])),
                 thunder=thunder, lapse=None if lapse is None else float(np.nanmean(lapse[mk])),
-                hdwi=q(hdwi, 90), **_dlp_psa(dl, mk[sub] if dl is not None else None)))
+                hdwi=q(hdwi, 90), **{k: v for k, v in _dlp_psa(dl, mk[sub] if dl is not None else None, cfg).items()
+                                     if k != "mucape"}))
     if not recs:
         sys.exit(f"[{name}] no data retrieved")
     df = pd.DataFrame(recs)
-    for c in ("pwat", "cbase", "dcape", "motion", "dlp_mod", "dlp_high"):
+    for c in ("pwat", "cbase", "dcape", "motion", "dlp_mod", "dlp_high", "dpd", "dpd700", "mucape", "td",
+              "st_wind", "st_gust", "st_minrh", "st_tmax", "st_td", "st_qpf"):
         if c not in df:
             df[c] = np.nan
         df[c] = pd.to_numeric(df[c], errors="coerce")
@@ -548,9 +683,23 @@ def cmd_model(a):
         aft.groupby(["psa", "date"]).agg(wind=("wind", "max"), gust=("gust", "max"), minrh=("minrh", "min"),
                                          thunder=("thunder", "max"), lapse=("lapse", "max"), hdwi=("hdwi", "max"),
                                          pwat=("pwat", "min"), cbase=("cbase", "max"), dcape=("dcape", "max"),
-                                         motion=("motion", "mean"), dlp_mod=("dlp_mod", "max"), dlp_high=("dlp_high", "max")),
-        df.groupby(["psa", "date"]).agg(tmax=("tmax", "max"), qpf=("qpf", "sum")),
+                                         motion=("motion", "mean"), dlp_mod=("dlp_mod", "max"), dlp_high=("dlp_high", "max"),
+                                         dpd=("dpd", "max"), dpd700=("dpd700", "mean"), mucape=("mucape", "max"),
+                                         td=("td", "mean"), st_wind=("st_wind", "max"), st_gust=("st_gust", "max"),
+                                         st_minrh=("st_minrh", "min"), st_td=("st_td", "mean")),
+        df.groupby(["psa", "date"]).agg(tmax=("tmax", "max"), qpf=("qpf", "sum"),
+                                        st_tmax=("st_tmax", "max"), st_qpf=("st_qpf", "sum", )),
     ], axis=1).reset_index()
+    out["vpd"] = vpd_kpa(out["st_tmax"], out["st_minrh"])           # same definition as the FEMS station VPD
+    # 90th percentile of each day's rain total across the PSA (for the light-rain storm test)
+    if acc and masks is not None:
+        q90 = {}
+        for dk, arr in acc.items():
+            for p, mk in masks.items():
+                m = mk[sub]
+                if m.any():
+                    q90[(p, dk)] = float(np.nanpercentile(arr[m], 90))
+        out["qpf90"] = [q90.get((p, str(d))) for p, d in zip(out.psa, out.date)]
     out["model"], out["init"] = name, init.strftime("%Y-%m-%dT%HZ")
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     out.to_csv(a.out, index=False)
@@ -568,17 +717,27 @@ def cmd_model(a):
 NAMES = {0: "nodata", 1: "green", 2: "yellow", 3: "brown"}
 
 
-def erc_pct(cfg, psa, erc):
-    bp = cfg["psas"].get(psa, {}).get("erc")
-    if erc is None or not bp:
+def bp_pct(pcts, bp, val):
+    """Percentile of val from a breakpoint table (linear between breakpoints)."""
+    if val is None or not bp or (isinstance(val, float) and np.isnan(val)):
         return None
-    pts = [(p, v) for p, v in zip(cfg["erc_percentiles"], bp) if v is not None]
-    if erc < pts[0][1]:
-        return max(0, round(pts[0][0] * erc / pts[0][1]))
+    pts = [(p, v) for p, v in zip(pcts, bp) if v is not None]
+    if not pts:
+        return None
+    if val < pts[0][1]:
+        return max(0, round(pts[0][0] * val / pts[0][1])) if pts[0][1] > 0 else 0
     for (p0, v0), (p1, v1) in zip(pts, pts[1:]):
-        if erc < v1:
-            return round(p0 + (p1 - p0) * (erc - v0) / (v1 - v0))
-    return min(100, round(97 + (erc - pts[-1][1]) * 0.5))
+        if val < v1:
+            return round(p0 + (p1 - p0) * (val - v0) / (v1 - v0)) if v1 > v0 else p1
+    return min(100, round(pts[-1][0] + (val - pts[-1][1]) * 0.5))
+
+
+def erc_pct(cfg, psa, erc):
+    return bp_pct(cfg["erc_percentiles"], cfg["psas"].get(psa, {}).get("erc"), erc)
+
+
+def bi_pct_cfg(cfg, psa, bi):
+    return bp_pct(cfg.get("bi_percentiles", cfg["erc_percentiles"]), cfg["psas"].get(psa, {}).get("bi"), bi)
 
 
 def classify(cfg, psa, rec, d):
@@ -596,10 +755,20 @@ def classify(cfg, psa, rec, d):
     if f100 is not None or f1000 is not None:
         why.append(f"Fuel moisture: 100-hr {f100}%, 1000-hr {f1000}%; KBDI {kb}.")
     bi, hd, fi = gv("bi_pct", d), gv("hdwi", d), gv("fires", d)
-    if lvl < 3 and ((bi is not None and bi >= cfg["bi_raise_pct"]) or (hd is not None and hd >= cfg["hdwi_raise"])
-                    or (fi is not None and fi >= cfg["fires_raise"])):
+    fd = gv("fire_demand", d)
+    fire_up = fd is not None and fd >= cfg.get("fires_raise_level", 2)
+    if lvl < 3 and ((bi is not None and bi >= cfg["bi_raise_pct"]) or (hd is not None and hd >= cfg["hdwi_raise"]) or fire_up):
         lvl += 1
-        why.append(f"Raised one level (BI pct {bi}, HDWI {hd}, fires {fi}).")
+        r = []
+        if bi is not None and bi >= cfg["bi_raise_pct"]:
+            r.append(f"BI near the {bi}th percentile")
+        if hd is not None and hd >= cfg["hdwi_raise"]:
+            r.append(f"HDWI {hd}")
+        if fire_up:
+            r.append(f"{DEMAND[fd]} fire activity on the ground")
+        why.append("Raised one level: " + ", ".join(r) + ".")
+    elif fd:
+        why.append(f"Fire on the ground: {DEMAND[fd]} resource demand.")
     q, qp = gv("qpf", d), gv("qpf", d - 1)
     if (q or 0) >= cfg["wetting_rain_in"] or (qp or 0) >= cfg["wetting_rain_in"]:
         lvl = 1
@@ -618,12 +787,22 @@ def classify(cfg, psa, rec, d):
         hot = pc.get("hot_day_f") or cfg["hot_day_default_f"]
         peak = pc.get("peak_tmax_f") or cfg["much_above_peak_default_f"]
         dl = gv("dlp", d)
+        extra = (rec.get("dlp_why") or [[]] * 7)[d] or []
+        ing = []
+        for k, lab, fmt in (("td", "dewpoint", "{:.0f}F"), ("dpd", "dewpoint depression", "{:.0f}F"),
+                            ("dpd700", "700 mb depression", "{:.0f}C"), ("lapse", "700-500 lapse", "{:.1f} C/km"),
+                            ("pwat", "PWAT", "{:.2f} in"), ("mucape", "MUCAPE", "{:,.0f} J/kg"), ("dcape", "DCAPE", "{:,.0f} J/kg")):
+            if gv(k, d) is not None:
+                ing.append(f"{lab} {fmt.format(gv(k, d))}")
         if dl is not None and dl >= 3:
             trig.append("L")
-            why.append(f"L: high dry lightning potential (PWAT {gv('pwat', d)} in, cloud base {gv('cbase', d) or 0:,.0f} ft, "
-                       f"DCAPE {gv('dcape', d) or 0:,.0f} J/kg, storm motion {gv('motion', d)} kt).")
+            why.append("L: high dry lightning potential (" + ", ".join(ing) + ")" +
+                       (" - " + "; ".join(extra) if extra else "") + ".")
         elif dl == 2:
-            why.append(f"Moderate dry lightning potential over about {gv('dlp_mod', d) or 0:.0f}% of the PSA.")
+            why.append(f"Moderate dry lightning potential" + (" - " + "; ".join(extra) if extra else "") + ".")
+        mon = (rec.get("monsoon") or [None] * 7)[d]
+        if mon:
+            why.append("Monsoon moisture " + ("arriving (dewpoints climbing)." if mon == "onset" else "in place."))
         if "L" not in trig and th is not None and th >= cfg["lightning_coverage_pct"] and rh is not None and rh < cfg["lightning_rh_below"]:
             hot_n = sum(1 for k in range(d - 3, d) if k >= 0 and (gv("tmax", k) or -999) >= hot)
             n = d + 1 if d < 6 else d
@@ -764,111 +943,242 @@ def _paragraphs(sentences, max_words=110):
     return paras
 
 
-def auto_discussion(days, psas, out, fires=None, cfg=None):
-    """Weather discussion in day order. Quiet, similar days are grouped; High Risk trigger days are called out.
-    Long paragraphs are split at the start of a new day."""
-    cfg = cfg or {"erc_low_pct": 60, "erc_mod_pct": 90}
+AREA = {"SW01": "northwest Arizona", "SW02": "west-central Arizona", "SW03": "the southwest Arizona deserts",
+        "SW04": "the Four Corners", "SW05": "the Mogollon Rim", "SW06N": "central Arizona", "SW06S": "southeast Arizona",
+        "SW07": "the northwest New Mexico mountains", "SW08": "the White Mountains and Gila",
+        "SW09": "the southern New Mexico lowlands", "SW10": "the Sangre de Cristos", "SW11": "central New Mexico",
+        "SW12": "the south-central New Mexico mountains", "SW13": "the northeast New Mexico plains",
+        "SW14N": "the southeast New Mexico plains"}
+AZ = {"SW01", "SW02", "SW03", "SW04", "SW05", "SW06N", "SW06S"}
+NM = {"SW07", "SW08", "SW09", "SW10", "SW11", "SW12", "SW13", "SW14N"}
+REGIONS = [("northern Arizona", {"SW01", "SW04", "SW05"}), ("southern Arizona", {"SW03", "SW06S", "SW06N"}),
+           ("western Arizona", {"SW01", "SW02", "SW03"}), ("the Rim country and White Mountains", {"SW05", "SW08", "SW06N"}),
+           ("northern New Mexico", {"SW07", "SW10", "SW13"}), ("southern New Mexico", {"SW09", "SW12", "SW14N"}),
+           ("the eastern New Mexico plains", {"SW13", "SW14N", "SW11"}),
+           ("the central and northern mountains", {"SW07", "SW10", "SW11"})]
+
+
+def where(psas):
+    """Describe a set of PSAs loosely: 'across the Southwest', 'much of New Mexico', 'northern Arizona and the Gila'."""
+    sel = set(psas)
+    if not sel:
+        return "the area"
+    if len(sel) >= 12:
+        return "across the Southwest"
+    parts = []
+    az, nm = sel & AZ, sel & NM
+    left = set(sel)
+    if len(az) >= 5:
+        parts.append("much of Arizona"); left -= AZ
+    if len(nm) >= 6:
+        parts.append("much of New Mexico"); left -= NM
+    for name, rs in sorted(REGIONS, key=lambda r: -len(r[1] & left)):
+        if len(rs & left) >= 2:
+            parts.append(name); left -= rs
+    parts += [AREA[p] for p in SW_PSAS if p in left]
+    if len(parts) > 3:
+        st = [s for s, grp in (("Arizona", az), ("New Mexico", nm)) if grp]
+        return "parts of " + " and ".join(st)
+    return _plist(parts)
+
+
+def _gust_words(v):
+    if v < 25:
+        return None
+    if v < 35:
+        return "breezy afternoons"
+    lo = int(5 * np.floor((v - 4) / 5))
+    return f"gusts of {lo} to {lo + 10} mph" if v < 58 else "gusts over 50 mph"
+
+
+def _rh_words(lo, hi=None):
+    def one(v):
+        return ("the single digits" if v < 10 else "the low teens" if v < 13 else "the mid-teens" if v < 17
+                else "the upper teens" if v < 20 else "the 20s" if v < 30 else "the 30s" if v < 40 else "the 40s or higher")
+    a = one(lo)
+    if hi is None or one(hi) == a:
+        return a
+    return f"{a} to {one(hi).replace('the ', '')}"
+
+
+def _temp_words(anom):
+    if anom is None:
+        return None
+    return ("well above normal" if anom >= 8 else "a few degrees above normal" if anom >= 3 else
+            "near normal" if anom > -3 else "a few degrees below normal" if anom > -8 else "well below normal")
+
+
+def auto_discussion(days, psas, out, fires=None, cfg=None, pmeta=None, climo=None):
+    """A weather discussion that reads like a forecaster wrote it: day order, broad areas, ranges not exact numbers."""
+    cfg = cfg or {}
     val = lambda p, f, i: (psas[p].get(f) or [None] * 7)[i]
-    S = []                                   # (sentence, ok to start a paragraph here)
-
-    # ---------------- day by day
     if not any(val(p, "gust", 0) is not None or val(p, "minrh", 0) is not None for p in SW_PSAS):
-        return ["Model weather data was not available for this run."]
+        return ["Model guidance was not available for this run, so there is no weather discussion this time."]
+    wd = lambda i: "today" if i == 0 else "tomorrow" if i == 1 else f"{datetime.fromisoformat(days[i]):%A}"
+    gcut = cfg.get("wind_gust_mph", 35)
 
-    def info(i):
+    D = []
+    for i in range(7):
         g = {p: val(p, "gust", i) for p in SW_PSAS if val(p, "gust", i) is not None}
         rh = {p: val(p, "minrh", i) for p in SW_PSAS if val(p, "minrh", i) is not None}
-        return {
+        an = []
+        for p in SW_PSAS:
+            n = (psas[p].get("normal") or {}).get("tmax")
+            t = val(p, "st_tmax", i)
+            if n and n[i] is not None and t is not None:
+                an.append(t - n[i])
+        D.append({
             "g": g, "rh": rh,
-            "windy": sorted([p for p, v in g.items() if v >= cfg.get("wind_gust_mph", 35)], key=SW_PSAS.index),
-            "dry": sorted([p for p, v in rh.items() if v <= cfg.get("wind_rh_max", 15)], key=SW_PSAS.index),
-            "wet": sorted([p for p in SW_PSAS if (val(p, "qpf", i) or 0) >= 0.10], key=SW_PSAS.index),
-            "storms": sorted([p for p in SW_PSAS if (val(p, "thunder", i) or 0) >= cfg.get("lightning_coverage_pct", 25)],
-                             key=SW_PSAS.index),
-            "dlm": sorted([p for p in SW_PSAS if (val(p, "dlp", i) or 0) == 2], key=SW_PSAS.index),
-            "dlh": sorted([p for p in SW_PSAS if (val(p, "dlp", i) or 0) >= 3], key=SW_PSAS.index),
-            "trig": {t: sorted([p for p in SW_PSAS if out[p][i]["trigger"] == t], key=SW_PSAS.index) for t in "WLB"},
-            "brown": sorted([p for p in SW_PSAS if out[p][i]["category"] == "brown"], key=SW_PSAS.index),
-        }
+            "windy": {p for p, v in g.items() if v >= gcut},
+            "breezy": {p for p, v in g.items() if 25 <= v < gcut},
+            "dry": {p for p, v in rh.items() if v <= 15},
+            "wet": {p for p in SW_PSAS if (val(p, "qpf", i) or 0) >= 0.10},
+            "light": {p for p in SW_PSAS if 0.02 <= (val(p, "qpf", i) or 0) < 0.10},
+            "storms": {p for p in SW_PSAS if (val(p, "thunder", i) or 0) >= 15},
+            "dlm": {p for p in SW_PSAS if (val(p, "dlp", i) or 0) == 2},
+            "dlh": {p for p in SW_PSAS if (val(p, "dlp", i) or 0) >= 3},
+            "onset": {p for p in SW_PSAS if (psas[p].get("monsoon") or [None] * 7)[i] == "onset"},
+            "monsoon": {p for p in SW_PSAS if (psas[p].get("monsoon") or [None] * 7)[i] == "established"},
+            "trig": {t: {p for p in SW_PSAS if out[p][i]["trigger"] == t} for t in "WLB"},
+            "anom": float(np.mean(an)) if an else None,
+        })
 
-    D = [info(i) for i in range(7)]
-    sig = lambda d: (bool(d["windy"]), bool(d["dry"]), tuple(d["wet"]), tuple(d["storms"]), tuple(d["dlm"]),
-                     tuple(d["dlh"]), any(d["trig"].values()))
+    def sig(d):
+        big = lambda st: len(st) >= 3
+        return (big(d["windy"]), big(d["dry"]), big(d["wet"]) or big(d["light"]), bool(d["storms"]),
+                bool(d["dlm"] or d["dlh"]), bool(d["onset"]), any(d["trig"].values()), _temp_words(d["anom"]))
     periods, cur = [], [0]
     for i in range(1, 7):
-        if sig(D[i]) == sig(D[cur[-1]]) and not any(D[i]["trig"].values()):
+        if sig(D[i]) == sig(D[cur[-1]]) and not any(D[i]["trig"].values()) and len(cur) < 4:
             cur.append(i)
         else:
             periods.append(cur)
             cur = [i]
     periods.append(cur)
 
+    def span(ids):
+        if len(ids) == 1:
+            return wd(ids[0])
+        a, b = wd(ids[0]), wd(ids[-1])
+        if ids[-1] >= 5 and ids[0] >= 4 and len(ids) >= 2 and datetime.fromisoformat(days[ids[-1]]).weekday() in (5, 6):
+            return "the weekend" if {datetime.fromisoformat(days[k]).weekday() for k in ids} <= {5, 6} else f"{a} into the weekend"
+        return f"{a} and {b}" if len(ids) == 2 else f"{a} through {b}"
+
+    S = []
+    # opening line: the overall feel of the week
+    nwin = sum(1 for d in D if len(d["windy"]) >= 3)
+    nwet = sum(1 for d in D if len(d["wet"]) >= 3)
+    ndry = sum(1 for d in D if len(d["dry"]) >= 3)
+    ndl = sum(1 for d in D if d["dlh"] or d["dlm"])
+    if any(any(d["trig"].values()) for d in D):
+        S.append(("There are a couple of periods of real concern in the week ahead.", False))
+    elif ndl >= 2:
+        S.append(("Storms are back in the picture this week, and some of them may not bring much rain.", False))
+    elif nwin >= 3:
+        S.append(("An active, windy pattern looks to set up over the next week.", False))
+    elif nwet >= 3:
+        S.append(("An unsettled pattern brings several rounds of moisture over the next week.", False))
+    elif ndry >= 4:
+        S.append(("A dry pattern holds through much of the week.", False))
+    else:
+        S.append(("A fairly quiet week is ahead across the Southwest.", False))
+    # humidity that stays low all week is said once, not every day
+    rh_all = [min(d["rh"].values()) for d in D if d["rh"]]
+    steady_dry = sum(1 for d in D if len(d["dry"]) >= 8) >= 5
+    if steady_dry:
+        allp = set().union(*[d["dry"] for d in D])
+        S.append((f"Afternoon humidity stays low much of the week, mostly in {_rh_words(np.median(rh_all), 15)} "
+                  f"{_in_where(allp)}.", False))
+    verbs1 = ["brings", "looks to bring", "should bring", "turns to"]
+    verbs2 = ["bring", "look to bring", "should bring", "turn to"]
+    prev = {}
     for k, ids in enumerate(periods):
-        when = _days_text(days, ids)
-        g = {p: max(D[i]["g"].get(p, 0) for i in ids) for p in SW_PSAS}
-        rh = {p: min(D[i]["rh"].get(p, 100) for i in ids) for p in SW_PSAS}
-        windy = sorted({p for i in ids for p in D[i]["windy"]}, key=SW_PSAS.index)
-        dry = sorted({p for i in ids for p in D[i]["dry"]}, key=SW_PSAS.index)
-        wet = sorted({p for i in ids for p in D[i]["wet"]}, key=SW_PSAS.index)
-        dlh = sorted({p for i in ids for p in D[i]["dlh"]}, key=SW_PSAS.index)
-        dlm = sorted({p for i in ids for p in D[i]["dlm"]} - set(dlh), key=SW_PSAS.index)
-        storms = sorted({p for i in ids for p in D[i]["storms"]} - set(dlh) - set(dlm), key=SW_PSAS.index)
+        d0 = D[ids[0]]
+        U = lambda key: set().union(*[D[i][key] for i in ids])
+        windy, breezy, dry, wet, light = U("windy"), U("breezy"), U("dry"), U("wet"), U("light")
+        dlh, dlm, onset, mons, storms = U("dlh"), U("dlm") - U("dlh"), U("onset"), U("monsoon"), U("storms")
+        when = span(ids)
+        When = when[0].upper() + when[1:]
         bits = []
         if windy:
-            pk = max(windy, key=lambda p: g[p])
-            bits.append(f"gusts of 35 mph or more {_in(windy)}, peaking near {g[pk]:.0f} mph")
-        elif g:
-            cap = int(np.ceil((max(g.values()) + 0.1) / 5.0) * 5)
-            bits.append(f"gusts under {cap} mph")
+            pk = max(max(D[i]["g"].get(p, 0) for p in windy) for i in ids)
+            bits.append(f"{_gust_words(pk)} {_in_where(windy)}")
+        elif len(breezy) >= 3:
+            bits.append(f"breezy afternoons {_in_where(breezy)}")
         if dry:
-            bits.append(f"minimum humidity of 15% or lower {_in(dry)}")
-        elif rh:
-            bits.append(f"minimum humidity of {min(rh.values()):.0f}-{max(rh.values()):.0f}%")
-        if dlh:
-            bits.append(f"high-based, low-precipitation storms with a high threat of dry lightning {_in(dlh)}")
-        if dlm:
-            bits.append(f"high-based storms with some dry lightning potential {_in(dlm)}")
-        if storms:
-            bits.append(f"scattered thunderstorms {_in(storms)}")
-        if wet:
-            bits.append(f"wetting rain {_in(wet)}")
-        verb = "brings" if len(ids) == 1 else "bring"
-        if not windy and not dry and not storms and not wet and not dlh and not dlm:
-            lead = f"{when} {'looks' if len(ids) == 1 else 'look'} quiet, with " + " and ".join(bits)
-        else:
-            lead = f"{when} {verb} " + (", ".join(bits[:-1]) + (", and " if len(bits) > 2 or "," in bits[0] else " and ")
-                                        + bits[-1] if len(bits) > 1 else bits[0])
-        S.append((lead + ".", True))
-
-        for t, name in (("L", "Lightning"), ("W", "Wind"), ("B", "Burn environment")):
-            ps = D[ids[0]]["trig"][t]
-            if not ps:
-                continue
-            i = ids[0]
-            rm = min((val(p, "minrh", i) or 100) for p in ps)
-            if t == "W":
-                det = f"gusts to {max((val(p, 'gust', i) or 0) for p in ps):.0f} mph and humidity near {rm:.0f}%"
-            elif t == "L" and any((val(p, "dlp", i) or 0) >= 3 for p in ps):
-                pw = min((val(p, "pwat", i) or 9) for p in ps)
-                cb = max((val(p, "cbase", i) or 0) for p in ps)
-                dc = max((val(p, "dcape", i) or 0) for p in ps)
-                det = (f"precipitable water near {pw:.2f} inch, cloud bases around {cb / 1000:.0f},000 feet and DCAPE near "
-                       f"{dc:,.0f} J/kg favoring dry lightning and gusty outflow winds")
-            elif t == "L":
-                det = f"thunderstorms over about {max((val(p, 'thunder', i) or 0) for p in ps):.0f}% of the area and humidity near {rm:.0f}%"
+            lo = min(min(D[i]["rh"].get(p, 99) for p in dry) for i in ids)
+            hi = max(max(D[i]["rh"].get(p, 0) for p in dry) for i in ids)
+            phrase = _rh_words(lo, min(hi, 15))
+            if steady_dry and not (lo < 10 <= np.median(rh_all)):
+                pass                                      # already said in the opening
+            elif steady_dry:
+                bits.append(f"humidity dipping into the single digits {_in_where({p for p in dry if min(D[i]['rh'].get(p, 99) for i in ids) < 10})}")
+            elif prev.get("rh") == (phrase, frozenset(dry)):
+                bits.append("more of the same low humidity")
             else:
-                det = f"highs near {max((val(p, 'tmax', i) or 0) for p in ps):.0f}F, humidity near {rm:.0f}% and an unstable atmosphere"
-            S.append((f"A {name} High Risk trigger is forecast {_in(ps)}, with {det}.", False))
+                bits.append(f"afternoon humidity in {phrase} {_in_where(dry)}")
+            prev["rh"] = (phrase, frozenset(dry))
+        if wet:
+            bits.append(f"a good chance of wetting rain {_in_where(wet)}")
+        elif len(light) >= 3:
+            bits.append(f"a few light showers {_in_where(light)}")
+        tw = _temp_words(np.mean([D[i]["anom"] for i in ids if D[i]["anom"] is not None]) if any(D[i]["anom"] is not None for i in ids) else None)
+        one = len(ids) == 1 or when.startswith("the")
+        if not bits and (dlh or dlm or onset or mons or storms):
+            t = f" Temperatures run {tw}." if tw else ""
+            line = f"{When} {'turns' if one else 'turn'} more unsettled.{t}"
+        elif not bits:
+            calm = "light winds" if not breezy else "a bit of an afternoon breeze"
+            t = f" Temperatures run {tw}." if tw else ""
+            line = f"{When} {'looks' if one else 'look'} quiet and dry with {calm}.{t}"
+        else:
+            t = f" Temperatures run {tw}." if tw and k > 0 and tw != _temp_words(D[periods[k - 1][0]]["anom"]) else \
+                (f" Temperatures run {tw}." if tw and k == 0 else "")
+            body = bits[0] if len(bits) == 1 else ", ".join(bits[:-1]) + ("," if len(bits) > 2 else "") + " and " + bits[-1]
+            v = (verbs1 if len(ids) == 1 or when.startswith("the") else verbs2)[k % 3]
+            line = f"{When} {v} {body}.{t}"
+        S.append((line, True))
 
-    tx = [(val(p, "tmax", i), i) for p in SW_PSAS for i in range(7) if val(p, "tmax", i) is not None]
-    if tx:
-        t0 = np.mean([v for v, i in tx if i == 0])
-        t6 = np.mean([v for v, i in tx if i == 6]) if any(i == 6 for _, i in tx) else t0
-        if t6 - t0 >= 5:
-            S.append(("Temperatures warm through the period.", False))
-        elif t0 - t6 >= 5:
-            S.append(("Temperatures cool through the period.", False))
+        # storms, dry lightning and the monsoon
+        if onset:
+            S.append((f"Moisture starts working in {_in_where(onset).replace('in ', 'over ', 1)}, with dewpoints climbing from the 40s "
+                      f"toward the 50s. That early transition is often when dry lightning is most likely.", False))
+        if mons:
+            S.append((f"Monsoon moisture looks to be in place {_in_where(mons)}, with dewpoints in the 50s, so storms there "
+                      f"should turn wetter.", False))
+        mixed = dlh & wet
+        dlh = dlh - wet
+        if dlh:
+            S.append((f"High-based storms with little rain beneath them are the main concern {_in_where(dlh)}, and dry lightning "
+                      f"and gusty outflow winds are a real threat there.", False))
+        if mixed:
+            S.append((f"Storms {_in_where(mixed)} look like a mix of wet and dry, so new starts are possible outside the "
+                      f"heavier cores.", False))
+        elif dlm:
+            S.append((f"A few high-based storms {_in_where(dlm)} could put down dry lightning.", False))
+        elif storms and not wet:
+            S.append((f"Scattered storms develop {_in_where(storms)}.", False))
+
+        for t in "WB":
+            ps = set().union(*[D[i]["trig"][t] for i in ids])
+            if ps:
+                txt = ("Critical wind and very low humidity line up " if t == "W" else
+                       "Unusual heat, very dry air and an unstable atmosphere come together ")
+                S.append((txt + f"{_in_where(ps)}, enough for a High Risk {'wind' if t == 'W' else 'burn environment'} event.", False))
+
+    # trend to close
+    an = [d["anom"] for d in D if d["anom"] is not None]
+    if len(an) >= 5:
+        if an[-1] - an[0] >= 6:
+            S.append(("Temperatures trend warmer late in the period.", False))
+        elif an[0] - an[-1] >= 6:
+            S.append(("A cooling trend takes hold late in the period.", False))
     return _paragraphs(S)
+
+
+def _in_where(ps):
+    w = where(ps)
+    return w if w.startswith("across") else "over " + w
 
 
 # ------------------------------------------------------------------ FEMS
@@ -944,19 +1254,9 @@ def fems_download(station_ids, start, end, dataset="all", fuel="Y"):
     chunk = 1 if multi_year else (10 if (end - start).days > 14 else 40)
     for i in range(0, len(station_ids), chunk):
         ids = ",".join(station_ids[i:i + chunk])
-        txt = None
-        for path in FEMS_NFDR_PATHS:
-            q = urllib.parse.urlencode({"dataset": dataset, "startDate": start.isoformat(), "endDate": end.isoformat(),
-                                        "dataFormat": "csv", "stationIds": ids, "fuelModels": fuel})
-            try:
-                txt = _http(f"{FEMS_DL}{path}?{q}", timeout=300)
-                if txt.lstrip().startswith('"') or "," in txt[:200]:
-                    break
-            except Exception as e:
-                txt = None
-                last = e
+        txt = _fems_get(FEMS_NFDR_PATHS, {"dataset": dataset, "startDate": start.isoformat(), "endDate": end.isoformat(),
+                                          "dataFormat": "csv", "stationIds": ids, "fuelModels": fuel}, f"NFDRS {ids[:40]}")
         if not txt or not txt.strip():
-            print(f"  no FEMS data for {ids[:60]} ({'' if txt else last})", flush=True)
             continue
         raw = pd.read_csv(io.StringIO(txt))
         if raw.empty:
@@ -1001,41 +1301,201 @@ def nwcg_key_raws(psa_path):
     return out
 
 
-def load_station_map(a):
-    """Every NFDRS station inside each PSA (config/stations.json can override a PSA).
-    The list is cached in docs/fems_stations.json and rebuilt when the PSA boundaries change."""
-    manual = json.load(open(a.stations)) if os.path.exists(a.stations) else {}
-    manual = {k: v for k, v in manual.items() if not k.startswith("_") and v}
-    h = psa_hash(a.psa)
-    auto = {}
-    if os.path.exists(a.discovered) and not getattr(a, "rediscover", False):
-        cached = json.load(open(a.discovered))
-        if cached.get("_psa_hash") == h:
-            auto = cached
-    if not auto and len(manual) < len(SW_PSAS):
-        found = {}
-        try:
-            found = fems_discover_stations(a.psa)
-            print(f"FEMS station search: {sum(len(v) for v in found.values())} stations")
-        except Exception as e:
-            print(f"FEMS station search failed ({e}); trying NWCG key RAWS")
-        if sum(len(v) for v in found.values()) == 0:
-            try:
-                found = nwcg_key_raws(a.psa)
-                print(f"NWCG key RAWS: {sum(len(v) for v in found.values())} stations")
-            except Exception as e:
-                print(f"NWCG key RAWS unavailable ({e})")
-        auto = {p: found.get(p, []) for p in SW_PSAS}
-        auto["_psa_hash"] = h
-        json.dump(auto, open(a.discovered, "w"), indent=1)
-    smap = {}
+FEMS_DL2 = "https://fems.fs2c.usda.gov/api/climatology/"            # the path SWCC's spreadsheet uses
+FEMS_WX_PATHS = ["download-wx-daily-summary/", "download-wx-dailysummary/", "download-weather-daily-summary/"]
+VERIFY_DIR = "data/verify"
+
+
+def _station_cfg_hash(a):
+    import hashlib
+    h = hashlib.md5()
+    for f in (a.stations, a.psa):
+        if os.path.exists(f):
+            h.update(open(f, "rb").read())
+    return h.hexdigest()[:12]
+
+
+def load_sig(a):
+    """SIG station lists from config/stations.json -> {psa: [{"id", "name"}]} (empty list = none set)."""
+    cfg = json.load(open(a.stations)) if os.path.exists(a.stations) else {}
+    out = {}
     for p in SW_PSAS:
-        smap[p] = [str(x) for x in manual[p]] if p in manual else [x["id"] for x in auto.get(p, [])]
-    return smap
+        v = cfg.get(p) or []
+        if isinstance(v, dict):
+            v = v.get("stations") or []
+        out[p] = [x if isinstance(x, dict) else {"id": str(x), "name": None} for x in v]
+        for x in out[p]:
+            x["id"] = str(x["id"])
+    return out
 
 
-def psa_daily(df, smap):
-    """Average stations into one value per PSA-day; observed beats forecast for the same day."""
+def psa_meta(a):
+    """Descriptions and significant-fire acres per PSA from config/stations.json."""
+    cfg = json.load(open(a.stations)) if os.path.exists(a.stations) else {}
+    return {p: {"description": (cfg.get(p) or {}).get("description") if isinstance(cfg.get(p), dict) else None,
+                "sig_acres": (cfg.get(p) or {}).get("sig_acres") if isinstance(cfg.get(p), dict) else None}
+            for p in SW_PSAS}
+
+
+def fems_station_meta():
+    """Every FEMS station in AZ/NM/TX: id -> {name, lat, lon, elev, status}."""
+    q = """query($s:String,$p:Int,$n:Int){stationMetaData(stateId:$s,page:$p,per_page:$n){
+           _metadata{page_count total_count} data{station_id station_name latitude longitude elevation station_status}}}"""
+    out = {}
+    for st in FEMS_STATES:
+        page = 0
+        while True:
+            body = json.dumps({"query": q, "variables": {"s": st, "p": page, "n": 500}}).encode()
+            res = json.loads(_http(FEMS_GQL, body, {"Content-Type": "application/json", "User-Agent": "sw-psa-map"}))
+            if res.get("errors"):
+                raise RuntimeError(res["errors"][0].get("message"))
+            blk = res["data"]["stationMetaData"]
+            for r in blk["data"] or []:
+                try:
+                    out[str(r["station_id"])] = {"name": r.get("station_name"), "lat": float(r["latitude"]),
+                                                 "lon": float(r["longitude"]), "elev": r.get("elevation"),
+                                                 "status": str(r.get("station_status") or "A")}
+                except (TypeError, ValueError, KeyError):
+                    continue
+            page += 1
+            if page >= (blk["_metadata"].get("page_count") or 1):
+                break
+    return out
+
+
+def cmd_stations(a):
+    """Write docs/fems_stations.json: the stations each PSA uses, with coordinates.
+    SIG lists from config/stations.json; a PSA with an empty list uses every active NFDRS station inside it."""
+    h = _station_cfg_hash(a)
+    old = json.load(open(a.discovered)) if os.path.exists(a.discovered) else {}
+    if old.get("_hash") == h and not a.rediscover and all("lat" in x for p in SW_PSAS for x in old.get(p, [])):
+        print("Station list is current")
+        return
+    sig = load_sig(a)
+    meta = {}
+    try:
+        meta = fems_station_meta()
+        print(f"FEMS station metadata: {len(meta)} stations")
+    except Exception as e:
+        print(f"FEMS station metadata unavailable ({e})")
+    oldc = {x["id"]: x for p in SW_PSAS for x in old.get(p, []) if "lat" in x}
+    out = {"_hash": h}
+    for p in SW_PSAS:
+        lst = sig[p]
+        if not lst and meta and os.path.exists(a.psa):
+            import shapely
+            g = load_psas(a.psa).get(p)
+            lst = [{"id": i, "name": m["name"]} for i, m in meta.items()
+                   if g is not None and m["status"].upper()[:1] in ("A", "") and shapely.contains_xy(g, m["lon"], m["lat"])]
+        rows = []
+        for x in lst:
+            m = meta.get(x["id"]) or oldc.get(x["id"]) or {}
+            row = {"id": x["id"], "name": (x.get("name") or m.get("name") or x["id"]).title()}
+            if m.get("lat") is not None:
+                row.update(lat=round(m["lat"], 4), lon=round(m["lon"], 4))
+                if m.get("elev") is not None:
+                    row["elev"] = m["elev"]
+            rows.append(row)
+        out[p] = rows
+    missing = [x["id"] for p in SW_PSAS for x in out[p] if "lat" not in x]
+    if missing:
+        print(f"No coordinates for {', '.join(sorted(set(missing)))} (station-point verification skips them)")
+    json.dump(out, open(a.discovered, "w"), indent=1)
+    print(f"Wrote {a.discovered}: " + ", ".join(f"{p} {len(out[p])}" for p in SW_PSAS))
+
+
+def load_station_map(a, full=False):
+    if not os.path.exists(a.discovered) or json.load(open(a.discovered)).get("_hash") != _station_cfg_hash(a):
+        a.rediscover = getattr(a, "rediscover", False)
+        cmd_stations(a)
+    st = json.load(open(a.discovered))
+    return {p: (st.get(p, []) if full else [x["id"] for x in st.get(p, [])]) for p in SW_PSAS}
+
+
+def _fems_get(paths, params, label):
+    """Try each FEMS base URL and path; return CSV text or None."""
+    last = None
+    for base in (FEMS_DL, FEMS_DL2):
+        for path in paths:
+            try:
+                txt = _http(f"{base}{path}?{urllib.parse.urlencode(params)}", timeout=300)
+                if txt and ("," in txt[:300]):
+                    return txt
+            except Exception as e:
+                last = e
+    print(f"  FEMS {label}: no data ({last})", flush=True)
+    return None
+
+
+def _pick(norm, any_, must=(), none=(), prefer=()):
+    cands = [(k, c) for k, c in norm.items() if any(x in k for x in any_) and all(m in k for m in must)
+             and not any(n in k for n in none)]
+    if not cands:
+        return None
+    for pf in prefer:
+        for k, c in cands:
+            if pf in k:
+                return c
+    return cands[0][1]
+
+
+def fems_wx(station_ids, start, end, dataset, chunk=25):
+    """FEMS daily weather summary -> station, date, tmax, tmin, minrh, maxrh, td, precip, wind, gust (deg F, %, in, mph)."""
+    import io
+    frames, header = [], None
+    for i in range(0, len(station_ids), chunk):
+        ids = ",".join(station_ids[i:i + chunk])
+        txt = _fems_get(FEMS_WX_PATHS, {"dataset": dataset, "startDate": start.isoformat(), "endDate": end.isoformat(),
+                                        "dataFormat": "csv", "stationIds": ids}, f"weather {dataset}")
+        if not txt:
+            continue
+        raw = pd.read_csv(io.StringIO(txt))
+        if raw.empty:
+            continue
+        header = list(raw.columns)
+        norm = {re.sub(r"[^a-z0-9]", "", c.lower()): c for c in raw.columns}
+        nt = ("time", "hour", "flag", "qa")
+        col = {
+            "station": _pick(norm, ("stationid", "station_id", "wimsid")) or raw.columns[-1],
+            "date": _pick(norm, ("observationtime", "summarydate", "obsdate", "date"), none=("max", "min")) or raw.columns[1],
+            "tmax": _pick(norm, ("temp", "tmp"), must=("max",), none=nt),
+            "tmin": _pick(norm, ("temp", "tmp"), must=("min",), none=nt),
+            "minrh": _pick(norm, ("rh", "humid"), must=("min",), none=nt),
+            "maxrh": _pick(norm, ("rh", "humid"), must=("max",), none=nt),
+            "td": _pick(norm, ("dew", "dpt"), none=nt, prefer=("avg", "mean", "max")),
+            "precip": _pick(norm, ("precip", "rain", "ppt", "pcp"), none=nt + ("dur", "rate")),
+            "wind": _pick(norm, ("windspeed", "wspd", "wind"), none=nt + ("dir", "gust", "run"), prefer=("max", "avg")),
+            "gust": _pick(norm, ("gust", "peakwind"), none=nt + ("dir",)),
+        }
+        df = pd.DataFrame({"station": raw[col["station"]].astype(str).str.split(".").str[0],
+                           "date": pd.to_datetime(raw[col["date"]]).dt.date})
+        for k in ("tmax", "tmin", "minrh", "maxrh", "td", "precip", "wind", "gust"):
+            df[k] = pd.to_numeric(raw[col[k]], errors="coerce") if col[k] is not None else np.nan
+        for k, lo, hi in (("tmax", -40, 130), ("tmin", -60, 120), ("minrh", 0, 100), ("maxrh", 0, 100),
+                          ("td", -60, 90), ("precip", 0, 15), ("wind", 0, 150), ("gust", 0, 200)):
+            df.loc[(df[k] < lo) | (df[k] > hi), k] = np.nan
+        frames.append(df)
+    if header:
+        os.makedirs("docs", exist_ok=True)
+        open("docs/fems_wx_columns.txt", "w").write(f"{dataset}: " + ", ".join(header) + "\n")
+    if not frames:
+        return pd.DataFrame()
+    df = pd.concat(frames, ignore_index=True)
+    df["type"] = "O" if dataset == "observation" else "F"
+    return df.groupby(["station", "date", "type"], as_index=False).agg(
+        {k: ("min" if k == "minrh" else "max" if k in ("tmax", "maxrh", "wind", "gust", "precip") else "mean")
+         for k in ("tmax", "tmin", "minrh", "maxrh", "td", "precip", "wind", "gust")})
+
+
+def vpd_kpa(tmax_f, minrh):
+    """Afternoon vapor pressure deficit (kPa) from max temperature (F) and minimum RH (%)."""
+    tc = (np.asarray(tmax_f, dtype=float) - 32) * 5 / 9
+    return 0.6112 * np.exp(17.67 * tc / (tc + 243.5)) * (1 - np.clip(np.asarray(minrh, dtype=float), 0, 100) / 100)
+
+
+def psa_daily(df, smap, fields=None):
+    """Average stations into one value per PSA-day; observed beats forecast for the same station-day."""
+    fields = fields or FEMS_FIELDS
     if df.empty:
         return pd.DataFrame()
     df = df.sort_values("type", key=lambda s: s.map({"O": 0, "F": 1}).fillna(2))
@@ -1046,12 +1506,12 @@ def psa_daily(df, smap):
         if sub.empty:
             continue
         g = sub.groupby("date")
-        agg = g[FEMS_FIELDS].mean()
-        agg["n_stations"] = g["erc"].count()
+        agg = g[[f for f in fields if f in sub]].mean()
+        agg["n_stations"] = g["erc"].count() if "erc" in sub and sub["erc"].notna().any() else g["station"].nunique()
         agg["source"] = g["type"].agg(lambda t: "obs" if (t == "O").all() else "fcst" if (t == "F").all() else "mixed")
         agg["psa"] = p
         rows.append(agg.reset_index())
-    return pd.concat(rows, ignore_index=True)
+    return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
 
 
 def bi_percentile(climo, psa, bi):
@@ -1067,30 +1527,372 @@ def bi_percentile(climo, psa, bi):
     return 99
 
 
+def _write_daily(kind, df, key_col, keep_days=120):
+    """Archive rows as one small CSV per date: data/verify/<kind>/<date>.csv (keeps the repo from growing fast)."""
+    if df is None or df.empty:
+        return
+    d = os.path.join(VERIFY_DIR, kind)
+    os.makedirs(d, exist_ok=True)
+    for k, part in df.groupby(key_col):
+        part.to_csv(os.path.join(d, f"{k}.csv"), index=False)
+    cut = (datetime.now(timezone.utc) - timedelta(days=keep_days)).date().isoformat()
+    for f in os.listdir(d):
+        if f[:10] < cut:
+            os.remove(os.path.join(d, f))
+
+
+def _read_daily(kind, days=60):
+    d = os.path.join(VERIFY_DIR, kind)
+    if not os.path.isdir(d):
+        return pd.DataFrame()
+    cut = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
+    parts = [pd.read_csv(os.path.join(d, f), dtype={"station": str}) for f in sorted(os.listdir(d))
+             if f.endswith(".csv") and f[:10] >= cut and os.path.getsize(os.path.join(d, f)) > 0]
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def _run_tag(now=None):
+    """Issue date (MST) and am/pm tag for this run."""
+    loc = (now or datetime.now(timezone.utc)).astimezone(MST)
+    return loc.date().isoformat(), ("am" if loc.hour < 12 else "pm")
+
+
+# ------------------------------------------------------------------ observation quality control
+# Values that fail are removed from PSA averages, the verification and the dry lightning trends.
+# They stay visible (struck through) on the page with the reason, and are listed in docs/qc.json.
+QC_DEFAULTS = {
+    # gross limits for a Southwest RAWS daily summary
+    "qc_limits": {"tmax": [-20, 122], "tmin": [-40, 100], "minrh": [1, 100], "maxrh": [3, 100], "td": [-45, 80],
+                  "wind": [0, 70], "gust": [0, 100], "precip": [0, 6]},
+    # how far a station may sit from the median of nearby stations the same day
+    "qc_buddy_km": 160, "qc_buddy_min": 2, "qc_buddy_max": 8,   # up to the 8 closest stations
+    "qc_lapse_f_per_1000ft": 3.5,             # temperatures compared at the same elevation
+    "qc_buddy_diff": {"tmax": 18, "minrh": 30, "td": 25, "wind": 22, "gust": 35},
+    # without enough neighbors: how far it may jump from its own recent days
+    "qc_self_diff": {"tmax": 22, "minrh": 40, "td": 30, "wind": 28, "gust": 45},
+    "qc_stuck_days": 6,                       # same temp/RH/dewpoint reading this many days in a row = stuck sensor
+    "qc_stuck_wind_days": 7,                  # wind and gust are whole numbers and repeat more often; 0 mph for 5 days also counts
+    "qc_gust_hard": 90,                       # gusts this high need a neighbor at 60+ to be kept
+    "qc_gust_ratio": 3.0, "qc_gust_spike": 50,  # gust over 3 x sustained + 20 and 50+ mph = spike (debris, bird)
+    "qc_rain_alone_in": 2.0,                  # a lone 2"+ day with every neighbor dry
+    "qc_fuel_jump": {"erc": 15, "bi": 30},    # day-to-day jump beyond what the neighbors did
+    # verification: an observation this far outside every model, with no neighbor backing it, is not scored
+    "qc_model_margin": {"tmax": 18, "minrh": 35, "td": 25, "wind": 25, "gust": 40},
+}
+QC_VARS = ("tmax", "minrh", "td", "wind", "gust", "precip")
+QC_NAME = {"tmax": "max temp", "tmin": "min temp", "minrh": "min RH", "maxrh": "max RH", "td": "dewpoint",
+           "wind": "wind", "gust": "gust", "precip": "rain", "erc": "ERC", "bi": "BI"}
+
+
+def _qc_cfg(cfg):
+    c = {k: (dict(v) if isinstance(v, dict) else v) for k, v in QC_DEFAULTS.items()}
+    for k, v in (cfg or {}).items():
+        if k.startswith("qc_"):
+            c[k] = {**c.get(k, {}), **v} if isinstance(v, dict) and isinstance(c.get(k), dict) else v
+    return c
+
+
+def _km(a, b):
+    la1, lo1, la2, lo2 = map(np.radians, (a[0], a[1], b[0], b[1]))
+    h = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * np.arcsin(np.sqrt(h))
+
+
+def qc_observations(st, st_full, cfg, overrides=None, extra=None, extra_meta=None):
+    """Check observed station-days (type O) and blank out values that fail.
+    extra / extra_meta: more observations (RAWS, ASOS/AWOS) used only as neighbors.
+    Returns (cleaned frame, list of flags, {(row, var): (raw value, reason, kept)})."""
+    c = _qc_cfg(cfg)
+    st = st.copy()
+    meta = {}
+    for p, lst in list(st_full.items()) + list((extra_meta or {}).items()):
+        for x in lst:
+            m = meta.setdefault(str(x["id"]), {"name": x.get("name"), "psas": [], "ll": (x.get("lat"), x.get("lon")),
+                                               "elev": x.get("elev"), "net": x.get("net", "RAWS")})
+            if p not in m["psas"]:
+                m["psas"].append(p)
+    targets = set(st.station.astype(str))
+    n0 = len(st)
+    if extra is not None and not extra.empty:
+        ex = extra[~extra.station.astype(str).isin(targets)].copy()
+        ex["type"] = "O"
+        st = pd.concat([st, ex[[k for k in ex.columns if k in st.columns or k in QC_VARS]]], ignore_index=True)
+    obs = st.type == "O"
+    # neighbors: the closest stations within qc_buddy_km (or the same PSA when coordinates are missing)
+    nb = {}
+    for sid in set(st.station.astype(str)):
+        m = meta.get(sid)
+        if m is None:
+            nb[sid] = set()
+            continue
+        cand = []
+        for o, mo in meta.items():
+            if o == sid:
+                continue
+            if None not in m["ll"] and None not in mo["ll"]:
+                dk = _km(m["ll"], mo["ll"])
+                if dk <= c["qc_buddy_km"]:
+                    cand.append((dk, o))
+            elif set(m["psas"]) & set(mo["psas"]):
+                cand.append((c["qc_buddy_km"], o))
+        nb[sid] = {o for _, o in sorted(cand)[:c["qc_buddy_max"]]}
+    ov = {}
+    if overrides is not None and not overrides.empty:
+        for r in overrides.itertuples():
+            ov[(str(r.station), str(r.date), str(r.var))] = str(r.action).strip().lower()
+    flags, bad = [], {}
+
+    def flag(i, var, why, extra=None):
+        row = st.loc[i]
+        if i >= n0:
+            return
+        key = (str(row.station), str(row.date), var)
+        act = ov.get(key)
+        keep = act == "keep"
+        if act == "reject":
+            why = why or "rejected in data/qc_overrides.csv"
+        if (i, var) in bad:
+            return
+        bad[(i, var)] = why
+        flags.append({"station": str(row.station), "name": meta.get(str(row.station), {}).get("name"),
+                      "psa": ",".join(meta.get(str(row.station), {}).get("psas", [])), "date": str(row.date), "var": var,
+                      "value": None if pd.isna(row[var]) else round(float(row[var]), 2), "reason": why, "kept": keep,
+                      **(extra or {})})
+
+    O = st[obs]
+    piv = {v: O.pivot_table(index="date", columns="station", values=v, aggfunc="first") for v in QC_VARS + ("wind",) if v in O}
+    # 1. limits and internal consistency
+    for i, r in O.iterrows():
+        for v, (lo, hi) in c["qc_limits"].items():
+            if v in r and pd.notna(r[v]) and not (lo <= r[v] <= hi):
+                flag(i, v, f"outside the possible range ({lo} to {hi})")
+        if pd.notna(r.get("gust")) and pd.notna(r.get("wind")):
+            if r.gust + 0.5 < r.wind:
+                flag(i, "gust", f"gust below the sustained wind ({r.wind:.0f} mph)")
+            elif r.gust >= c["qc_gust_spike"] and r.gust > c["qc_gust_ratio"] * r.wind + 20:
+                flag(i, "gust", f"gust spike far above the sustained wind ({r.wind:.0f} mph), like debris or a bird on the sensor")
+        if pd.notna(r.get("td")) and pd.notna(r.get("tmax")) and r.td > r.tmax + 1:
+            flag(i, "td", f"dewpoint above the max temperature ({r.tmax:.0f})")
+        if pd.notna(r.get("minrh")) and pd.notna(r.get("maxrh")) and r.minrh > r.maxrh + 0.5:
+            flag(i, "minrh", "min RH above max RH")
+    # 2. neighbors, own history, stuck sensors
+    for v in QC_VARS:
+        if v not in piv:
+            continue
+        P = piv[v]
+        for sid in P.columns:
+            ser = P[sid]
+            buddies = [b for b in nb.get(sid, ()) if b in P.columns]
+            for d, x in ser.items():
+                if pd.isna(x):
+                    continue
+                idx = O.index[(O.station == sid) & (O.date == d)]
+                if not len(idx):
+                    continue
+                i = idx[0]
+                if str(sid) not in targets:
+                    continue
+                bv = P.loc[d, buddies].dropna() if buddies else pd.Series(dtype=float)
+                if v == "tmax" and len(bv):
+                    e0 = (meta.get(str(sid)) or {}).get("elev")
+                    lap = c["qc_lapse_f_per_1000ft"] / 1000
+                    bv = pd.Series({b: val - lap * (float(e0) - float(meta[str(b)]["elev"]))
+                                    if e0 is not None and meta.get(str(b), {}).get("elev") is not None else val
+                                    for b, val in bv.items()})
+                badset = {(O.loc[k[0], "station"], O.loc[k[0], "date"]) for k in bad if k[1] == v}
+                bv = bv[[(b, d) not in badset for b in bv.index]] if len(bv) else bv
+                if v == "precip":
+                    if x >= c["qc_rain_alone_in"] and len(bv) >= c["qc_buddy_min"] and bv.max() < 0.05:
+                        flag(i, v, f'{x:.2f}" with every nearby station dry', {"neighbors": 0.0})
+                    continue
+                if v == "gust" and x >= c["qc_gust_hard"] and not (len(bv) and bv.max() >= 60):
+                    flag(i, v, f"{x:.0f} mph with no nearby station above 60", {"neighbors": None if not len(bv) else round(float(bv.median()), 1)})
+                    continue
+                if len(bv) >= c["qc_buddy_min"]:
+                    med = float(bv.median())
+                    mad = float((bv - med).abs().median()) if len(bv) >= 3 else 0.0
+                    lim = max(c["qc_buddy_diff"][v], 3 * 1.4826 * mad)
+                    if abs(x - med) > lim:
+                        flag(i, v, f"{x:.0f} vs {med:.0f} at {len(bv)} nearby stations", {"neighbors": round(med, 1)})
+                else:
+                    prev = ser[ser.index < d].dropna().tail(7)
+                    if len(prev) >= 3 and abs(x - prev.median()) > c["qc_self_diff"][v]:
+                        flag(i, v, f"{x:.0f} vs {prev.median():.0f} over its own last {len(prev)} days (no close neighbors to check)",
+                             {"neighbors": None, "nb": 0})
+            # stuck sensor: identical readings day after day (calm or dry spells move at least a little)
+            vals = ser.dropna()
+            if v in ("tmax", "minrh", "td", "wind", "gust") and len(vals) >= c["qc_stuck_days"]:
+                grp = (vals != vals.shift()).cumsum()
+                for _, run in vals.groupby(grp):
+                    x0 = run.iloc[0]
+                    n = c["qc_stuck_wind_days"] if v in ("wind", "gust") and x0 != 0 else c["qc_stuck_days"]
+                    if len(run) >= n:
+                        # only when nearby stations moved during that stretch (a steady pattern can repeat honestly)
+                        bud = [b for b in nb.get(sid, ()) if b in P.columns]
+                        if bud:
+                            med = P.loc[run.index, bud].median(axis=1).dropna()
+                            if len(med) >= 2 and med.max() - med.min() < 3:
+                                continue
+                        for dd in run.index:
+                            ii = O.index[(O.station == sid) & (O.date == dd)]
+                            if len(ii):
+                                flag(ii[0], v, f"same reading ({x0:g}) {len(run)} days in a row - sensor may be stuck")
+    # 3. fuels: a one-station jump in ERC/BI that the neighbors did not have
+    for v, lim in c["qc_fuel_jump"].items():
+        if v not in O:
+            continue
+        P = O.pivot_table(index="date", columns="station", values=v, aggfunc="first").sort_index()
+        ch = P.diff()
+        for sid in P.columns:
+            buddies = [b for b in nb.get(sid, ()) if b in P.columns]
+            for d, x in ch[sid].dropna().items():
+                bch = ch.loc[d, buddies].dropna() if buddies else pd.Series(dtype=float)
+                ref = float(bch.median()) if len(bch) >= 1 else 0.0
+                if abs(x - ref) > lim:
+                    idx = O.index[(O.station == sid) & (O.date == d)]
+                    if len(idx):
+                        flag(idx[0], v, f"jumped {x:+.0f} in a day while nearby stations changed {ref:+.0f}")
+    # forecaster rejects from data/qc_overrides.csv
+    for (sid, d, v), act in ov.items():
+        if act == "reject" and v in st:
+            ii = O.index[(O.station.astype(str) == sid) & (O.date.astype(str) == d)]
+            if len(ii):
+                flag(ii[0], v, "rejected in data/qc_overrides.csv")
+    # fuels depend on the weather: a bad wind reading also spoils that day's BI/SC; bad temp/RH spoils ERC
+    for (i, v), why in list(bad.items()):
+        if v == "wind" and not any(f["kept"] for f in flags if f["var"] == v and f["station"] == str(st.loc[i, "station"])
+                                             and f["date"] == str(st.loc[i, "date"])):
+            for fv in ("bi", "sc"):
+                if fv in st and pd.notna(st.loc[i, fv]) and (i, fv) not in bad:
+                    bad[(i, fv)] = f"uses the suspect {QC_NAME[v]} reading"
+    st = st.iloc[:n0].copy()
+    # nearest neighbor count for the verification's model check
+    st["qc_nb"] = [len([b for b in nb.get(str(sid), ())]) for sid in st.station]
+    raw = {}
+    for (i, v), why in bad.items():
+        kept = any(f["kept"] for f in flags if f["var"] == v and f["station"] == str(st.loc[i, "station"])
+                   and f["date"] == str(st.loc[i, "date"]))
+        raw[(i, v)] = (st.loc[i, v], why, kept)
+        if not kept:
+            st.loc[i, v] = np.nan
+    return st, flags, raw
+
+
+def write_qc(flags, today, out="docs/qc.json"):
+    """Save this run's flags, keep a history, and point out stations that keep failing (likely needing maintenance)."""
+    if os.path.exists("docs/obs_qc.json"):          # flags from the wider RAWS + ASOS/AWOS network
+        have = {(f["station"], f["date"], f["var"]) for f in flags}
+        flags = flags + [f for f in json.load(open("docs/obs_qc.json")) if (f["station"], f["date"], f["var"]) not in have]
+    df = pd.DataFrame(flags)
+    if not df.empty:
+        df["checked"] = today.isoformat()
+        _write_daily("qc", df.assign(date=df.date.astype(str)), "date")
+    hist = _read_daily("qc", 30)
+    repeat = []
+    if not hist.empty:
+        h = hist.drop_duplicates(["station", "date", "var"])
+        for (sid, v), g in h.groupby(["station", "var"]):
+            if len(g) >= 3:
+                repeat.append({"station": str(sid), "name": g.name.iloc[0] if "name" in g else None, "var": v,
+                               "days": int(len(g)), "last": str(g.date.max()), "psa": g.psa.iloc[0] if "psa" in g else None})
+    repeat.sort(key=lambda r: -r["days"])
+    js = {"checked": today.isoformat(), "flags": sorted(flags, key=lambda f: (f["date"], f["station"]), reverse=True),
+          "repeat": repeat, "n": len(flags), "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"}
+    json.dump(js, open(out, "w"), indent=1, default=str)
+    print(f"QC: {len(flags)} suspect values" + (f"; {len(repeat)} station/sensor(s) failing repeatedly" if repeat else ""))
+
+
 def cmd_fems(a):
-    smap = load_station_map(a)
+    st_full = load_station_map(a, full=True)
+    smap = {p: [x["id"] for x in v] for p, v in st_full.items()}
     ids = sorted({s for v in smap.values() for s in v})
     if not ids:
-        sys.exit("No FEMS stations found. Fill in config/stations.json.")
-    today = datetime.now(timezone.utc).astimezone(MST).date()
-    start, end = today - timedelta(days=5), today + timedelta(days=7)
-    print(f"FEMS: {len(ids)} stations, {start} to {end}", flush=True)
-    df = fems_download(ids, start, end, "all", a.fuel_model)
-    daily = psa_daily(df, smap)
-    if daily.empty:
-        sys.exit("FEMS returned no NFDRS rows.")
-    daily = daily.sort_values(["psa", "date"])
-    # SWCC's PSA ERC charts use a 2-day moving average; set erc_smoothing_days in thresholds.json
+        sys.exit("No FEMS stations. Fill in config/stations.json.")
     cfg = json.load(open(a.config))
+    today = datetime.now(timezone.utc).astimezone(MST).date()
+    start, end = today - timedelta(days=a.past_days), today + timedelta(days=7)
+    print(f"FEMS: {len(ids)} stations, {start} to {end}", flush=True)
+
+    nf = fems_download(ids, start, end, "all", a.fuel_model)
+    if nf.empty:
+        sys.exit("FEMS returned no NFDRS rows.")
+    parts = [w for w in (fems_wx(ids, start, today, "observation"), fems_wx(ids, today, end, "forecast")) if not w.empty]
+    wx = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    print(f"FEMS weather rows: {len(wx)}", flush=True)
+    # one row per station-date-type with fuels + weather
+    st = nf.merge(wx, on=["station", "date", "type"], how="outer") if not wx.empty else nf.copy()
+    for k in ("tmax", "tmin", "minrh", "maxrh", "td", "precip", "wind", "gust"):
+        if k not in st:
+            st[k] = np.nan
+    st = st.sort_values("type", key=lambda s: s.map({"O": 0, "F": 1}).fillna(2)).drop_duplicates(["station", "date"])
+    st = st.reset_index(drop=True)
+    qov = pd.read_csv(a.qc_overrides, dtype=str) if os.path.exists(a.qc_overrides) and os.path.getsize(a.qc_overrides) > 30 else None
+    ex, exm = None, None
+    if os.path.exists("docs/obs_network.csv") and os.path.exists("docs/obs_stations.json"):
+        ex = pd.read_csv("docs/obs_network.csv", dtype={"station": str})
+        ex["date"] = pd.to_datetime(ex["date"]).dt.date
+        exm = {}
+        for x in json.load(open("docs/obs_stations.json")).get("stations", []):
+            exm.setdefault(x["psa"], []).append(x)
+        print(f"Data checks compare each SIG station with {ex.station.nunique()} RAWS and ASOS/AWOS neighbors")
+    st, qflags, qraw = qc_observations(st, st_full, cfg, qov, ex, exm)
+    st["vpd"] = vpd_kpa(st["tmax"], st["minrh"])
+    write_qc(qflags, today)
+
+    fields = FEMS_FIELDS + ["vpd"]
+    daily = psa_daily(st, smap, fields).sort_values(["psa", "date"])
+    # observed weather averages (station means) for verification and the panel
+    obs = st[st.type == "O"]
+    ow = psa_daily(obs, smap, ["tmax", "minrh", "td", "precip", "wind", "gust"])
+    if not ow.empty:
+        ow = ow.rename(columns={k: "obs_" + k for k in ("tmax", "minrh", "td", "precip", "wind", "gust")})
+        daily = daily.merge(ow.drop(columns=["n_stations", "source"]), on=["psa", "date"], how="left")
     n = int(cfg.get("erc_smoothing_days", 1))
     if n > 1:
         daily["erc_raw"] = daily["erc"]
         daily["erc"] = daily.groupby("psa")["erc"].transform(lambda s: s.rolling(n, min_periods=1).mean())
     climo = json.load(open(a.climo)) if os.path.exists(a.climo) else {}
-    daily["bi_pct"] = [bi_percentile(climo, p, b) for p, b in zip(daily.psa, daily.bi)]
-    daily = daily.round(2)
-    daily.to_csv(a.out, index=False)
+    daily["bi_pct"] = [bi_pct_cfg(cfg, p, b) if cfg["psas"].get(p, {}).get("bi") else bi_percentile(climo, p, b)
+                       for p, b in zip(daily.psa, daily.bi)]
+    daily["erc_pct"] = [erc_pct(cfg, p, e) for p, e in zip(daily.psa, daily.erc)]
+    daily.round(2).to_csv(a.out, index=False)
     print(f"Wrote {a.out}: {len(daily)} PSA-days")
+
+    # every station's daily values, for the click-through tables on the map page
+    dates = [(start + timedelta(days=i)).isoformat() for i in range((end - start).days + 1)]
+    keys = fields + ["tmax", "minrh", "td", "precip", "wind", "gust"]
+    keys = list(dict.fromkeys(keys))
+    sd = {"dates": dates, "today": today.isoformat(), "psas": {}}
+    for p, lst in st_full.items():
+        rows = []
+        for x in lst:
+            sub = st[st.station == x["id"]]
+            sub = sub.set_index(sub["date"].astype(str))
+            r = {"id": x["id"], "name": x.get("name"), "type": [sub["type"].get(d) if d in sub.index else None for d in dates]}
+            for k in keys:
+                r[k] = [None if d not in sub.index or pd.isna(sub[k].get(d)) else round(float(sub[k].get(d)), 2) for d in dates]
+            qc = {}
+            for (i, v), (val, why, kept) in qraw.items():
+                if str(st.loc[i, "station"]) == x["id"] and str(st.loc[i, "date"]) in dates:
+                    qc.setdefault(v, {})[dates.index(str(st.loc[i, "date"]))] = [None if pd.isna(val) else round(float(val), 2), why, kept]
+            if qc:
+                r["qc"] = qc
+            rows.append(r)
+        sd["psas"][p] = rows
+    json.dump(sd, open(a.stations_daily, "w"), separators=(",", ":"))
+    print(f"Wrote {a.stations_daily}")
+
+    # verification archives
+    o = st[st.type == "O"].copy()
+    o["psa"] = o.station.map({s: p for p, v in smap.items() for s in v})
+    o["date"] = o["date"].astype(str)
+    _write_daily("obs", o[["date", "station", "psa", "qc_nb"] + [k for k in keys if k in o]].round(2), "date")
+    f = daily[daily.source == "fcst"].copy()
+    if not f.empty:
+        f["issued"] = today.isoformat()
+        f["date"] = f["date"].astype(str)
+        f["lead"] = [(datetime.fromisoformat(d).date() - today).days for d in f["date"]]
+        _write_daily("nfdrs", f[["issued", "date", "lead", "psa", "erc", "bi", "vpd"]].round(2), "issued")
 
 
 def fems_tmax(station_ids, start, end):
@@ -1128,14 +1930,14 @@ def doy_normals(daily, window=15):
     d = daily.copy()
     d["doy"] = pd.to_datetime(d["date"]).dt.dayofyear
     out = {}
-    for f in FEMS_FIELDS:
+    for f in FEMS_FIELDS + ["vpd", "tmax", "minrh", "td"]:
         if f not in d or d[f].notna().sum() < 300:
             continue
         m = d.groupby("doy")[f].mean().reindex(range(1, 367))
         m = m.interpolate(limit_direction="both")
         wrap = pd.concat([m.iloc[-window:], m, m.iloc[:window]])          # wrap Dec/Jan
         sm = wrap.rolling(window, center=True, min_periods=1).mean().iloc[window:-window]
-        out[f] = [round(float(v), 2 if f == "gsi" else 1) for v in sm.values]
+        out[f] = [round(float(v), 2 if f in ("gsi", "vpd") else 1) for v in sm.values]
     return out
 
 
@@ -1154,7 +1956,15 @@ def cmd_fems_climo(a):
         df = fems_download(ids, start, end, "observation", a.fuel_model)
         if df.empty:
             continue
-        daily = psa_daily(df, {p: ids})
+        try:
+            wx = fems_wx(ids, start, end, "observation", chunk=1)
+        except Exception as e:
+            print(f"  {p} weather history skipped: {e}")
+            wx = pd.DataFrame()
+        if not wx.empty:
+            df = df.merge(wx, on=["station", "date", "type"], how="left")
+            df["vpd"] = vpd_kpa(df["tmax"], df["minrh"])
+        daily = psa_daily(df, {p: ids}, FEMS_FIELDS + ["vpd", "tmax", "minrh", "td"])
         normals = doy_normals(daily)
         daily = daily[pd.to_datetime(daily.date).dt.month.isin(months)]
         out[p] = {k: {str(q): round(float(np.nanpercentile(daily[k].dropna(), q)), 1) for q in pcts}
@@ -1162,8 +1972,9 @@ def cmd_fems_climo(a):
         out[p]["days"] = int(len(daily))
         out[p]["normals"] = normals
         try:
-            t = fems_tmax(ids, start, end)
-            t = t[pd.to_datetime(t.index).month.isin([5, 6, 7])]          # peak fire season May-Jul
+            t = daily.set_index("date")["tmax"].dropna() if "tmax" in daily and daily["tmax"].notna().sum() > 300 \
+                else fems_tmax(ids, start, end)
+            t = t[pd.to_datetime(pd.Series(t.index)).dt.month.isin([5, 6, 7]).values]   # peak fire season May-Jul
             if len(t) > 60:
                 out[p]["tmax"] = {"peak_normal": round(float(t.mean()), 1),
                                   "hot_day": round(float(np.percentile(t, 75)), 1),
@@ -1171,7 +1982,7 @@ def cmd_fems_climo(a):
         except Exception as e:
             print(f"  {p} temperatures skipped: {e}")
     out["created"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    out["psa_hash"] = psa_hash(a.psa)
+    out["psa_hash"] = _station_cfg_hash(a)
     json.dump(out, open(a.out, "w"), separators=(",", ":"))
     print(f"Wrote {a.out}")
 
@@ -1209,6 +2020,11 @@ def cmd_fires(a):
     if not gj or "features" not in gj:
         sys.exit("Could not reach the WFIGS incident service.")
     psas = load_psas(a.psa)
+    sig = {}
+    if os.path.exists(a.stations):
+        sc = json.load(open(a.stations))
+        sig = {p: (sc.get(p) or {}).get("sig_acres") for p in SW_PSAS if isinstance(sc.get(p), dict)}
+    floor = min([min_ac] + [v for v in sig.values() if v])
     fires = []
     for f in gj["features"]:
         pr, geo = f.get("properties") or {}, f.get("geometry")
@@ -1223,18 +2039,113 @@ def cmd_fires(a):
         acres = float(acres) if acres is not None else 0.0
         cont = _first(pr, "PercentContained")
         cont = float(cont) if cont is not None else None
-        if acres < min_ac or (cont is not None and cont >= 100):
+        if acres < floor or (cont is not None and cont >= 100):
             continue
         x, y = geo["coordinates"][:2]
         psa = next((p for p, g in psas.items() if shapely.contains_xy(g, x, y)), None)
         if not psa:
             continue
+        disc = _first(pr, "FireDiscoveryDateTime", "DiscoveryDate", "CreatedOnDateTime_dt")
+        try:
+            disc = (datetime.fromtimestamp(float(disc) / 1000, timezone.utc) if isinstance(disc, (int, float))
+                    else datetime.fromisoformat(str(disc).replace("Z", "+00:00"))).astimezone(MST).date().isoformat()
+        except (TypeError, ValueError):
+            disc = None
+        pers = _first(pr, "TotalIncidentPersonnel", "IncidentPersonnel", "Personnel")
+        cx = _first(pr, "IncidentComplexityLevel", "ComplexityLevel", "IncidentManagementOrganization")
         fires.append({"name": str(_first(pr, "IncidentName") or "Unnamed").title(), "psa": psa, "acres": round(acres),
-                      "contained": None if cont is None else round(cont), "lat": round(y, 4), "lon": round(x, 4)})
-    counts = {p: sum(1 for f in fires if f["psa"] == p) for p in SW_PSAS}
+                      "contained": None if cont is None else round(cont), "lat": round(y, 4), "lon": round(x, 4),
+                      "discovered": disc, "sig": bool(sig.get(psa) and acres >= sig[psa]),
+                      "personnel": int(float(pers)) if pers not in (None, "") and str(pers).replace(".", "").isdigit() else None,
+                      "complexity": None if cx in (None, "") else str(cx),
+                      "id": str(_first(pr, "UniqueFireIdentifier", "IrwinID", "GlobalID") or f"{x:.3f},{y:.3f}")})
+    today, _ = _run_tag()
+    fires = fire_activity(fires, today, sig, cfg)
+    if fires:
+        fa = pd.DataFrame(fires)
+        fa["date"] = today
+        _write_daily("fires", fa[["date", "id", "name", "psa", "acres", "discovered", "sig", "contained", "personnel",
+                                  "complexity"]], "date")
+    act, gacc, trend = fire_summary(fires, today, sig, cfg)
+    keep = [f for f in fires if f["acres"] >= min_ac or f["sig"]]
+    counts = {p: sum(1 for f in keep if f["psa"] == p and f["acres"] >= min_ac) for p in SW_PSAS}
     json.dump({"created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "min_acres": min_ac,
-               "counts": counts, "fires": fires}, open(a.out, "w"), indent=1)
-    print(f"Wrote {a.out}: {len(fires)} active fires >= {min_ac:g} ac")
+               "counts": counts, "fires": keep, "psa_activity": act, "gacc": gacc, "trend": trend},
+              open(a.out, "w"), indent=1)
+    print(f"Wrote {a.out}: {len(keep)} active fires; GACC demand {gacc['demand']} ({gacc['trend']})")
+
+
+FIRE_DEFAULTS = {"fires_growth_acres": 1000, "fires_growth_pct": 20, "fires_big_personnel": 300,
+                 "fires_big_growth_acres": 5000, "fires_raise_level": 2}
+DEMAND = ["none", "low", "moderate", "high"]
+
+
+def fire_activity(fires, today, sig, cfg):
+    """Add 24-hour growth and 'new significant' flags by comparing with the last saved snapshot."""
+    c = {**FIRE_DEFAULTS, **{k: v for k, v in cfg.items() if k.startswith("fires_")}}
+    d = os.path.join(VERIFY_DIR, "fires")
+    prev = {}
+    if os.path.isdir(d):
+        older = sorted(f for f in os.listdir(d) if f.endswith(".csv") and f[:10] < today)
+        if older:
+            pdf = pd.read_csv(os.path.join(d, older[-1]), dtype={"id": str})
+            prev = {r.id: r for r in pdf.itertuples()}
+    for f in fires:
+        p = prev.get(f["id"])
+        f["acres_24h"] = None if p is None else round(f["acres"] - float(p.acres))
+        was_sig = p is not None and str(p.sig).lower() == "true"
+        f["new_sig"] = bool(f["sig"] and not was_sig)
+        g = f["acres_24h"]
+        f["growing"] = bool(f["sig"] and g is not None and (g >= c["fires_growth_acres"] or
+                            (p is not None and float(p.acres) > 0 and g / float(p.acres) * 100 >= c["fires_growth_pct"])))
+        f["days"] = (datetime.fromisoformat(today) - datetime.fromisoformat(f["discovered"])).days if f.get("discovered") else None
+    return fires
+
+
+def fire_summary(fires, today, sig, cfg):
+    """Resource-demand level per PSA (none/low/moderate/high), a GACC roll-up, and a 14-day trend from the archive."""
+    c = {**FIRE_DEFAULTS, **{k: v for k, v in cfg.items() if k.startswith("fires_")}}
+    act = {}
+    for p in SW_PSAS:
+        fs = [f for f in fires if f["psa"] == p and f["sig"]]
+        grow = [f for f in fs if f["growing"] or f["new_sig"]]
+        g24 = sum(f["acres_24h"] or 0 for f in fs)
+        big = any((f.get("personnel") or 0) >= c["fires_big_personnel"] or
+                  str(f.get("complexity") or "").strip().upper()[:6] in ("TYPE 1", "TYPE 2", "COMPLE") for f in fs)
+        lvl = 0
+        if fs:
+            lvl = 1
+        if grow or len(fs) >= 2:
+            lvl = 2
+        if len(grow) >= 2 or big or g24 >= c["fires_big_growth_acres"]:
+            lvl = 3
+        act[p] = {"sig_fires": len(fs), "growing": len(grow), "acres": sum(f["acres"] for f in fs), "acres_24h": g24,
+                  "personnel": sum(f.get("personnel") or 0 for f in fs), "demand": lvl, "sig_acres": sig.get(p)}
+    # trend: significant fires, acres and personnel per day over the last 14 days of snapshots
+    trend = []
+    hist = _read_daily("fires", 15)
+    if not hist.empty:
+        hist = hist[hist.sig.astype(str).str.lower() == "true"]
+        for dte, g in hist.groupby("date"):
+            trend.append({"date": dte, "sig_fires": int(g.id.nunique()), "acres": int(g.acres.sum()),
+                          "personnel": int(pd.to_numeric(g.get("personnel"), errors="coerce").fillna(0).sum())})
+    sf = [f for f in fires if f["sig"]]
+    now = {"date": today, "sig_fires": len(sf), "acres": int(sum(f["acres"] for f in sf)),
+           "personnel": int(sum(f.get("personnel") or 0 for f in sf))}
+    trend = [t for t in trend if t["date"] != today] + [now]
+    tr = "steady"
+    if len(trend) >= 4:
+        b = trend[-4]
+        up = (now["sig_fires"] > b["sig_fires"]) + (now["personnel"] > b["personnel"] * 1.2) + (now["acres"] > b["acres"] * 1.2)
+        dn = (now["sig_fires"] < b["sig_fires"]) + (now["personnel"] < b["personnel"] * 0.8)
+        tr = "rising" if up >= 2 else "falling" if dn >= 1 and up == 0 else "steady"
+    lv = [x["demand"] for x in act.values()]
+    gl = 3 if lv.count(3) >= 1 or lv.count(2) >= 3 else 2 if lv.count(2) >= 1 or lv.count(1) >= 3 else 1 if any(lv) else 0
+    gacc = {"demand": DEMAND[gl], "level": gl, "trend": tr, "sig_fires": len(sf),
+            "new_sig_24h": sum(1 for f in sf if f["new_sig"]), "growing": sum(1 for f in sf if f["growing"]),
+            "acres": now["acres"], "acres_24h": int(sum(f["acres_24h"] or 0 for f in sf)), "personnel": now["personnel"],
+            "psas_moderate_plus": sum(1 for x in lv if x >= 2)}
+    return act, gacc, trend[-14:]
 
 
 # ------------------------------------------------------------------ discussion maps
@@ -1412,6 +2323,657 @@ def cmd_maps(a):
     print(f"Maps written to {a.out_dir}; featured: {feat}")
 
 
+# ------------------------------------------------------------------ the wider observing network (all RAWS + ASOS/AWOS)
+IEM_DAILY = "https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py"
+IEM_GEO = ["https://mesonet.agron.iastate.edu/api/1/network/{n}.geojson",
+           "https://mesonet.agron.iastate.edu/geojson/network/{n}.geojson"]
+IEM_NETS = ["AZ_ASOS", "NM_ASOS", "TX_ASOS"]          # IEM's state airport networks (ASOS and AWOS sites)
+OBS_VARS = ["tmax", "minrh", "td", "precip", "wind", "gust"]
+# PSA-wide observed value per day, built the same way as the model's PSA value
+OBS_AREA = {"tmax": ("p90", "tmax"), "minrh": ("p10", "minrh"), "wind": ("p90", "wind"), "gust": ("p90", "gust"),
+            "td": ("median", "td"), "precip": ("median", "qpf")}
+
+
+def obs_network_meta(a, max_age_days=7):
+    """Every active RAWS (from FEMS) and ASOS/AWOS (from IEM) inside the Southwest PSAs; cached for a week."""
+    import shapely
+    if os.path.exists(a.network) and not a.refresh:
+        js = json.load(open(a.network))
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(js.get("built", "2000-01-01T00:00+00:00"))).days
+        if age < max_age_days and js.get("stations"):
+            return js["stations"]
+    psas = load_psas(a.psa)
+    def where(lon, lat):
+        return next((p for p in SW_PSAS if p in psas and shapely.contains_xy(psas[p], lon, lat)), None)
+    out, old = [], (json.load(open(a.network)).get("stations", []) if os.path.exists(a.network) else [])
+    try:
+        for sid, m in fems_station_meta().items():
+            p = where(m["lon"], m["lat"])
+            if p and m["status"].upper()[:1] in ("A", ""):
+                el = m.get("elev")
+                out.append({"id": sid, "name": (m["name"] or sid).title(), "net": "RAWS", "psa": p,
+                            "lat": round(m["lat"], 4), "lon": round(m["lon"], 4),
+                            "elev": float(el) if el not in (None, "") else None})
+    except Exception as e:
+        print(f"  RAWS list unavailable ({e}); keeping the last one")
+        out += [x for x in old if x["net"] == "RAWS"]
+    for net in IEM_NETS:
+        got = False
+        for url in IEM_GEO:
+            try:
+                gj = json.loads(_http(url.format(n=net), timeout=120))
+            except Exception:
+                continue
+            for f in gj.get("features", []):
+                pr, g = f.get("properties") or {}, f.get("geometry") or {}
+                try:
+                    lon, lat = map(float, g["coordinates"][:2])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if str(pr.get("online", True)).lower() in ("false", "0") or pr.get("archive_end"):
+                    continue
+                p = where(lon, lat)
+                if p:
+                    el = pr.get("elevation")
+                    out.append({"id": str(pr.get("sid") or pr.get("id") or f.get("id")), "name": str(pr.get("sname") or pr.get("name") or "").title(),
+                                "net": "ASOS", "iem": net, "psa": p, "lat": round(lat, 4), "lon": round(lon, 4),
+                                "elev": None if el in (None, "") else round(float(el) * 3.281)})
+            got = True
+            break
+        if not got:
+            print(f"  {net} station list unavailable; keeping the last one")
+            out += [x for x in old if x.get("iem") == net]
+    js = {"built": datetime.now(timezone.utc).isoformat(timespec="minutes"), "stations": out}
+    json.dump(js, open(a.network, "w"), indent=0)
+    print(f"Observing network: {sum(x['net'] == 'RAWS' for x in out)} RAWS, {sum(x['net'] == 'ASOS' for x in out)} ASOS/AWOS")
+    return out
+
+
+def iem_daily(stations, start, end):
+    """IEM daily summaries (local calendar day) for ASOS/AWOS sites -> station, date, tmax, minrh, td, precip, wind, gust."""
+    import io
+    frames = []
+    by = {}
+    for x in stations:
+        by.setdefault(x["iem"], []).append(x["id"])
+    for net, ids in by.items():
+        q = urllib.parse.urlencode({"network": net, "stations": ",".join(ids), "sts": start.isoformat(), "ets": end.isoformat(),
+                                    "var": "max_temp_f,min_temp_f,max_dewpoint_f,min_dewpoint_f,min_rh,max_rh,precip_in,"
+                                           "max_wind_speed_kts,max_wind_gust_kts", "format": "csv", "na": "blank"})
+        try:
+            txt = _http(f"{IEM_DAILY}?{q}", timeout=300)
+            raw = pd.read_csv(io.StringIO(txt))
+        except Exception as e:
+            print(f"  IEM {net}: {e}")
+            continue
+        if raw.empty or "station" not in raw:
+            continue
+        num = lambda c: pd.to_numeric(raw[c], errors="coerce") if c in raw else np.nan
+        df = pd.DataFrame({"station": raw["station"].astype(str), "date": pd.to_datetime(raw["day"]).dt.date,
+                           "tmax": num("max_temp_f"), "minrh": num("min_rh"), "maxrh": num("max_rh"),
+                           "td": (num("max_dewpoint_f") + num("min_dewpoint_f")) / 2, "precip": num("precip_in"),
+                           "wind": num("max_wind_speed_kts") * 1.15078, "gust": num("max_wind_gust_kts") * 1.15078})
+        frames.append(df)
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+def _area_obs(df, min_n=3):
+    """PSA-wide observed values per day (p90 wind/gust/max temp, p10 min RH, median dewpoint and rain)."""
+    rows = []
+    for (p, d), g in df.groupby(["psa", "date"]):
+        r = {"psa": p, "date": d}
+        for v, (how, _) in OBS_AREA.items():
+            x = g[v].dropna() if v in g else pd.Series(dtype=float)
+            r[v] = (None if len(x) < min_n else float(np.percentile(x, 90)) if how == "p90" else
+                    float(np.percentile(x, 10)) if how == "p10" else float(x.median()))
+            r["n_" + v] = int(len(x))
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def cmd_obs(a):
+    """Observed weather at every RAWS and ASOS/AWOS in the PSAs: checked, archived, summarized per PSA."""
+    cfg = json.load(open(a.config))
+    meta = obs_network_meta(a)
+    if not meta:
+        sys.exit("No observing stations found.")
+    today = datetime.now(timezone.utc).astimezone(MST).date()
+    start = today - timedelta(days=a.past_days)
+    raws = [x for x in meta if x["net"] == "RAWS"]
+    asos = [x for x in meta if x["net"] == "ASOS"]
+    parts = []
+    if raws:
+        w = fems_wx(sorted({x["id"] for x in raws}), start, today, "observation")
+        if not w.empty:
+            parts.append(w.drop(columns=["type"], errors="ignore"))
+        print(f"  RAWS: {0 if w.empty else w.station.nunique()} of {len(raws)} stations reported", flush=True)
+    if asos:
+        w = iem_daily(asos, start, today)
+        if not w.empty:
+            parts.append(w)
+        print(f"  ASOS/AWOS: {0 if w.empty else w.station.nunique()} of {len(asos)} stations reported", flush=True)
+    if not parts:
+        sys.exit("No observations from FEMS or IEM.")
+    ob = pd.concat(parts, ignore_index=True)
+    ob["type"] = "O"
+    ob = ob.drop_duplicates(["station", "date"]).reset_index(drop=True)
+    # data checks across the whole network (every station's neighbors now include airports and other RAWS)
+    groups = {}
+    for x in meta:
+        groups.setdefault(x["psa"], []).append(x)
+    qov = pd.read_csv(a.qc_overrides, dtype=str) if os.path.exists(a.qc_overrides) and os.path.getsize(a.qc_overrides) > 30 else None
+    ob, flags, raw = qc_observations(ob, groups, cfg, qov)
+    info = {x["id"]: x for x in meta}
+    for f in flags:
+        f["net"] = info.get(f["station"], {}).get("net")
+    json.dump(flags, open("docs/obs_qc.json", "w"), default=str)
+    ob["psa"] = ob.station.map(lambda s: info.get(s, {}).get("psa"))
+    ob["net"] = ob.station.map(lambda s: info.get(s, {}).get("net"))
+    ob = ob.dropna(subset=["psa"])
+    ob["date"] = ob["date"].astype(str)
+    ob[["date", "station", "net", "psa", "qc_nb"] + OBS_VARS].round(2).to_csv("docs/obs_network.csv", index=False)
+    _write_daily("wxobs", ob[["date", "station", "net", "psa", "qc_nb"] + OBS_VARS].round(2), "date")
+    # page data: per PSA, every station's daily values plus the PSA-wide observed value
+    dates = [(start + timedelta(days=i)).isoformat() for i in range((today - start).days + 1)]
+    area = _area_obs(ob)
+    crit = _obs_wind_crit(ob, cfg)
+    out = {"dates": dates, "today": today.isoformat(), "psas": {}, "counts": {"RAWS": len(raws), "ASOS": len(asos)}}
+    for p in SW_PSAS:
+        sts = []
+        for x in sorted(groups.get(p, []), key=lambda x: (x["net"], x["name"])):
+            sub = ob[ob.station == x["id"]].set_index("date")
+            if sub.empty:
+                continue
+            r = {"id": x["id"], "name": x["name"], "net": x["net"]}
+            for v in OBS_VARS:
+                r[v] = [None if d not in sub.index or pd.isna(sub[v].get(d)) else round(float(sub[v].get(d)), 1) for d in dates]
+            q = {}
+            for (i, v), (val, why, kept) in raw.items():
+                if str(ob.loc[i, "station"]) == x["id"] if i in ob.index else False:
+                    d = str(ob.loc[i, "date"])
+                    if d in dates:
+                        q.setdefault(v, {})[dates.index(d)] = [None if pd.isna(val) else round(float(val), 1), why, kept]
+            if q:
+                r["qc"] = q
+            sts.append(r)
+        ar = area[area.psa == p].set_index("date") if not area.empty else pd.DataFrame()
+        cr = crit[crit.psa == p].set_index("date") if not crit.empty else pd.DataFrame()
+        out["psas"][p] = {"stations": sts,
+                          "area": {v: [None if ar.empty or d not in ar.index or pd.isna(ar[v].get(d)) else round(float(ar[v].get(d)), 1)
+                                       for d in dates] for v in OBS_VARS},
+                          "n": [int(ar["n_tmax"].get(d)) if not ar.empty and d in ar.index else 0 for d in dates],
+                          "crit": [int(cr["n_crit"].get(d)) if not cr.empty and d in cr.index else 0 for d in dates]}
+    json.dump(out, open(a.out, "w"), separators=(",", ":"))
+    print(f"Wrote {a.out}: {ob.station.nunique()} stations, {len(flags)} readings flagged")
+
+
+def _obs_wind_crit(ob, cfg):
+    """Stations meeting critical wind + low RH each PSA-day, and whether the PSA counts as critical
+    (at least obs_crit_stations stations, or 1 when fewer than 4 report)."""
+    if ob.empty or not {"gust", "wind", "minrh"} <= set(ob.columns):
+        return pd.DataFrame(columns=["psa", "date", "n_crit", "n", "wcrit"])
+    x = ob.assign(c=((ob.gust >= cfg["wind_gust_mph"]) | (ob.wind >= cfg["wind_sustained_mph"])) & (ob.minrh <= cfg["wind_rh_max"]))
+    g = x.groupby(["psa", "date"]).agg(n_crit=("c", "sum"), n=("minrh", "count")).reset_index()
+    need = int(cfg.get("obs_crit_stations", 2))
+    g["wcrit"] = (g.n_crit >= need) | ((g.n < 4) & (g.n_crit >= 1))
+    return g
+
+
+# ------------------------------------------------------------------ published 7-Day (NWCG) for comparison
+OFFICIAL_URL = NWCG_NPSG + "/outlooks_forecast/MapServer/{layer}/query"
+OFFICIAL_CODES = {"0": "nodata", "1": "green", "2": "yellow", "3": "brown", "4": "high", "5": "high", "6": "high"}
+
+
+def _official_parse(at, codes):
+    """Category and trigger from one PSA's attributes, whatever the field names are."""
+    cat, trig, when = None, None, None
+    for k, v in at.items():
+        kl, vs = k.lower(), str(v).strip()
+        vu = vs.upper()
+        if v is None or vs == "":
+            continue
+        if any(t in kl for t in ("trig", "highrisk", "high_risk", "hr_type", "event")):
+            if vu[:1] in ("W", "L", "B") and (len(vu) == 1 or vu.split()[0] in ("WIND", "LIGHTNING", "BURN")):
+                trig = vu[:1]
+        if vu in ("W", "L", "B") and any(t in kl for t in ("trig", "risk", "type", "code", "hr", "label", "symbol")):
+            trig = vu
+        if any(w in vu for w in ("WIND", "LIGHTNING", "BURN ENV")) and "HIGH" in vu or vu in ("HIGH RISK - WIND", "HIGH RISK - LIGHTNING"):
+            trig = trig or vu.replace("HIGH RISK", "").strip(" -")[:1]
+        if cat is None:
+            if "LITTLE" in vu or "NO RISK" in vu:
+                cat = "green"
+            elif vu.startswith("LOW"):
+                cat = "yellow"
+            elif vu.startswith("MOD"):
+                cat = "brown"
+            elif "NO DATA" in vu:
+                cat = "nodata"
+            elif vu.startswith("HIGH"):
+                cat = "high"
+        if cat is None and any(t in kl for t in ("level", "risk", "potential", "dry", "fp", "class", "rating", "category")):
+            if re.fullmatch(r"\d", vs.split(".")[0]) and vs.split(".")[0] in codes:
+                cat = codes[vs.split(".")[0]]
+        if when is None and any(t in kl for t in ("date", "valid", "issue", "fcst", "forecast_d")):
+            try:
+                when = (datetime.fromtimestamp(float(v) / 1000, timezone.utc).astimezone(MST).date() if isinstance(v, (int, float))
+                        else datetime.fromisoformat(vs.replace("Z", "+00:00")[:19]).date())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    if cat == "high":
+        trig = trig or "H"
+    return cat, trig, when
+
+
+def cmd_official(a):
+    """Read the published NWCG 7-Day Significant Fire Potential (SWCC's issued forecast) and archive it."""
+    cfg = json.load(open(a.config))
+    codes = {**OFFICIAL_CODES, **{str(k): v for k, v in cfg.get("official_codes", {}).items()}}
+    lon0, lon1, lat0, lat1 = SW_BBOX
+    q = urllib.parse.urlencode({"where": "1=1", "outFields": "*", "f": "json", "returnGeometry": "false",
+                                "geometry": f"{lon0},{lat0},{lon1},{lat1}", "geometryType": "esriGeometryEnvelope",
+                                "inSR": 4326, "spatialRel": "esriSpatialRelIntersects"})
+    now = datetime.now(timezone.utc).astimezone(MST)
+    # SWCC issues the 7-Day mid-morning, so before noon the newest one is yesterday's
+    issued_guess = (now.date() if now.hour >= int(cfg.get("official_issue_hour", 12)) else now.date() - timedelta(days=1))
+    rows, sample = [], None
+    for layer in range(7):
+        try:
+            js = json.loads(_http(OFFICIAL_URL.format(layer=layer) + "?" + q, timeout=120))
+        except Exception as e:
+            print(f"  7-Day day {layer + 1}: {e}")
+            continue
+        for f in js.get("features", []):
+            at = f.get("attributes") or {}
+            psa = _psa_code(at)
+            if psa not in SW_PSAS:
+                continue
+            sample = sample or at
+            cat, trig, when = _official_parse(at, codes)
+            rows.append({"layer": layer, "psa": psa, "category": cat, "trigger": trig, "when": when})
+    if sample:
+        open("docs/official_fields.txt", "w").write("Day 1 attributes for one PSA:\n" +
+                                                    "\n".join(f"{k} = {v!r}" for k, v in sample.items()) + "\n")
+    if not rows:
+        sys.exit("Could not read the published 7-Day forecast.")
+    df = pd.DataFrame(rows)
+    d1 = df[df.layer == 0]["when"].dropna()
+    issued = d1.iloc[0] if len(d1) else issued_guess
+    df["issued"] = issued.isoformat()
+    df["date"] = [(issued + timedelta(days=int(l))).isoformat() for l in df.layer]
+    df["lead"] = df.layer
+    df["category"] = df.category.fillna("nodata")
+    _write_daily("official", df[["issued", "date", "lead", "psa", "category", "trigger"]], "issued")
+    cur = {p: [None] * 7 for p in SW_PSAS}
+    for r in df.itertuples():
+        cur[r.psa][r.layer] = {"category": r.category, "trigger": r.trigger if isinstance(r.trigger, str) and r.trigger else None,
+                               "date": r.date}
+    json.dump({"issued": issued.isoformat(), "fetched": now.strftime("%Y-%m-%d %H:%M %Z"), "psas": cur},
+              open(a.out, "w"), indent=1, default=str)
+    unk = int((df.category == "nodata").sum())
+    print(f"Wrote {a.out}: 7-Day issued {issued}, {len(df)} PSA-days" +
+          (f" ({unk} with no level found; check docs/official_fields.txt)" if unk else ""))
+
+
+# ------------------------------------------------------------------ verification
+def _rng(x, step):
+    """A rounded range around x, e.g. 3.4 -> '2-4'."""
+    lo, hi = int(np.floor(abs(x) - step / 2)), int(np.ceil(abs(x) + step / 2))
+    return f"{max(lo, 0)}-{hi}" if hi > max(lo, 0) else f"about {round(abs(x))}"
+
+
+def _stats(err):
+    err = np.asarray(err, float)
+    err = err[np.isfinite(err)]
+    if not len(err):
+        return None
+    return {"mae": round(float(np.mean(np.abs(err))), 2), "bias": round(float(np.mean(err)), 2), "n": int(len(err))}
+
+
+def _cat_level(c):
+    return {"nodata": None, "green": 1, "yellow": 2, "brown": 3}.get(c)
+
+
+def qc_against_models(obs, mf, cfg):
+    """Last check before scoring: a reading far outside every model's forecast (days 1-3) at a station with
+    no close neighbors is not scored. Readings that neighbors agree with were already kept by the FEMS step."""
+    c = _qc_cfg(cfg)
+    res = {"n": 0, "flags": []}
+    if obs.empty or mf is None or mf.empty:
+        return obs, res
+    m = mf[(mf.model != "BLEND") & mf.lead.between(1, 3)]
+    nb = obs["qc_nb"] if "qc_nb" in obs else pd.Series(0, index=obs.index)
+    for v, marg in c["qc_model_margin"].items():
+        fc = VERIFY_VARS.get(v, (None,))[0]
+        if fc not in m or v not in obs:
+            continue
+        env = m.groupby(["psa", "date"])[fc].agg(["min", "max", "count"]).reset_index()
+        env = env[env["count"] >= 2]
+        x = obs[["psa", "date", "station", v]].reset_index().merge(env, on=["psa", "date"])
+        x = x[(nb.reindex(x["index"]).fillna(0).values < c["qc_buddy_min"])]
+        out = x[(x[v] > x["max"] + marg) | (x[v] < x["min"] - marg)]
+        for r in out.itertuples():
+            obs.loc[r.index, v] = np.nan
+            res["flags"].append({"station": str(r.station), "psa": r.psa, "date": r.date, "var": v, "value": round(float(getattr(r, v)), 1),
+                                 "reason": f"outside every model ({r.min:.0f} to {r.max:.0f}) by more than {marg}"})
+    res["n"] = len(res["flags"])
+    return obs, res
+
+
+def _wind_obs(obs, wx, cfg):
+    """Observed critical wind/RH per PSA-day: from every RAWS and ASOS/AWOS when available, else the SIG stations."""
+    if wx is not None and not wx.empty:
+        return _obs_wind_crit(wx, cfg)[["psa", "date", "wcrit"]]
+    sw = obs.assign(wcrit=((obs.gust >= cfg["wind_gust_mph"]) | (obs.wind >= cfg["wind_sustained_mph"]))
+                    & (obs.minrh <= cfg["wind_rh_max"]))
+    return sw.groupby(["psa", "date"]).wcrit.any().reset_index()
+
+
+def cmd_verify(a):
+    """Score past forecasts against observations; write docs/verification.json (stats, model weights,
+    bias corrections, notes). The blend reads the weights and corrections."""
+    cfg = json.load(open(a.config))
+    W, min_n = a.window, a.min_n
+    now = datetime.now(timezone.utc)
+    obs, mf = _read_daily("obs", W + 10), _read_daily("models", W + 10)
+    nf, ol, fi = _read_daily("nfdrs", W + 10), _read_daily("outlook", W + 10), _read_daily("fires", W + 40)
+    off = _read_daily("official", W + 10)
+    wx = _read_daily("wxobs", W + 10)
+    today_s = now.astimezone(MST).date().isoformat()
+    if not wx.empty:     # today's summary is still incomplete, so it is not scored until tomorrow
+        wx = wx[(wx.date >= (now.astimezone(MST).date() - timedelta(days=W)).isoformat()) & (wx.date < today_s)]
+    out = {"updated": now.strftime("%Y-%m-%dT%H:%MZ"), "window_days": W, "vars": {}, "weights": {}, "bias": {},
+           "nfdrs": {}, "categories": {}, "wind_trigger": {}, "fires": {}, "stations": {}, "official": {}, "area": {}, "bias_area": {},
+           "network": {}, "notes": []}
+    notes = out["notes"]
+    cut = (now.astimezone(MST).date() - timedelta(days=W)).isoformat()
+    po = pd.DataFrame()
+    if not obs.empty:
+        obs = obs[(obs.date >= cut) & (obs.date < today_s)].copy()
+        obs, out["qc"] = qc_against_models(obs, mf, cfg)
+        if out["qc"]["n"]:
+            notes.append(f"{out['qc']['n']} station reading(s) were left out of scoring because they sat far outside every "
+                         f"model with no nearby station to back them up; see the data checks on the page.")
+        cols = [c for c in ("tmax", "minrh", "td", "precip", "wind", "gust", "erc", "bi", "vpd") if c in obs]
+        po = obs.groupby(["psa", "date"])[cols].mean().reset_index()
+
+    # ---- weather: every model and the blend at the SIG stations
+    if not mf.empty and not po.empty:
+        mf = mf[mf.date >= cut].sort_values("run").drop_duplicates(["issued", "date", "psa", "model"], keep="first")
+        m = mf[[c for c in mf.columns if c not in po.columns or c in ("psa", "date")]].merge(po, on=["psa", "date"], how="inner")
+        m = m[m.lead >= 1]
+        for var, (fc, oc, unit, _) in VERIFY_VARS.items():
+            if fc not in m or oc not in m:
+                continue
+            d = m[["lead", "psa", "model", fc, oc]].dropna()
+            if d.empty:
+                continue
+            d = d.assign(err=d[fc] - d[oc])
+            v = {"unit": unit, "blend": {}, "models": {}, "psa_bias": {}}
+            bl = d[d.model == "BLEND"]
+            for ld, grp in bl.groupby("lead"):
+                v["blend"][str(int(ld))] = _stats(grp.err)
+            short = d[d.lead <= 3]
+            for mdl, grp in short.groupby("model"):
+                v["models"][mdl] = _stats(grp.err)
+            for p, grp in short[short.model == "BLEND"].groupby("psa"):
+                v["psa_bias"][p] = _stats(grp.err)
+            out["vars"][var] = v
+            if var == "qpf":
+                continue
+            ok = {k: x for k, x in v["models"].items() if k != "BLEND" and x and x["n"] >= min_n and x["mae"] > 0}
+            if len(ok) >= 2:
+                inv = {k: 1 / x["mae"] ** 2 for k, x in ok.items()}
+                tot = sum(inv.values())
+                out["weights"][var] = {k: round(w / tot * len(inv), 3) for k, w in inv.items()}   # mean weight = 1
+            cap = VERIFY_CAPS.get(var, 10)
+            bb = {}
+            for (mdl, p), grp in short[short.model != "BLEND"].groupby(["model", "psa"]):
+                if len(grp) >= max(3, min_n // 2):
+                    bb.setdefault(mdl, {})[p] = round(float(np.clip(grp.err.mean(), -cap, cap)), 2)
+            if bb:
+                out["bias"][var] = bb
+
+    # ---- PSA-wide: each model's PSA value against the same statistic over every RAWS and ASOS/AWOS in the PSA
+    if not wx.empty and not mf.empty:
+        ar = _area_obs(wx)
+        out["network"] = {"stations": int(wx.station.nunique()), "raws": int(wx[wx.net == "RAWS"].station.nunique()),
+                          "asos": int(wx[wx.net == "ASOS"].station.nunique()), "days": int(wx.date.nunique())}
+        mm = mf.merge(ar, on=["psa", "date"], suffixes=("", "_obs"))
+        mm = mm[mm.lead >= 1]
+        for v, (how, fc) in OBS_AREA.items():
+            oc = v + "_obs" if v in mf.columns else v
+            if fc not in mf.columns or oc not in mm:
+                continue
+            d = mm[["lead", "psa", "model", fc, oc]].dropna()
+            if d.empty:
+                continue
+            d = d.assign(err=d[fc] - d[oc])
+            av = {"unit": VERIFY_VARS.get(v if v != "precip" else "qpf", (None, None, ""))[2], "how": how,
+                  "blend": {str(int(l)): _stats(g.err) for l, g in d[d.model == "BLEND"].groupby("lead")},
+                  "models": {m: _stats(g.err) for m, g in d[d.lead <= 3].groupby("model")}}
+            out["area"][v] = av
+            if v in VERIFY_CAPS:
+                cap = VERIFY_CAPS[v]
+                bb = {}
+                for (mdl, p), g in d[(d.lead <= 3) & (d.model != "BLEND")].groupby(["model", "psa"]):
+                    if len(g) >= max(3, min_n // 2):
+                        bb.setdefault(mdl, {})[p] = round(float(np.clip(g.err.mean(), -cap, cap)), 2)
+                if bb:
+                    out["bias_area"][v] = bb
+
+    # ---- FEMS NFDRS ERC forecasts vs observed ERC
+    if not nf.empty and not po.empty and "erc" in po:
+        d = nf[nf.date >= cut].merge(po[["psa", "date", "erc"]].rename(columns={"erc": "obs_erc"}), on=["psa", "date"])
+        d = d.dropna(subset=["erc", "obs_erc"])
+        if not d.empty:
+            d = d.assign(err=d.erc - d.obs_erc)
+            out["nfdrs"] = {"erc": {str(int(l)): _stats(g.err) for l, g in d.groupby("lead")},
+                            "psa_bias_late": {p: _stats(g.err) for p, g in d[d.lead >= 5].groupby("psa")}}
+
+    # ---- categories vs observed ERC percentile, and the wind trigger vs station obs
+    if not ol.empty and not po.empty and "erc" in po:
+        o = po[["psa", "date", "erc"]].dropna().copy()
+        o["obs_cat"] = [1 if (pc := erc_pct(cfg, p, e)) is None or pc < cfg["erc_low_pct"] else 2 if pc < cfg["erc_mod_pct"] else 3
+                        for p, e in zip(o.psa, o.erc)]
+        c = ol[(ol.date >= cut) & (ol.lead >= 1)].sort_values("run").drop_duplicates(["issued", "date", "psa"])
+        c = c.merge(o, on=["psa", "date"])
+        c["fc_cat"] = c.category.map(_cat_level)
+        c = c.dropna(subset=["fc_cat"])
+        if len(c):
+            diff = c.fc_cat - c.obs_cat
+            out["categories"] = {"n": int(len(c)), "exact": round(float((diff == 0).mean() * 100)),
+                                 "within_one": round(float((diff.abs() <= 1).mean() * 100)),
+                                 "too_low": round(float((diff < 0).mean() * 100)), "too_high": round(float((diff > 0).mean() * 100)),
+                                 "by_lead": {str(int(l)): round(float((g.fc_cat == g.obs_cat).mean() * 100))
+                                             for l, g in c.assign(fc_cat=c.fc_cat).groupby("lead")}}
+        if {"gust", "minrh"} <= set(obs.columns) or not wx.empty:
+            ow = _wind_obs(obs, wx, cfg)
+            t = ol[(ol.date >= cut) & (ol.lead.between(1, 3))].sort_values("run").drop_duplicates(["issued", "date", "psa"])
+            t = t.merge(ow, on=["psa", "date"])
+            if len(t):
+                fw = t.trigger.fillna("").astype(str).str.contains("W")
+                hits, obs_n, fc_n = int((fw & t.wcrit).sum()), int(t.wcrit.sum()), int(fw.sum())
+                out["wind_trigger"] = {"observed": obs_n, "forecast": fc_n, "hits": hits,
+                                       "pod": round(hits / obs_n * 100) if obs_n else None,
+                                       "far": round((fc_n - hits) / fc_n * 100) if fc_n else None}
+
+    # ---- large fires vs the risk we had out for that day
+    if not fi.empty and not ol.empty:
+        big = fi[fi.sig.astype(str).str.lower() == "true"].dropna(subset=["discovered"]).drop_duplicates("id")
+        big = big[big.discovered >= cut]
+        rows = []
+        for _, f in big.iterrows():
+            q = ol[(ol.psa == f.psa) & (ol.date == f.discovered) & (ol.lead.between(1, 3))]
+            if q.empty:
+                continue
+            r = q.sort_values("lead").iloc[0]
+            rows.append({"name": f["name"], "psa": f.psa, "date": f.discovered, "acres": int(f.acres),
+                         "category": r.category, "trigger": None if pd.isna(r.trigger) else r.trigger, "lead": int(r.lead)})
+        if rows:
+            n = len(rows)
+            out["fires"] = {"n": n, "fires": rows,
+                            "low_or_higher": sum(1 for r in rows if r["category"] in ("yellow", "brown") or r["trigger"]),
+                            "moderate_or_trigger": sum(1 for r in rows if r["category"] == "brown" or r["trigger"])}
+
+    # ---- published 7-Day (SWCC) vs the automated forecast, both against what happened
+    if not off.empty and not ol.empty and not po.empty and "erc" in po:
+        o = po[["psa", "date", "erc"]].dropna().copy()
+        o["obs_cat"] = [1 if (pc := erc_pct(cfg, p, e)) is None or pc < cfg["erc_low_pct"] else 2 if pc < cfg["erc_mod_pct"] else 3
+                        for p, e in zip(o.psa, o.erc)]
+        auto = ol.sort_values("run").drop_duplicates(["issued", "date", "psa"], keep="first")   # same-morning automated call
+        x = off[(off.date >= cut)].merge(auto[["issued", "date", "psa", "category", "trigger"]],
+                                         on=["issued", "date", "psa"], suffixes=("_pub", "_auto"))
+        x = x.merge(o, on=["psa", "date"], how="left")
+        lvl = lambda c: {"green": 1, "yellow": 2, "brown": 3, "high": 3}.get(c)
+        x["pub"], x["aut"] = x.category_pub.map(lvl), x.category_auto.map(lvl)
+        x = x.dropna(subset=["pub", "aut"])
+        if len(x):
+            tp = x.trigger_pub.fillna("").astype(str).str.len() > 0
+            ta = x.trigger_auto.fillna("").astype(str).str.len() > 0
+            v = x.dropna(subset=["obs_cat"])
+            res = {"n": int(len(x)), "agree": round(float(((x.pub == x.aut) & (tp == ta)).mean() * 100)),
+                   "raised": int(((x.pub > x.aut) | (tp & ~ta)).sum()), "lowered": int(((x.pub < x.aut) | (~tp & ta)).sum())}
+            if len(v):
+                res["verified_n"] = int(len(v))
+                res["pub_exact"] = round(float((v.pub == v.obs_cat).mean() * 100))
+                res["auto_exact"] = round(float((v.aut == v.obs_cat).mean() * 100))
+                ch = v[v.pub != v.aut]
+                if len(ch):
+                    better = int(((ch.pub - ch.obs_cat).abs() < (ch.aut - ch.obs_cat).abs()).sum())
+                    worse = int(((ch.pub - ch.obs_cat).abs() > (ch.aut - ch.obs_cat).abs()).sum())
+                    res["changes"] = {"n": int(len(ch)), "better": better, "worse": worse, "same": int(len(ch)) - better - worse,
+                                      "raised_better": int(((ch.pub > ch.aut) & ((ch.pub - ch.obs_cat).abs() < (ch.aut - ch.obs_cat).abs())).sum()),
+                                      "raised_n": int((ch.pub > ch.aut).sum()),
+                                      "lowered_better": int(((ch.pub < ch.aut) & ((ch.pub - ch.obs_cat).abs() < (ch.aut - ch.obs_cat).abs())).sum()),
+                                      "lowered_n": int((ch.pub < ch.aut).sum())}
+            # High Risk triggers against observed critical wind/RH (lead 0-2)
+            if {"gust", "minrh"} <= set(obs.columns) or not wx.empty:
+                ow = _wind_obs(obs, wx, cfg)
+                t = x[x.lead <= 2].merge(ow, on=["psa", "date"])
+                if len(t):
+                    pw = t.trigger_pub.fillna("").astype(str).isin(["W", "H"])
+                    aw = t.trigger_auto.fillna("").astype(str) == "W"
+                    res["wind"] = {"observed": int(t.wcrit.sum()),
+                                   "pub_hits": int((pw & t.wcrit).sum()), "pub_issued": int(pw.sum()),
+                                   "auto_hits": int((aw & t.wcrit).sum()), "auto_issued": int(aw.sum())}
+            # significant fires: what each forecast had out for the start day
+            if not fi.empty:
+                big = fi[fi.sig.astype(str).str.lower() == "true"].dropna(subset=["discovered"]).drop_duplicates("id")
+                big = big[big.discovered >= cut]
+                fx = big.merge(x[x.lead.between(1, 3)].sort_values("lead").drop_duplicates(["psa", "date"]),
+                               left_on=["psa", "discovered"], right_on=["psa", "date"])
+                if len(fx):
+                    up = lambda c, t: (c >= 2) | (t.fillna("").astype(str).str.len() > 0)
+                    res["fires"] = {"n": int(len(fx)), "pub_low_plus": int(up(fx.pub, fx.trigger_pub).sum()),
+                                    "auto_low_plus": int(up(fx.aut, fx.trigger_auto).sum())}
+            out["official"] = res
+
+    # ---- station reporting
+    if os.path.exists(a.discovered) and not obs.empty:
+        st = json.load(open(a.discovered))
+        ndays = obs.date.nunique()
+        for p in SW_PSAS:
+            for x in st.get(p, []):
+                got = obs[(obs.station.astype(str) == x["id"]) & obs.erc.notna()].date.nunique() if "erc" in obs else 0
+                out["stations"].setdefault(p, []).append({"id": x["id"], "name": x.get("name"),
+                                                         "reporting": round(got / ndays * 100) if ndays else None})
+
+    # ---- plain-language notes on what would make the forecast better
+    V = out["vars"]
+    if not V:
+        notes.append("Verification starts once forecasts and station observations have been saved for a few days; "
+                     "the first numbers show up after about a week.")
+    for var, v in V.items():
+        if var == "qpf":
+            continue
+        ms = {k: x for k, x in v["models"].items() if k != "BLEND" and x and x["n"] >= min_n}
+        b = v["models"].get("BLEND")
+        if len(ms) >= 2:
+            best = min(ms, key=lambda k: ms[k]["mae"])
+            worst = max(ms, key=lambda k: ms[k]["mae"])
+            if best != worst and ms[worst]["mae"] >= 1.2 * ms[best]["mae"]:
+                notes.append(f"{best} has handled {VAR_NAME[var]} best over the last {W} days and {worst} the worst; "
+                             f"the blend now leans on the better performers.")
+        if b and b["n"] >= min_n:
+            step = {"tmax": 2, "minrh": 2, "wind": 2, "gust": 3, "td": 2}.get(var, 2)
+            if abs(b["bias"]) >= step:
+                d = "high" if b["bias"] > 0 else "low"
+                notes.append(f"Blended {VAR_NAME[var]} at the stations have run {_rng(b['bias'], step)} {v['unit']} too {d} "
+                             f"for days 1-3; each model's bias is now removed before blending.")
+        worst_psa = sorted(((p, x) for p, x in v.get("psa_bias", {}).items() if x and x["n"] >= min_n),
+                           key=lambda t: -abs(t[1]["bias"]))[:1]
+        for p, x in worst_psa:
+            if var in ("gust", "minrh") and abs(x["bias"]) >= {"gust": 6, "minrh": 5}[var]:
+                notes.append(f"{VAR_NAME[var].capitalize()} in {p} are off the most ({'too high' if x['bias'] > 0 else 'too low'}). "
+                             f"The stations there may sit in more or less sheltered spots than the model grid; "
+                             f"local knowledge or an added station would help.")
+    e = out["nfdrs"].get("erc") if out["nfdrs"] else None
+    if e:
+        late = [x for k, x in e.items() if int(k) >= 5 and x]
+        if late and sum(x["n"] for x in late) >= min_n:
+            bias = np.average([x["bias"] for x in late], weights=[x["n"] for x in late])
+            if abs(bias) >= 2:
+                notes.append(f"FEMS ERC forecasts for days 5-7 have run {_rng(bias, 2)} points too {'high' if bias > 0 else 'low'}, "
+                             f"so late-period dryness is likely {'overstated' if bias > 0 else 'understated'}.")
+    cat = out["categories"]
+    if cat and cat["n"] >= min_n:
+        if cat["too_low"] >= 20:
+            notes.append(f"About {cat['too_low']}% of forecast colors came in lower than the observed fuel dryness; "
+                         f"the ERC thresholds or the rain rules may be too generous.")
+        elif cat["too_high"] >= 20:
+            notes.append(f"About {cat['too_high']}% of forecast colors came in higher than the observed fuel dryness.")
+    wt = out["wind_trigger"]
+    if wt and wt.get("observed", 0) >= 3 and wt.get("pod") is not None and wt["pod"] < 50:
+        notes.append("Fewer than half of the observed critical wind/RH days had a W trigger out 1-3 days ahead; "
+                     "the gust or RH thresholds may be too strict for station winds.")
+    fr = out["fires"]
+    if fr and fr["n"] >= 3 and fr["low_or_higher"] / fr["n"] < 0.6:
+        notes.append(f"Only {fr['low_or_higher']} of {fr['n']} significant fires started on days rated low risk or higher.")
+    nw = out.get("network") or {}
+    if nw.get("stations"):
+        g = (out.get("area") or {}).get("gust", {}).get("blend", {}).get("1")
+        r = (out.get("area") or {}).get("minrh", {}).get("blend", {}).get("1")
+        txt = f"PSA-wide winds, humidity and temperatures are now also scored against {nw['stations']} stations ({nw['raws']} RAWS, {nw['asos']} ASOS/AWOS)"
+        if g and r and g["n"] >= min_n:
+            txt += (f"; day-1 PSA gusts have run {_rng(g['bias'], 3)} mph {'high' if g['bias'] > 0 else 'low'} and minimum RH "
+                    f"{_rng(r['bias'], 3)}% {'high' if r['bias'] > 0 else 'low'} against them")
+        notes.append(txt + ".")
+    of = out.get("official") or {}
+    if of.get("verified_n", 0) >= min_n:
+        a_, b_ = of["pub_exact"], of["auto_exact"]
+        notes.append(f"The published 7-Day matched observed fuel dryness {a_}% of the time and the automated forecast {b_}%"
+                     + (" - your adjustments are adding skill." if a_ > b_ + 3 else
+                        " - the automated forecast has been verifying better; check the ERC thresholds you work from."
+                        if b_ > a_ + 3 else " - about even."))
+        chg = of.get("changes")
+        if chg and chg["n"] >= 5:
+            if chg["raised_n"] >= 3:
+                notes.append(f"When you raised the automated call, it verified better {chg['raised_better']} of "
+                             f"{chg['raised_n']} times.")
+            if chg["lowered_n"] >= 3:
+                notes.append(f"When you lowered it, it verified better {chg['lowered_better']} of {chg['lowered_n']} times.")
+    elif of.get("n"):
+        notes.append(f"{of['n']} published 7-Day PSA-days are saved so far; the comparison with the automated forecast "
+                     f"fills in once fuels have been observed for them.")
+    for p, lst in out["stations"].items():
+        for x in lst:
+            if x["reporting"] is not None and x["reporting"] < 70:
+                notes.append(f"{x['name']} ({p}) reported ERC on only {x['reporting']}% of days; a backup station would "
+                             f"steady the {p} average.")
+    for p in SW_PSAS:
+        if len(out["stations"].get(p, [])) == 1:
+            notes.append(f"{p} averages a single station, so one bad reading moves the whole PSA.")
+    json.dump(out, open(a.out, "w"), indent=1, default=str)
+    print(f"Wrote {a.out}: {len(V)} variables, {len(out['notes'])} notes")
+
+
+def _weighted_median(vals, wts):
+    o = np.argsort(vals)
+    v, w = np.asarray(vals)[o], np.asarray(wts)[o]
+    c = np.cumsum(w)
+    return float(v[np.searchsorted(c, c[-1] / 2)])
+
+
 def cmd_climo_check(a):
     """Decide whether the FEMS climatology must be rebuilt; writes run=1/why=... for GitHub Actions."""
     why = None
@@ -1429,8 +2991,10 @@ def cmd_climo_check(a):
             why = "older than a year"
         elif not any(isinstance(v, dict) and "normals" in v for v in d.values()):
             why = "no normals yet"
-        elif d.get("psa_hash") != psa_hash(a.psa):
-            why = "PSA boundaries changed"
+        elif d.get("psa_hash") != _station_cfg_hash(a):
+            why = "PSA boundaries or station lists changed"
+        elif not any(isinstance(v, dict) and "vpd" in (v.get("normals") or {}) for v in d.values()):
+            why = "no VPD normals yet"
     print(f"Climatology: {'rebuild needed - ' + why if why else 'current'}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
@@ -1451,11 +3015,42 @@ def cmd_blend(a):
             pc["peak_tmax_f"] = t["much_above"]
     parts = [pd.read_csv(f) for f in sorted(glob.glob(os.path.join(a.partials, "*.csv")))]
     now = datetime.now(timezone.utc)
+    ver = json.load(open(a.verification)) if os.path.exists(a.verification) else {}
+    method = "Median of available models per PSA-day; spread = model min/max."
     if parts:
-        allm = pd.concat(parts)
+        allm = pd.concat(parts, ignore_index=True)
+        for f in FIELDS:
+            if f not in allm:
+                allm[f] = np.nan
         allm["date"] = pd.to_datetime(allm["date"]).dt.date
         days = [now.astimezone(MST).date() + timedelta(days=i) for i in range(7)]
         used = allm.groupby("model")["init"].first().reset_index().to_dict("records")
+        # keep the uncorrected values for the verification archive (bias is measured on raw model output)
+        ARCH = ["st_tmax", "st_minrh", "st_wind", "st_gust", "st_qpf", "st_td", "wind", "gust", "minrh", "tmax", "td", "qpf"]
+        raw_arch = allm[["psa", "date", "model"] + [c for c in ARCH if c in allm]].copy()
+        # remove each model's verified bias (per PSA) before blending
+        corr = [v for v in cfg.get("verify_correct", ["tmax", "minrh", "wind", "gust", "td"])
+                if v in ver.get("bias", {}) or v in ver.get("bias_area", {})]
+        for var in corr:
+            area = ver.get("bias_area", {}).get(var, {})
+            for mdl, by in ver.get("bias", {}).get(var, {}).items():
+                for p, b in by.items():
+                    m = (allm.model == mdl) & (allm.psa == p)
+                    for f in VERIFY_VARS[var][3]:
+                        if f.startswith("st_") or not area:      # PSA-wide fields use the all-station bias when there is one
+                            allm.loc[m, f] = allm.loc[m, f] - b
+            for mdl, by in area.items():
+                for p, b in by.items():
+                    m = (allm.model == mdl) & (allm.psa == p)
+                    allm.loc[m, var] = allm.loc[m, var] - b
+            if var == "minrh":
+                for f in ("minrh", "st_minrh"):
+                    allm[f] = allm[f].clip(1, 100)
+        allm["vpd"] = vpd_kpa(allm["st_tmax"], allm["st_minrh"])
+        wts = {f: ver.get("weights", {}).get(var) for var, (_, _, _, fl) in VERIFY_VARS.items() for f in fl}
+        if corr or any(wts.values()):
+            method = ("Skill-weighted median of available models per PSA-day, after removing each model's recent bias "
+                      "at the SIG stations; spread = model min/max.")
         r = lambda x, n=1: None if x is None or pd.isna(x) else round(float(x), n)
         psas = {}
         for psa in SW_PSAS:
@@ -1466,9 +3061,15 @@ def cmd_blend(a):
             for i, d in enumerate(days):
                 day = sub[sub.date == d]
                 for f in FIELDS:
-                    v = day[f].dropna()
-                    nd = 2 if f == "qpf" else 1
-                    rec[f].append(r(v.median(), nd) if len(v) else None)
+                    dd = day[["model", f]].dropna()
+                    v = dd[f]
+                    nd = 2 if f in ("qpf", "qpf90", "st_qpf", "vpd") else 1
+                    w = wts.get(f)
+                    if len(v) and w:
+                        val = _weighted_median(v.values, [w.get(mm, 1.0) for mm in dd.model])
+                    else:
+                        val = v.median() if len(v) else None
+                    rec[f].append(r(val, nd) if len(v) else None)
                     rec["spread"][f].append([r(v.min(), nd), r(v.max(), nd)] if len(v) else None)
                 for _, row in day.iterrows():
                     m = rec["members"].setdefault(row.model, {f: [None] * 7 for f in FIELDS})
@@ -1476,6 +3077,19 @@ def cmd_blend(a):
                         m[f][i] = r(row[f], 2)
             psas[psa] = rec
         days = [d.isoformat() for d in days]
+        # save every model's and the blend's station-point forecasts for verification
+        issued, run = _run_tag(now)
+        cols = [c for c in ARCH if c in raw_arch]
+        arch = raw_arch
+        bl = [{"psa": p, "date": datetime.fromisoformat(d).date(), "model": "BLEND",
+               **{c: psas[p][c][i] for c in cols}} for p in SW_PSAS for i, d in enumerate(days)]
+        arch = pd.concat([arch, pd.DataFrame(bl)], ignore_index=True)
+        arch["date"] = arch["date"].astype(str)
+        arch["lead"] = [(datetime.fromisoformat(d).date() - datetime.fromisoformat(issued).date()).days for d in arch.date]
+        arch.insert(0, "run", run)
+        arch.insert(0, "issued", issued)
+        arch["file"] = f"{issued}_{run}"
+        _write_daily("models", arch[arch.lead >= 0].round(2), "file")
     elif os.path.exists(a.reuse):
         prev = json.load(open(a.reuse))
         days, psas, used = prev["days"], prev["psas"], prev["run"]["models"]
@@ -1485,20 +3099,40 @@ def cmd_blend(a):
         psas, used = {p: {} for p in SW_PSAS}, []
 
     # fuels + fire on the ground
-    fuel_fields = ["erc", "bi", "bi_pct", "fires"] + [f for f in FEMS_FIELDS if f not in ("erc", "bi")] + ["n_stations", "source"]
+    fuel_fields = (["erc", "bi", "bi_pct", "fires"] + [f for f in FEMS_FIELDS if f not in ("erc", "bi")]
+                   + ["n_stations", "source", "fems_vpd", "obs_tmax", "obs_minrh", "obs_td", "obs_precip", "obs_wind", "obs_gust"])
     for p in SW_PSAS:
         for f in fuel_fields:
             psas[p][f] = [None] * 7
+    hist = {p: {} for p in SW_PSAS}            # past observed station averages, for hot/dry and monsoon trends
     # 1) FEMS NFDRS (observed + forecast), 2) manual data/fuels.csv overrides it
     if os.path.exists(a.fems) and os.path.getsize(a.fems) > 0:
         fe = pd.read_csv(a.fems)
+        if "vpd" in fe:
+            fe = fe.rename(columns={"vpd": "fems_vpd"})
         for _, row in fe.iterrows():
             p, d = str(row["psa"]).upper(), str(row["date"])[:10]
+            if p in hist:
+                hist[p][d] = {k: (None if k not in row or pd.isna(row[k]) else float(row[k]))
+                              for k in ("obs_tmax", "obs_minrh", "obs_td")}
             if p in psas and d in days:
                 for f in fuel_fields:
                     if f in row and not pd.isna(row[f]):
-                        psas[p][f][days.index(d)] = row[f] if f == "source" else round(float(row[f]), 1)
+                        psas[p][f][days.index(d)] = row[f] if f == "source" else round(float(row[f]), 2 if f == "fems_vpd" else 1)
         print(f"Merged FEMS NFDRS from {a.fems}")
+    # VPD: FEMS station value where observed, otherwise the model forecast at the stations
+    for p in SW_PSAS:
+        mv = psas[p].get("vpd") or [None] * 7
+        psas[p]["vpd_src"] = [None] * 7
+        psas[p]["vpd"] = list(mv)
+        for i in range(7):
+            fv, src = psas[p]["fems_vpd"][i], psas[p]["source"][i]
+            if fv is not None and src in ("obs", "mixed"):
+                psas[p]["vpd"][i], psas[p]["vpd_src"][i] = fv, "FEMS obs"
+            elif mv[i] is not None:
+                psas[p]["vpd_src"][i] = "model"
+            elif fv is not None:
+                psas[p]["vpd"][i], psas[p]["vpd_src"][i] = fv, "FEMS fcst"
     if os.path.exists(a.fuels) and os.path.getsize(a.fuels) > 0:
         fu = pd.read_csv(a.fuels)
         for _, row in fu.iterrows():
@@ -1514,21 +3148,26 @@ def cmd_blend(a):
     for p in SW_PSAS:
         nm = (climo.get(p) or {}).get("normals") or {}
         psas[p]["normal"] = {f: [nm[f][datetime.fromisoformat(d).timetuple().tm_yday - 1] for d in days]
-                             for f in FEMS_FIELDS if f in nm}
+                             for f in FEMS_FIELDS + ["vpd", "tmax", "minrh", "td"] if f in nm}
 
-    # Fires on the ground (WFIGS), same count every day unless data/fuels.csv sets one
+    # Fires on the ground (WFIGS): count every day; resource demand applies to the first few days
     fires = json.load(open(a.fires)) if os.path.exists(a.fires) else None
+    nd = int(cfg.get("fires_raise_days", 3))
+    for p in SW_PSAS:
+        psas[p]["fire_demand"] = [None] * 7
     if fires:
         for p in SW_PSAS:
+            dem = (fires.get("psa_activity") or {}).get(p, {}).get("demand")
             for i in range(7):
                 if psas[p]["fires"][i] is None:
                     psas[p]["fires"][i] = fires["counts"].get(p, 0)
+                if i < nd:
+                    psas[p]["fire_demand"][i] = dem
 
     # Dry lightning potential level per PSA-day from the blended area coverage
     for p in SW_PSAS:
-        mod, high = psas[p].get("dlp_mod") or [None] * 7, psas[p].get("dlp_high") or [None] * 7
-        psas[p]["dlp"] = [dlp_level(mod[i], high[i], cfg) if (mod[i] is not None or high[i] is not None) else None
-                          for i in range(7)]
+        dlp_psa_levels(psas[p], cfg, hist[p], days,
+                       cfg["psas"].get(p, {}).get("hot_day_f") or cfg["hot_day_default_f"])
 
     out = {p: [classify(cfg, p, psas[p], i) for i in range(7)] for p in SW_PSAS}
 
@@ -1549,14 +3188,25 @@ def cmd_blend(a):
                     c["why"].insert(0, f"Forecaster override: {row.get('note') or 'manual call'}.")
                     c["override"] = True
 
+    issued, run = _run_tag(now)
+    ol = pd.DataFrame([{"issued": issued, "run": run, "date": d, "psa": p, "category": out[p][i]["category"],
+                        "trigger": out[p][i]["trigger"],
+                        "lead": (datetime.fromisoformat(d).date() - datetime.fromisoformat(issued).date()).days}
+                       for p in SW_PSAS for i, d in enumerate(days)])
+    ol["file"] = f"{issued}_{run}"
+    _write_daily("outlook", ol, "file")
+
     disc_md = open(a.discussion).read() if os.path.exists(a.discussion) else ""
-    meta = {"created": now.strftime("%Y-%m-%dT%H:%MZ"), "models": used,
-            "method": "Median of available models per PSA-day; spread = model min/max."}
+    meta = {"created": now.strftime("%Y-%m-%dT%H:%MZ"), "models": used, "method": method}
+    pmeta = psa_meta(a)
     os.makedirs(a.out_dir, exist_ok=True)
     json.dump({"run": meta, "days": days, "psas": psas}, open(os.path.join(a.out_dir, "forecast.json"), "w"), default=str)
     json.dump({"run": meta, "days": days, "outlook": out, "discussion": disc_md,
-               "auto_discussion": (load_regions(a.psa), auto_discussion(days, psas, out, fires, cfg))[1],
-               "fires": (fires or {}).get("fires", []),
+               "auto_discussion": (load_regions(a.psa), auto_discussion(days, psas, out, fires, cfg, pmeta, climo))[1],
+               "fires": (fires or {}).get("fires", []), "psa_meta": pmeta,
+               "fire_activity": {k: (fires or {}).get(k) for k in ("psa_activity", "gacc", "trend", "created")},
+               "official": json.load(open(a.official)) if os.path.exists(a.official) else None,
+               "verification": ver,
                "thresholds": {k: v for k, v in cfg.items() if k not in ("psas", "_note")}},
               open(os.path.join(a.out_dir, "outlook.json"), "w"), default=str, indent=1)
     print(f"Wrote {a.out_dir}/forecast.json and outlook.json ({len(used)} models)")
@@ -1570,20 +3220,24 @@ def main():
     s.add_argument("--model", required=True, choices=list(MODELS) + [m.lower() for m in MODELS])
     s.add_argument("--psa", default="docs/psa.geojson"); s.add_argument("--init")
     s.add_argument("--out"); s.add_argument("--config", default="config/thresholds.json")
+    s.add_argument("--stations-file", default="docs/fems_stations.json")
     s = sub.add_parser("blend")
     s.add_argument("--partials", default="partials"); s.add_argument("--config", default="config/thresholds.json")
     s.add_argument("--fuels", default="data/fuels.csv"); s.add_argument("--overrides", default="data/overrides.csv")
     s.add_argument("--discussion", default="data/discussion.md"); s.add_argument("--reuse", default="docs/forecast.json")
     s.add_argument("--out-dir", default="docs"); s.add_argument("--fems", default="docs/fems.csv")
     s.add_argument("--fires", default="docs/fires.json"); s.add_argument("--climo", default="config/fems_climo.json")
-    s.add_argument("--psa", default="docs/psa.geojson")
+    s.add_argument("--psa", default="docs/psa.geojson"); s.add_argument("--verification", default="docs/verification.json")
+    s.add_argument("--official", default="docs/official.json")
+    s.add_argument("--stations", default="config/stations.json")
     s = sub.add_parser("maps")
     s.add_argument("--psa", default="docs/psa.geojson"); s.add_argument("--outlook", default="docs/outlook.json")
     s.add_argument("--partials", default="partials"); s.add_argument("--out-dir", default="docs/maps")
     s = sub.add_parser("fires")
     s.add_argument("--psa", default="docs/psa.geojson"); s.add_argument("--config", default="config/thresholds.json")
+    s.add_argument("--stations", default="config/stations.json")
     s.add_argument("--out", default="docs/fires.json")
-    for name in ("fems", "fems-climo"):
+    for name in ("fems", "fems-climo", "stations"):
         s = sub.add_parser(name)
         s.add_argument("--psa", default="docs/psa.geojson")
         s.add_argument("--stations", default="config/stations.json", help="your PSA -> station id lists")
@@ -1593,8 +3247,23 @@ def main():
         s.add_argument("--config", default="config/thresholds.json")
         s.add_argument("--climo", default="config/fems_climo.json")
     sub.choices["fems"].add_argument("--out", default="docs/fems.csv")
+    sub.choices["fems"].add_argument("--past-days", type=int, default=10)
+    sub.choices["fems"].add_argument("--stations-daily", default="docs/stations_daily.json")
+    sub.choices["fems"].add_argument("--qc-overrides", default="data/qc_overrides.csv")
+    s = sub.add_parser("obs")
+    s.add_argument("--config", default="config/thresholds.json"); s.add_argument("--psa", default="docs/psa.geojson")
+    s.add_argument("--network", default="docs/obs_stations.json"); s.add_argument("--out", default="docs/obs_daily.json")
+    s.add_argument("--qc-overrides", default="data/qc_overrides.csv"); s.add_argument("--past-days", type=int, default=10)
+    s.add_argument("--refresh", action="store_true")
+    s = sub.add_parser("official")
+    s.add_argument("--config", default="config/thresholds.json"); s.add_argument("--out", default="docs/official.json")
+    s = sub.add_parser("verify")
+    s.add_argument("--config", default="config/thresholds.json"); s.add_argument("--out", default="docs/verification.json")
+    s.add_argument("--window", type=int, default=30); s.add_argument("--min-n", type=int, default=10)
+    s.add_argument("--discovered", default="docs/fems_stations.json")
     s = sub.add_parser("climo-check")
     s.add_argument("--climo", default="config/fems_climo.json"); s.add_argument("--psa", default="docs/psa.geojson")
+    s.add_argument("--stations", default="config/stations.json")
     s.add_argument("--force", action="store_true")
     c = sub.choices["fems-climo"]
     c.add_argument("--out", default="config/fems_climo.json")
@@ -1604,7 +3273,9 @@ def main():
     if a.cmd == "model" and not a.out:
         a.out = f"partials/{a.model.upper()}.csv"
     {"fetch-psa": cmd_fetch_psa, "model": cmd_model, "blend": cmd_blend,
-     "fems": cmd_fems, "fems-climo": cmd_fems_climo, "fires": cmd_fires, "maps": cmd_maps, "climo-check": cmd_climo_check}[a.cmd](a)
+     "fems": cmd_fems, "fems-climo": cmd_fems_climo, "fires": cmd_fires, "maps": cmd_maps, "climo-check": cmd_climo_check,
+     "stations": cmd_stations, "verify": cmd_verify,
+     "official": cmd_official, "obs": cmd_obs}[a.cmd](a)
 
 
 if __name__ == "__main__":
