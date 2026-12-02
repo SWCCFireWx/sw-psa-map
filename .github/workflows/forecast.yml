@@ -39,8 +39,14 @@ jobs:
       - name: Refresh PSA boundaries (keeps the last good copy if NWCG is down)
         run: |
           python scripts/psa_pipeline.py fetch-psa --out docs/psa.new.geojson && mv docs/psa.new.geojson docs/psa.geojson || test -s docs/psa.geojson
+      - name: SIG station list with coordinates (from config/stations.json)
+        run: python scripts/psa_pipeline.py stations
       - uses: actions/upload-artifact@v4
-        with: { name: psa, path: docs/psa.geojson }
+        with:
+          name: psa
+          path: |
+            docs/psa.geojson
+            docs/fems_stations.json
 
   # Runs before FEMS and the blend so percentiles and normals are always current.
   # Checks in seconds; rebuilds (about 5 minutes) only when the climatology is missing,
@@ -126,19 +132,34 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { name: climo, path: . }
-      - name: Pull ERC, BI and fuel moistures from FEMS
+      - name: Observed weather at every RAWS and ASOS/AWOS in the PSAs (checked for bad data)
+        continue-on-error: true
+        run: python scripts/psa_pipeline.py obs
+      - name: Pull FEMS daily NFDRS and weather (ERC, BI, fuel moistures, VPD) for the SIG stations
         continue-on-error: true
         run: python scripts/psa_pipeline.py fems
       - name: Count active wildfires from NIFC WFIGS
         continue-on-error: true
         run: python scripts/psa_pipeline.py fires
+      - name: Read the published NWCG 7-Day (for comparison with the automated forecast)
+        continue-on-error: true
+        run: python scripts/psa_pipeline.py official
+      - run: mkdir -p data/verify && touch data/verify/.gitkeep      # keeps the artifact layout the same if FEMS is down
       - uses: actions/upload-artifact@v4
         with:
           name: fems
           path: |
             docs/fems.csv
-            docs/fems_stations.json
+            docs/stations_daily.json
+            docs/fems_wx_columns.txt
             docs/fires.json
+            docs/qc.json
+            docs/obs_daily.json
+            docs/obs_stations.json
+            docs/obs_network.csv
+            docs/official.json
+            docs/official_fields.txt
+            data/verify/
           if-no-files-found: ignore
 
   blend:
@@ -160,7 +181,10 @@ jobs:
         with: { name: climo, path: . }
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: { name: fems, path: docs }
+        with: { name: fems, path: . }
+      - name: Verify past forecasts (sets model weights and bias corrections)
+        continue-on-error: true
+        run: python scripts/psa_pipeline.py verify
       - name: Blend, classify, write outlook
         run: python scripts/psa_pipeline.py blend --partials partials
       - name: Draw discussion maps
@@ -171,7 +195,8 @@ jobs:
         run: |
           git config user.name "psa-forecast-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/*.json docs/*.csv docs/*.geojson config/fems_climo.json 2>/dev/null || true
+          git add docs/*.json docs/*.csv docs/*.geojson docs/*.txt config/fems_climo.json data/verify 2>/dev/null || true
+          git add -u data/verify 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "Forecast update $(date -u +%Y-%m-%dT%H:%MZ)"
           # If another run saved in the meantime, keep this (newer) run's output files and your edits to everything else.
