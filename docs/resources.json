@@ -1,0 +1,9 @@
+{
+ "checked": "2026-12-02 13:52 MST",
+ "notes": [
+  "Could not read the crews spreadsheet: SharePoint did not return a workbook (is the link still 'anyone with the link'?)",
+  "Could not read the teams spreadsheet: SharePoint did not return a workbook (is the link still 'anyone with the link'?)"
+ ],
+ "stress": 0,
+ "word": "none"
+}
