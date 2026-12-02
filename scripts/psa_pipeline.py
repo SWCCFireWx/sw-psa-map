@@ -1931,6 +1931,25 @@ def write_qc(flags, today, out="docs/qc.json"):
     print(f"QC: {len(flags)} suspect values" + (f"; {len(repeat)} station/sensor(s) failing repeatedly" if repeat else ""))
 
 
+def merge_obs_forecast(st, fuel_cols):
+    """One row per station-day. Observed values win, but a day whose fuels have not been observed yet
+    (today, before FEMS computes the 1300 observation) keeps the NFDRS forecast fuels and is marked "F",
+    so a partial morning weather report can't blank out today's ERC and BI."""
+    key = ["station", "date"]
+    o = st[st.type == "O"].drop_duplicates(key).set_index(key)
+    f = st[st.type == "F"].drop_duplicates(key).set_index(key)
+    rest = st[~st.type.isin(["O", "F"])].drop_duplicates(key).set_index(key)
+    fuel = [c for c in fuel_cols if c in o.columns]
+    fuel_obs = o[fuel].notna().any(axis=1) if fuel else pd.Series(True, index=o.index)
+    done = fuel_obs[fuel_obs].index.union(o.index.difference(f.index))   # observed fuels, or no forecast to use
+    pending = o.index.difference(done)                                        # e.g. today before the 1300 observation
+    out = o.loc[done].combine_first(f).combine_first(rest)
+    out.loc[pending] = f.loc[pending].combine_first(o.loc[pending]).reindex(columns=out.columns)
+    out["type"] = "F"
+    out.loc[done, "type"] = "O"
+    return out.reset_index()
+
+
 def cmd_fems(a):
     st_full = load_station_map(a, full=True)
     smap = {p: [x["id"] for x in v] for p, v in st_full.items()}
@@ -1953,8 +1972,7 @@ def cmd_fems(a):
     for k in ("tmax", "tmin", "minrh", "maxrh", "td", "precip", "wind", "gust"):
         if k not in st:
             st[k] = np.nan
-    st = st.sort_values("type", key=lambda s: s.map({"O": 0, "F": 1}).fillna(2)).drop_duplicates(["station", "date"])
-    st = st.reset_index(drop=True)
+    st = merge_obs_forecast(st, [c for c in nf.columns if c not in ("station", "date", "type")])
     qov = pd.read_csv(a.qc_overrides, dtype=str) if os.path.exists(a.qc_overrides) and os.path.getsize(a.qc_overrides) > 30 else None
     ex, exm = None, None
     if os.path.exists("docs/obs_network.csv") and os.path.exists("docs/obs_stations.json"):
