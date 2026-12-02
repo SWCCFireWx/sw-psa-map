@@ -126,7 +126,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pandas numpy shapely
+      - run: pip install pandas numpy shapely openpyxl
       - uses: actions/download-artifact@v4
         with: { name: psa, path: docs }
       - uses: actions/download-artifact@v4
@@ -141,6 +141,9 @@ jobs:
       - name: Count active wildfires from NIFC WFIGS
         continue-on-error: true
         run: python scripts/psa_pipeline.py fires
+      - name: Crews and teams from SWCC's SharePoint spreadsheets
+        continue-on-error: true
+        run: python scripts/psa_pipeline.py resources
       - name: Read the published NWCG 7-Day (for comparison with the automated forecast)
         continue-on-error: true
         run: python scripts/psa_pipeline.py official
@@ -154,6 +157,8 @@ jobs:
             docs/fems_wx_columns.txt
             docs/fires.json
             docs/qc.json
+            docs/resources.json
+            docs/resources_read.txt
             docs/obs_daily.json
             docs/obs_stations.json
             docs/obs_network.csv
