@@ -1,5 +1,5 @@
 {
- "created": "2026-12-02T11:20Z",
+ "created": "2026-12-02T19:07Z",
  "min_acres": 100.0,
  "counts": {
   "SW01": 0,
@@ -18,5 +18,162 @@
   "SW13": 0,
   "SW14N": 0
  },
- "fires": []
+ "fires": [],
+ "psa_activity": {
+  "SW01": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 100
+  },
+  "SW02": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 300
+  },
+  "SW03": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 300
+  },
+  "SW04": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 100
+  },
+  "SW05": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 50
+  },
+  "SW06N": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 500
+  },
+  "SW06S": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 100
+  },
+  "SW07": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 100
+  },
+  "SW08": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 300
+  },
+  "SW09": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 300
+  },
+  "SW10": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 100
+  },
+  "SW11": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 100
+  },
+  "SW12": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 100
+  },
+  "SW13": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 2000
+  },
+  "SW14N": {
+   "sig_fires": 0,
+   "growing": 0,
+   "acres": 0,
+   "acres_24h": 0,
+   "personnel": 0,
+   "demand": 0,
+   "sig_acres": 2000
+  }
+ },
+ "gacc": {
+  "demand": "none",
+  "level": 0,
+  "trend": "steady",
+  "sig_fires": 0,
+  "new_sig_24h": 0,
+  "growing": 0,
+  "acres": 0,
+  "acres_24h": 0,
+  "personnel": 0,
+  "psas_moderate_plus": 0
+ },
+ "trend": [
+  {
+   "date": "2026-12-02",
+   "sig_fires": 0,
+   "acres": 0,
+   "personnel": 0
+  }
+ ]
 }

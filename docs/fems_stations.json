@@ -1,561 +1,317 @@
 {
+ "_hash": "9e6c78a583cd",
  "SW01": [
   {
-   "id": "20211",
-   "name": "BRIGHT ANGEL"
+   "id": "20207",
+   "name": "Tusayan",
+   "lat": 35.9883,
+   "lon": -112.1206,
+   "elev": 6570
   },
   {
    "id": "20212",
-   "name": "DRY PARK"
+   "name": "Dry Park",
+   "lat": 36.4531,
+   "lon": -112.2382,
+   "elev": 8700
   },
   {
    "id": "20213",
-   "name": "FRAZIER WELLS"
-  },
-  {
-   "id": "20220",
-   "name": "LINDBERGH HILL"
-  },
-  {
-   "id": "20207",
-   "name": "TUSAYAN"
-  },
-  {
-   "id": "20216",
-   "name": "WARM SPRINGS CANYON"
+   "name": "Frazier Wells",
+   "lat": 35.8455,
+   "lon": -113.055,
+   "elev": 6796
   }
  ],
  "SW02": [
   {
-   "id": "20511",
-   "name": "CHERRY"
-  },
-  {
-   "id": "20502",
-   "name": "CROWN KING"
-  },
-  {
-   "id": "20507",
-   "name": "GOODWIN MESA"
-  },
-  {
-   "id": "20118",
-   "name": "HAVASU"
-  },
-  {
-   "id": "20508",
-   "name": "HUMBUG CREEK"
+   "id": "20115",
+   "name": "Moss Basin",
+   "lat": 35.034,
+   "lon": -113.8941,
+   "elev": 5920
   },
   {
    "id": "20501",
-   "name": "IRON SPRINGS"
-  },
-  {
-   "id": "20115",
-   "name": "MOSS BASIN"
-  },
-  {
-   "id": "20119",
-   "name": "MUSIC MOUNTAIN"
-  },
-  {
-   "id": "21501",
-   "name": "SMITH PEAK"
+   "name": "Iron Springs",
+   "lat": 34.5936,
+   "lon": -112.5114,
+   "elev": 5385
   },
   {
    "id": "20509",
-   "name": "STANTON"
-  },
-  {
-   "id": "20510",
-   "name": "SUNSET POINT"
-  },
-  {
-   "id": "20120",
-   "name": "TRUXTON CANYON"
-  },
-  {
-   "id": "20116",
-   "name": "UNION PASS"
+   "name": "Stanton",
+   "lat": 34.164,
+   "lon": -112.7349,
+   "elev": 3600
   }
  ],
  "SW03": [
   {
-   "id": "21503",
-   "name": "AHAKHAV PRESERVE"
-  },
-  {
-   "id": "21504",
-   "name": "BELMONT"
-  },
-  {
-   "id": "20121",
-   "name": "CIBOLA"
-  },
-  {
-   "id": "20102",
-   "name": "FORT YUMA"
-  },
-  {
-   "id": "21502",
-   "name": "OATMAN"
-  },
-  {
-   "id": "21209",
-   "name": "SELLS"
+   "id": "45801",
+   "name": "Senator Wash"
   }
  ],
  "SW04": [
   {
-   "id": "20312",
-   "name": "HOPI"
-  },
-  {
-   "id": "20307",
-   "name": "NAVAJO MONUMENT"
-  },
-  {
    "id": "20402",
-   "name": "PINEY HILL"
-  },
-  {
-   "id": "290102",
-   "name": "ALBINO CANYON"
+   "name": "Piney Hill",
+   "lat": 35.7611,
+   "lon": -109.1672,
+   "elev": 8061
   },
   {
    "id": "290101",
-   "name": "WASHINGTON PASS"
+   "name": "Washington Pass",
+   "lat": 36.0765,
+   "lon": -108.8615,
+   "elev": 9384
   },
   {
-   "id": "290603",
-   "name": "ZUNI BUTTES"
+   "id": "290102",
+   "name": "Albino",
+   "lat": 36.9766,
+   "lon": -107.6289,
+   "elev": 7173
   }
  ],
  "SW05": [
   {
    "id": "20209",
-   "name": "FLAGSTAFF"
-  },
-  {
-   "id": "20284",
-   "name": "GREENBASE"
-  },
-  {
-   "id": "20291",
-   "name": "HAPPY JACK"
+   "name": "Flagstaff",
+   "lat": 35.1411,
+   "lon": -111.6725,
+   "elev": 6903
   },
   {
    "id": "20301",
-   "name": "HEBER"
+   "name": "Heber",
+   "lat": 34.3978,
+   "lon": -110.5644,
+   "elev": 6635
   },
   {
-   "id": "20309",
-   "name": "LIMESTONE CANYON"
-  },
-  {
-   "id": "20215",
-   "name": "MORMON LAKE"
-  },
-  {
-   "id": "20219",
-   "name": "OAK CREEK"
-  },
-  {
-   "id": "20221",
-   "name": "PROMONTORY"
-  },
-  {
-   "id": "20610",
-   "name": "RED LAKE"
-  },
-  {
-   "id": "20611",
-   "name": "SHADOW RIM"
+   "id": "20303",
+   "name": "Lakeside",
+   "lat": 34.1628,
+   "lon": -109.8764,
+   "elev": 7267
   }
  ],
  "SW06N": [
   {
-   "id": "20906",
-   "name": "CASA GRANDE"
-  },
-  {
    "id": "20601",
-   "name": "GLOBE"
-  },
-  {
-   "id": "21505",
-   "name": "GOLDFIELD"
-  },
-  {
-   "id": "20609",
-   "name": "HILLTOP"
-  },
-  {
-   "id": "20602",
-   "name": "PAYSON"
-  },
-  {
-   "id": "20612",
-   "name": "PINE"
-  },
-  {
-   "id": "20603",
-   "name": "PLEASANT VALLEY"
-  },
-  {
-   "id": "20608",
-   "name": "SAN CARLOS #1"
+   "name": "Globe",
+   "lat": 33.3269,
+   "lon": -110.7669,
+   "elev": 4137
   },
   {
    "id": "20606",
-   "name": "TONTO BASIN"
-  },
-  {
-   "id": "20503",
-   "name": "VERDE"
+   "name": "Tonto Basin",
+   "lat": 33.8686,
+   "lon": -111.3133,
+   "elev": 2414
   }
  ],
  "SW06S": [
   {
-   "id": "21008",
-   "name": "BLACK HILLS"
-  },
-  {
-   "id": "21303",
-   "name": "CANELO"
-  },
-  {
-   "id": "21411",
-   "name": "CARR"
-  },
-  {
    "id": "21005",
-   "name": "COLUMBINE"
-  },
-  {
-   "id": "21009",
-   "name": "DRY LAKE"
-  },
-  {
-   "id": "21205",
-   "name": "EMPIRE"
-  },
-  {
-   "id": "21104",
-   "name": "GUTHRIE"
-  },
-  {
-   "id": "21409",
-   "name": "HEADQUARTERS"
-  },
-  {
-   "id": "21302",
-   "name": "HOPKINS"
-  },
-  {
-   "id": "20903",
-   "name": "HORSE CAMP CANYON"
+   "name": "Columbine",
+   "lat": 32.7039,
+   "lon": -109.9139,
+   "elev": 9521
   },
   {
    "id": "21007",
-   "name": "MULESHOE RANCH"
-  },
-  {
-   "id": "21010",
-   "name": "NOON CREEK"
-  },
-  {
-   "id": "21207",
-   "name": "RINCON"
-  },
-  {
-   "id": "21414",
-   "name": "RUCKER"
+   "name": "Muleshoe",
+   "lat": 32.4038,
+   "lon": -110.272,
+   "elev": 4475
   },
   {
    "id": "21202",
-   "name": "SAGUARO"
+   "name": "Saguaro",
+   "lat": 32.3111,
+   "lon": -110.8186,
+   "elev": 2758
   },
   {
    "id": "21206",
-   "name": "SASABE"
-  },
-  {
-   "id": "21208",
-   "name": "SCOUT CAMP"
+   "name": "Sasabe",
+   "lat": 31.6917,
+   "lon": -111.4481,
+   "elev": 3500
   }
  ],
  "SW07": [
   {
-   "id": "290305",
-   "name": "BLACK MESA"
-  },
-  {
-   "id": "293303",
-   "name": "BLUEWATER RIDGE"
-  },
-  {
-   "id": "291301",
-   "name": "BRUSHY MOUNTAIN"
-  },
-  {
-   "id": "290202",
-   "name": "COYOTE"
-  },
-  {
-   "id": "290705",
-   "name": "CUBA"
-  },
-  {
-   "id": "290203",
-   "name": "DEADMAN PEAK"
-  },
-  {
-   "id": "290205",
-   "name": "DULCE #2"
-  },
-  {
-   "id": "291302",
-   "name": "GRANTS"
-  },
-  {
-   "id": "290204",
-   "name": "JARITA MESA"
-  },
-  {
    "id": "290702",
-   "name": "JEMEZ"
-  },
-  {
-   "id": "293304",
-   "name": "LAGUNA"
-  },
-  {
-   "id": "293301",
-   "name": "MALPAIS LAVA FLOW"
-  },
-  {
-   "id": "293305",
-   "name": "RAMAH"
-  },
-  {
-   "id": "290201",
-   "name": "STONE LAKE"
+   "name": "Jemez",
+   "lat": 35.8411,
+   "lon": -106.6197,
+   "elev": 8248
   },
   {
    "id": "290801",
-   "name": "TOWER"
+   "name": "Tower",
+   "lat": 35.779,
+   "lon": -106.2661,
+   "elev": 6529
   },
   {
-   "id": "290307",
-   "name": "WILD RIVERS"
+   "id": "291302",
+   "name": "Grants",
+   "lat": 35.2428,
+   "lon": -107.6653,
+   "elev": 8620
   }
  ],
  "SW08": [
   {
    "id": "20401",
-   "name": "ALPINE"
-  },
-  {
-   "id": "20404",
-   "name": "GREER"
-  },
-  {
-   "id": "20303",
-   "name": "LAKESIDE"
-  },
-  {
-   "id": "20310",
-   "name": "MOUNTAIN LION"
-  },
-  {
-   "id": "21106",
-   "name": "STRAY HORSE"
-  },
-  {
-   "id": "21105",
-   "name": "TRAIL CABIN"
+   "name": "Alpine",
+   "lat": 33.8427,
+   "lon": -109.1116,
+   "elev": 8207
   },
   {
    "id": "292001",
-   "name": "BEAVERHEAD"
-  },
-  {
-   "id": "292504",
-   "name": "BURRO MOUNTAIN"
-  },
-  {
-   "id": "292012",
-   "name": "DATIL"
-  },
-  {
-   "id": "292011",
-   "name": "GILA CENTER RAWS"
-  },
-  {
-   "id": "292004",
-   "name": "LUNA"
-  },
-  {
-   "id": "292104",
-   "name": "MAGDALENA"
-  },
-  {
-   "id": "292013",
-   "name": "MOGOLLON"
-  },
-  {
-   "id": "292009",
-   "name": "PELONA MOUNTAIN"
-  },
-  {
-   "id": "292005",
-   "name": "RESERVE"
+   "name": "Beaverhead",
+   "lat": 33.4235,
+   "lon": -108.1102,
+   "elev": 6750
   },
   {
    "id": "292008",
-   "name": "SLAUGHTER"
+   "name": "Slaughter",
+   "lat": 34.0606,
+   "lon": -108.4447,
+   "elev": 8680
+  },
+  {
+   "id": "292009",
+   "name": "Pelona",
+   "lat": 33.6938,
+   "lon": -108.0616,
+   "elev": 7955
   }
  ],
  "SW09": [
   {
    "id": "292103",
-   "name": "BOSQUE"
-  },
-  {
-   "id": "292903",
-   "name": "DRIPPING SPRINGS"
+   "name": "Bosque",
+   "lat": 33.8206,
+   "lon": -106.8817,
+   "elev": 4523
   },
   {
    "id": "292702",
-   "name": "HACHITA VALLEY"
+   "name": "Hachita Valley/Hatchett",
+   "lat": 31.702,
+   "lon": -108.3417,
+   "elev": 4290
   },
   {
-   "id": "292904",
-   "name": "SAN ANDRES"
-  },
-  {
-   "id": "290706",
-   "name": "SANDIA LAKES"
-  },
-  {
-   "id": "292105",
-   "name": "SEVILLETA"
+   "id": "292903",
+   "name": "Dripping Springs",
+   "lat": 32.3222,
+   "lon": -106.5866,
+   "elev": 5814
   }
  ],
  "SW10": [
   {
-   "id": "291002",
-   "name": "BARTLEY"
-  },
-  {
-   "id": "290401",
-   "name": "CIMARRON"
+   "id": "290210",
+   "name": "Truchas",
+   "lat": 36.059,
+   "lon": -105.7695,
+   "elev": 8353
   },
   {
    "id": "291202",
-   "name": "PECOS"
-  },
-  {
-   "id": "290901",
-   "name": "SANTA FE WATERSHED"
-  },
-  {
-   "id": "290210",
-   "name": "TRUCHAS"
+   "name": "Pecos",
+   "lat": 35.5456,
+   "lon": -105.4944,
+   "elev": 8229
   }
  ],
  "SW11": [
   {
-   "id": "292102",
-   "name": "CHUPADERA"
-  },
-  {
    "id": "291501",
-   "name": "MOUNTAINAIR"
+   "name": "Mountainair",
+   "lat": 34.5208,
+   "lon": -106.2627,
+   "elev": 6593
   },
   {
-   "id": "291402",
-   "name": "OAK FLATS"
-  },
-  {
-   "id": "291408",
-   "name": "SANDIA LAB"
+   "id": "292102",
+   "name": "Chupadera",
+   "lat": 33.7729,
+   "lon": -106.0985,
+   "elev": 5580
   }
  ],
  "SW12": [
   {
-   "id": "293004",
-   "name": "COSMIC"
-  },
-  {
-   "id": "292302",
-   "name": "DUNKEN"
+   "id": "292203",
+   "name": "Smokey Bear",
+   "lat": 33.3502,
+   "lon": -105.686,
+   "elev": 7194
   },
   {
    "id": "293002",
-   "name": "MAYHILL"
-  },
-  {
-   "id": "292901",
-   "name": "MCGREGGOR RANGE"
+   "name": "Mayhill",
+   "lat": 32.9095,
+   "lon": -105.4698,
+   "elev": 6599
   },
   {
    "id": "293003",
-   "name": "MESCAL"
-  },
-  {
-   "id": "293105",
-   "name": "QUEEN"
-  },
-  {
-   "id": "292203",
-   "name": "SMOKEY BEAR"
-  },
-  {
-   "id": "55522253",
-   "name": "DOG CANYON"
-  },
-  {
-   "id": "417101",
-   "name": "PINERY"
-  },
-  {
-   "id": "417105",
-   "name": "PX WELL"
-  },
-  {
-   "id": "417103",
-   "name": "THE BOWL"
+   "name": "Mescal",
+   "lat": 33.158,
+   "lon": -105.7688,
+   "elev": 6227
   }
  ],
  "SW13": [
   {
-   "id": "291901",
-   "name": "MELROSE RANGE"
+   "id": "418701",
+   "name": "Cedar",
+   "lat": 35.6903,
+   "lon": -101.5683,
+   "elev": 3052
   },
   {
-   "id": "291101",
-   "name": "MILLS CANYON"
+   "id": "292301",
+   "name": "Eight Mile",
+   "lat": 33.6506,
+   "lon": -104.3214,
+   "elev": 3626
   }
  ],
  "SW14N": [
   {
+   "id": "292301",
+   "name": "Eight Mile",
+   "lat": 33.6506,
+   "lon": -104.3214,
+   "elev": 3626
+  },
+  {
    "id": "293101",
-   "name": "BATDRAW"
+   "name": "Batdraw",
+   "lat": 32.1786,
+   "lon": -104.4406,
+   "elev": 4425
   },
   {
    "id": "293104",
-   "name": "CAPROCK"
-  },
-  {
-   "id": "292301",
-   "name": "EIGHT MILE DRAW"
-  },
-  {
-   "id": "293202",
-   "name": "PADUCA"
+   "name": "Caprock",
+   "lat": 32.9273,
+   "lon": -103.8569,
+   "elev": 4167
   }
- ],
- "_psa_hash": "25463453f1ce"
+ ]
 }
