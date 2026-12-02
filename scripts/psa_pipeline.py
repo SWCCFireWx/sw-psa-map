@@ -2693,21 +2693,49 @@ OUT_OF_SEASON = {"UE"}                  # unavailable, end of season: not part o
 SW_DISPATCH = ("SWCC", "SWC", "AZ", "NM", "SW")
 
 
-def _sp_download(url):
-    """A SharePoint 'anyone with the link' share -> the workbook's bytes."""
+def _sp_download(url, log=None):
+    """A SharePoint 'anyone with the link' share -> the workbook's bytes.
+    SharePoint first sends a guest to a page that sets a cookie and redirects, so this keeps cookies,
+    follows redirects, and tries the share link's download forms in turn."""
+    import http.cookiejar
     import io
+    log = log if log is not None else []
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar), urllib.request.HTTPRedirectHandler())
+    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+           "Accept": "*/*"}
+    m = re.match(r"(https://[^/]+)/:[a-z]:/([rs])/([^/]+)/([^?]+)", url)
     base = url.split("?")[0]
-    tries = [base + "?download=1", url + ("&" if "?" in url else "?") + "download=1"]
-    for u in tries:
-        try:
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (sw-psa-map)"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                b = r.read()
+    tries = [base + "?download=1"]
+    if m:
+        host, kind, site, token = m.groups()
+        root = f"{host}/{'sites' if kind == 's' else 'teams'}/{site}"
+        tries += [f"{root}/_layouts/15/download.aspx?share={token}",
+                  f"{host}/:x:/{kind}/{site}/{token}?download=1"]
+    tries.append(url + ("&" if "?" in url else "?") + "download=1")
+
+    def get(u):
+        with op.open(urllib.request.Request(u, headers=hdr), timeout=120) as r:
+            return r.status, r.headers.get("Content-Type", ""), r.geturl(), r.read()
+
+    for rnd in range(2):
+        for u in tries:
+            try:
+                code, ctype, final, b = get(u)
+            except Exception as e:
+                log.append(f"  download {u[:110]} -> {e}")
+                continue
             if b[:2] == b"PK":
+                log.append(f"  download {u[:110]} -> workbook, {len(b):,} bytes")
                 return io.BytesIO(b)
-        except Exception as e:
-            print(f"  {u[:80]}…: {e}")
-    raise RuntimeError("SharePoint did not return a workbook (is the link still 'anyone with the link'?)")
+            log.append(f"  download {u[:110]} -> {code} {ctype[:40]}, ended at {final[:110]}, starts {b[:80]!r}")
+        if rnd == 0:                      # open the share page itself once so SharePoint sets its guest cookie
+            try:
+                get(url)
+                log.append(f"  opened the share page; cookies: {', '.join(c.name for c in jar) or 'none'}")
+            except Exception as e:
+                log.append(f"  share page {url[:110]} -> {e}")
+    raise RuntimeError("SharePoint did not return a workbook; see docs/resources_read.txt for what it sent back")
 
 
 def _tables(wb):
@@ -2907,7 +2935,8 @@ def cmd_resources(a):
             out["notes"].append(f"No {what} spreadsheet link in config/resources.json.")
             continue
         try:
-            rows, upd = reader(_sp_download(url), log)
+            log.append(f"{what}: {url}")
+            rows, upd = reader(_sp_download(url, log), log)
         except Exception as e:
             out["notes"].append(f"Could not read the {what} spreadsheet: {e}")
             continue
