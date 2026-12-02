@@ -7,8 +7,8 @@ station,name,psa,date,var,value,reason,kept,neighbors,net,checked
 417103,The Bowl,SW12,2026-12-02,gust,104.0,outside the possible range (0 to 100),False,,RAWS,2026-12-02
 20307,Navajo Monument,SW04,2026-12-02,minrh,43.0,43 vs 84 at 5 nearby stations,False,84.0,RAWS,2026-12-02
 20312,Hopi,SW04,2026-12-02,minrh,40.0,40 vs 83 at 7 nearby stations,False,83.0,RAWS,2026-12-02
-21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 52 at 7 nearby stations,False,51.8,RAWS,2026-12-02
-21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 50 at 6 nearby stations,False,50.5,RAWS,2026-12-02
+21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 49 at 7 nearby stations,False,49.0,RAWS,2026-12-02
+21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 48 at 6 nearby stations,False,47.8,RAWS,2026-12-02
 21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 55 at 8 nearby stations,False,55.3,RAWS,2026-12-02
 292001,Beaverhead,SW08,2026-12-02,minrh,87.0,87 vs 49 at 5 nearby stations,False,49.3,RAWS,2026-12-02
 20508,Humbug Creek,SW02,2026-12-02,gust,80.0,80 vs 41 at 8 nearby stations,False,40.6,RAWS,2026-12-02

@@ -1,9 +1,1879 @@
 {
- "checked": "2026-12-02 13:52 MST",
+ "checked": "2026-12-02 14:10 MST",
  "notes": [
-  "Could not read the crews spreadsheet: SharePoint did not return a workbook (is the link still 'anyone with the link'?)",
-  "Could not read the teams spreadsheet: SharePoint did not return a workbook (is the link still 'anyone with the link'?)"
+  "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
  ],
+ "crews": {
+  "pool": 135,
+  "available": 0,
+  "committed": 0,
+  "out_of_area": 0,
+  "pct": 0,
+  "availability": "minimum",
+  "stress": 0,
+  "by_kind": {
+   "SWA Type 2IA": {
+    "pool": 70,
+    "available": 0,
+    "committed": 0,
+    "out_of_area": 0
+   },
+   "SWA Type 1 IHC": {
+    "pool": 0,
+    "available": 0,
+    "committed": 0,
+    "out_of_area": 0
+   },
+   "OOA Type 1 IHC": {
+    "pool": 65,
+    "available": 0,
+    "committed": 0,
+    "out_of_area": 0
+   }
+  },
+  "updated": "2026-11-12",
+  "stale": true,
+  "rows": [
+   {
+    "name": "Aravaipa",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Black Mesa",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Blue Ridge",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Flagstaff",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Ft. Apache",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Geronimo",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Globe",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mesa",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mormon Lake",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Payson",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Prescott",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Carson",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Gila",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mount Taylor",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Sacramento",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Santa Fe",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Silver City",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Smokey Bear",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Do Not Use the Delete key to erase data in Columns I and J. There are formulas insert in the cells if removed formulas will be deleted. Double Click and erase data using the backspace Key.",
+    "kind": "SWA Type 2IA",
+    "status": "",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo Scouts 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Pima Crew 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Pima",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos- Fuels Crew",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo Scouts 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo 3",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo Scouts 3",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo Scouts 4",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo Scouts 5",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Northern AZ Interagency",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Hopi",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Hopi",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Pima Crew 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Pima",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos Crew 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos Crew 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos Crew 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos Crew 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos 3",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 3",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 7",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 22",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 23",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 24",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Apache Sitgreaves Regs 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Safford",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Truxton Canyon Crew 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Truxton Canyon",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Acoma 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Magdalena 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Ramah 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Los Diablos 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mescalero 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mescalero 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mescalero 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mescalero 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Atalaya Hand Crew",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Las Vegas Crew 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Returning Heros Red Crew",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Returning Heros Blue Crew",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Santa Fe Regulars 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Gila Regulars 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Jicarilla 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Jicarilla 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Red River Fire Chasers",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Taos BLM",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Coronado Crew 5",
+    "kind": "SWA Type 2IA",
+    "status": "",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "Globe",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mt. Taylor",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Blue Ridge",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Flagstaff",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Payson",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mesa",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Prescott",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Black Mesa",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mormon Lake",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Santa Fe",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Smokey Bear",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "UE 8/29",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Aravaipa",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Ft. Apache",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Carson",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "#REF!",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Sacramento",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Geronimo",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Gila",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Silver City",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Aravaipa",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Black Mesa",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Blue Ridge",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Flagstaff",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Ft. Apache",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Geronimo",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Globe",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mesa",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mormon Lake",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Payson",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Prescott",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Carson",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "#REF!",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Gila",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mt. Taylor",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Sacramento",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Santa Fe",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Silver City",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Smokey Bear",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "UE 8/29",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni",
+    "kind": "OOA Type 1 IHC",
+    "status": "UE",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "#REF!",
+    "kind": "OOA Type 1 IHC",
+    "status": "#REF!",
+    "gacc": "#REF!",
+    "state": "#REF!",
+    "incident": "#REF!"
+   },
+   {
+    "name": "END",
+    "kind": "OOA Type 1 IHC",
+    "status": "",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Aravaipa",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Black Mesa",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Blue Ridge",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Flagstaff",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Ft. Apache",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Geronimo",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Globe",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mesa",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mormon Lake",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Payson",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Prescott",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Carson",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Gila",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mt. Taylor",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Sacramento",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Santa Fe",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Silver City",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Smokey Bear",
+    "kind": "SWA Type 1 IHC",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Zuni",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Pecos River*",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "San Carlos 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo Scouts 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Phoenix Crew",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Apache Sitgreaves 1",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 01",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Rio Grande",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Safford",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Fort Apache 02",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Navajo Scouts 2",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Bandelier",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Wheeler Peak",
+    "kind": "SWA Type 2IA",
+    "status": "U",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
+    "name": "Mimbres*",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   }
+  ]
+ },
+ "teams": {
+  "load": 0.0,
+  "cimt_committed_sw": 0,
+  "t3_committed_sw": 0,
+  "out_of_area": 0,
+  "t3_available": 0,
+  "t3_pool": 0,
+  "stress": 0,
+  "level": "none",
+  "updated": "2026-11-30",
+  "stale": false,
+  "rows": [
+   {
+    "name": "SW CIMT 1 Finch",
+    "type": "CIMT",
+    "status": "O-R",
+    "gacc": "",
+    "state": "",
+    "incident": "Finch"
+   },
+   {
+    "name": "SW CIMT 2 Truett",
+    "type": "CIMT",
+    "status": "AN",
+    "gacc": "",
+    "state": "",
+    "incident": "Truett"
+   },
+   {
+    "name": "SW CIMT 3 Rau",
+    "type": "CIMT",
+    "status": "O-R",
+    "gacc": "",
+    "state": "",
+    "incident": "Rau"
+   },
+   {
+    "name": "SW CIMT 4 Mandell",
+    "type": "CIMT",
+    "status": "O-R",
+    "gacc": "",
+    "state": "",
+    "incident": "Mandell"
+   },
+   {
+    "name": "AZ 3 CWZ Stewart",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Stewart"
+   },
+   {
+    "name": "AZ 3 NAZ Causer",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Causer"
+   },
+   {
+    "name": "AZ 3 SEZ Rice",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Rice"
+   },
+   {
+    "name": "AZ 3 WMZ Gabler",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Gabler"
+   },
+   {
+    "name": "NM 3 ABZ Baca",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Baca"
+   },
+   {
+    "name": "NM 3 PEZ Curnutt",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Curnutt"
+   },
+   {
+    "name": "NM 3 NNMZ Griego",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Griego"
+   },
+   {
+    "name": "NM 3 GLZ Cornwell",
+    "type": "3",
+    "status": "UE",
+    "gacc": "",
+    "state": "",
+    "incident": "Cornwell"
+   }
+  ]
+ },
  "stress": 0,
  "word": "none"
 }
