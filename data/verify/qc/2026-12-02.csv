@@ -1,0 +1,5 @@
+station,name,psa,date,var,value,reason,kept,net,neighbors,nb,checked
+GCN,Grand Canyon Park,SW01,2026-12-02,minrh,76.02,76 vs 26 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02
+P33,Wilcox,SW06S,2026-12-02,minrh,58.78,59 vs 17 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02
+PAN,Payson,SW06N,2026-12-02,minrh,93.35,93 vs 27 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02
+PRC,Prescott/Love Fld,SW02,2026-12-02,minrh,76.21,76 vs 22 over its own last 7 days (no close neighbors to check),False,ASOS,,0.0,2026-12-02

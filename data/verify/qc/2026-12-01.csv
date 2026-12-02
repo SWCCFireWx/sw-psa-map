@@ -1,0 +1,3 @@
+station,name,psa,date,var,value,reason,kept,net,neighbors,nb,checked
+RYN,Tucson/Ryan Fld,SW06S,2026-12-01,gust,32.22,gust below the sustained wind (36 mph),False,ASOS,,,2026-12-02
+ALM,Alamogordo-White,SW09,2026-12-01,gust,13.0,gust below the sustained wind (14 mph),False,ASOS,,,2026-12-02

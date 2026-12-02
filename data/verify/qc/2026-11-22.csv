@@ -1,0 +1,8 @@
+station,name,psa,date,var,value,reason,kept,net,neighbors,nb,checked
+291408,Sandia Lab,SW11,2026-11-22,wind,81.0,outside the possible range (0 to 70),False,RAWS,,,2026-12-02
+291408,Sandia Lab,SW11,2026-11-22,precip,13.86,outside the possible range (0 to 6),False,RAWS,,,2026-12-02
+291408,Sandia Lab,SW11,2026-11-22,gust,16.0,gust below the sustained wind (81 mph),False,RAWS,,,2026-12-02
+BXK,Buckeye,SW03,2026-11-22,gust,11.51,gust below the sustained wind (14 mph),False,ASOS,,,2026-12-02
+RYN,Tucson/Ryan Fld,SW06S,2026-11-22,gust,11.51,gust below the sustained wind (14 mph),False,ASOS,,,2026-12-02
+417103,The Bowl,SW12,2026-11-22,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,RAWS,,,2026-12-02
+417103,The Bowl,SW12,2026-11-22,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,RAWS,,,2026-12-02

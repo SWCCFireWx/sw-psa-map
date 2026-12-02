@@ -1,0 +1,1 @@
+forecast: StationName, Date, ObservationType, TemperatureMin(F), TemperatureMax(F), RelativeHumidityMin(%), RelativeHumidityMax(%), Precipitation24hr(in), WindSpeedMax(mph), GustSpeedMax(mph), GustDirection(degrees), GustDirectionMaxTime(hh), MaxSolarRadiation(W/m2), DailySnowFlag, StationId, VPDMax(Pa), VPDMin(Pa)

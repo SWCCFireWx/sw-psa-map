@@ -1,0 +1,260 @@
+{
+ "updated": "2026-12-02T19:27Z",
+ "window_days": 30,
+ "vars": {},
+ "weights": {},
+ "bias": {},
+ "nfdrs": {},
+ "categories": {},
+ "wind_trigger": {},
+ "fires": {},
+ "stations": {
+  "SW01": [
+   {
+    "id": "20207",
+    "name": "Tusayan",
+    "reporting": 100
+   },
+   {
+    "id": "20212",
+    "name": "Dry Park",
+    "reporting": 90
+   },
+   {
+    "id": "20213",
+    "name": "Frazier Wells",
+    "reporting": 100
+   }
+  ],
+  "SW02": [
+   {
+    "id": "20115",
+    "name": "Moss Basin",
+    "reporting": 100
+   },
+   {
+    "id": "20501",
+    "name": "Iron Springs",
+    "reporting": 100
+   },
+   {
+    "id": "20509",
+    "name": "Stanton",
+    "reporting": 90
+   }
+  ],
+  "SW03": [
+   {
+    "id": "45801",
+    "name": "Senator Wash",
+    "reporting": 100
+   }
+  ],
+  "SW04": [
+   {
+    "id": "20402",
+    "name": "Piney Hill",
+    "reporting": 90
+   },
+   {
+    "id": "290101",
+    "name": "Washington Pass",
+    "reporting": 90
+   },
+   {
+    "id": "290102",
+    "name": "Albino",
+    "reporting": 100
+   }
+  ],
+  "SW05": [
+   {
+    "id": "20209",
+    "name": "Flagstaff",
+    "reporting": 100
+   },
+   {
+    "id": "20301",
+    "name": "Heber",
+    "reporting": 90
+   },
+   {
+    "id": "20303",
+    "name": "Lakeside",
+    "reporting": 90
+   }
+  ],
+  "SW06N": [
+   {
+    "id": "20601",
+    "name": "Globe",
+    "reporting": 100
+   },
+   {
+    "id": "20606",
+    "name": "Tonto Basin",
+    "reporting": 100
+   }
+  ],
+  "SW06S": [
+   {
+    "id": "21005",
+    "name": "Columbine",
+    "reporting": 90
+   },
+   {
+    "id": "21007",
+    "name": "Muleshoe",
+    "reporting": 90
+   },
+   {
+    "id": "21202",
+    "name": "Saguaro",
+    "reporting": 100
+   },
+   {
+    "id": "21206",
+    "name": "Sasabe",
+    "reporting": 100
+   }
+  ],
+  "SW07": [
+   {
+    "id": "290702",
+    "name": "Jemez",
+    "reporting": 100
+   },
+   {
+    "id": "290801",
+    "name": "Tower",
+    "reporting": 100
+   },
+   {
+    "id": "291302",
+    "name": "Grants",
+    "reporting": 100
+   }
+  ],
+  "SW08": [
+   {
+    "id": "20401",
+    "name": "Alpine",
+    "reporting": 100
+   },
+   {
+    "id": "292001",
+    "name": "Beaverhead",
+    "reporting": 100
+   },
+   {
+    "id": "292008",
+    "name": "Slaughter",
+    "reporting": 100
+   },
+   {
+    "id": "292009",
+    "name": "Pelona",
+    "reporting": 90
+   }
+  ],
+  "SW09": [
+   {
+    "id": "292103",
+    "name": "Bosque",
+    "reporting": 90
+   },
+   {
+    "id": "292702",
+    "name": "Hachita Valley/Hatchett",
+    "reporting": 90
+   },
+   {
+    "id": "292903",
+    "name": "Dripping Springs",
+    "reporting": 100
+   }
+  ],
+  "SW10": [
+   {
+    "id": "290210",
+    "name": "Truchas",
+    "reporting": 100
+   },
+   {
+    "id": "291202",
+    "name": "Pecos",
+    "reporting": 100
+   }
+  ],
+  "SW11": [
+   {
+    "id": "291501",
+    "name": "Mountainair",
+    "reporting": 100
+   },
+   {
+    "id": "292102",
+    "name": "Chupadera",
+    "reporting": 90
+   }
+  ],
+  "SW12": [
+   {
+    "id": "292203",
+    "name": "Smokey Bear",
+    "reporting": 90
+   },
+   {
+    "id": "293002",
+    "name": "Mayhill",
+    "reporting": 90
+   },
+   {
+    "id": "293003",
+    "name": "Mescal",
+    "reporting": 90
+   }
+  ],
+  "SW13": [
+   {
+    "id": "418701",
+    "name": "Cedar",
+    "reporting": 90
+   },
+   {
+    "id": "292301",
+    "name": "Eight Mile",
+    "reporting": 90
+   }
+  ],
+  "SW14N": [
+   {
+    "id": "292301",
+    "name": "Eight Mile",
+    "reporting": 90
+   },
+   {
+    "id": "293101",
+    "name": "Batdraw",
+    "reporting": 90
+   },
+   {
+    "id": "293104",
+    "name": "Caprock",
+    "reporting": 90
+   }
+  ]
+ },
+ "official": {},
+ "area": {},
+ "bias_area": {},
+ "network": {},
+ "notes": [
+  "Verification starts once forecasts and station observations have been saved for a few days; the first numbers show up after about a week.",
+  "SW03 averages a single station, so one bad reading moves the whole PSA."
+ ],
+ "qc": {
+  "n": 0,
+  "flags": []
+ }
+}

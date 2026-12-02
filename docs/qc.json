@@ -1,0 +1,372 @@
+{
+ "checked": "2026-12-02",
+ "flags": [
+  {
+   "station": "PRC",
+   "name": "Prescott/Love Fld",
+   "psa": "SW02",
+   "date": "2026-12-02",
+   "var": "minrh",
+   "value": 76.21,
+   "reason": "76 vs 22 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "PAN",
+   "name": "Payson",
+   "psa": "SW06N",
+   "date": "2026-12-02",
+   "var": "minrh",
+   "value": 93.35,
+   "reason": "93 vs 27 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2026-12-02",
+   "var": "minrh",
+   "value": 58.78,
+   "reason": "59 vs 17 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "GCN",
+   "name": "Grand Canyon Park",
+   "psa": "SW01",
+   "date": "2026-12-02",
+   "var": "minrh",
+   "value": 76.02,
+   "reason": "76 vs 26 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-12-01",
+   "var": "gust",
+   "value": 32.22,
+   "reason": "gust below the sustained wind (36 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "ALM",
+   "name": "Alamogordo-White",
+   "psa": "SW09",
+   "date": "2026-12-01",
+   "var": "gust",
+   "value": 13.0,
+   "reason": "gust below the sustained wind (14 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "AVQ",
+   "name": "Tucson - Marana",
+   "psa": "SW06S",
+   "date": "2026-11-29",
+   "var": "gust",
+   "value": 13.81,
+   "reason": "gust below the sustained wind (15 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-29",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "0 vs 37 at 7 nearby stations",
+   "kept": false,
+   "neighbors": 37.0,
+   "net": "RAWS"
+  },
+  {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "psa": "SW11",
+   "date": "2026-11-29",
+   "var": "gust",
+   "value": 188.0,
+   "reason": "outside the possible range (0 to 100)",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-28",
+   "var": "gust",
+   "value": 183.0,
+   "reason": "outside the possible range (0 to 100)",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "SVC",
+   "name": "Silver City/Grant",
+   "psa": "SW08",
+   "date": "2026-11-27",
+   "var": "gust",
+   "value": 18.0,
+   "reason": "gust below the sustained wind (20 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-27",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-27",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-26",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-26",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "CMR",
+   "name": "Williams",
+   "psa": "SW05",
+   "date": "2026-11-25",
+   "var": "gust",
+   "value": 12.66,
+   "reason": "gust below the sustained wind (15 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-25",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-25",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-24",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-24",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "psa": "SW11",
+   "date": "2026-11-24",
+   "var": "gust",
+   "value": 74.0,
+   "reason": "gust spike far above the sustained wind (6 mph), like debris or a bird on the sensor",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-23",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-23",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-11-22",
+   "var": "gust",
+   "value": 11.51,
+   "reason": "gust below the sustained wind (14 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "BXK",
+   "name": "Buckeye",
+   "psa": "SW03",
+   "date": "2026-11-22",
+   "var": "gust",
+   "value": 11.51,
+   "reason": "gust below the sustained wind (14 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-22",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-11-22",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "psa": "SW11",
+   "date": "2026-11-22",
+   "var": "wind",
+   "value": 81.0,
+   "reason": "outside the possible range (0 to 70)",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "psa": "SW11",
+   "date": "2026-11-22",
+   "var": "precip",
+   "value": 13.86,
+   "reason": "outside the possible range (0 to 6)",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "psa": "SW11",
+   "date": "2026-11-22",
+   "var": "gust",
+   "value": 16.0,
+   "reason": "gust below the sustained wind (81 mph)",
+   "kept": false,
+   "net": "RAWS"
+  }
+ ],
+ "repeat": [
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "var": "gust",
+   "days": 8,
+   "last": "2026-11-29",
+   "psa": "SW12"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "var": "wind",
+   "days": 6,
+   "last": "2026-11-27",
+   "psa": "SW12"
+  },
+  {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "var": "gust",
+   "days": 3,
+   "last": "2026-11-29",
+   "psa": "SW11"
+  }
+ ],
+ "n": 30,
+ "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
+}

@@ -1,0 +1,1993 @@
+{
+"built": "2026-12-02T19:26+00:00",
+"stations": [
+{
+"id": "21503",
+"name": "Ahakhav Preserve",
+"net": "RAWS",
+"psa": "SW03",
+"lat": 34.1322,
+"lon": -114.3292,
+"elev": 363.0
+},
+{
+"id": "20401",
+"name": "Alpine",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.8427,
+"lon": -109.1116,
+"elev": 8207.0
+},
+{
+"id": "21504",
+"name": "Belmont",
+"net": "RAWS",
+"psa": "SW03",
+"lat": 33.6741,
+"lon": -112.9228,
+"elev": 1813.0
+},
+{
+"id": "21008",
+"name": "Black Hills",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 33.082,
+"lon": -109.9512,
+"elev": 3262.0
+},
+{
+"id": "20211",
+"name": "Bright Angel",
+"net": "RAWS",
+"psa": "SW01",
+"lat": 36.2047,
+"lon": -112.0622,
+"elev": 8134.0
+},
+{
+"id": "21303",
+"name": "Canelo",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 31.5497,
+"lon": -110.5192,
+"elev": 4629.0
+},
+{
+"id": "21411",
+"name": "Carr",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 31.4411,
+"lon": -110.2861,
+"elev": 5400.0
+},
+{
+"id": "20906",
+"name": "Casa Grande",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 32.9918,
+"lon": -111.5326,
+"elev": 1412.0
+},
+{
+"id": "20511",
+"name": "Cherry",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.5966,
+"lon": -112.0476,
+"elev": 5147.0
+},
+{
+"id": "20121",
+"name": "Cibola",
+"net": "RAWS",
+"psa": "SW03",
+"lat": 33.28,
+"lon": -114.6849,
+"elev": 252.0
+},
+{
+"id": "21005",
+"name": "Columbine",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.7039,
+"lon": -109.9139,
+"elev": 9521.0
+},
+{
+"id": "20502",
+"name": "Crown King",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.2034,
+"lon": -112.3456,
+"elev": 6173.0
+},
+{
+"id": "21009",
+"name": "Dry Lake",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 33.3598,
+"lon": -109.8331,
+"elev": 7405.0
+},
+{
+"id": "20212",
+"name": "Dry Park",
+"net": "RAWS",
+"psa": "SW01",
+"lat": 36.4531,
+"lon": -112.2382,
+"elev": 8700.0
+},
+{
+"id": "21205",
+"name": "Empire",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 31.7835,
+"lon": -110.6432,
+"elev": 4650.0
+},
+{
+"id": "20209",
+"name": "Flagstaff",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 35.1411,
+"lon": -111.6725,
+"elev": 6903.0
+},
+{
+"id": "20102",
+"name": "Fort Yuma",
+"net": "RAWS",
+"psa": "SW03",
+"lat": 32.6522,
+"lon": -114.6342,
+"elev": 185.0
+},
+{
+"id": "20213",
+"name": "Frazier Wells",
+"net": "RAWS",
+"psa": "SW01",
+"lat": 35.8455,
+"lon": -113.055,
+"elev": 6796.0
+},
+{
+"id": "20601",
+"name": "Globe",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 33.3269,
+"lon": -110.7669,
+"elev": 4137.0
+},
+{
+"id": "21505",
+"name": "Goldfield",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 33.5553,
+"lon": -111.6145,
+"elev": 1367.0
+},
+{
+"id": "20507",
+"name": "Goodwin Mesa",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.7761,
+"lon": -113.3375,
+"elev": 4311.0
+},
+{
+"id": "20284",
+"name": "Greenbase",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 35.2762,
+"lon": -112.0632,
+"elev": 6923.0
+},
+{
+"id": "20404",
+"name": "Greer",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 34.0585,
+"lon": -109.441,
+"elev": 8240.0
+},
+{
+"id": "21104",
+"name": "Guthrie",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.882,
+"lon": -109.3093,
+"elev": 6324.0
+},
+{
+"id": "20291",
+"name": "Happy Jack",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.618,
+"lon": -111.3424,
+"elev": 6812.0
+},
+{
+"id": "20118",
+"name": "Havasu",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.8076,
+"lon": -114.5346,
+"elev": 475.0
+},
+{
+"id": "21409",
+"name": "Headquarters",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.0061,
+"lon": -109.3569,
+"elev": 5400.0
+},
+{
+"id": "20301",
+"name": "Heber",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.3978,
+"lon": -110.5644,
+"elev": 6635.0
+},
+{
+"id": "20609",
+"name": "Hilltop",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 33.6112,
+"lon": -110.4146,
+"elev": 5732.0
+},
+{
+"id": "20312",
+"name": "Hopi",
+"net": "RAWS",
+"psa": "SW04",
+"lat": 35.8629,
+"lon": -110.6149,
+"elev": 5579.0
+},
+{
+"id": "21302",
+"name": "Hopkins",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 31.6753,
+"lon": -110.88,
+"elev": 7120.0
+},
+{
+"id": "20903",
+"name": "Horse Camp Canyon",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.9366,
+"lon": -110.4935,
+"elev": 4014.0
+},
+{
+"id": "20508",
+"name": "Humbug Creek",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.11,
+"lon": -112.3,
+"elev": 5250.0
+},
+{
+"id": "20501",
+"name": "Iron Springs",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.5936,
+"lon": -112.5114,
+"elev": 5385.0
+},
+{
+"id": "20303",
+"name": "Lakeside",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 34.1628,
+"lon": -109.8764,
+"elev": 7267.0
+},
+{
+"id": "20309",
+"name": "Limestone Canyon",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.1779,
+"lon": -110.2766,
+"elev": 7102.0
+},
+{
+"id": "20220",
+"name": "Lindbergh Hill",
+"net": "RAWS",
+"psa": "SW01",
+"lat": 36.2856,
+"lon": -112.0786,
+"elev": 8800.0
+},
+{
+"id": "20215",
+"name": "Mormon Lake",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.9097,
+"lon": -111.4384,
+"elev": 7094.0
+},
+{
+"id": "20115",
+"name": "Moss Basin",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 35.034,
+"lon": -113.8941,
+"elev": 5920.0
+},
+{
+"id": "20310",
+"name": "Mountain Lion",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.6951,
+"lon": -109.7108,
+"elev": 7269.0
+},
+{
+"id": "21007",
+"name": "Muleshoe Ranch",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.4038,
+"lon": -110.272,
+"elev": 4475.0
+},
+{
+"id": "20119",
+"name": "Music Mountain",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 35.615,
+"lon": -113.7943,
+"elev": 5375.0
+},
+{
+"id": "20307",
+"name": "Navajo Monument",
+"net": "RAWS",
+"psa": "SW04",
+"lat": 36.6767,
+"lon": -110.5439,
+"elev": 7204.0
+},
+{
+"id": "21010",
+"name": "Noon Creek",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.6678,
+"lon": -109.7881,
+"elev": 4925.0
+},
+{
+"id": "20219",
+"name": "Oak Creek",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.9469,
+"lon": -111.7544,
+"elev": 4804.0
+},
+{
+"id": "21502",
+"name": "Oatman",
+"net": "RAWS",
+"psa": "SW03",
+"lat": 33.0499,
+"lon": -113.1387,
+"elev": 1715.0
+},
+{
+"id": "20602",
+"name": "Payson",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 34.2461,
+"lon": -111.2935,
+"elev": 5064.0
+},
+{
+"id": "20612",
+"name": "Pine",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 34.3718,
+"lon": -111.4555,
+"elev": 5313.0
+},
+{
+"id": "20402",
+"name": "Piney Hill",
+"net": "RAWS",
+"psa": "SW04",
+"lat": 35.7611,
+"lon": -109.1672,
+"elev": 8061.0
+},
+{
+"id": "20603",
+"name": "Pleasant Valley",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 34.0886,
+"lon": -110.9423,
+"elev": 5232.0
+},
+{
+"id": "20221",
+"name": "Promontory",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.3653,
+"lon": -111.0144,
+"elev": 7842.0
+},
+{
+"id": "20610",
+"name": "Red Lake",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.1813,
+"lon": -110.7892,
+"elev": 6524.0
+},
+{
+"id": "21207",
+"name": "Rincon",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.2064,
+"lon": -110.5486,
+"elev": 8209.0
+},
+{
+"id": "21414",
+"name": "Rucker",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 31.7611,
+"lon": -109.3486,
+"elev": 5700.0
+},
+{
+"id": "21202",
+"name": "Saguaro",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.3111,
+"lon": -110.8186,
+"elev": 2758.0
+},
+{
+"id": "20608",
+"name": "San Carlos #1",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 33.3717,
+"lon": -110.4568,
+"elev": 2830.0
+},
+{
+"id": "21206",
+"name": "Sasabe",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 31.6917,
+"lon": -111.4481,
+"elev": 3500.0
+},
+{
+"id": "21208",
+"name": "Scout Camp",
+"net": "RAWS",
+"psa": "SW06S",
+"lat": 32.3981,
+"lon": -110.725,
+"elev": 7554.0
+},
+{
+"id": "21209",
+"name": "Sells",
+"net": "RAWS",
+"psa": "SW03",
+"lat": 31.9101,
+"lon": -111.8974,
+"elev": 2262.0
+},
+{
+"id": "20611",
+"name": "Shadow Rim",
+"net": "RAWS",
+"psa": "SW05",
+"lat": 34.4059,
+"lon": -111.2832,
+"elev": 5660.0
+},
+{
+"id": "21501",
+"name": "Smith Peak",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.1149,
+"lon": -113.3473,
+"elev": 2386.0
+},
+{
+"id": "20509",
+"name": "Stanton",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.164,
+"lon": -112.7349,
+"elev": 3600.0
+},
+{
+"id": "21106",
+"name": "Stray Horse",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.5525,
+"lon": -109.3172,
+"elev": 7956.0
+},
+{
+"id": "20510",
+"name": "Sunset Point",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 34.1885,
+"lon": -112.1347,
+"elev": 3380.0
+},
+{
+"id": "20606",
+"name": "Tonto Basin",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 33.8686,
+"lon": -111.3133,
+"elev": 2414.0
+},
+{
+"id": "21105",
+"name": "Trail Cabin",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.2648,
+"lon": -109.3679,
+"elev": 6250.0
+},
+{
+"id": "20120",
+"name": "Truxton Canyon",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 35.7801,
+"lon": -113.7956,
+"elev": 5304.0
+},
+{
+"id": "20207",
+"name": "Tusayan",
+"net": "RAWS",
+"psa": "SW01",
+"lat": 35.9883,
+"lon": -112.1206,
+"elev": 6570.0
+},
+{
+"id": "20116",
+"name": "Union Pass",
+"net": "RAWS",
+"psa": "SW02",
+"lat": 35.2323,
+"lon": -114.3819,
+"elev": 3590.0
+},
+{
+"id": "20503",
+"name": "Verde",
+"net": "RAWS",
+"psa": "SW06N",
+"lat": 34.5492,
+"lon": -111.8442,
+"elev": 3101.0
+},
+{
+"id": "20216",
+"name": "Warm Springs Canyon",
+"net": "RAWS",
+"psa": "SW01",
+"lat": 36.7012,
+"lon": -112.2269,
+"elev": 7953.0
+},
+{
+"id": "290102",
+"name": "Albino Canyon",
+"net": "RAWS",
+"psa": "SW04",
+"lat": 36.9766,
+"lon": -107.6289,
+"elev": 7173.0
+},
+{
+"id": "291002",
+"name": "Bartley",
+"net": "RAWS",
+"psa": "SW10",
+"lat": 35.9087,
+"lon": -105.3877,
+"elev": 9192.0
+},
+{
+"id": "293101",
+"name": "Batdraw",
+"net": "RAWS",
+"psa": "SW14N",
+"lat": 32.1786,
+"lon": -104.4406,
+"elev": 4425.0
+},
+{
+"id": "292001",
+"name": "Beaverhead",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.4235,
+"lon": -108.1102,
+"elev": 6750.0
+},
+{
+"id": "290305",
+"name": "Black Mesa",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 36.0371,
+"lon": -106.0496,
+"elev": 5762.0
+},
+{
+"id": "293303",
+"name": "Bluewater Ridge",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 35.1941,
+"lon": -108.1634,
+"elev": 8274.0
+},
+{
+"id": "292103",
+"name": "Bosque",
+"net": "RAWS",
+"psa": "SW09",
+"lat": 33.8206,
+"lon": -106.8817,
+"elev": 4523.0
+},
+{
+"id": "291301",
+"name": "Brushy Mountain",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 34.72,
+"lon": -107.8484,
+"elev": 8789.0
+},
+{
+"id": "292504",
+"name": "Burro Mountain",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 32.672,
+"lon": -108.5397,
+"elev": 6995.0
+},
+{
+"id": "293104",
+"name": "Caprock",
+"net": "RAWS",
+"psa": "SW14N",
+"lat": 32.9273,
+"lon": -103.8569,
+"elev": 4167.0
+},
+{
+"id": "292102",
+"name": "Chupadera",
+"net": "RAWS",
+"psa": "SW11",
+"lat": 33.7729,
+"lon": -106.0985,
+"elev": 5580.0
+},
+{
+"id": "290401",
+"name": "Cimarron",
+"net": "RAWS",
+"psa": "SW10",
+"lat": 36.6061,
+"lon": -105.1203,
+"elev": 8806.0
+},
+{
+"id": "293004",
+"name": "Cosmic",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 32.7792,
+"lon": -105.8199,
+"elev": 9172.0
+},
+{
+"id": "290202",
+"name": "Coyote",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 36.0733,
+"lon": -106.6574,
+"elev": 8704.0
+},
+{
+"id": "290705",
+"name": "Cuba",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 35.942,
+"lon": -107.0774,
+"elev": 6890.0
+},
+{
+"id": "292012",
+"name": "Datil",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 34.2926,
+"lon": -107.768,
+"elev": 8431.0
+},
+{
+"id": "290203",
+"name": "Deadman Peak",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 36.4229,
+"lon": -106.772,
+"elev": 8389.0
+},
+{
+"id": "292903",
+"name": "Dripping Springs",
+"net": "RAWS",
+"psa": "SW09",
+"lat": 32.3222,
+"lon": -106.5866,
+"elev": 5814.0
+},
+{
+"id": "290205",
+"name": "Dulce #2",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 36.9352,
+"lon": -107.0001,
+"elev": 6805.0
+},
+{
+"id": "292302",
+"name": "Dunken",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 32.8247,
+"lon": -105.1826,
+"elev": 5431.0
+},
+{
+"id": "292301",
+"name": "Eight Mile Draw",
+"net": "RAWS",
+"psa": "SW14N",
+"lat": 33.6506,
+"lon": -104.3214,
+"elev": 3626.0
+},
+{
+"id": "292011",
+"name": "Gila Center Raws",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.2238,
+"lon": -108.2403,
+"elev": 5767.0
+},
+{
+"id": "291302",
+"name": "Grants",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 35.2428,
+"lon": -107.6653,
+"elev": 8620.0
+},
+{
+"id": "292702",
+"name": "Hachita Valley",
+"net": "RAWS",
+"psa": "SW09",
+"lat": 31.702,
+"lon": -108.3417,
+"elev": 4290.0
+},
+{
+"id": "290204",
+"name": "Jarita Mesa",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 36.556,
+"lon": -106.1031,
+"elev": 8864.0
+},
+{
+"id": "290702",
+"name": "Jemez",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 35.8411,
+"lon": -106.6197,
+"elev": 8248.0
+},
+{
+"id": "293304",
+"name": "Laguna",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 35.052,
+"lon": -107.4203,
+"elev": 5805.0
+},
+{
+"id": "292004",
+"name": "Luna",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.8229,
+"lon": -108.9431,
+"elev": 7088.0
+},
+{
+"id": "292104",
+"name": "Magdalena",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.8506,
+"lon": -107.539,
+"elev": 8495.0
+},
+{
+"id": "293301",
+"name": "Malpais Lava Flow",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 34.8518,
+"lon": -108.1746,
+"elev": 7514.0
+},
+{
+"id": "293002",
+"name": "Mayhill",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 32.9095,
+"lon": -105.4698,
+"elev": 6599.0
+},
+{
+"id": "292901",
+"name": "Mcgreggor Range",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 32.4313,
+"lon": -105.6218,
+"elev": 4832.0
+},
+{
+"id": "291901",
+"name": "Melrose Range",
+"net": "RAWS",
+"psa": "SW13",
+"lat": 34.2842,
+"lon": -103.715,
+"elev": 4263.0
+},
+{
+"id": "293003",
+"name": "Mescal",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 33.158,
+"lon": -105.7688,
+"elev": 6227.0
+},
+{
+"id": "291101",
+"name": "Mills Canyon",
+"net": "RAWS",
+"psa": "SW13",
+"lat": 36.0545,
+"lon": -104.3251,
+"elev": 5881.0
+},
+{
+"id": "292013",
+"name": "Mogollon",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.3906,
+"lon": -108.8082,
+"elev": 7602.0
+},
+{
+"id": "291501",
+"name": "Mountainair",
+"net": "RAWS",
+"psa": "SW11",
+"lat": 34.5208,
+"lon": -106.2627,
+"elev": 6593.0
+},
+{
+"id": "291402",
+"name": "Oak Flats",
+"net": "RAWS",
+"psa": "SW11",
+"lat": 35.0061,
+"lon": -106.3158,
+"elev": 7675.0
+},
+{
+"id": "293202",
+"name": "Paduca",
+"net": "RAWS",
+"psa": "SW14N",
+"lat": 32.1798,
+"lon": -103.722,
+"elev": 3534.0
+},
+{
+"id": "291202",
+"name": "Pecos",
+"net": "RAWS",
+"psa": "SW10",
+"lat": 35.5456,
+"lon": -105.4944,
+"elev": 8229.0
+},
+{
+"id": "292009",
+"name": "Pelona Mountain",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.6938,
+"lon": -108.0616,
+"elev": 7955.0
+},
+{
+"id": "293105",
+"name": "Queen",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 32.2036,
+"lon": -104.6903,
+"elev": 5642.0
+},
+{
+"id": "293305",
+"name": "Ramah",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 34.8195,
+"lon": -108.2944,
+"elev": 7645.0
+},
+{
+"id": "292005",
+"name": "Reserve",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 33.7149,
+"lon": -108.777,
+"elev": 5846.0
+},
+{
+"id": "292904",
+"name": "San Andres",
+"net": "RAWS",
+"psa": "SW09",
+"lat": 32.5801,
+"lon": -106.5272,
+"elev": 6137.0
+},
+{
+"id": "291408",
+"name": "Sandia Lab",
+"net": "RAWS",
+"psa": "SW11",
+"lat": 35.0041,
+"lon": -106.4115,
+"elev": 6321.0
+},
+{
+"id": "290706",
+"name": "Sandia Lakes",
+"net": "RAWS",
+"psa": "SW09",
+"lat": 35.2297,
+"lon": -106.5906,
+"elev": 5027.0
+},
+{
+"id": "290901",
+"name": "Santa Fe Watershed",
+"net": "RAWS",
+"psa": "SW10",
+"lat": 35.6869,
+"lon": -105.8603,
+"elev": 7749.0
+},
+{
+"id": "292105",
+"name": "Sevilleta",
+"net": "RAWS",
+"psa": "SW09",
+"lat": 34.3584,
+"lon": -106.6895,
+"elev": 5246.0
+},
+{
+"id": "292008",
+"name": "Slaughter",
+"net": "RAWS",
+"psa": "SW08",
+"lat": 34.0606,
+"lon": -108.4447,
+"elev": 8680.0
+},
+{
+"id": "292203",
+"name": "Smokey Bear",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 33.3502,
+"lon": -105.686,
+"elev": 7194.0
+},
+{
+"id": "290201",
+"name": "Stone Lake",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 36.7316,
+"lon": -106.8658,
+"elev": 7436.0
+},
+{
+"id": "290801",
+"name": "Tower",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 35.779,
+"lon": -106.2661,
+"elev": 6529.0
+},
+{
+"id": "290210",
+"name": "Truchas",
+"net": "RAWS",
+"psa": "SW10",
+"lat": 36.059,
+"lon": -105.7695,
+"elev": 8353.0
+},
+{
+"id": "290101",
+"name": "Washington Pass",
+"net": "RAWS",
+"psa": "SW04",
+"lat": 36.0765,
+"lon": -108.8615,
+"elev": 9384.0
+},
+{
+"id": "290307",
+"name": "Wild Rivers",
+"net": "RAWS",
+"psa": "SW07",
+"lat": 36.6947,
+"lon": -105.6687,
+"elev": 7530.0
+},
+{
+"id": "290603",
+"name": "Zuni Buttes",
+"net": "RAWS",
+"psa": "SW04",
+"lat": 35.1392,
+"lon": -108.9413,
+"elev": 6649.0
+},
+{
+"id": "55522253",
+"name": "Dog Canyon",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 31.9961,
+"lon": -104.8337,
+"elev": 6262.0
+},
+{
+"id": "417101",
+"name": "Pinery",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 31.8944,
+"lon": -104.7978,
+"elev": 5381.0
+},
+{
+"id": "417105",
+"name": "Px Well",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 31.9724,
+"lon": -104.9479,
+"elev": 3873.0
+},
+{
+"id": "417103",
+"name": "The Bowl",
+"net": "RAWS",
+"psa": "SW12",
+"lat": 31.925,
+"lon": -104.8253,
+"elev": 7755.0
+},
+{
+"id": "BXK",
+"name": "Buckeye",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW03",
+"lat": 33.4204,
+"lon": -112.6862,
+"elev": 1021
+},
+{
+"id": "IFP",
+"name": "Bull Head City",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW02",
+"lat": 35.1574,
+"lon": -114.5595,
+"elev": 548
+},
+{
+"id": "CGZ",
+"name": "Casa Granda (Awos)",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 32.9549,
+"lon": -111.7668,
+"elev": 1463
+},
+{
+"id": "CHD",
+"name": "Chandler Municipal Airport",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.27,
+"lon": -111.81,
+"elev": 1243
+},
+{
+"id": "P08",
+"name": "Coolidge",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 32.936,
+"lon": -111.4265,
+"elev": 1553
+},
+{
+"id": "P52",
+"name": "Cottonwood",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW02",
+"lat": 34.7301,
+"lon": -112.0351,
+"elev": 3540
+},
+{
+"id": "DMA",
+"name": "Davis-Monthan Afb",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.166,
+"lon": -110.883,
+"elev": 2704
+},
+{
+"id": "DVT",
+"name": "Deer Valley/Phoenix",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.6883,
+"lon": -112.0826,
+"elev": 1476
+},
+{
+"id": "DUG",
+"name": "Douglas Bisbee Intl",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 31.469,
+"lon": -109.6037,
+"elev": 4150
+},
+{
+"id": "FLG",
+"name": "Flagstaff - Pulliam",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW05",
+"lat": 35.1403,
+"lon": -111.6722,
+"elev": 7011
+},
+{
+"id": "FHU",
+"name": "Fort Huachuca/Libby",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 31.5883,
+"lon": -110.3442,
+"elev": 4718
+},
+{
+"id": "GXF",
+"name": "Gila Bend Af Aux",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW03",
+"lat": 32.8875,
+"lon": -112.7199,
+"elev": 851
+},
+{
+"id": "GEU",
+"name": "Glendale",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.5269,
+"lon": -112.2951,
+"elev": 1066
+},
+{
+"id": "GYR",
+"name": "Goodyear Municipal",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.4224,
+"lon": -112.3736,
+"elev": 968
+},
+{
+"id": "GCN",
+"name": "Grand Canyon Park",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW01",
+"lat": 35.9461,
+"lon": -112.1547,
+"elev": 6608
+},
+{
+"id": "IGM",
+"name": "Kingman",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW02",
+"lat": 35.2577,
+"lon": -113.933,
+"elev": 3389
+},
+{
+"id": "LGF",
+"name": "Laguna Aaf",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW03",
+"lat": 32.86,
+"lon": -114.3967,
+"elev": 354
+},
+{
+"id": "HII",
+"name": "Lake Havasu City",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW02",
+"lat": 34.5711,
+"lon": -114.3583,
+"elev": 744
+},
+{
+"id": "LUF",
+"name": "Luke Afb/Phoenix",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW02",
+"lat": 33.535,
+"lon": -112.383,
+"elev": 1089
+},
+{
+"id": "A39",
+"name": "Maricopa - Ak-Chin",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 32.9908,
+"lon": -111.9185,
+"elev": 1283
+},
+{
+"id": "FFZ",
+"name": "Mesa/Falcon Field",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.4608,
+"lon": -111.7283,
+"elev": 1391
+},
+{
+"id": "OLS",
+"name": "Nogales Intl Airport",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 31.4208,
+"lon": -110.8458,
+"elev": 3957
+},
+{
+"id": "PAN",
+"name": "Payson",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 34.2568,
+"lon": -111.3393,
+"elev": 5157
+},
+{
+"id": "PHX",
+"name": "Phoenix/Sky Harbor",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.4343,
+"lon": -112.0116,
+"elev": 1106
+},
+{
+"id": "MZJ",
+"name": "Pinal Airpark",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.51,
+"lon": -111.3279,
+"elev": 1873
+},
+{
+"id": "ALK",
+"name": "Pioneer Airfield",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 31.6072,
+"lon": -110.4281,
+"elev": 4767
+},
+{
+"id": "PRC",
+"name": "Prescott/Love Fld",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW02",
+"lat": 34.65,
+"lon": -112.42,
+"elev": 5043
+},
+{
+"id": "SAD",
+"name": "Safford Municipal",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.8547,
+"lon": -109.6353,
+"elev": 3176
+},
+{
+"id": "E77",
+"name": "San Manuel",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.6341,
+"lon": -110.6467,
+"elev": 3278
+},
+{
+"id": "SDL",
+"name": "Scottsdale Muni",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.6229,
+"lon": -111.9105,
+"elev": 1509
+},
+{
+"id": "SEZ",
+"name": "Sedona",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW05",
+"lat": 34.8486,
+"lon": -111.7884,
+"elev": 4830
+},
+{
+"id": "SOW",
+"name": "Show Low Municipal",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW05",
+"lat": 34.2655,
+"lon": -110.0057,
+"elev": 6411
+},
+{
+"id": "JTC",
+"name": "Springerville",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW08",
+"lat": 34.1294,
+"lon": -109.3109,
+"elev": 7049
+},
+{
+"id": "SJN",
+"name": "St. Johns Air Park",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW08",
+"lat": 34.52,
+"lon": -109.38,
+"elev": 5732
+},
+{
+"id": "TYL",
+"name": "Taylor",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW05",
+"lat": 34.4577,
+"lon": -110.1118,
+"elev": 5729
+},
+{
+"id": "TUS",
+"name": "Tucson Intl Airport",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.1203,
+"lon": -110.938,
+"elev": 2556
+},
+{
+"id": "AVQ",
+"name": "Tucson - Marana",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.4096,
+"lon": -111.2184,
+"elev": 2020
+},
+{
+"id": "RYN",
+"name": "Tucson/Ryan Fld",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.1422,
+"lon": -111.1746,
+"elev": 2418
+},
+{
+"id": "NOZ",
+"name": "Wellton",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW03",
+"lat": 32.5095,
+"lon": -114.4673,
+"elev": 312
+},
+{
+"id": "P33",
+"name": "Wilcox",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06S",
+"lat": 32.2454,
+"lon": -109.8946,
+"elev": 4187
+},
+{
+"id": "CMR",
+"name": "Williams",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW05",
+"lat": 35.3054,
+"lon": -112.1947,
+"elev": 6680
+},
+{
+"id": "IWA",
+"name": "Williams Afb/Chandl",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW06N",
+"lat": 33.3078,
+"lon": -111.6555,
+"elev": 1385
+},
+{
+"id": "RQE",
+"name": "Window Rock (Was P34)",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW04",
+"lat": 35.6575,
+"lon": -109.0614,
+"elev": 6739
+},
+{
+"id": "INW",
+"name": "Winslow (Aut)",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW04",
+"lat": 35.0219,
+"lon": -110.7225,
+"elev": 4882
+},
+{
+"id": "NYL",
+"name": "Yuma Mcas",
+"net": "ASOS",
+"iem": "AZ_ASOS",
+"psa": "SW03",
+"lat": 32.6566,
+"lon": -114.606,
+"elev": 213
+},
+{
+"id": "ALM",
+"name": "Alamogordo-White",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 32.8399,
+"lon": -105.9906,
+"elev": 4196
+},
+{
+"id": "AEG",
+"name": "Albuquerque/Double Eagle Ii Apt",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 35.1452,
+"lon": -106.7952,
+"elev": 5837
+},
+{
+"id": "ABQ",
+"name": "Albuquerque Intl",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 35.0419,
+"lon": -106.6155,
+"elev": 5315
+},
+{
+"id": "AXX",
+"name": "Angel Fire",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW10",
+"lat": 36.422,
+"lon": -105.2899,
+"elev": 8380
+},
+{
+"id": "ATS",
+"name": "Artesia",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW14N",
+"lat": 32.8525,
+"lon": -104.4677,
+"elev": 3547
+},
+{
+"id": "BRG",
+"name": "Belen",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 34.646,
+"lon": -106.836,
+"elev": 5171
+},
+{
+"id": "CVS",
+"name": "Cannon Afb/Clovis",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW13",
+"lat": 34.3828,
+"lon": -103.3222,
+"elev": 4295
+},
+{
+"id": "CNM",
+"name": "Carlsbad/Cavern Cty",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW14N",
+"lat": 32.3375,
+"lon": -104.2633,
+"elev": 3294
+},
+{
+"id": "CAO",
+"name": "Clayton",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW13",
+"lat": 36.4486,
+"lon": -103.1539,
+"elev": 4971
+},
+{
+"id": "CQC",
+"name": "Clines Corners",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW11",
+"lat": 35.0028,
+"lon": -105.6628,
+"elev": 7087
+},
+{
+"id": "CVN",
+"name": "Clovis Muni",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW13",
+"lat": 34.4251,
+"lon": -103.0793,
+"elev": 4213
+},
+{
+"id": "DMN",
+"name": "Deming Municipal",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 32.2623,
+"lon": -107.7206,
+"elev": 4308
+},
+{
+"id": "FMN",
+"name": "Farmington Regional",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW04",
+"lat": 36.7436,
+"lon": -108.2292,
+"elev": 5502
+},
+{
+"id": "GUP",
+"name": "Gallup Muni/Clarke",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW04",
+"lat": 35.5111,
+"lon": -108.7893,
+"elev": 6470
+},
+{
+"id": "GNT",
+"name": "Grants-Milan Muni",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW07",
+"lat": 35.1673,
+"lon": -107.9021,
+"elev": 6519
+},
+{
+"id": "HOB",
+"name": "Hobbs/Lea Co.",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW14N",
+"lat": 32.6875,
+"lon": -103.217,
+"elev": 3658
+},
+{
+"id": "HMN",
+"name": "Holloman Afb",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 32.8519,
+"lon": -106.1085,
+"elev": 4095
+},
+{
+"id": "LRU",
+"name": "Las Cruces Intl",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 32.2894,
+"lon": -106.922,
+"elev": 4456
+},
+{
+"id": "LVS",
+"name": "Las Vegas Municipal",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW10",
+"lat": 35.6542,
+"lon": -105.1424,
+"elev": 6874
+},
+{
+"id": "LSB",
+"name": "Lordsburg",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 32.3335,
+"lon": -108.6917,
+"elev": 4274
+},
+{
+"id": "LAM",
+"name": "Los Alamos",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW07",
+"lat": 35.8798,
+"lon": -106.2694,
+"elev": 7149
+},
+{
+"id": "4MR",
+"name": "Melrose Gunary Ran",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW13",
+"lat": 34.3,
+"lon": -103.8,
+"elev": 4351
+},
+{
+"id": "0E0",
+"name": "Moriarty",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW11",
+"lat": 34.9856,
+"lon": -106.0095,
+"elev": 6198
+},
+{
+"id": "N24",
+"name": "Questa",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW10",
+"lat": 36.8,
+"lon": -105.6,
+"elev": 7655
+},
+{
+"id": "RTN",
+"name": "Raton/Crews Fld",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW10",
+"lat": 36.7415,
+"lon": -104.5022,
+"elev": 6349
+},
+{
+"id": "ROW",
+"name": "Roswell/Industrial",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW14N",
+"lat": 33.3,
+"lon": -104.53,
+"elev": 3668
+},
+{
+"id": "SRR",
+"name": "Ruidoso Regional",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW12",
+"lat": 33.4629,
+"lon": -105.5348,
+"elev": 6811
+},
+{
+"id": "SAF",
+"name": "Santa Fe Co. Muni",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW10",
+"lat": 35.6171,
+"lon": -106.0894,
+"elev": 6345
+},
+{
+"id": "SXU",
+"name": "Santa Rosa",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW13",
+"lat": 34.9357,
+"lon": -104.6426,
+"elev": 4768
+},
+{
+"id": "DNA",
+"name": "Santa Teresa",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 31.8804,
+"lon": -106.7032,
+"elev": 4098
+},
+{
+"id": "SVC",
+"name": "Silver City/Grant",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW08",
+"lat": 32.6365,
+"lon": -108.1564,
+"elev": 5443
+},
+{
+"id": "ONM",
+"name": "Socorro",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 34.0225,
+"lon": -106.9031,
+"elev": 4875
+},
+{
+"id": "TCS",
+"name": "Truth Or Consequenc",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW09",
+"lat": 33.2367,
+"lon": -107.2681,
+"elev": 4859
+},
+{
+"id": "TCC",
+"name": "Tucumcari Municipal",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW13",
+"lat": 35.1828,
+"lon": -103.6032,
+"elev": 4065
+},
+{
+"id": "XNI",
+"name": "Zuni",
+"net": "ASOS",
+"iem": "NM_ASOS",
+"psa": "SW07",
+"lat": 35.0606,
+"lon": -108.93,
+"elev": 6365
+}
+]
+}
