@@ -133,6 +133,22 @@ Every run compares the current WFIGS fires with the last saved snapshot. A fire 
 
 The GACC level is the highest PSA level, or one higher when 3+ PSAs are moderate or above. The trend compares total significant-fire acres and personnel with the last few days. When a PSA's demand is moderate or higher, days 1-3 are raised one level, since new starts will compete for resources already committed. The page's **Fire on the ground** section shows the GACC demand, a 14-day acres chart, each PSA's demand and every significant fire. All settings are the `fires_*` values in `config/thresholds.json`.
 
+## Crews and teams
+
+Every run reads SWCC's crew and team spreadsheets on FireNet SharePoint (links in `config/resources.json`; they must stay "anyone with the link can view"). What it read is logged to `docs/resources_read.txt`.
+
+**Crews** (SWA Type 1 IHC, SWA Type 2IA and OOA Type 1 IHC), using the PL dashboard's status codes:
+
+- Available: A, AG, AD, and prepositioned at SWCC. Committed: C, TI, R.
+- SWA crews out of area (C-O, or committed to another GACC) leave both the count and the total: if 5 of 20 go out, availability is figured from 15/15, not 15/20.
+- OOA crews working in the Southwest add to both.
+- End-of-season crews (UE) aren't counted, and with fewer than 4 crews in season there is no signal (winter).
+- Levels as on the PL dashboard: above 60% High, 40-60% Moderate, below 40% Low (slim), below 20% Minimum.
+
+**Teams** follow fire activity: each CIMT committed in the Southwest (SWA or OOA team) counts 1, each committed Type 3 team 0.5, and each SWA team committed out of area 0.25. A load under 0.5 is none, under 2 moderate, under 3 high (slim), 3 or more maximum.
+
+**How it enters the forecast.** Weather and fuels are the main driver. When crews are Low or teams are High (slim) and fires are going (a significant fire on the ground, or a team committed in the Southwest), PSA-days that weather and fuels already put at low risk go up to moderate, on all 7 days. Fires on the ground and resources together never add more than one level, and never raise a little/no risk day. A spreadsheet more than 3 days old is not used. Settings are the `res_*` values in `config/thresholds.json`; `res_team_ooa_weight` (0.25) is the weight for teams out of area.
+
 ## Published 7-Day vs automated
 
 Each morning the issued NWCG 7-Day is read and saved next to the automated forecast from the same morning. Both are scored against what happened (observed ERC category, observed critical wind/RH, significant fire starts). The verification section then shows:

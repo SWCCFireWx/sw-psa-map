@@ -886,18 +886,29 @@ def classify(cfg, psa, rec, d):
     bi, hd, fi = gv("bi_pct", d), gv("hdwi", d), gv("fires", d)
     fd = gv("fire_demand", d)
     fire_up = fd is not None and fd >= cfg.get("fires_raise_level", 2)
-    if lvl < 3 and ((bi is not None and bi >= cfg["bi_raise_pct"]) or (hd is not None and hd >= cfg["hdwi_raise"]) or fire_up):
+    rs = gv("res_stress", d)
+    res_up = rs is not None and rs >= cfg.get("res_raise_level", 2) and gv("res_active", d)
+    if lvl < 3 and ((bi is not None and bi >= cfg["bi_raise_pct"]) or (hd is not None and hd >= cfg["hdwi_raise"])):
         lvl += 1
         r = []
         if bi is not None and bi >= cfg["bi_raise_pct"]:
             r.append(f"BI near the {bi}th percentile")
         if hd is not None and hd >= cfg["hdwi_raise"]:
             r.append(f"HDWI {hd}")
-        if fire_up:
-            r.append(f"{DEMAND[fd]} fire activity on the ground")
         why.append("Raised one level: " + ", ".join(r) + ".")
-    elif fd:
-        why.append(f"Fire on the ground: {DEMAND[fd]} resource demand.")
+    # Fire on the ground and slim resources are a supporting piece, never the driver: at most one level,
+    # and only where fuels and weather already make it low risk or higher.
+    if lvl == 2 and (fire_up or res_up):
+        lvl = 3
+        r = ([f"{DEMAND[fd]} fire activity on the ground"] if fire_up else []) + \
+            ([f"{['', 'moderate', 'slim', 'critical'][rs]} crew/team availability with fires going"] if res_up else [])
+        why.append("Raised one level: " + " and ".join(r) + ".")
+    else:
+        if fd:
+            why.append(f"Fire on the ground: {DEMAND[fd]} resource demand.")
+        if rs:
+            why.append(f"Resources: {['', 'moderate', 'slim', 'critical'][rs]} crew/team availability"
+                       + ("" if gv("res_active", d) else " (no fire activity to compete for them)") + ".")
     q, qp = gv("qpf", d), gv("qpf", d - 1)
     if (q or 0) >= cfg["wetting_rain_in"] or (qp or 0) >= cfg["wetting_rain_in"]:
         lvl = 1
@@ -2666,6 +2677,257 @@ def _obs_wind_crit(ob, cfg):
     return g
 
 
+# ------------------------------------------------------------------ resources: crews and teams (SWCC spreadsheets)
+RES_DEFAULTS = {
+    # Availability levels, as in the SWA PL dashboard: above 60% High, 40-60% Moderate, below 40% Low, below 20% Minimum
+    "res_high_pct": 60, "res_mod_pct": 40, "res_min_pct": 20,
+    "res_min_pool": 4,                  # fewer crews than this in season (winter) = no signal
+    "res_raise_level": 2,               # resource stress (0-3) that can raise a PSA-day: 2 = slim
+    "res_team_ooa_weight": 0.25,        # an SWA team committed out of area counts this much toward team load
+    "res_t3_weight": 0.5,               # a committed Type 3 team counts this much (a CIMT counts 1)
+    "res_max_age_days": 3,              # older spreadsheets are ignored
+}
+CREW_AVAIL = {"A", "AG", "AD"}          # available national, geographic area, day off (as the PL dashboard counts them)
+CREW_COMMIT = {"C", "TI", "R"}          # committed, travelling to incident, reassigned
+OUT_OF_SEASON = {"UE"}                  # unavailable, end of season: not part of this season's pool
+SW_DISPATCH = ("SWCC", "SWC", "AZ", "NM", "SW")
+
+
+def _sp_download(url):
+    """A SharePoint 'anyone with the link' share -> the workbook's bytes."""
+    import io
+    base = url.split("?")[0]
+    tries = [base + "?download=1", url + ("&" if "?" in url else "?") + "download=1"]
+    for u in tries:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (sw-psa-map)"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                b = r.read()
+            if b[:2] == b"PK":
+                return io.BytesIO(b)
+        except Exception as e:
+            print(f"  {u[:80]}…: {e}")
+    raise RuntimeError("SharePoint did not return a workbook (is the link still 'anyone with the link'?)")
+
+
+def _tables(wb):
+    """Every block in the workbook with a STATUS column: (sheet, context text, header, rows)."""
+    out = []
+    for ws in wb.worksheets:
+        rows = [[("" if c is None else str(c).strip()) for c in r] for r in ws.iter_rows(values_only=True)]
+        i = 0
+        while i < len(rows):
+            hdr = [h.upper().replace("\n", " ") for h in rows[i]]
+            if any(h == "STATUS" for h in hdr):
+                ctx = " ".join([ws.title] + [" ".join(rows[k]) for k in range(max(0, i - 3), i)] + [rows[i][0]]).upper()
+                body = []
+                j = i + 1
+                while j < len(rows):
+                    r = rows[j]
+                    first = r[0] if r else ""
+                    if any(h == "STATUS" for h in [x.upper() for x in r]):
+                        break
+                    if not any(r) and body:
+                        if j + 1 < len(rows) and any(rows[j + 1]):
+                            j += 1
+                            continue
+                        break
+                    if first and not set(first) <= set("-*= ") and "LAST UPDATE" not in " ".join(r).upper():
+                        body.append(dict(zip(hdr, r)))
+                    j += 1
+                upd = None
+                for r in rows[i:j + 2]:
+                    t = " ".join(r)
+                    if "LAST UPDATE" in t.upper():
+                        m = re.search(r"(\d{4}-\d{2}-\d{2})|(\d{1,2}/\d{1,2}/\d{4})", t)
+                        if m:
+                            upd = m.group(0)
+                out.append((ws.title, ctx, hdr, body, upd))
+                i = j
+            else:
+                i += 1
+    return out
+
+
+def _col(row, *names):
+    for k, v in row.items():
+        kk = k.replace(" ", "").replace(".", "").replace("_", "")
+        if any(n in kk for n in names):
+            return v
+    return ""
+
+
+def _date_of(s):
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(s[:10], fmt).date()
+        except (TypeError, ValueError):
+            pass
+    return None
+
+
+def read_crews(src, log):
+    import openpyxl
+    wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
+    crews, upd = [], []
+    for sheet, ctx, hdr, body, u in _tables(wb):
+        ooa_tab = "OOA" in ctx
+        for r in body:
+            typ = str(_col(r, "CURRENTTYPE", "TYPE")).upper()
+            name = next(iter(r.values()), "")
+            if ooa_tab:
+                kind = "OOA Type 1 IHC"
+            elif "CR2I" in typ or "2IA" in typ or "2IA" in ctx:
+                kind = "SWA Type 2IA"
+            elif "CRW1" in typ or "IHC" in ctx or "TYPE 1" in ctx or typ in ("1", "T1"):
+                kind = "SWA Type 1 IHC"
+            else:
+                continue
+            st = str(_col(r, "STATUS")).upper().replace(" ", "")
+            gacc = str(_col(r, "INCIDENTDISP", "DISPATCHGACC", "INCIDENTGACC")).upper()
+            ist = str(_col(r, "INCIDENTSTATE")).upper()
+            crews.append({"name": name, "kind": kind, "status": st, "gacc": gacc, "state": ist,
+                          "incident": _col(r, "INCIDENTNAME", "INCIDENT")})
+        if u:
+            upd.append(u)
+        log.append(f"crews: sheet '{sheet}', {len(body)} rows, columns {', '.join(h for h in hdr if h)[:160]}")
+    return crews, upd
+
+
+def read_teams(src, log):
+    import openpyxl
+    wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
+    teams, upd = [], []
+    for sheet, ctx, hdr, body, u in _tables(wb):
+        if not any("TYPE" in h for h in hdr):
+            continue
+        for r in body:
+            typ = str(_col(r, "TYPE")).upper().strip()
+            if typ in ("", "TYPE"):
+                continue
+            st = str(_col(r, "STATUS")).upper().replace(" ", "")
+            gacc = str(_col(r, "DISPATCHGACC", "DISPATCH/GACC", "GACC")).upper()
+            ist = str(_col(r, "STATE")).upper()
+            teams.append({"name": " ".join(x for x in (str(_col(r, "MOBLOCATION")), typ, str(_col(r, "NBR", "ZONE")),
+                                                         str(_col(r, "COMMANDER"))) if x),
+                          "type": typ, "status": st, "gacc": gacc, "state": ist, "incident": _col(r, "INCIDENT")})
+        if u:
+            upd.append(u)
+        log.append(f"teams: sheet '{sheet}', {len(body)} rows, columns {', '.join(h for h in hdr if h)[:160]}")
+    return teams, upd
+
+
+def _out_of_area(x):
+    if x["status"] in ("C-O", "CO", "C-OOA"):
+        return True
+    if x["status"] in CREW_COMMIT:
+        where = (x.get("gacc") or "") + " " + (x.get("state") or "")
+        return bool(where.strip()) and not any(t in where for t in SW_DISPATCH)
+    return False
+
+
+def crew_summary(crews, c):
+    """Availability among crews working for the Southwest right now.
+    SWA crews out of area leave both the count and the total (5 of 20 go out -> 15/15, not 15/20);
+    out-of-season crews (UE) are not counted; OOA crews in the Southwest add to both."""
+    pool = avail = commit = out = 0
+    by = {}
+    for x in crews:
+        k = by.setdefault(x["kind"], {"pool": 0, "available": 0, "committed": 0, "out_of_area": 0})
+        if x["status"] in OUT_OF_SEASON or x["status"] in ("RE",) and x["kind"].startswith("OOA"):
+            continue
+        if x["kind"].startswith("SWA") and _out_of_area(x):
+            out += 1
+            k["out_of_area"] += 1
+            continue
+        pool += 1
+        k["pool"] += 1
+        if x["status"] in CREW_AVAIL or (x["status"] == "P" and "SWCC" in x.get("gacc", "")):
+            avail += 1
+            k["available"] += 1
+        elif x["status"] in CREW_COMMIT:
+            commit += 1
+            k["committed"] += 1
+    pct = None if pool == 0 else round(100 * avail / pool)
+    if pool < c["res_min_pool"]:
+        lvl, word = 0, "out of season"
+    elif pct > c["res_high_pct"]:
+        lvl, word = 0, "high"
+    elif pct >= c["res_mod_pct"]:
+        lvl, word = 1, "moderate"
+    elif pct >= c["res_min_pct"]:
+        lvl, word = 2, "low"
+    else:
+        lvl, word = 3, "minimum"
+    return {"pool": pool, "available": avail, "committed": commit, "out_of_area": out, "pct": pct,
+            "availability": word, "stress": lvl, "by_kind": by}
+
+
+def team_summary(teams, c):
+    """Team load: committed CIMTs in the Southwest (SWA or OOA teams) count 1, committed Type 3 teams count
+    res_t3_weight, SWA teams committed out of area count res_team_ooa_weight. Teams follow fire activity."""
+    load, cim_in, t3_in, out, t3_avail, t3_pool = 0.0, 0, 0, 0, 0, 0
+    for x in teams:
+        if x["status"] in OUT_OF_SEASON:
+            continue
+        typ = x["type"]
+        is_t3 = typ in ("3", "T3", "TYPE 3")
+        is_cimt = "CIMT" in typ or typ in ("1", "2", "NIMO", "AC")
+        if is_t3:
+            t3_pool += 1
+            if x["status"] in ("AN", "AG", "A"):
+                t3_avail += 1
+        if x["status"] not in CREW_COMMIT:
+            continue
+        if _out_of_area(x) and not typ.startswith("OOA"):
+            out += 1
+            load += c["res_team_ooa_weight"]
+        elif is_cimt:
+            cim_in += 1
+            load += 1
+        elif is_t3:
+            t3_in += 1
+            load += c["res_t3_weight"]
+    lvl = 0 if load < 0.5 else 1 if load < 2 else 2 if load < 3 else 3
+    return {"load": round(load, 2), "cimt_committed_sw": cim_in, "t3_committed_sw": t3_in, "out_of_area": out,
+            "t3_available": t3_avail, "t3_pool": t3_pool, "stress": lvl,
+            "level": ["none", "moderate", "high", "maximum"][lvl]}
+
+
+def cmd_resources(a):
+    """Crews and teams from SWCC's SharePoint spreadsheets -> docs/resources.json."""
+    cfg = json.load(open(a.config))
+    rc = json.load(open(a.sources)) if os.path.exists(a.sources) else {}
+    c = {**RES_DEFAULTS, **{k: v for k, v in cfg.items() if k.startswith("res_")}}
+    today = datetime.now(timezone.utc).astimezone(MST).date()
+    log, out = [], {"checked": datetime.now(timezone.utc).astimezone(MST).strftime("%Y-%m-%d %H:%M MST"), "notes": []}
+    for what, reader, summ in (("crews", read_crews, crew_summary), ("teams", read_teams, team_summary)):
+        url = rc.get(what + "_url")
+        if not url:
+            out["notes"].append(f"No {what} spreadsheet link in config/resources.json.")
+            continue
+        try:
+            rows, upd = reader(_sp_download(url), log)
+        except Exception as e:
+            out["notes"].append(f"Could not read the {what} spreadsheet: {e}")
+            continue
+        last = max((d for d in (_date_of(u) for u in upd) if d), default=None)
+        stale = last is not None and (today - last).days > c["res_max_age_days"]
+        res = summ(rows, c)
+        res.update(updated=None if last is None else last.isoformat(), stale=stale, rows=rows)
+        if stale:
+            res["stress"] = 0
+            out["notes"].append(f"The {what} spreadsheet was last updated {last}; it is not used until it is updated.")
+        out[what] = res
+    cr, tm = out.get("crews", {}), out.get("teams", {})
+    out["stress"] = max(cr.get("stress", 0), tm.get("stress", 0))
+    out["word"] = ["none", "moderate", "slim", "critical"][out["stress"]]
+    open("docs/resources_read.txt", "w").write("\n".join(log) + "\n")
+    json.dump(out, open(a.out, "w"), indent=1, default=str)
+    print(f"Resources: crews {cr.get('available')}/{cr.get('pool')} available ({cr.get('availability')}), "
+          f"{cr.get('out_of_area')} out of area; team load {tm.get('load')} ({tm.get('level')}); stress {out['word']}")
+
+
 # ------------------------------------------------------------------ published 7-Day (NWCG) for comparison
 OFFICIAL_URL = NWCG_NPSG + "/outlooks_forecast/MapServer/{layer}/query"
 OFFICIAL_CODES = {"0": "nodata", "1": "green", "2": "yellow", "3": "brown", "4": "high", "5": "high", "6": "high"}
@@ -3311,6 +3573,17 @@ def cmd_blend(a):
                 if i < nd:
                     psas[p]["fire_demand"][i] = dem
 
+    # Crews and teams (SWCC spreadsheets): a GACC-wide supporting signal on all 7 days
+    resources = json.load(open(a.resources)) if os.path.exists(a.resources) else None
+    if resources:
+        tm = resources.get("teams") or {}
+        g = (fires or {}).get("gacc") or {}
+        active = bool(g.get("sig_fires") or tm.get("cimt_committed_sw") or tm.get("t3_committed_sw"))
+        nr = int(cfg.get("res_raise_days", 7))
+        for p in SW_PSAS:
+            psas[p]["res_stress"] = [resources.get("stress", 0) if i < nr else None for i in range(7)]
+            psas[p]["res_active"] = [active] * 7
+
     # Dry lightning potential level per PSA-day from the blended area coverage
     for p in SW_PSAS:
         dlp_psa_levels(psas[p], cfg, hist[p], days,
@@ -3353,6 +3626,7 @@ def cmd_blend(a):
                "fires": (fires or {}).get("fires", []), "psa_meta": pmeta,
                "fire_activity": {k: (fires or {}).get(k) for k in ("psa_activity", "gacc", "trend", "created")},
                "official": json.load(open(a.official)) if os.path.exists(a.official) else None,
+               "resources": ({k: v for k, v in resources.items()} if resources else None),
                "verification": ver,
                "thresholds": {k: v for k, v in cfg.items() if k not in ("psas", "_note")}},
               open(os.path.join(a.out_dir, "outlook.json"), "w"), default=str, indent=1)
@@ -3376,6 +3650,7 @@ def main():
     s.add_argument("--fires", default="docs/fires.json"); s.add_argument("--climo", default="config/fems_climo.json")
     s.add_argument("--psa", default="docs/psa.geojson"); s.add_argument("--verification", default="docs/verification.json")
     s.add_argument("--official", default="docs/official.json")
+    s.add_argument("--resources", default="docs/resources.json")
     s.add_argument("--stations", default="config/stations.json")
     s = sub.add_parser("maps")
     s.add_argument("--psa", default="docs/psa.geojson"); s.add_argument("--outlook", default="docs/outlook.json")
@@ -3397,6 +3672,9 @@ def main():
     sub.choices["fems"].add_argument("--past-days", type=int, default=10)
     sub.choices["fems"].add_argument("--stations-daily", default="docs/stations_daily.json")
     sub.choices["fems"].add_argument("--qc-overrides", default="data/qc_overrides.csv")
+    s = sub.add_parser("resources")
+    s.add_argument("--config", default="config/thresholds.json"); s.add_argument("--sources", default="config/resources.json")
+    s.add_argument("--out", default="docs/resources.json")
     s = sub.add_parser("obs")
     s.add_argument("--config", default="config/thresholds.json"); s.add_argument("--psa", default="docs/psa.geojson")
     s.add_argument("--network", default="docs/obs_stations.json"); s.add_argument("--out", default="docs/obs_daily.json")
@@ -3422,7 +3700,7 @@ def main():
     {"fetch-psa": cmd_fetch_psa, "model": cmd_model, "blend": cmd_blend,
      "fems": cmd_fems, "fems-climo": cmd_fems_climo, "fires": cmd_fires, "maps": cmd_maps, "climo-check": cmd_climo_check,
      "stations": cmd_stations, "verify": cmd_verify,
-     "official": cmd_official, "obs": cmd_obs}[a.cmd](a)
+     "official": cmd_official, "obs": cmd_obs, "resources": cmd_resources}[a.cmd](a)
 
 
 if __name__ == "__main__":

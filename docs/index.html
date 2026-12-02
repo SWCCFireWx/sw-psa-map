@@ -130,8 +130,8 @@ a{color:var(--accent)}
   <aside class="panel side" id="side"><h3>Select a PSA</h3><p class="note">Click a PSA on the map or a cell in the table to see the inputs and the reasoning behind its color.</p></aside>
 </div>
 <section class="panel drill" id="drill" hidden aria-live="polite"></section>
-<section class="panel" id="fireSec" hidden><div class="dhead"><h2>Fire on the ground</h2><span id="gaccChip"></span></div>
-  <p class="note" id="fireMeta"></p><div class="vgrid" id="fireBody"></div></section>
+<section class="panel" id="fireSec" hidden><div class="dhead"><h2>Fire on the ground and resources</h2><span id="gaccChip"></span></div>
+  <p class="note" id="fireMeta"></p><div class="vgrid" id="fireBody"></div><div id="resBody"></div></section>
 <section class="panel two">
   <div class="disc">
     <h2 style="margin-bottom:8px">Discussion</h2>
@@ -374,6 +374,23 @@ $("#disc").innerHTML=(O.auto_discussion&&O.auto_discussion.length?O.auto_discuss
     fs.map(f=>`<tr><td>${esc(f.name)}${f.new_sig?' <span class="up">new</span>':""}</td><td>${esc(f.psa)}</td><td class="num">${f.acres.toLocaleString()}</td><td class="num ${f.growing?"up":""}">${f.acres_24h==null?"–":(f.acres_24h>=0?"+":"")+f.acres_24h.toLocaleString()}</td><td class="num">${f.contained??"–"}%</td><td class="num">${f.personnel??"–"}</td><td>${esc(f.complexity||"–")}</td><td class="num">${f.days??"–"}</td></tr>`).join("")+`</tbody></table></div></div>`;
   else h+=`<p class="note">No significant fires are active.</p>`;
   $("#fireBody").innerHTML=h;
+})();
+/* crews and teams */
+(function(){
+  const R=O.resources;if(!R||(!R.crews&&!R.teams&&!(R.notes||[]).length))return;
+  $("#fireSec").hidden=false;
+  const C=R.crews||{},T=R.teams||{},W={0:"d0",1:"d1",2:"d2",3:"d3"};
+  let h=`<h3 style="margin-top:12px">Crews and teams <span class="chip ${W[R.stress]}">${esc(R.word==="none"?"Resources OK":"Resources "+R.word)}</span></h3>`;
+  if(C.pool!=null){
+    h+=`<p class="note">Crews (SWA Type 1 IHC, SWA Type 2IA, OOA Type 1 IHC in the Southwest): <b>${C.available} of ${C.pool} available${C.pct!=null?` (${C.pct}%)`:""}</b>, availability ${esc(C.availability)}. ${C.out_of_area?`${C.out_of_area} SWA crew${C.out_of_area>1?"s are":" is"} out of area and left out of both numbers.`:""} Updated ${esc(C.updated||"–")}${C.stale?" (too old to use)":""}.</p>`;
+    const K=C.by_kind||{};
+    h+=`<div class="tw"><table class="dt pv"><thead><tr><th>Crews</th><th>Available</th><th>Committed</th><th>Working for SWA</th><th>Out of area</th></tr></thead><tbody>`+
+      Object.entries(K).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v.available}</td><td class="num">${v.committed}</td><td class="num">${v.pool}</td><td class="num">${v.out_of_area}</td></tr>`).join("")+`</tbody></table></div>`}
+  if(T.load!=null){
+    h+=`<p class="note" style="margin-top:8px">Teams: <b>load ${T.load}</b> (${esc(T.level)}): ${T.cimt_committed_sw} CIMT and ${T.t3_committed_sw} Type 3 committed in the Southwest, ${T.out_of_area} SWA team${T.out_of_area===1?"":"s"} out of area (counted at a quarter), ${T.t3_available} of ${T.t3_pool} Type 3 teams available. Updated ${esc(T.updated||"–")}${T.stale?" (too old to use)":""}.</p>`}
+  h+=`<p class="note" style="margin-top:6px">Weather and fuels drive the colors. When crews or teams are slim and fires are going, PSA-days already at low risk can go up to moderate; fires and resources together never add more than one level.</p>`;
+  (R.notes||[]).forEach(n=>h+=`<p class="note">${esc(n)}</p>`);
+  $("#resBody").innerHTML=h;
 })();
 /* data checks */
 (function(){
