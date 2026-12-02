@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-02T20:16Z",
+  "created": "2026-12-02T20:49Z",
   "models": [
    {
     "model": "AIFS",
@@ -381,7 +381,7 @@
     "why": [
      "ERC 20.1 (obs) is about the 19th percentile -> green.",
      "Fuel moisture: 100-hr 13.5%, 1000-hr 17.2%; KBDI 13.3.",
-     "Wetting rain (0.32\" today, 0\" yesterday) -> green.",
+     "Wetting rain (0.33\" today, 0\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 19
@@ -393,7 +393,7 @@
     "why": [
      "ERC 14.5 (fcst) is about the 11th percentile -> green.",
      "Fuel moisture: 100-hr 16.5%, 1000-hr 18.4%; KBDI 0.0.",
-     "Wetting rain (0\" today, 0.32\" yesterday) -> green.",
+     "Wetting rain (0\" today, 0.33\" yesterday) -> green.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 11
@@ -1257,8 +1257,8 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over southern New Mexico, the Mogollon Rim and southeast Arizona and a good chance of wetting rain across the Southwest. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains. Friday should bring gusts of 30 to 40 mph over northwest Arizona and a few light showers over much of Arizona.",
-  "Saturday brings gusts of 30 to 40 mph over the south-central New Mexico mountains and a few light showers over the central and northern mountains and the Rim country and White Mountains. Temperatures run well below normal. Sunday through Tuesday look to bring gusts of 35 to 45 mph over the northeast New Mexico plains. A cooling trend takes hold late in the period."
+  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over southern New Mexico, the Mogollon Rim and southeast Arizona and a good chance of wetting rain across the Southwest. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains. Friday should bring gusts of 30 to 40 mph over northwest Arizona and a good chance of wetting rain over northwest Arizona.",
+  "Saturday brings gusts of 30 to 40 mph over the south-central New Mexico mountains and a good chance of wetting rain over the northwest New Mexico mountains. Temperatures run well below normal. Sunday through Tuesday look to bring gusts of 35 to 45 mph over the northeast New Mexico plains. A cooling trend takes hold late in the period."
  ],
  "fires": [],
  "psa_meta": {
@@ -1481,11 +1481,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-02T20:06Z"
+  "created": "2026-12-02T20:36Z"
  },
  "official": {
   "issued": "2026-12-01",
-  "fetched": "2026-12-02 13:06 UTC-07:00",
+  "fetched": "2026-12-02 13:36 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2044,8 +2044,9 @@
    ]
   }
  },
+ "resources": null,
  "verification": {
-  "updated": "2026-12-02T20:16Z",
+  "updated": "2026-12-02T20:49Z",
   "window_days": 30,
   "vars": {},
   "weights": {},
@@ -2398,7 +2399,16 @@
    90,
    95,
    97
-  ]
+  ],
+  "res_raise_level": 2,
+  "res_raise_days": 7,
+  "res_high_pct": 60,
+  "res_mod_pct": 40,
+  "res_min_pct": 20,
+  "res_min_pool": 4,
+  "res_team_ooa_weight": 0.25,
+  "res_t3_weight": 0.5,
+  "res_max_age_days": 3
  },
  "maps": {
   "fields": {
