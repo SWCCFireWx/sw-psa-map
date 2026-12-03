@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-03T14:59Z",
+  "created": "2026-12-03T15:25Z",
   "models": [
    {
     "model": "AIFS",
@@ -32,7 +32,7 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-03T07Z"
+    "init": "2026-12-03T13Z"
    },
    {
     "model": "RAP",
@@ -1243,7 +1243,7 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over the eastern New Mexico plains and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northwest Arizona and central Arizona. Saturday should bring gusts of 35 to 45 mph over southern New Mexico and the eastern New Mexico plains and a few light showers over parts of Arizona and New Mexico. Temperatures run well below normal.",
+  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over the eastern New Mexico plains and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northwest Arizona. Saturday should bring gusts of 35 to 45 mph over southern New Mexico and the eastern New Mexico plains and a few light showers over the central and northern mountains and the White Mountains and Gila. Temperatures run well below normal.",
   "Sunday through Wednesday bring gusts of 35 to 45 mph over the northeast New Mexico plains. A cooling trend takes hold late in the period."
  ],
  "fires": [],
@@ -1467,11 +1467,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-03T14:47Z"
+  "created": "2026-12-03T15:20Z"
  },
  "official": {
   "issued": "2026-12-02",
-  "fetched": "2026-12-03 07:47 UTC-07:00",
+  "fetched": "2026-12-03 08:20 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2031,7 +2031,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-03 07:47 MST",
+  "checked": "2026-12-03 08:20 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
   ],
@@ -2477,7 +2477,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-03T14:59Z",
+  "updated": "2026-12-03T15:25Z",
   "window_days": 30,
   "vars": {},
   "weights": {},
@@ -2883,7 +2883,7 @@
      null,
      null
     ],
-    "source": "NBM 2026-12-03T07Z"
+    "source": "NBM 2026-12-03T13Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -2897,7 +2897,7 @@
      null,
      null
     ],
-    "source": "NBM 2026-12-03T07Z"
+    "source": "NBM 2026-12-03T13Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -2925,11 +2925,11 @@
      null,
      null
     ],
-    "source": "NBM 2026-12-03T07Z",
+    "source": "NBM 2026-12-03T13Z",
     "total": "maps/qpf_total.png"
    }
   },
-  "source": "NBM 2026-12-03T07Z",
+  "source": "NBM 2026-12-03T13Z",
   "featured": {
    "field": "rh",
    "day": 1,
