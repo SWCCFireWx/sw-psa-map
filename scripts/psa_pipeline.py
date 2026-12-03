@@ -2368,6 +2368,25 @@ def _titles(fig, left, right):
     fig.text(0.99, 0.965, right, fontsize=9, ha="right", va="center", color="#444444")
 
 
+def _upsample(lon, lat, arr, k=5):
+    """Bilinear interpolation of a coarse regular lat/lon grid onto a k-times finer one, so a 0.25-degree
+    model (GFS) draws as smooth bands like the 2.5 km NBM instead of blocks. NaNs stay NaN."""
+    ny, nx = arr.shape
+    yi, xi = np.linspace(0, ny - 1, (ny - 1) * k + 1), np.linspace(0, nx - 1, (nx - 1) * k + 1)
+    def interp2(z):
+        y0 = np.clip(np.floor(yi).astype(int), 0, ny - 2); x0 = np.clip(np.floor(xi).astype(int), 0, nx - 2)
+        fy = (yi - y0)[:, None]; fx = (xi - x0)[None, :]
+        z00, z01 = z[y0][:, x0], z[y0][:, x0 + 1]
+        z10, z11 = z[y0 + 1][:, x0], z[y0 + 1][:, x0 + 1]
+        return (z00 * (1 - fy) * (1 - fx) + z01 * (1 - fy) * fx + z10 * fy * (1 - fx) + z11 * fy * fx)
+    return interp2(lon), interp2(lat), interp2(arr)
+
+
+def _coarse(lat):
+    d = np.abs(np.diff(lat, axis=0))
+    return d.size > 0 and np.nanmedian(d) > 0.1
+
+
 def cmd_maps(a):
     """Draw gridded maps (min RH, gusts, QPF) and static outlook maps with PSA outlines; add them to outlook.json."""
     from matplotlib.colors import BoundaryNorm, ListedColormap
@@ -2453,7 +2472,15 @@ def cmd_maps(a):
                 flat, flon = X["lat"].astype(float), X["lon"].astype(float)
                 flon = np.where(flon > 180, flon - 360, flon)
                 fig, ax, plt = _frame(gj)
-                mesh = ax.pcolormesh(flon, flat, np.ma.masked_invalid(arr), cmap=cmap, norm=norm, shading="auto", zorder=0)
+                if _coarse(flat):
+                    # coarse global model: smooth it and draw filled contours on the color breaks
+                    ulon, ulat, uarr = _upsample(flon, flat, arr)
+                    top = bins[-1]
+                    mesh = ax.contourf(ulon, ulat, np.ma.masked_invalid(np.clip(uarr, None, top - 1e-6) if f != "qpf" else uarr),
+                                       levels=bins, cmap=cmap, norm=norm, zorder=0,
+                                       extend="max" if f == "qpf" else "neither", antialiased=True)
+                else:
+                    mesh = ax.pcolormesh(flon, flat, np.ma.masked_invalid(arr), cmap=cmap, norm=norm, shading="auto", zorder=0)
                 _draw_psas(ax, gj)
                 when = f"7-day total {dlab(days[0])} - {dlab(days[-1])}" if i == "total" else f"Day {i + 1}  {dlab(days[i])}"
                 _titles(fig, f"{m} {label}" + ("" if f == "dlp" else f" ({unit})") + f"  |  {when}", f"Init {str(X['init'])}")
