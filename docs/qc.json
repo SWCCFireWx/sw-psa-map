@@ -1,15 +1,313 @@
 {
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "flags": [
   {
-   "station": "45801",
-   "name": "Senator Wash",
-   "psa": "SW03",
+   "station": "TYL",
+   "name": "Taylor",
+   "psa": "SW05",
+   "date": "2026-12-03",
+   "var": "tmax",
+   "value": 35.6,
+   "reason": "36 vs 63 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "TYL",
+   "name": "Taylor",
+   "psa": "SW05",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 100.0,
+   "reason": "100 vs 20 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "SRR",
+   "name": "Ruidoso Regional",
+   "psa": "SW12",
+   "date": "2026-12-03",
+   "var": "tmax",
+   "value": 37.0,
+   "reason": "37 vs 61 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "SRR",
+   "name": "Ruidoso Regional",
+   "psa": "SW12",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 84.26,
+   "reason": "84 vs 17 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "SOW",
+   "name": "Show Low Municipal",
+   "psa": "SW05",
+   "date": "2026-12-03",
+   "var": "tmax",
+   "value": 35.6,
+   "reason": "36 vs 59 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "SOW",
+   "name": "Show Low Municipal",
+   "psa": "SW05",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 100.0,
+   "reason": "100 vs 23 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "SAF",
+   "name": "Santa Fe Co. Muni",
+   "psa": "SW10",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 96.16,
+   "reason": "96 vs 27 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "SAD",
+   "name": "Safford Municipal",
+   "psa": "SW06S",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 96.32,
+   "reason": "96 vs 22 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "PRC",
+   "name": "Prescott/Love Fld",
+   "psa": "SW02",
+   "date": "2026-12-03",
+   "var": "tmax",
+   "value": 42.0,
+   "reason": "42 vs 65 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "PRC",
+   "name": "Prescott/Love Fld",
+   "psa": "SW02",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 92.55,
+   "reason": "93 vs 22 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "PAN",
+   "name": "Payson",
+   "psa": "SW06N",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 100.0,
+   "reason": "100 vs 27 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2026-12-03",
+   "var": "tmax",
+   "value": 48.2,
+   "reason": "48 vs 72 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 100.0,
+   "reason": "100 vs 17 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "LAM",
+   "name": "Los Alamos",
+   "psa": "SW07",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 97.63,
+   "reason": "98 vs 30 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
+   "date": "2026-12-03",
+   "var": "tmax",
+   "value": 37.4,
+   "reason": "37 vs 61 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 80.49,
+   "reason": "80 vs 11 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "IGM",
+   "name": "Kingman",
+   "psa": "SW02",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 96.24,
+   "reason": "96 vs 35 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "IFP",
+   "name": "Bull Head City",
+   "psa": "SW02",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 87.56,
+   "reason": "88 vs 31 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "FMN",
+   "name": "Farmington Regional",
+   "psa": "SW04",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 96.16,
+   "reason": "96 vs 30 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "DNA",
+   "name": "Santa Teresa",
+   "psa": "SW09",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 93.35,
+   "reason": "93 vs 24 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "CNM",
+   "name": "Carlsbad/Cavern Cty",
+   "psa": "SW14N",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 96.31,
+   "reason": "96 vs 30 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "ALM",
+   "name": "Alamogordo-White",
+   "psa": "SW09",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 87.18,
+   "reason": "87 vs 21 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "HOB",
+   "name": "Hobbs/Lea Co.",
+   "psa": "SW14N",
    "date": "2026-12-02",
-   "var": "bi",
-   "value": 8.03,
-   "reason": "jumped -31 in a day while nearby stations changed +0",
-   "kept": false
+   "var": "wind",
+   "value": 74.8,
+   "reason": "outside the possible range (0 to 70)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "HOB",
+   "name": "Hobbs/Lea Co.",
+   "psa": "SW14N",
+   "date": "2026-12-02",
+   "var": "gust",
+   "value": 36.82,
+   "reason": "gust below the sustained wind (75 mph)",
+   "kept": false,
+   "net": "ASOS"
   },
   {
    "station": "417103",
@@ -17,7 +315,7 @@
    "psa": "SW12",
    "date": "2026-12-02",
    "var": "gust",
-   "value": 104.0,
+   "value": 133.0,
    "reason": "outside the possible range (0 to 100)",
    "kept": false,
    "net": "RAWS"
@@ -29,21 +327,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 85.0,
-   "reason": "85 vs 45 at 7 nearby stations",
+   "reason": "85 vs 45 at 8 nearby stations",
    "kept": false,
    "neighbors": 45.0
-  },
-  {
-   "station": "292001",
-   "name": "Beaverhead",
-   "psa": "SW08",
-   "date": "2026-12-02",
-   "var": "minrh",
-   "value": 87.0,
-   "reason": "87 vs 49 at 5 nearby stations",
-   "kept": false,
-   "neighbors": 49.3,
-   "net": "RAWS"
   },
   {
    "station": "21302",
@@ -63,9 +349,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 55 at 8 nearby stations",
+   "reason": "100 vs 54 at 8 nearby stations",
    "kept": false,
-   "neighbors": 55.3,
+   "neighbors": 53.8,
    "net": "RAWS"
   },
   {
@@ -75,9 +361,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 48 at 6 nearby stations",
+   "reason": "100 vs 47 at 6 nearby stations",
    "kept": false,
-   "neighbors": 47.8,
+   "neighbors": 47.3,
    "net": "RAWS"
   },
   {
@@ -99,9 +385,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 44 at 7 nearby stations",
+   "reason": "100 vs 43 at 7 nearby stations",
    "kept": false,
-   "neighbors": 44.0
+   "neighbors": 43.0
   },
   {
    "station": "20508",
@@ -134,9 +420,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 43.0,
-   "reason": "43 vs 84 at 5 nearby stations",
+   "reason": "43 vs 80 at 5 nearby stations",
    "kept": false,
-   "neighbors": 84.0,
+   "neighbors": 80.0,
    "net": "RAWS"
   },
   {
@@ -157,17 +443,6 @@
    "var": "gust",
    "value": 32.22,
    "reason": "gust below the sustained wind (36 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "ALM",
-   "name": "Alamogordo-White",
-   "psa": "SW09",
-   "date": "2026-12-01",
-   "var": "gust",
-   "value": 13.0,
-   "reason": "gust below the sustained wind (14 mph)",
    "kept": false,
    "net": "ASOS"
   },
@@ -215,6 +490,28 @@
    "reason": "36 vs 12 at 8 nearby stations",
    "kept": false,
    "neighbors": 12.5,
+   "net": "ASOS"
+  },
+  {
+   "station": "HOB",
+   "name": "Hobbs/Lea Co.",
+   "psa": "SW14N",
+   "date": "2026-11-30",
+   "var": "wind",
+   "value": 191.0,
+   "reason": "outside the possible range (0 to 70)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "HOB",
+   "name": "Hobbs/Lea Co.",
+   "psa": "SW14N",
+   "date": "2026-11-30",
+   "var": "gust",
+   "value": 21.0,
+   "reason": "gust below the sustained wind (191 mph)",
+   "kept": false,
    "net": "ASOS"
   },
   {
@@ -285,50 +582,6 @@
    "net": "ASOS"
   },
   {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-27",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-27",
-   "var": "gust",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-26",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-26",
-   "var": "gust",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
    "station": "CMR",
    "name": "Williams",
    "psa": "SW05",
@@ -340,50 +593,6 @@
    "net": "ASOS"
   },
   {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-25",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-25",
-   "var": "gust",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-24",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-24",
-   "var": "gust",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
    "station": "291408",
    "name": "Sandia Lab",
    "psa": "SW11",
@@ -393,105 +602,6 @@
    "reason": "gust spike far above the sustained wind (6 mph), like debris or a bird on the sensor",
    "kept": false,
    "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-23",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-23",
-   "var": "gust",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-11-22",
-   "var": "gust",
-   "value": 11.51,
-   "reason": "gust below the sustained wind (14 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "BXK",
-   "name": "Buckeye",
-   "psa": "SW03",
-   "date": "2026-11-22",
-   "var": "gust",
-   "value": 11.51,
-   "reason": "gust below the sustained wind (14 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-22",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-22",
-   "var": "gust",
-   "value": 0.0,
-   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-11-22",
-   "var": "wind",
-   "value": 81.0,
-   "reason": "outside the possible range (0 to 70)",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-11-22",
-   "var": "precip",
-   "value": 13.86,
-   "reason": "outside the possible range (0 to 6)",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-11-22",
-   "var": "gust",
-   "value": 16.0,
-   "reason": "gust below the sustained wind (81 mph)",
-   "kept": false,
-   "net": "RAWS"
   }
  ],
  "repeat": [
@@ -499,16 +609,8 @@
    "station": "417103",
    "name": "The Bowl",
    "var": "gust",
-   "days": 10,
+   "days": 7,
    "last": "2026-12-02",
-   "psa": "SW12"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "var": "wind",
-   "days": 6,
-   "last": "2026-11-27",
    "psa": "SW12"
   },
   {
@@ -518,8 +620,16 @@
    "days": 4,
    "last": "2026-12-01",
    "psa": "SW11"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "var": "wind",
+   "days": 3,
+   "last": "2026-11-26",
+   "psa": "SW12"
   }
  ],
- "n": 44,
+ "n": 50,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

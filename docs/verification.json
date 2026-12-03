@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:24Z",
+ "updated": "2026-12-03T08:02Z",
  "window_days": 30,
  "vars": {},
  "weights": {},
@@ -245,18 +245,34 @@
    }
   ]
  },
- "official": {},
+ "official": {
+  "n": 105,
+  "agree": 100,
+  "raised": 0,
+  "lowered": 0,
+  "verified_n": 15,
+  "pub_exact": 100,
+  "auto_exact": 100,
+  "wind": {
+   "observed": 0,
+   "pub_hits": 0,
+   "pub_issued": 0,
+   "auto_hits": 0,
+   "auto_issued": 0
+  }
+ },
  "area": {},
  "bias_area": {},
  "network": {
   "stations": 212,
   "raws": 132,
   "asos": 80,
-  "days": 10
+  "days": 11
  },
  "notes": [
   "Verification starts once forecasts and station observations have been saved for a few days; the first numbers show up after about a week.",
   "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS).",
+  "The published 7-Day matched observed fuel dryness 100% of the time and the automated forecast 100% - about even.",
   "SW03 averages a single station, so one bad reading moves the whole PSA."
  ],
  "qc": {
