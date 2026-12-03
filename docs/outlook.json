@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-03T16:12Z",
+  "created": "2026-12-03T16:45Z",
   "models": [
    {
     "model": "AIFS",
@@ -21,6 +21,10 @@
    {
     "model": "GFS",
     "init": "2026-12-03T06Z"
+   },
+   {
+    "model": "HRRR",
+    "init": "2026-12-03T12Z"
    },
    {
     "model": "IFS",
@@ -1463,11 +1467,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-03T15:48Z"
+  "created": "2026-12-03T16:24Z"
  },
  "official": {
   "issued": "2026-12-02",
-  "fetched": "2026-12-03 08:48 UTC-07:00",
+  "fetched": "2026-12-03 09:24 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2027,7 +2031,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-03 08:48 MST",
+  "checked": "2026-12-03 09:24 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
   ],
@@ -2473,7 +2477,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-03T16:12Z",
+  "updated": "2026-12-03T16:45Z",
   "window_days": 30,
   "vars": {},
   "weights": {},
@@ -2873,11 +2877,20 @@
     "days": [
      "maps/rh_d1.png",
      "maps/rh_d2.png",
-     null,
-     null,
-     null,
-     null,
-     null
+     "maps/rh_d3.png",
+     "maps/rh_d4.png",
+     "maps/rh_d5.png",
+     "maps/rh_d6.png",
+     "maps/rh_d7.png"
+    ],
+    "sources": [
+     "NBM 2026-12-03T13Z",
+     "NBM 2026-12-03T13Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z"
     ],
     "source": "NBM 2026-12-03T13Z"
    },
@@ -2887,11 +2900,20 @@
     "days": [
      "maps/gust_d1.png",
      "maps/gust_d2.png",
-     null,
-     null,
-     null,
-     null,
-     null
+     "maps/gust_d3.png",
+     "maps/gust_d4.png",
+     "maps/gust_d5.png",
+     "maps/gust_d6.png",
+     "maps/gust_d7.png"
+    ],
+    "sources": [
+     "NBM 2026-12-03T13Z",
+     "NBM 2026-12-03T13Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z"
     ],
     "source": "NBM 2026-12-03T13Z"
    },
@@ -2907,6 +2929,15 @@
      "maps/dlp_d6.png",
      "maps/dlp_d7.png"
     ],
+    "sources": [
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z"
+    ],
     "source": "GFS 2026-12-03T06Z"
    },
    "qpf": {
@@ -2915,14 +2946,24 @@
     "days": [
      "maps/qpf_d1.png",
      "maps/qpf_d2.png",
-     null,
-     null,
-     null,
-     null,
-     null
+     "maps/qpf_d3.png",
+     "maps/qpf_d4.png",
+     "maps/qpf_d5.png",
+     "maps/qpf_d6.png",
+     "maps/qpf_d7.png"
+    ],
+    "sources": [
+     "NBM 2026-12-03T13Z",
+     "NBM 2026-12-03T13Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z",
+     "GFS 2026-12-03T06Z"
     ],
     "source": "NBM 2026-12-03T13Z",
-    "total": "maps/qpf_total.png"
+    "total": "maps/qpf_total.png",
+    "total_source": "GFS 2026-12-03T06Z"
    }
   },
   "source": "NBM 2026-12-03T13Z",
