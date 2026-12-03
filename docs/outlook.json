@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-03T08:02Z",
+  "created": "2026-12-03T14:59Z",
   "models": [
    {
     "model": "AIFS",
@@ -8,39 +8,39 @@
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-03T06Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-03T06Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-03T06Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-03T06Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-03T12Z"
    },
    {
     "model": "IFS",
-    "init": "2026-12-02T12Z"
+    "init": "2026-12-03T00Z"
    },
    {
     "model": "NBM",
-    "init": "2026-12-03T01Z"
+    "init": "2026-12-03T07Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-03T03Z"
+    "init": "2026-12-03T09Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-03T06Z"
    }
   ],
   "method": "Median of available models per PSA-day; spread = model min/max."
@@ -1243,8 +1243,8 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over the eastern New Mexico plains and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northwest Arizona and central Arizona. Saturday should bring gusts of 30 to 40 mph over the south-central New Mexico mountains and a good chance of wetting rain over the central and northern mountains. Temperatures run well below normal.",
-  "Sunday through Tuesday bring gusts of 35 to 45 mph over the northeast New Mexico plains. Wednesday looks to bring breezy afternoons over northern New Mexico and central New Mexico and a few light showers over southern New Mexico. A cooling trend takes hold late in the period."
+  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over the eastern New Mexico plains and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northwest Arizona and central Arizona. Saturday should bring gusts of 35 to 45 mph over southern New Mexico and the eastern New Mexico plains and a few light showers over parts of Arizona and New Mexico. Temperatures run well below normal.",
+  "Sunday through Wednesday bring gusts of 35 to 45 mph over the northeast New Mexico plains. A cooling trend takes hold late in the period."
  ],
  "fires": [],
  "psa_meta": {
@@ -1467,11 +1467,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-03T07:57Z"
+  "created": "2026-12-03T14:47Z"
  },
  "official": {
   "issued": "2026-12-02",
-  "fetched": "2026-12-03 00:57 UTC-07:00",
+  "fetched": "2026-12-03 07:47 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2031,12 +2031,12 @@
   }
  },
  "resources": {
-  "checked": "2026-12-03 00:57 MST",
+  "checked": "2026-12-03 07:47 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
   ],
   "crews": {
-   "pool": 135,
+   "pool": 12,
    "available": 0,
    "committed": 0,
    "out_of_area": 0,
@@ -2044,20 +2044,18 @@
    "availability": "minimum",
    "stress": 0,
    "by_kind": {
-    "SWA Type 2IA": {
-     "pool": 70,
-     "available": 0,
-     "committed": 0,
-     "out_of_area": 0
-    },
     "SWA Type 1 IHC": {
+     "total": 20,
+     "end_season": 20,
      "pool": 0,
      "available": 0,
      "committed": 0,
      "out_of_area": 0
     },
-    "OOA Type 1 IHC": {
-     "pool": 65,
+    "SWA Type 2IA": {
+     "total": 13,
+     "end_season": 1,
+     "pool": 12,
      "available": 0,
      "committed": 0,
      "out_of_area": 0
@@ -2068,8 +2066,9 @@
    "rows": [
     {
      "name": "Aravaipa",
-     "kind": "SWA Type 2IA",
+     "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2078,6 +2077,7 @@
      "name": "Black Mesa",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2086,6 +2086,7 @@
      "name": "Blue Ridge",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2094,6 +2095,7 @@
      "name": "Flagstaff",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2102,6 +2104,7 @@
      "name": "Ft. Apache",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2110,6 +2113,7 @@
      "name": "Geronimo",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2118,6 +2122,7 @@
      "name": "Globe",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2126,6 +2131,7 @@
      "name": "Mesa",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2134,6 +2140,7 @@
      "name": "Mormon Lake",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2142,6 +2149,7 @@
      "name": "Navajo",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2150,6 +2158,7 @@
      "name": "Payson",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2158,6 +2167,7 @@
      "name": "Prescott",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2166,6 +2176,7 @@
      "name": "Carson",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2174,534 +2185,7 @@
      "name": "Gila",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mount Taylor",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Sacramento",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Santa Fe",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Silver City",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Smokey Bear",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Zuni",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Do Not Use the Delete key to erase data in Columns I and J. There are formulas insert in the cells if removed formulas will be deleted. Double Click and erase data using the backspace Key.",
-     "kind": "SWA Type 2IA",
-     "status": "",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo Scouts 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Pima Crew 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Pima",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos- Fuels Crew",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo Scouts 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo 3",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo Scouts 3",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo Scouts 4",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo Scouts 5",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Northern AZ Interagency",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Hopi",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Hopi",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Pima Crew 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Pima",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos Crew 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos Crew 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos Crew 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos Crew 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "San Carlos 3",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Fort Apache 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Fort Apache 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Fort Apache 3",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Fort Apache 7",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Fort Apache 22",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Fort Apache 23",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Fort Apache 24",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Apache Sitgreaves Regs 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Safford",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Truxton Canyon Crew 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Truxton Canyon",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Acoma 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Magdalena 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Ramah 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Zuni 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Zuni 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Zuni 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Zuni 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Los Diablos 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mescalero 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mescalero 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mescalero 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mescalero 2",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Atalaya Hand Crew",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Las Vegas Crew 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Returning Heros Red Crew",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Returning Heros Blue Crew",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Santa Fe Regulars 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Gila Regulars 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Jicarilla 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Jicarilla 1",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Red River Fire Chasers",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Taos BLM",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Coronado Crew 5",
-     "kind": "SWA Type 2IA",
-     "status": "",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Zuni",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "Globe",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2710,70 +2194,16 @@
      "name": "Mt. Taylor",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
     },
     {
-     "name": "Navajo",
+     "name": "Sacramento",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Blue Ridge",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Flagstaff",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Payson",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mesa",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Prescott",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Black Mesa",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mormon Lake",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2782,62 +2212,7 @@
      "name": "Santa Fe",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Smokey Bear",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "UE 8/29",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Aravaipa",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Ft. Apache",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Carson",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "#REF!",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Sacramento",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Geronimo",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Gila",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -2846,830 +2221,7 @@
      "name": "Silver City",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Aravaipa",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Black Mesa",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Blue Ridge",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Flagstaff",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Ft. Apache",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Geronimo",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Globe",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mesa",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mormon Lake",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Payson",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Prescott",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Carson",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "#REF!",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Gila",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mt. Taylor",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Sacramento",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Santa Fe",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Silver City",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Smokey Bear",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "UE 8/29",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Zuni",
-     "kind": "OOA Type 1 IHC",
-     "status": "UE",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "#REF!",
-     "kind": "OOA Type 1 IHC",
-     "status": "#REF!",
-     "gacc": "#REF!",
-     "state": "#REF!",
-     "incident": "#REF!"
-    },
-    {
-     "name": "END",
-     "kind": "OOA Type 1 IHC",
-     "status": "",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Aravaipa",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Black Mesa",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Blue Ridge",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Flagstaff",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Ft. Apache",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Geronimo",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Globe",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mesa",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mormon Lake",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Navajo",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Payson",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Prescott",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Carson",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Gila",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Mt. Taylor",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Sacramento",
-     "kind": "SWA Type 2IA",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Santa Fe",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
-     "name": "Silver City",
-     "kind": "SWA Type 1 IHC",
-     "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3678,14 +2230,16 @@
      "name": "Smokey Bear",
      "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CRW1",
      "gacc": "",
      "state": "",
      "incident": ""
     },
     {
      "name": "Zuni",
-     "kind": "SWA Type 2IA",
+     "kind": "SWA Type 1 IHC",
      "status": "UE",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3694,6 +2248,7 @@
      "name": "Pecos River*",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3702,6 +2257,7 @@
      "name": "San Carlos 1",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3710,6 +2266,7 @@
      "name": "Navajo Scouts 1",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3718,6 +2275,7 @@
      "name": "Phoenix Crew",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3726,6 +2284,7 @@
      "name": "Apache Sitgreaves 1",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3734,6 +2293,7 @@
      "name": "Fort Apache 01",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3742,6 +2302,7 @@
      "name": "Rio Grande",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3750,6 +2311,7 @@
      "name": "Safford",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3758,6 +2320,7 @@
      "name": "Fort Apache 02",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3766,6 +2329,7 @@
      "name": "Navajo Scouts 2",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3774,6 +2338,7 @@
      "name": "Bandelier",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3782,6 +2347,7 @@
      "name": "Wheeler Peak",
      "kind": "SWA Type 2IA",
      "status": "U",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3790,6 +2356,7 @@
      "name": "Mimbres*",
      "kind": "SWA Type 2IA",
      "status": "UE",
+     "type": "CR2I",
      "gacc": "",
      "state": "",
      "incident": ""
@@ -3910,7 +2477,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-03T08:02Z",
+  "updated": "2026-12-03T14:59Z",
   "window_days": 30,
   "vars": {},
   "weights": {},
@@ -4316,7 +2883,7 @@
      null,
      null
     ],
-    "source": "NBM 2026-12-03T01Z"
+    "source": "NBM 2026-12-03T07Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -4330,7 +2897,7 @@
      null,
      null
     ],
-    "source": "NBM 2026-12-03T01Z"
+    "source": "NBM 2026-12-03T07Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -4344,7 +2911,7 @@
      "maps/dlp_d6.png",
      "maps/dlp_d7.png"
     ],
-    "source": "GFS 2026-12-03T00Z"
+    "source": "GFS 2026-12-03T06Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -4358,11 +2925,11 @@
      null,
      null
     ],
-    "source": "NBM 2026-12-03T01Z",
+    "source": "NBM 2026-12-03T07Z",
     "total": "maps/qpf_total.png"
    }
   },
-  "source": "NBM 2026-12-03T01Z",
+  "source": "NBM 2026-12-03T07Z",
   "featured": {
    "field": "rh",
    "day": 1,
