@@ -2794,54 +2794,77 @@ def _date_of(s):
     return None
 
 
+CREW_TABS = {"SWA Type 1 IHC": "SWA Type 1 IHC", "SWA Type 2IA": "SWA Type 2IA", "OOA Type 1 IHC": "OOA Type 1 IHC"}
+TEAM_TABS = ["Incident Management Teams"]
+
+
+def _norm(t):
+    return re.sub(r"[^A-Z0-9]", "", str(t).upper())
+
+
+def _pick_tabs(wb, wanted, log, what):
+    """The named tabs only (like the PL dashboard's queries), matched ignoring spaces and case."""
+    names = {_norm(ws.title): ws.title for ws in wb.worksheets}
+    found = {}
+    for want, label in (wanted.items() if isinstance(wanted, dict) else ((w, w) for w in wanted)):
+        hit = names.get(_norm(want)) or next((t for n, t in names.items() if _norm(want) in n), None)
+        if hit:
+            found[hit] = label
+        else:
+            log.append(f"{what}: no tab named '{want}'")
+    log.append(f"{what}: tabs in the workbook: {', '.join(ws.title for ws in wb.worksheets)}")
+    return found
+
+
 def read_crews(src, log):
     import openpyxl
     wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
+    tabs = _pick_tabs(wb, CREW_TABS, log, "crews")
     crews, upd = [], []
     for sheet, ctx, hdr, body, u in _tables(wb):
-        ooa_tab = "OOA" in ctx
+        if sheet not in tabs or any(t[0] == sheet for t in upd if isinstance(t, tuple)):
+            continue
+        kind = tabs[sheet]
+        upd.append((sheet, u))                      # first table on the tab only
         for r in body:
-            typ = str(_col(r, "CURRENTTYPE", "TYPE")).upper()
             name = next(iter(r.values()), "")
-            if ooa_tab:
-                kind = "OOA Type 1 IHC"
-            elif "CR2I" in typ or "2IA" in typ or "2IA" in ctx:
-                kind = "SWA Type 2IA"
-            elif "CRW1" in typ or "IHC" in ctx or "TYPE 1" in ctx or typ in ("1", "T1"):
-                kind = "SWA Type 1 IHC"
-            else:
-                continue
             st = str(_col(r, "STATUS")).upper().replace(" ", "")
-            gacc = str(_col(r, "INCIDENTDISP", "DISPATCHGACC", "INCIDENTGACC")).upper()
-            ist = str(_col(r, "INCIDENTSTATE")).upper()
-            crews.append({"name": name, "kind": kind, "status": st, "gacc": gacc, "state": ist,
+            crews.append({"name": name, "kind": kind, "status": st,
+                          "type": str(_col(r, "CURRENTTYPE", "TYPE")).upper(),
+                          "gacc": str(_col(r, "INCIDENTDISP", "DISPATCHGACC", "INCIDENTGACC")).upper(),
+                          "state": str(_col(r, "INCIDENTSTATE")).upper(),
                           "incident": _col(r, "INCIDENTNAME", "INCIDENT")})
-        if u:
-            upd.append(u)
-        log.append(f"crews: sheet '{sheet}', {len(body)} rows, columns {', '.join(h for h in hdr if h)[:160]}")
-    return crews, upd
+        log.append(f"crews: '{sheet}' as {kind}: {len(body)} crews, statuses "
+                   f"{', '.join(f'{k} {v}' for k, v in sorted(pd.Series([x['status'] for x in crews if x['kind'] == kind]).value_counts().items()))}; "
+                   f"last update {u}; columns {', '.join(h for h in hdr if h)[:200]}")
+    return crews, [u for _, u in upd if u]
 
 
 def read_teams(src, log):
     import openpyxl
     wb = openpyxl.load_workbook(src, read_only=True, data_only=True)
-    teams, upd = [], []
+    tabs = _pick_tabs(wb, TEAM_TABS, log, "teams")
+    if not tabs and len(wb.worksheets) == 1:
+        tabs = {wb.worksheets[0].title: "teams"}
+    teams, upd, done = [], [], set()
     for sheet, ctx, hdr, body, u in _tables(wb):
-        if not any("TYPE" in h for h in hdr):
+        if sheet not in tabs or sheet in done or not any("TYPE" in h for h in hdr):
             continue
+        done.add(sheet)
         for r in body:
             typ = str(_col(r, "TYPE")).upper().strip()
             if typ in ("", "TYPE"):
                 continue
             st = str(_col(r, "STATUS")).upper().replace(" ", "")
-            gacc = str(_col(r, "DISPATCHGACC", "DISPATCH/GACC", "GACC")).upper()
-            ist = str(_col(r, "STATE")).upper()
             teams.append({"name": " ".join(x for x in (str(_col(r, "MOBLOCATION")), typ, str(_col(r, "NBR", "ZONE")),
                                                          str(_col(r, "COMMANDER"))) if x),
-                          "type": typ, "status": st, "gacc": gacc, "state": ist, "incident": _col(r, "INCIDENT")})
+                          "type": typ, "status": st, "gacc": str(_col(r, "DISPATCHGACC", "DISPATCH/GACC", "GACC")).upper(),
+                          "state": str(_col(r, "STATE")).upper(), "incident": _col(r, "INCIDENT")})
         if u:
             upd.append(u)
-        log.append(f"teams: sheet '{sheet}', {len(body)} rows, columns {', '.join(h for h in hdr if h)[:160]}")
+        log.append(f"teams: '{sheet}': {len(teams)} teams, statuses "
+                   f"{', '.join(f'{k} {v}' for k, v in sorted(pd.Series([x['status'] for x in teams]).value_counts().items()))}; "
+                   f"last update {u}; columns {', '.join(h for h in hdr if h)[:200]}")
     return teams, upd
 
 
@@ -2861,8 +2884,12 @@ def crew_summary(crews, c):
     pool = avail = commit = out = 0
     by = {}
     for x in crews:
-        k = by.setdefault(x["kind"], {"pool": 0, "available": 0, "committed": 0, "out_of_area": 0})
-        if x["status"] in OUT_OF_SEASON or x["status"] in ("RE",) and x["kind"].startswith("OOA"):
+        k = by.setdefault(x["kind"], {"total": 0, "end_season": 0, "pool": 0, "available": 0, "committed": 0, "out_of_area": 0})
+        k["total"] += 1
+        if x["status"] in OUT_OF_SEASON:
+            k["end_season"] += 1
+            continue
+        if x["status"] in ("RE",) and x["kind"].startswith("OOA"):
             continue
         if x["kind"].startswith("SWA") and _out_of_area(x):
             out += 1
