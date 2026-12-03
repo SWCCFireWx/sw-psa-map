@@ -195,6 +195,15 @@ jobs:
       - name: Draw discussion maps
         continue-on-error: true
         run: python scripts/psa_pipeline.py maps
+      - name: Check the maps are in place
+        continue-on-error: true
+        run: |
+          n=$(ls docs/maps/*.png 2>/dev/null | wc -l)
+          echo "$n map images in docs/maps"; ls docs/maps 2>/dev/null | head -20 || true
+          grep -o '"maps/[^"]*"' docs/outlook.json | head -5 || true
+      # Publish the site from exactly what was just built, before git touches the working folder
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
       - name: Save forecast data (maps are published, not committed)
         continue-on-error: true      # the site still publishes even if saving fails
         run: |
@@ -211,8 +220,6 @@ jobs:
             sleep $((i * 10))
           done
           exit 1
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: docs }
 
   deploy:
     needs: blend
