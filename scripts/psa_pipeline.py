@@ -2409,37 +2409,56 @@ def cmd_maps(a):
         gdays = [str(x) for x in G["days"]]
         others = [np.load(x, allow_pickle=False) for x in
                   [os.path.join(a.partials, "GFS_grids.npz"), os.path.join(a.partials, "NBM_grids.npz")] if os.path.exists(x)]
+        grids = {}
+        for nm in ("NBM", "GFS"):
+            fp = os.path.join(a.partials, f"{nm}_grids.npz")
+            if os.path.exists(fp):
+                grids[nm] = np.load(fp, allow_pickle=False)
+        def day_arr(X, f, d):
+            """This field for this day from one grid file, or None when the model has nothing there."""
+            if f not in X.files:
+                return None
+            xd = [str(x) for x in X["days"]]
+            if d not in xd:
+                return None
+            arr = X[f].astype(float)[xd.index(d)]
+            return arr if np.isfinite(arr).any() and (f not in ("qpf", "dlp") or np.nanmax(arr) >= 0) else None
         for f, (label, unit, bins, colors) in MAP_FIELDS.items():
-            # use the first grid file that actually has this field (NBM has no dry lightning fields; GFS does)
-            src = next((X for X in [G] + others if f in X.files and np.isfinite(X[f].astype(float)).any()
-                        and np.nanmax(X[f].astype(float)) > 0), None)
-            if src is None:
+            # each day from the first model that has it: NBM first (finer), GFS for days NBM didn't reach
+            order = [m for m in (("GFS", "NBM") if f == "dlp" else ("NBM", "GFS")) if m in grids]
+            have = {m: [day_arr(grids[m], f, d) for d in days] for m in order}
+            for m in order:
+                print(f"  {f}: {m} has days {[i + 1 for i, x in enumerate(have[m]) if x is not None]}")
+            if not any(x is not None for m in order for x in have[m]):
                 continue
-            fmodel = model if src is G else "GFS"
-            flat, flon = src["lat"].astype(float), src["lon"].astype(float)
-            flon = np.where(flon > 180, flon - 360, flon)
-            fdays = [str(x) for x in src["days"]]
             cmap = ListedColormap(colors)
             if f in ("qpf", "dlp"):
                 cmap.set_under((1, 1, 1, 0))
             norm = BoundaryNorm(bins, cmap.N, clip=f not in ("qpf", "dlp"))
-            data = src[f].astype(float)
-            paths = []
-            series = [(i, data[fdays.index(d)] if d in fdays else None) for i, d in enumerate(days)]
+            series, srcs = [], []
+            for i, d in enumerate(days):
+                m = next((m for m in order if have[m][i] is not None), None)
+                series.append((i, None if m is None else have[m][i], m))
             if f == "qpf":
-                tot = np.nansum(np.stack([x for _, x in series if x is not None]), axis=0)
-                series.append(("total", tot))
-            for i, arr in series:
+                # 7-day total from one model so the grids line up: the one covering the most days
+                m = max(order, key=lambda m: sum(x is not None for x in have[m]))
+                xs = [x for x in have[m] if x is not None]
+                series.append(("total", np.nansum(np.stack(xs), axis=0), m))
+            paths = []
+            for i, arr, m in series:
                 if arr is None or np.all(np.isnan(arr)):
-                    paths.append(None)
+                    paths.append(None); srcs.append(None)
                     continue
+                X = grids[m]
+                flat, flon = X["lat"].astype(float), X["lon"].astype(float)
+                flon = np.where(flon > 180, flon - 360, flon)
                 fig, ax, plt = _frame(gj)
-                m = ax.pcolormesh(flon, flat, np.ma.masked_invalid(arr), cmap=cmap, norm=norm, shading="auto", zorder=0)
+                mesh = ax.pcolormesh(flon, flat, np.ma.masked_invalid(arr), cmap=cmap, norm=norm, shading="auto", zorder=0)
                 _draw_psas(ax, gj)
                 when = f"7-day total {dlab(days[0])} - {dlab(days[-1])}" if i == "total" else f"Day {i + 1}  {dlab(days[i])}"
-                _titles(fig, f"{fmodel} {label}" + ("" if f == "dlp" else f" ({unit})") + f"  |  {when}", f"Init {str(src['init'])}")
+                _titles(fig, f"{m} {label}" + ("" if f == "dlp" else f" ({unit})") + f"  |  {when}", f"Init {str(X['init'])}")
                 cax = fig.add_axes([0.15, 0.055, 0.7, 0.025])
-                cb = fig.colorbar(m, cax=cax, orientation="horizontal", ticks=bins,
+                cb = fig.colorbar(mesh, cax=cax, orientation="horizontal", ticks=bins,
                                   extend="max" if f == "qpf" else "neither")
                 cb.ax.tick_params(labelsize=8)
                 if f == "qpf":
@@ -2449,9 +2468,12 @@ def cmd_maps(a):
                 fn = f"{f}_{'total' if i == 'total' else 'd' + str(i + 1)}.png"
                 fig.savefig(os.path.join(a.out_dir, fn)); plt.close(fig)
                 paths.append(f"{rel}/{fn}")
-            entry = {"label": label, "unit": unit, "days": paths[:7], "source": f"{fmodel} {str(src['init'])}"}
+                srcs.append(f"{m} {str(X['init'])}")
+            entry = {"label": label, "unit": unit, "days": paths[:7], "sources": srcs[:7],
+                     "source": next((x for x in srcs if x), None)}
             if f == "qpf":
                 entry["total"] = paths[7]
+                entry["total_source"] = srcs[7]
             manifest["fields"][f] = entry
 
     # featured map: the thing the discussion is about

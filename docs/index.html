@@ -476,7 +476,7 @@ if(M&&M.fields){
     if(!src){$("#fimg").hidden=true;$("#fcap").textContent="No map for this day.";return}
     $("#fimg").src=src+"?v="+encodeURIComponent(O.run.created);$("#fimg").hidden=false;
     $("#fimg").alt=`${lab[fld]} map, ${fdy==="total"?"7-day total":dl(O.days[+fdy])}`;
-    $("#fcap").textContent=(isFeatured&&M.featured?M.featured.caption+". ":"")+(fld==="outlook"?"PSA outlook from this run.":`Source: ${f.source||M.source||"model"}.`)+(fld==="dlp"?" Where storms can form, points score 0–7 from precipitable water, cloud-base height, DCAPE and storm motion.":"")};
+    $("#fcap").textContent=(isFeatured&&M.featured?M.featured.caption+". ":"")+(fld==="outlook"?"PSA outlook from this run.":`Source: ${(fdy==="total"?f.total_source:(f.sources||[])[+fdy])||f.source||M.source||"model"}.`)+(fld==="dlp"?" Where storms can form, points score 0–7 from precipitable water, cloud-base height, DCAPE and storm motion.":"")};
   $("#fimg").addEventListener("error",()=>{$("#fimg").hidden=true;$("#fcap").textContent="This map didn't publish with this run; it should be back next run."});
   opts();show(true);
   $("#ftabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fld=b.dataset.k;
