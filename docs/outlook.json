@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-03T15:25Z",
+  "created": "2026-12-03T15:47Z",
   "models": [
    {
     "model": "AIFS",
@@ -23,10 +23,6 @@
     "init": "2026-12-03T06Z"
    },
    {
-    "model": "HRRR",
-    "init": "2026-12-03T12Z"
-   },
-   {
     "model": "IFS",
     "init": "2026-12-03T00Z"
    },
@@ -40,7 +36,7 @@
    },
    {
     "model": "RRFS",
-    "init": "2026-12-03T06Z"
+    "init": "2026-12-03T12Z"
    }
   ],
   "method": "Median of available models per PSA-day; spread = model min/max."
@@ -1243,7 +1239,7 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over the eastern New Mexico plains and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northwest Arizona. Saturday should bring gusts of 35 to 45 mph over southern New Mexico and the eastern New Mexico plains and a few light showers over the central and northern mountains and the White Mountains and Gila. Temperatures run well below normal.",
+  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over the eastern New Mexico plains and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northwest Arizona and central Arizona. Saturday should bring gusts of 35 to 45 mph over southern New Mexico and the eastern New Mexico plains and a good chance of wetting rain over central Arizona. Temperatures run well below normal.",
   "Sunday through Wednesday bring gusts of 35 to 45 mph over the northeast New Mexico plains. A cooling trend takes hold late in the period."
  ],
  "fires": [],
@@ -1467,11 +1463,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-03T15:20Z"
+  "created": "2026-12-03T15:41Z"
  },
  "official": {
   "issued": "2026-12-02",
-  "fetched": "2026-12-03 08:20 UTC-07:00",
+  "fetched": "2026-12-03 08:41 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2031,7 +2027,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-03 08:20 MST",
+  "checked": "2026-12-03 08:41 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
   ],
@@ -2477,7 +2473,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-03T15:25Z",
+  "updated": "2026-12-03T15:47Z",
   "window_days": 30,
   "vars": {},
   "weights": {},

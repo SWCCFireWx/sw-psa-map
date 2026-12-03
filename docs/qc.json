@@ -7,8 +7,8 @@
    "psa": "SW12",
    "date": "2026-12-03",
    "var": "minrh",
-   "value": 63.26,
-   "reason": "63 vs 17 over its own last 7 days (no close neighbors to check)",
+   "value": 62.01,
+   "reason": "62 vs 17 over its own last 7 days (no close neighbors to check)",
    "kept": false,
    "neighbors": null,
    "nb": 0,
@@ -53,6 +53,18 @@
    "net": "ASOS"
   },
   {
+   "station": "ROW",
+   "name": "Roswell/Industrial",
+   "psa": "SW14N",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 92.58,
+   "reason": "93 vs 62 at 3 nearby stations",
+   "kept": false,
+   "neighbors": 62.0,
+   "net": "ASOS"
+  },
+  {
    "station": "PRC",
    "name": "Prescott/Love Fld",
    "psa": "SW02",
@@ -83,22 +95,9 @@
    "name": "Wilcox",
    "psa": "SW06S",
    "date": "2026-12-03",
-   "var": "tmax",
-   "value": 48.2,
-   "reason": "48 vs 72 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-03",
    "var": "minrh",
-   "value": 93.45,
-   "reason": "93 vs 17 over its own last 7 days (no close neighbors to check)",
+   "value": 87.37,
+   "reason": "87 vs 17 over its own last 7 days (no close neighbors to check)",
    "kept": false,
    "neighbors": null,
    "nb": 0,
@@ -115,6 +114,18 @@
    "kept": false,
    "neighbors": null,
    "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "HOB",
+   "name": "Hobbs/Lea Co.",
+   "psa": "SW14N",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 93.35,
+   "reason": "93 vs 62 at 3 nearby stations",
+   "kept": false,
+   "neighbors": 62.5,
    "net": "ASOS"
   },
   {
@@ -188,8 +199,8 @@
    "psa": "SW09",
    "date": "2026-12-03",
    "var": "minrh",
-   "value": 76.01,
-   "reason": "76 vs 21 over its own last 7 days (no close neighbors to check)",
+   "value": 71.06,
+   "reason": "71 vs 21 over its own last 7 days (no close neighbors to check)",
    "kept": false,
    "neighbors": null,
    "nb": 0,
@@ -549,6 +560,6 @@
    "psa": "SW12"
   }
  ],
- "n": 44,
+ "n": 45,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

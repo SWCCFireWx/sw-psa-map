@@ -1,16 +1,17 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
 CAO,Clayton,SW13,2026-12-03,tmax,43.0,43 vs 66 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-P33,Wilcox,SW06S,2026-12-03,tmax,48.2,48 vs 72 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-ALM,Alamogordo-White,SW09,2026-12-03,minrh,76.01,76 vs 21 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
+ALM,Alamogordo-White,SW09,2026-12-03,minrh,71.06,71 vs 21 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 CAO,Clayton,SW13,2026-12-03,minrh,69.95,70 vs 16 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 FMN,Farmington Regional,SW04,2026-12-03,minrh,92.45,92 vs 30 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 GCN,Grand Canyon Park,SW01,2026-12-03,minrh,93.13,93 vs 26 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 HMN,Holloman Afb,SW09,2026-12-03,minrh,74.94,75 vs 21 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
+HOB,Hobbs/Lea Co.,SW14N,2026-12-03,minrh,93.35,93 vs 62 at 3 nearby stations,False,62.5,ASOS,,2026-12-03
 LAM,Los Alamos,SW07,2026-12-03,minrh,94.16,94 vs 30 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-P33,Wilcox,SW06S,2026-12-03,minrh,93.45,93 vs 17 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
+P33,Wilcox,SW06S,2026-12-03,minrh,87.37,87 vs 17 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 PAN,Payson,SW06N,2026-12-03,minrh,100.0,100 vs 27 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 PRC,Prescott/Love Fld,SW02,2026-12-03,minrh,92.55,93 vs 22 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
+ROW,Roswell/Industrial,SW14N,2026-12-03,minrh,92.58,93 vs 62 at 3 nearby stations,False,62.0,ASOS,,2026-12-03
 SAD,Safford Municipal,SW06S,2026-12-03,minrh,92.77,93 vs 22 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 SAF,Santa Fe Co. Muni,SW10,2026-12-03,minrh,96.11,96 vs 27 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-SRR,Ruidoso Regional,SW12,2026-12-03,minrh,63.26,63 vs 17 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
+SRR,Ruidoso Regional,SW12,2026-12-03,minrh,62.01,62 vs 17 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
 RYN,Tucson/Ryan Fld,SW06S,2026-12-03,wind,63.29,63 vs 6 at 4 nearby stations,False,5.8,ASOS,,2026-12-03
