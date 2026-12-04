@@ -1,30 +1,30 @@
 {
  "run": {
-  "created": "2026-12-04T15:15Z",
+  "created": "2026-12-04T21:22Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-04T00Z"
+    "init": "2026-12-04T12Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-04T06Z"
+    "init": "2026-12-04T12Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-04T06Z"
+    "init": "2026-12-04T12Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-04T06Z"
+    "init": "2026-12-04T12Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-04T06Z"
+    "init": "2026-12-04T12Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-04T12Z"
+    "init": "2026-12-04T18Z"
    },
    {
     "model": "IFS",
@@ -32,15 +32,15 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-04T13Z"
+    "init": "2026-12-04T19Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-04T09Z"
+    "init": "2026-12-04T15Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-04T06Z"
+    "init": "2026-12-04T18Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -1243,8 +1243,7 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northern Arizona, west-central Arizona and central Arizona. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 30 to 40 mph over the south-central New Mexico mountains and a good chance of wetting rain over central New Mexico. Temperatures run well below normal. Sunday through Tuesday should bring gusts of 35 to 45 mph over the southwest Arizona deserts and the northeast New Mexico plains.",
-  "Wednesday brings breezy afternoons over northern New Mexico, central New Mexico and the south-central New Mexico mountains and a few light showers over southern New Mexico. Thursday looks quiet and dry with a bit of an afternoon breeze. Temperatures run a few degrees below normal."
+  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northern Arizona and central Arizona. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 30 to 40 mph over the south-central New Mexico mountains and a few light showers over much of New Mexico and southeast Arizona. Temperatures run well below normal. Sunday through Wednesday should bring gusts of 35 to 45 mph over the northeast New Mexico plains. Thursday looks quiet and dry with light winds. Temperatures run a few degrees below normal."
  ],
  "fires": [],
  "psa_meta": {
@@ -1467,11 +1466,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-04T15:09Z"
+  "created": "2026-12-04T21:13Z"
  },
  "official": {
   "issued": "2026-12-03",
-  "fetched": "2026-12-04 08:09 UTC-07:00",
+  "fetched": "2026-12-04 14:13 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2031,7 +2030,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-04 08:09 MST",
+  "checked": "2026-12-04 14:13 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated.",
    "The teams spreadsheet was last updated 2026-11-30; it is not used until it is updated."
@@ -2478,7 +2477,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-04T15:15Z",
+  "updated": "2026-12-04T21:22Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -3892,15 +3891,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-04T13Z",
-     "NBM 2026-12-04T13Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z"
+     "NBM 2026-12-04T19Z",
+     "NBM 2026-12-04T19Z",
+     "NBM 2026-12-04T19Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z"
     ],
-    "source": "NBM 2026-12-04T13Z"
+    "source": "NBM 2026-12-04T19Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -3915,15 +3914,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-04T13Z",
-     "NBM 2026-12-04T13Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z"
+     "NBM 2026-12-04T19Z",
+     "NBM 2026-12-04T19Z",
+     "NBM 2026-12-04T19Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z"
     ],
-    "source": "NBM 2026-12-04T13Z"
+    "source": "NBM 2026-12-04T19Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -3938,15 +3937,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z"
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z"
     ],
-    "source": "GFS 2026-12-04T06Z"
+    "source": "GFS 2026-12-04T12Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -3961,20 +3960,20 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-04T13Z",
-     "NBM 2026-12-04T13Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z",
-     "GFS 2026-12-04T06Z"
+     "NBM 2026-12-04T19Z",
+     "NBM 2026-12-04T19Z",
+     "NBM 2026-12-04T19Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z",
+     "GFS 2026-12-04T12Z"
     ],
-    "source": "NBM 2026-12-04T13Z",
+    "source": "NBM 2026-12-04T19Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-04T06Z"
+    "total_source": "GFS 2026-12-04T12Z"
    }
   },
-  "source": "NBM 2026-12-04T13Z",
+  "source": "NBM 2026-12-04T19Z",
   "featured": {
    "field": "qpf",
    "day": "total",

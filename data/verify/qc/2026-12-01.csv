@@ -1,5 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-291408,Sandia Lab,SW11,2026-12-01,precip,8.81,outside the possible range (0 to 6),False,,RAWS,,2026-12-04
+291408,Sandia Lab,SW11,2026-12-01,precip,9.0,outside the possible range (0 to 6),False,,RAWS,,2026-12-04
 291408,Sandia Lab,SW11,2026-12-01,gust,19.0,gust below the sustained wind (21 mph),False,,RAWS,,2026-12-04
 RYN,Tucson/Ryan Fld,SW06S,2026-12-01,gust,32.22,gust below the sustained wind (36 mph),False,,ASOS,,2026-12-04
 21411,Carr,SW06S,2026-12-01,wind,5.0,5 vs 28 at 8 nearby stations,False,27.9,RAWS,,2026-12-04
