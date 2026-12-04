@@ -1,58 +1,58 @@
 {
  "run": {
-  "created": "2026-12-03T17:07Z",
+  "created": "2026-12-04T15:15Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-04T00Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-03T06Z"
+    "init": "2026-12-04T06Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-03T06Z"
+    "init": "2026-12-04T06Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-03T06Z"
+    "init": "2026-12-04T06Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-03T06Z"
+    "init": "2026-12-04T06Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-03T12Z"
+    "init": "2026-12-04T12Z"
    },
    {
     "model": "IFS",
-    "init": "2026-12-03T00Z"
+    "init": "2026-12-04T00Z"
    },
    {
     "model": "NBM",
-    "init": "2026-12-03T13Z"
+    "init": "2026-12-04T13Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-03T09Z"
+    "init": "2026-12-04T09Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-03T12Z"
+    "init": "2026-12-04T06Z"
    }
   ],
-  "method": "Median of available models per PSA-day; spread = model min/max."
+  "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
  },
  "days": [
-  "2026-12-03",
   "2026-12-04",
   "2026-12-05",
   "2026-12-06",
   "2026-12-07",
   "2026-12-08",
-  "2026-12-09"
+  "2026-12-09",
+  "2026-12-10"
  ],
  "outlook": {
   "SW01": [
@@ -61,11 +61,44 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.5 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 15.0%, 1000-hr 17.3%; KBDI 2.3.",
+     "ERC 14.4 (fcst) is about the 14th percentile -> green.",
+     "Fuel moisture: 100-hr 17.3%, 1000-hr 17.4%; KBDI 2.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 23
+    "erc_pct": 14
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16.7 (fcst) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 19.0%, 1000-hr 17.4%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 17
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 15.7 (fcst) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 20.1%, 1000-hr 17.5%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 16
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16.8 (fcst) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 20.3%, 1000-hr 17.8%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 17
    },
    {
     "category": "green",
@@ -73,7 +106,7 @@
     "all_triggers": [],
     "why": [
      "ERC 17.4 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 16.6%, 1000-hr 17.4%; KBDI 2.3.",
+     "Fuel moisture: 100-hr 19.9%, 1000-hr 18.0%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 18
@@ -83,8 +116,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 18.7 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 17.5%, 1000-hr 17.3%; KBDI 2.3.",
+     "ERC 18.6 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 19.4%, 1000-hr 18.1%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 20
@@ -94,44 +127,11 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 19.1 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 18.0%, 1000-hr 17.4%; KBDI 2.3.",
+     "ERC 19.3 (fcst) is about the 21st percentile -> green.",
+     "Fuel moisture: 100-hr 18.9%, 1000-hr 18.3%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 21
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 19.8 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 17.9%, 1000-hr 17.4%; KBDI 2.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 20 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 17.8%, 1000-hr 17.5%; KBDI 2.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 21 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 17.6%, 1000-hr 17.5%; KBDI 2.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 24
    }
   ],
   "SW02": [
@@ -140,19 +140,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 24.2 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 17.2%, 1000-hr 15.2%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 20.1 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 19.2%, 1000-hr 15.8%; KBDI 0.7.",
+     "ERC 19.7 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 19.8%, 1000-hr 15.8%; KBDI 0.7.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 8
@@ -162,8 +151,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.5 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 19.0%, 1000-hr 16.3%; KBDI 1.0.",
+     "ERC 22.2 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 20.2%, 1000-hr 16.3%; KBDI 0.7.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -173,8 +162,30 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 24.8 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 17.9%, 1000-hr 16.6%; KBDI 1.3.",
+     "ERC 23.9 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 19.0%, 1000-hr 16.9%; KBDI 0.7.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 24.6 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.7%, 1000-hr 17.2%; KBDI 1.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 25.4 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 16.7%, 1000-hr 17.3%; KBDI 1.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 10
@@ -184,19 +195,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.5 (fcst) is about the 11th percentile -> green.",
-     "Fuel moisture: 100-hr 16.8%, 1000-hr 16.7%; KBDI 1.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 11
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 27.3 (fcst) is about the 12th percentile -> green.",
-     "Fuel moisture: 100-hr 15.9%, 1000-hr 16.8%; KBDI 1.7.",
+     "ERC 27.4 (fcst) is about the 12th percentile -> green.",
+     "Fuel moisture: 100-hr 15.7%, 1000-hr 17.4%; KBDI 1.7.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 12
@@ -207,7 +207,7 @@
     "all_triggers": [],
     "why": [
      "ERC 28.9 (fcst) is about the 14th percentile -> green.",
-     "Fuel moisture: 100-hr 15.0%, 1000-hr 16.8%; KBDI 2.0.",
+     "Fuel moisture: 100-hr 14.8%, 1000-hr 17.3%; KBDI 2.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 14
@@ -219,19 +219,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.1 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 19.4%, 1000-hr 13.8%; KBDI 637.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 8
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 24.5 (fcst) is about the 7th percentile -> green.",
-     "Fuel moisture: 100-hr 19.6%, 1000-hr 15.7%; KBDI 637.0.",
+     "ERC 24.9 (fcst) is about the 7th percentile -> green.",
+     "Fuel moisture: 100-hr 19.4%, 1000-hr 15.7%; KBDI 637.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 7
@@ -241,19 +230,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 17.7%, 1000-hr 16.6%; KBDI 637.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 8
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
      "ERC 27.5 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 16.3%, 1000-hr 16.9%; KBDI 637.0.",
+     "Fuel moisture: 100-hr 17.4%, 1000-hr 16.6%; KBDI 637.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 8
@@ -263,8 +241,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.2 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 15.3%, 1000-hr 17.1%; KBDI 637.0.",
+     "ERC 28.1 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 16.1%, 1000-hr 16.9%; KBDI 637.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 8
@@ -274,8 +252,19 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30.1 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 14.4%, 1000-hr 16.7%; KBDI 637.0.",
+     "ERC 28.4 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 15.1%, 1000-hr 17.0%; KBDI 637.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 8
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 30.4 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 14.3%, 1000-hr 16.6%; KBDI 637.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -285,11 +274,22 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.4 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 13.6%, 1000-hr 16.3%; KBDI 637.0.",
+     "ERC 32.8 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 13.4%, 1000-hr 16.2%; KBDI 637.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.6 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 12.8%, 1000-hr 15.8%; KBDI 637.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 10
    }
   ],
   "SW04": [
@@ -298,19 +298,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.6 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 14.1%, 1000-hr 17.2%; KBDI 0.7.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 31
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 19.7 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 15.2%, 1000-hr 17.1%; KBDI 0.7.",
+     "ERC 19.8 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 15.0%, 1000-hr 17.1%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 28
@@ -320,8 +309,19 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 14.3 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 16.1%, 1000-hr 17.3%; KBDI 0.0.",
+     "ERC 14.7 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 16.4%, 1000-hr 17.3%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 22
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 13.8 (fcst) is about the 21st percentile -> green.",
+     "Fuel moisture: 100-hr 17.4%, 1000-hr 17.3%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 21
@@ -331,44 +331,44 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 12 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 16.9%, 1000-hr 17.3%; KBDI 0.0.",
+     "ERC 11 (fcst) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 18.7%, 1000-hr 17.3%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 18
+    "erc_pct": 17
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 13.5 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 18.3%, 1000-hr 17.3%; KBDI 0.0.",
+     "ERC 12.2 (fcst) is about the 19th percentile -> green.",
+     "Fuel moisture: 100-hr 19.8%, 1000-hr 17.5%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 20
+    "erc_pct": 19
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 16.9 (fcst) is about the 25th percentile -> green.",
-     "Fuel moisture: 100-hr 19.2%, 1000-hr 17.4%; KBDI 0.0.",
+     "ERC 15.7 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 20.4%, 1000-hr 17.6%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 25
+    "erc_pct": 23
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 18.4 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 19.6%, 1000-hr 17.5%; KBDI 0.0.",
+     "ERC 19.1 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 20.6%, 1000-hr 17.8%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 27
+    "erc_pct": 28
    }
   ],
   "SW05": [
@@ -377,52 +377,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 16.4 (fcst) is about the 14th percentile -> green.",
-     "Fuel moisture: 100-hr 15.9%, 1000-hr 17.5%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 14
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 14 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 19.0%, 1000-hr 17.4%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 10
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 13.1 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 19.9%, 1000-hr 17.6%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 10
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 12.6 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 20.2%, 1000-hr 17.9%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 15.1 (fcst) is about the 12th percentile -> green.",
-     "Fuel moisture: 100-hr 20.4%, 1000-hr 18.1%; KBDI 0.0.",
+     "ERC 15 (fcst) is about the 12th percentile -> green.",
+     "Fuel moisture: 100-hr 19.2%, 1000-hr 17.4%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 12
@@ -433,7 +389,7 @@
     "all_triggers": [],
     "why": [
      "ERC 15.5 (fcst) is about the 13th percentile -> green.",
-     "Fuel moisture: 100-hr 20.4%, 1000-hr 18.3%; KBDI 0.0.",
+     "Fuel moisture: 100-hr 20.2%, 1000-hr 17.6%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 13
@@ -443,11 +399,55 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 11.9 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 20.6%, 1000-hr 18.7%; KBDI 0.0.",
+     "ERC 14.8 (fcst) is about the 12th percentile -> green.",
+     "Fuel moisture: 100-hr 20.8%, 1000-hr 17.8%; KBDI 0.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 9
+    "erc_pct": 12
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 14.7 (fcst) is about the 11th percentile -> green.",
+     "Fuel moisture: 100-hr 20.7%, 1000-hr 18.2%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 11
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 15.6 (fcst) is about the 13th percentile -> green.",
+     "Fuel moisture: 100-hr 20.4%, 1000-hr 18.4%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 13
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 17 (fcst) is about the 15th percentile -> green.",
+     "Fuel moisture: 100-hr 19.8%, 1000-hr 18.6%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 15
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 17.6 (fcst) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 19.3%, 1000-hr 18.8%; KBDI 0.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 16
    }
   ],
   "SW06N": [
@@ -456,19 +456,19 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.1 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 18.5%, 1000-hr 16.2%; KBDI 1.0.",
+     "ERC 14.2 (fcst) is about the 5th percentile -> green.",
+     "Fuel moisture: 100-hr 22.6%, 1000-hr 17.3%; KBDI 2.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 8
+    "erc_pct": 5
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 15.7 (fcst) is about the 6th percentile -> green.",
-     "Fuel moisture: 100-hr 21.3%, 1000-hr 17.2%; KBDI 2.0.",
+     "ERC 16.4 (fcst) is about the 6th percentile -> green.",
+     "Fuel moisture: 100-hr 22.4%, 1000-hr 18.6%; KBDI 3.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 6
@@ -478,8 +478,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 17.4 (fcst) is about the 7th percentile -> green.",
-     "Fuel moisture: 100-hr 21.7%, 1000-hr 18.2%; KBDI 3.0.",
+     "ERC 18.8 (fcst) is about the 7th percentile -> green.",
+     "Fuel moisture: 100-hr 20.7%, 1000-hr 19.3%; KBDI 3.5.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 7
@@ -489,11 +489,11 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 18.3 (fcst) is about the 7th percentile -> green.",
-     "Fuel moisture: 100-hr 20.5%, 1000-hr 19.0%; KBDI 3.5.",
+     "ERC 19.8 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 19.0%, 1000-hr 19.5%; KBDI 4.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 7
+    "erc_pct": 8
    },
    {
     "category": "green",
@@ -501,7 +501,7 @@
     "all_triggers": [],
     "why": [
      "ERC 20.2 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 19.0%, 1000-hr 19.2%; KBDI 4.0.",
+     "Fuel moisture: 100-hr 17.7%, 1000-hr 19.6%; KBDI 4.5.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 8
@@ -511,8 +511,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.8 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 17.9%, 1000-hr 19.4%; KBDI 4.5.",
+     "ERC 21.7 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 16.7%, 1000-hr 19.6%; KBDI 5.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 8
@@ -522,11 +522,11 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.6 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 16.9%, 1000-hr 19.5%; KBDI 5.0.",
+     "ERC 24.1 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 15.7%, 1000-hr 19.1%; KBDI 5.5.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 8
+    "erc_pct": 9
    }
   ],
   "SW06S": [
@@ -535,19 +535,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 22.6 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 15.4%, 1000-hr 15.6%; KBDI 153.2.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 10
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 20.7 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 18.5%, 1000-hr 15.7%; KBDI 148.8.",
+     "ERC 21.5 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 18.3%, 1000-hr 15.7%; KBDI 147.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -557,19 +546,19 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 19.4 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 19.6%, 1000-hr 16.4%; KBDI 149.5.",
+     "ERC 20.1 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 19.6%, 1000-hr 16.3%; KBDI 147.8.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 8
+    "erc_pct": 9
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.4 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 18.9%, 1000-hr 17.0%; KBDI 150.2.",
+     "ERC 21.2 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 19.0%, 1000-hr 16.9%; KBDI 148.2.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -580,7 +569,7 @@
     "all_triggers": [],
     "why": [
      "ERC 21.6 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 18.1%, 1000-hr 17.2%; KBDI 150.5.",
+     "Fuel moisture: 100-hr 18.1%, 1000-hr 17.2%; KBDI 149.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -590,8 +579,19 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.6 (fcst) is about the 11th percentile -> green.",
-     "Fuel moisture: 100-hr 17.5%, 1000-hr 17.4%; KBDI 150.8.",
+     "ERC 21.4 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.6%, 1000-hr 17.4%; KBDI 149.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 23.5 (fcst) is about the 11th percentile -> green.",
+     "Fuel moisture: 100-hr 17.2%, 1000-hr 17.5%; KBDI 149.8.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 11
@@ -601,11 +601,11 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 24.7 (fcst) is about the 14th percentile -> green.",
-     "Fuel moisture: 100-hr 17.0%, 1000-hr 17.6%; KBDI 151.0.",
+     "ERC 26.6 (fcst) is about the 18th percentile -> green.",
+     "Fuel moisture: 100-hr 16.5%, 1000-hr 17.4%; KBDI 150.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 14
+    "erc_pct": 18
    }
   ],
   "SW07": [
@@ -614,19 +614,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.8 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 13.6%, 1000-hr 16.8%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 23
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23.8 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 14.8%, 1000-hr 16.6%; KBDI 20.3.",
+     "ERC 23.7 (fcst) is about the 27th percentile -> green.",
+     "Fuel moisture: 100-hr 14.7%, 1000-hr 16.8%; KBDI 20.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 27
@@ -636,65 +625,30 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 18.1 (fcst) is about the 19th percentile -> green.",
-     "Fuel moisture: 100-hr 16.1%, 1000-hr 16.8%; KBDI 20.3.",
+     "ERC 21.1 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 15.9%, 1000-hr 16.8%; KBDI 20.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 19
+    "erc_pct": 23
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 13 (fcst) is about the 13th percentile -> green.",
-     "Fuel moisture: 100-hr 16.6%, 1000-hr 16.8%; KBDI 20.3.",
+     "ERC 19.8 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 16.3%, 1000-hr 16.8%; KBDI 20.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 13
+    "erc_pct": 22
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 14.7 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 18.0%, 1000-hr 16.8%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 15
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 15.2 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 19.0%, 1000-hr 16.8%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 16
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 11.8 (fcst) is about the 12th percentile -> green.",
-     "Fuel moisture: 100-hr 19.8%, 1000-hr 17.2%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 12
-   }
-  ],
-  "SW08": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23.1 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 13.9%, 1000-hr 16.4%; KBDI 0.0.",
+     "ERC 16.9 (fcst) is about the 18th percentile -> green.",
+     "Fuel moisture: 100-hr 16.9%, 1000-hr 16.8%; KBDI 20.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 18
@@ -704,41 +658,54 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.4 (fcst) is about the 19th percentile -> green.",
-     "Fuel moisture: 100-hr 15.9%, 1000-hr 16.4%; KBDI 0.0.",
+     "ERC 18.5 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 17.6%, 1000-hr 16.8%; KBDI 20.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 19
+    "erc_pct": 20
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.1 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 16.9%, 1000-hr 16.4%; KBDI 0.0.",
+     "ERC 19 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 18.0%, 1000-hr 16.8%; KBDI 20.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 15
+    "erc_pct": 20
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 19.8 (fcst) is about the 13th percentile -> green.",
-     "Fuel moisture: 100-hr 17.1%, 1000-hr 16.3%; KBDI 0.0.",
+     "ERC 19 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 18.4%, 1000-hr 17.0%; KBDI 20.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 13
+    "erc_pct": 20
+   }
+  ],
+  "SW08": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 22.9 (fcst) is about the 18th percentile -> green.",
+     "Fuel moisture: 100-hr 15.8%, 1000-hr 16.4%; KBDI 0.2.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 18
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.9 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 17.4%, 1000-hr 16.4%; KBDI 0.0.",
+     "ERC 21.5 (fcst) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 16.8%, 1000-hr 16.3%; KBDI 0.2.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 16
@@ -748,22 +715,55 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 22.1 (fcst) is about the 17th percentile -> green.",
-     "Fuel moisture: 100-hr 17.5%, 1000-hr 16.5%; KBDI 0.0.",
+     "ERC 20.3 (fcst) is about the 14th percentile -> green.",
+     "Fuel moisture: 100-hr 17.2%, 1000-hr 16.3%; KBDI 0.2.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 17
+    "erc_pct": 14
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 19.6 (fcst) is about the 13th percentile -> green.",
-     "Fuel moisture: 100-hr 17.7%, 1000-hr 16.7%; KBDI 0.0.",
+     "ERC 19.8 (fcst) is about the 13th percentile -> green.",
+     "Fuel moisture: 100-hr 17.4%, 1000-hr 16.4%; KBDI 0.2.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 13
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16.7 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 18.0%, 1000-hr 16.6%; KBDI 0.2.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 14.6 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 18.5%, 1000-hr 16.8%; KBDI 0.2.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 8
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16.9 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 19.2%, 1000-hr 17.0%; KBDI 0.2.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 10
    }
   ],
   "SW09": [
@@ -772,8 +772,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.7 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 14.5%, 1000-hr 15.5%; KBDI 146.7.",
+     "ERC 26.2 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.3%, 1000-hr 15.5%; KBDI 147.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -783,8 +783,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.9 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 17.4%, 1000-hr 15.5%; KBDI 147.7.",
+     "ERC 25.2 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 17.7%, 1000-hr 15.7%; KBDI 147.7.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 8
@@ -794,19 +794,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 24.9 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 17.7%, 1000-hr 15.8%; KBDI 148.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 8
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 26.9 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 17.0%, 1000-hr 16.1%; KBDI 148.7.",
+     "ERC 27.4 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.2%, 1000-hr 16.0%; KBDI 148.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -816,8 +805,19 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.7 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 16.3%, 1000-hr 16.1%; KBDI 148.7.",
+     "ERC 27.2 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 16.5%, 1000-hr 16.1%; KBDI 148.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 27.1 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 15.9%, 1000-hr 16.2%; KBDI 148.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -828,7 +828,7 @@
     "all_triggers": [],
     "why": [
      "ERC 27.4 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 15.7%, 1000-hr 16.2%; KBDI 148.7.",
+     "Fuel moisture: 100-hr 15.4%, 1000-hr 16.3%; KBDI 148.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -838,8 +838,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.5 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 15.2%, 1000-hr 16.2%; KBDI 148.7.",
+     "ERC 29 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 15.0%, 1000-hr 16.3%; KBDI 148.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -851,177 +851,30 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 16.5 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 16.4%, 1000-hr 18.2%; KBDI 8.0.",
+     "ERC 22.2 (fcst) is about the 29th percentile -> green.",
+     "Fuel moisture: 100-hr 16.2%, 1000-hr 18.0%; KBDI 8.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 22
+    "erc_pct": 29
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 16.9 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 16.4%, 1000-hr 18.2%; KBDI 8.0.",
+     "ERC 20.2 (fcst) is about the 27th percentile -> green.",
+     "Fuel moisture: 100-hr 16.2%, 1000-hr 17.9%; KBDI 8.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 22
+    "erc_pct": 27
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 15.9 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 17.1%, 1000-hr 18.1%; KBDI 8.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 21
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 16.7 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 17.4%, 1000-hr 18.1%; KBDI 8.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 17.2 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 17.7%, 1000-hr 18.0%; KBDI 8.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 23
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 17 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 17.8%, 1000-hr 18.1%; KBDI 8.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 11.8 (fcst) is about the 14th percentile -> green.",
-     "Fuel moisture: 100-hr 18.2%, 1000-hr 18.3%; KBDI 8.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 14
-   }
-  ],
-  "SW11": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 24.4 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 13.1%, 1000-hr 16.6%; KBDI 27.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23.8 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 16.0%, 1000-hr 16.6%; KBDI 27.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 20.4 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 16.9%, 1000-hr 16.6%; KBDI 27.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 8
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23.7 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 17.3%, 1000-hr 16.6%; KBDI 27.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 25.2 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 16.8%, 1000-hr 16.7%; KBDI 27.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 10
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 24.6 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 16.4%, 1000-hr 16.7%; KBDI 27.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 25.2 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 15.8%, 1000-hr 16.7%; KBDI 27.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 10
-   }
-  ],
-  "SW12": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 26.5 (fcst) is about the 19th percentile -> green.",
-     "Fuel moisture: 100-hr 12.2%, 1000-hr 15.6%; KBDI 10.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 19
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 28.4 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 14.8%, 1000-hr 15.6%; KBDI 9.3.",
+     "ERC 18.3 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 16.2%, 1000-hr 18.0%; KBDI 8.0.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 24
@@ -1031,109 +884,54 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.2 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 15.6%, 1000-hr 15.6%; KBDI 9.7.",
+     "ERC 17.6 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 16.3%, 1000-hr 17.9%; KBDI 8.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 18
+    "erc_pct": 23
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.9 (fcst) is about the 13th percentile -> green.",
-     "Fuel moisture: 100-hr 15.8%, 1000-hr 15.6%; KBDI 9.7.",
+     "ERC 17.5 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 16.8%, 1000-hr 17.9%; KBDI 8.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 13
+    "erc_pct": 23
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.9 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 15.8%, 1000-hr 15.6%; KBDI 9.7.",
+     "ERC 18.4 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 17.1%, 1000-hr 17.8%; KBDI 8.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 20
+    "erc_pct": 24
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 15.8%, 1000-hr 15.6%; KBDI 9.7.",
+     "ERC 19 (fcst) is about the 25th percentile -> green.",
+     "Fuel moisture: 100-hr 17.3%, 1000-hr 17.8%; KBDI 8.0.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 20
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 27.3 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 15.6%, 1000-hr 15.7%; KBDI 9.7.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 21
+    "erc_pct": 25
    }
   ],
-  "SW13": [
+  "SW11": [
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.1 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 14.4%, 1000-hr 17.6%; KBDI 47.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.6 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 17.3%, 1000-hr 17.5%; KBDI 48.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 17.8%, 1000-hr 17.6%; KBDI 49.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 20.9 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 17.7%, 1000-hr 17.8%; KBDI 50.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 8
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.1 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 17.5%, 1000-hr 17.8%; KBDI 50.5.",
+     "ERC 23.4 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 16.3%, 1000-hr 16.7%; KBDI 21.5.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -1144,7 +942,7 @@
     "all_triggers": [],
     "why": [
      "ERC 21.4 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 17.0%, 1000-hr 17.8%; KBDI 50.5.",
+     "Fuel moisture: 100-hr 17.3%, 1000-hr 16.6%; KBDI 21.5.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 8
@@ -1154,11 +952,213 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.9 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 16.6%, 1000-hr 17.8%; KBDI 50.5.",
+     "ERC 24.3 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.7%, 1000-hr 16.6%; KBDI 21.5.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 24.4 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.2%, 1000-hr 16.7%; KBDI 21.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 22.6 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 16.8%, 1000-hr 16.8%; KBDI 21.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 24.4 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 16.6%, 1000-hr 16.9%; KBDI 21.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 26.3 (fcst) is about the 11th percentile -> green.",
+     "Fuel moisture: 100-hr 16.1%, 1000-hr 16.9%; KBDI 21.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 11
+   }
+  ],
+  "SW12": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.1 (fcst) is about the 27th percentile -> green.",
+     "Fuel moisture: 100-hr 14.3%, 1000-hr 15.5%; KBDI 9.7.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 27
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 26.4 (fcst) is about the 19th percentile -> green.",
+     "Fuel moisture: 100-hr 15.1%, 1000-hr 15.5%; KBDI 10.0.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 19
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.2 (fcst) is about the 27th percentile -> green.",
+     "Fuel moisture: 100-hr 15.3%, 1000-hr 15.4%; KBDI 10.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 27
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 28.4 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 15.2%, 1000-hr 15.4%; KBDI 10.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 24
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 28.2 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 14.9%, 1000-hr 15.4%; KBDI 10.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 24
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.1 (fcst) is about the 27th percentile -> green.",
+     "Fuel moisture: 100-hr 14.6%, 1000-hr 15.4%; KBDI 10.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 27
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 31.4 (fcst) is about the 34th percentile -> green.",
+     "Fuel moisture: 100-hr 14.3%, 1000-hr 15.4%; KBDI 10.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 34
+   }
+  ],
+  "SW13": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 23.3 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 16.5%, 1000-hr 17.3%; KBDI 45.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 23.1 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.2%, 1000-hr 17.4%; KBDI 46.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 23.3 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.4%, 1000-hr 17.4%; KBDI 47.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 22.1 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 17.1%, 1000-hr 17.5%; KBDI 47.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 21.3 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 16.8%, 1000-hr 17.5%; KBDI 47.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 8
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 22.7 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 16.7%, 1000-hr 17.5%; KBDI 47.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 25.1 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 16.2%, 1000-hr 17.4%; KBDI 47.5.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 10
    }
   ],
   "SW14N": [
@@ -1167,41 +1167,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.3 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 17.0%; KBDI 29.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 24.8 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 16.4%, 1000-hr 17.0%; KBDI 30.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 25 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 16.5%, 1000-hr 17.0%; KBDI 31.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 26.6 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 15.9%, 1000-hr 17.0%; KBDI 32.3.",
+     "ERC 25.8 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 15.7%, 1000-hr 16.8%; KBDI 30.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 10
@@ -1211,8 +1178,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.1 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 15.5%, 1000-hr 16.9%; KBDI 32.3.",
+     "ERC 26.2 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 15.8%, 1000-hr 16.8%; KBDI 31.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 10
@@ -1222,8 +1189,30 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 24.4 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 15.2%, 1000-hr 16.8%; KBDI 32.3.",
+     "ERC 27.9 (fcst) is about the 12th percentile -> green.",
+     "Fuel moisture: 100-hr 15.7%, 1000-hr 16.7%; KBDI 32.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 12
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 26 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 15.3%, 1000-hr 16.7%; KBDI 32.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 10
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 24.9 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 15.1%, 1000-hr 16.6%; KBDI 32.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
@@ -1234,17 +1223,28 @@
     "all_triggers": [],
     "why": [
      "ERC 25.1 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 15.1%, 1000-hr 16.7%; KBDI 32.3.",
+     "Fuel moisture: 100-hr 15.1%, 1000-hr 16.5%; KBDI 32.3.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 28.2 (fcst) is about the 12th percentile -> green.",
+     "Fuel moisture: 100-hr 14.9%, 1000-hr 16.4%; KBDI 32.3.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 12
    }
   ]
  },
  "discussion": "",
  "auto_discussion": [
-  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 30 to 40 mph over the eastern New Mexico plains and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northwest Arizona. Saturday should bring gusts of 35 to 45 mph over southern New Mexico and the eastern New Mexico plains and a few light showers over southern Arizona, the central and northern mountains and the White Mountains and Gila. Temperatures run well below normal.",
-  "Sunday and Monday bring gusts of 35 to 45 mph over the northeast New Mexico plains. Tuesday looks to bring breezy afternoons over western Arizona and the Mogollon Rim and a good chance of wetting rain over the White Mountains and Gila. Wednesday should bring breezy afternoons over northern New Mexico, central New Mexico and the south-central New Mexico mountains. A cooling trend takes hold late in the period."
+  "A fairly quiet week is ahead across the Southwest. Today brings gusts of 35 to 45 mph over northern Arizona and a good chance of wetting rain over northern Arizona, west-central Arizona and central Arizona. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 30 to 40 mph over the south-central New Mexico mountains and a good chance of wetting rain over central New Mexico. Temperatures run well below normal. Sunday through Tuesday should bring gusts of 35 to 45 mph over the southwest Arizona deserts and the northeast New Mexico plains.",
+  "Wednesday brings breezy afternoons over northern New Mexico, central New Mexico and the south-central New Mexico mountains and a few light showers over southern New Mexico. Thursday looks quiet and dry with a bit of an afternoon breeze. Temperatures run a few degrees below normal."
  ],
  "fires": [],
  "psa_meta": {
@@ -1461,24 +1461,19 @@
   },
   "trend": [
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "sig_fires": 0,
     "acres": 0,
     "personnel": 0
    }
   ],
-  "created": "2026-12-03T16:57Z"
+  "created": "2026-12-04T15:09Z"
  },
  "official": {
-  "issued": "2026-12-02",
-  "fetched": "2026-12-03 09:57 UTC-07:00",
+  "issued": "2026-12-03",
+  "fetched": "2026-12-04 08:09 UTC-07:00",
   "psas": {
    "SW01": [
-    {
-     "category": "green",
-     "trigger": null,
-     "date": "2026-12-02"
-    },
     {
      "category": "green",
      "trigger": null,
@@ -1508,17 +1503,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW02": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1545,17 +1540,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW03": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1582,17 +1577,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW04": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1619,17 +1614,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW05": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1656,17 +1651,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW06N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1693,17 +1688,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW06S": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1730,17 +1725,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW07": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1767,17 +1762,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW08": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1804,17 +1799,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW09": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1841,17 +1836,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW10": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1878,17 +1873,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW11": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1915,17 +1910,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW12": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1952,17 +1947,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW13": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -1989,17 +1984,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ],
    "SW14N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-02"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-03"
     },
     {
@@ -2026,14 +2021,20 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-08"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-09"
     }
    ]
   }
  },
  "resources": {
-  "checked": "2026-12-03 09:57 MST",
+  "checked": "2026-12-04 08:09 MST",
   "notes": [
-   "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
+   "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated.",
+   "The teams spreadsheet was last updated 2026-11-30; it is not used until it is updated."
   ],
   "crews": {
    "pool": 12,
@@ -2373,7 +2374,7 @@
    "stress": 0,
    "level": "none",
    "updated": "2026-11-30",
-   "stale": false,
+   "stale": true,
    "rows": [
     {
      "name": "SW CIMT 1 Finch",
@@ -2477,14 +2478,704 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-03T17:07Z",
+  "updated": "2026-12-04T15:15Z",
   "window_days": 30,
-  "vars": {},
-  "weights": {},
+  "vars": {
+   "tmax": {
+    "unit": "\u00b0F",
+    "blend": {
+     "1": {
+      "mae": 2.65,
+      "bias": -1.48,
+      "n": 14
+     }
+    },
+    "models": {
+     "AIGEFS": {
+      "mae": 2.93,
+      "bias": -1.28,
+      "n": 14
+     },
+     "AIGFS": {
+      "mae": 3.89,
+      "bias": -3.14,
+      "n": 14
+     },
+     "BLEND": {
+      "mae": 2.65,
+      "bias": -1.48,
+      "n": 14
+     },
+     "GEFS": {
+      "mae": 3.79,
+      "bias": -2.29,
+      "n": 14
+     },
+     "GFS": {
+      "mae": 3.1,
+      "bias": -1.26,
+      "n": 14
+     },
+     "HRRR": {
+      "mae": 3.65,
+      "bias": -3.46,
+      "n": 14
+     },
+     "IFS": {
+      "mae": 2.36,
+      "bias": -0.02,
+      "n": 14
+     },
+     "NBM": {
+      "mae": 1.47,
+      "bias": 0.18,
+      "n": 14
+     },
+     "RAP": {
+      "mae": 3.26,
+      "bias": -1.99,
+      "n": 14
+     }
+    },
+    "psa_bias": {
+     "SW01": {
+      "mae": 4.33,
+      "bias": 4.33,
+      "n": 1
+     },
+     "SW02": {
+      "mae": 2.2,
+      "bias": -2.2,
+      "n": 1
+     },
+     "SW04": {
+      "mae": 3.4,
+      "bias": 3.4,
+      "n": 1
+     },
+     "SW05": {
+      "mae": 0.0,
+      "bias": 0.0,
+      "n": 1
+     },
+     "SW06N": {
+      "mae": 3.8,
+      "bias": -3.8,
+      "n": 1
+     },
+     "SW06S": {
+      "mae": 0.4,
+      "bias": 0.4,
+      "n": 1
+     },
+     "SW07": {
+      "mae": 0.47,
+      "bias": -0.47,
+      "n": 1
+     },
+     "SW08": {
+      "mae": 2.9,
+      "bias": -2.9,
+      "n": 1
+     },
+     "SW09": {
+      "mae": 3.93,
+      "bias": -3.93,
+      "n": 1
+     },
+     "SW10": {
+      "mae": 0.7,
+      "bias": -0.7,
+      "n": 1
+     },
+     "SW11": {
+      "mae": 2.9,
+      "bias": -2.9,
+      "n": 1
+     },
+     "SW12": {
+      "mae": 5.0,
+      "bias": -5.0,
+      "n": 1
+     },
+     "SW13": {
+      "mae": 3.5,
+      "bias": -3.5,
+      "n": 1
+     },
+     "SW14N": {
+      "mae": 3.5,
+      "bias": -3.5,
+      "n": 1
+     }
+    }
+   },
+   "minrh": {
+    "unit": "%",
+    "blend": {
+     "1": {
+      "mae": 7.12,
+      "bias": 1.86,
+      "n": 14
+     }
+    },
+    "models": {
+     "BLEND": {
+      "mae": 7.12,
+      "bias": 1.86,
+      "n": 14
+     },
+     "GEFS": {
+      "mae": 8.86,
+      "bias": 3.17,
+      "n": 14
+     },
+     "GFS": {
+      "mae": 8.07,
+      "bias": -1.88,
+      "n": 14
+     },
+     "HRRR": {
+      "mae": 10.72,
+      "bias": 10.18,
+      "n": 14
+     },
+     "IFS": {
+      "mae": 8.96,
+      "bias": -7.41,
+      "n": 14
+     },
+     "NBM": {
+      "mae": 5.49,
+      "bias": -0.7,
+      "n": 14
+     },
+     "RAP": {
+      "mae": 11.32,
+      "bias": 9.32,
+      "n": 14
+     }
+    },
+    "psa_bias": {
+     "SW01": {
+      "mae": 12.13,
+      "bias": -12.13,
+      "n": 1
+     },
+     "SW02": {
+      "mae": 6.27,
+      "bias": 6.27,
+      "n": 1
+     },
+     "SW04": {
+      "mae": 15.23,
+      "bias": -15.23,
+      "n": 1
+     },
+     "SW05": {
+      "mae": 1.73,
+      "bias": 1.73,
+      "n": 1
+     },
+     "SW06N": {
+      "mae": 2.6,
+      "bias": 2.6,
+      "n": 1
+     },
+     "SW06S": {
+      "mae": 8.3,
+      "bias": -8.3,
+      "n": 1
+     },
+     "SW07": {
+      "mae": 7.4,
+      "bias": 7.4,
+      "n": 1
+     },
+     "SW08": {
+      "mae": 6.4,
+      "bias": 6.4,
+      "n": 1
+     },
+     "SW09": {
+      "mae": 2.0,
+      "bias": 2.0,
+      "n": 1
+     },
+     "SW10": {
+      "mae": 12.7,
+      "bias": 12.7,
+      "n": 1
+     },
+     "SW11": {
+      "mae": 3.6,
+      "bias": 3.6,
+      "n": 1
+     },
+     "SW12": {
+      "mae": 14.57,
+      "bias": 14.57,
+      "n": 1
+     },
+     "SW13": {
+      "mae": 1.2,
+      "bias": -1.2,
+      "n": 1
+     },
+     "SW14N": {
+      "mae": 5.6,
+      "bias": 5.6,
+      "n": 1
+     }
+    }
+   },
+   "wind": {
+    "unit": "mph",
+    "blend": {
+     "1": {
+      "mae": 2.46,
+      "bias": 1.07,
+      "n": 14
+     }
+    },
+    "models": {
+     "AIGEFS": {
+      "mae": 2.12,
+      "bias": 0.19,
+      "n": 14
+     },
+     "AIGFS": {
+      "mae": 2.74,
+      "bias": 1.61,
+      "n": 14
+     },
+     "BLEND": {
+      "mae": 2.46,
+      "bias": 1.07,
+      "n": 14
+     },
+     "GEFS": {
+      "mae": 2.71,
+      "bias": 1.27,
+      "n": 14
+     },
+     "GFS": {
+      "mae": 3.62,
+      "bias": 3.05,
+      "n": 14
+     },
+     "HRRR": {
+      "mae": 4.05,
+      "bias": 2.94,
+      "n": 14
+     },
+     "IFS": {
+      "mae": 2.83,
+      "bias": -0.55,
+      "n": 14
+     },
+     "NBM": {
+      "mae": 2.15,
+      "bias": -1.0,
+      "n": 14
+     }
+    },
+    "psa_bias": {
+     "SW01": {
+      "mae": 3.83,
+      "bias": 3.83,
+      "n": 1
+     },
+     "SW02": {
+      "mae": 0.77,
+      "bias": -0.77,
+      "n": 1
+     },
+     "SW04": {
+      "mae": 4.37,
+      "bias": 4.37,
+      "n": 1
+     },
+     "SW05": {
+      "mae": 4.93,
+      "bias": 4.93,
+      "n": 1
+     },
+     "SW06N": {
+      "mae": 2.2,
+      "bias": -2.2,
+      "n": 1
+     },
+     "SW06S": {
+      "mae": 0.4,
+      "bias": 0.4,
+      "n": 1
+     },
+     "SW07": {
+      "mae": 4.07,
+      "bias": 4.07,
+      "n": 1
+     },
+     "SW08": {
+      "mae": 0.4,
+      "bias": 0.4,
+      "n": 1
+     },
+     "SW09": {
+      "mae": 1.3,
+      "bias": -1.3,
+      "n": 1
+     },
+     "SW10": {
+      "mae": 5.2,
+      "bias": 5.2,
+      "n": 1
+     },
+     "SW11": {
+      "mae": 0.0,
+      "bias": 0.0,
+      "n": 1
+     },
+     "SW12": {
+      "mae": 4.0,
+      "bias": -4.0,
+      "n": 1
+     },
+     "SW13": {
+      "mae": 1.5,
+      "bias": 1.5,
+      "n": 1
+     },
+     "SW14N": {
+      "mae": 1.5,
+      "bias": -1.5,
+      "n": 1
+     }
+    }
+   },
+   "gust": {
+    "unit": "mph",
+    "blend": {
+     "1": {
+      "mae": 3.25,
+      "bias": -1.45,
+      "n": 14
+     }
+    },
+    "models": {
+     "BLEND": {
+      "mae": 3.25,
+      "bias": -1.45,
+      "n": 14
+     },
+     "GFS": {
+      "mae": 4.14,
+      "bias": -3.37,
+      "n": 14
+     },
+     "HRRR": {
+      "mae": 4.28,
+      "bias": -0.42,
+      "n": 14
+     },
+     "IFS": {
+      "mae": 4.5,
+      "bias": 2.17,
+      "n": 14
+     },
+     "NBM": {
+      "mae": 3.14,
+      "bias": -1.97,
+      "n": 14
+     },
+     "RAP": {
+      "mae": 3.29,
+      "bias": -1.8,
+      "n": 14
+     }
+    },
+    "psa_bias": {
+     "SW01": {
+      "mae": 3.3,
+      "bias": 3.3,
+      "n": 1
+     },
+     "SW02": {
+      "mae": 5.23,
+      "bias": -5.23,
+      "n": 1
+     },
+     "SW04": {
+      "mae": 2.17,
+      "bias": 2.17,
+      "n": 1
+     },
+     "SW05": {
+      "mae": 1.93,
+      "bias": 1.93,
+      "n": 1
+     },
+     "SW06N": {
+      "mae": 0.6,
+      "bias": -0.6,
+      "n": 1
+     },
+     "SW06S": {
+      "mae": 1.2,
+      "bias": 1.2,
+      "n": 1
+     },
+     "SW07": {
+      "mae": 2.6,
+      "bias": 2.6,
+      "n": 1
+     },
+     "SW08": {
+      "mae": 0.4,
+      "bias": -0.4,
+      "n": 1
+     },
+     "SW09": {
+      "mae": 7.33,
+      "bias": -7.33,
+      "n": 1
+     },
+     "SW10": {
+      "mae": 1.3,
+      "bias": -1.3,
+      "n": 1
+     },
+     "SW11": {
+      "mae": 2.3,
+      "bias": -2.3,
+      "n": 1
+     },
+     "SW12": {
+      "mae": 10.8,
+      "bias": -10.8,
+      "n": 1
+     },
+     "SW13": {
+      "mae": 1.4,
+      "bias": 1.4,
+      "n": 1
+     },
+     "SW14N": {
+      "mae": 4.93,
+      "bias": -4.93,
+      "n": 1
+     }
+    }
+   },
+   "qpf": {
+    "unit": "in",
+    "blend": {
+     "1": {
+      "mae": 0.05,
+      "bias": -0.04,
+      "n": 15
+     }
+    },
+    "models": {
+     "AIGEFS": {
+      "mae": 0.05,
+      "bias": -0.04,
+      "n": 15
+     },
+     "AIGFS": {
+      "mae": 0.08,
+      "bias": -0.0,
+      "n": 15
+     },
+     "BLEND": {
+      "mae": 0.05,
+      "bias": -0.04,
+      "n": 15
+     },
+     "GEFS": {
+      "mae": 0.04,
+      "bias": -0.04,
+      "n": 15
+     },
+     "GFS": {
+      "mae": 0.05,
+      "bias": -0.05,
+      "n": 15
+     },
+     "HRRR": {
+      "mae": 0.05,
+      "bias": -0.03,
+      "n": 15
+     },
+     "IFS": {
+      "mae": 0.05,
+      "bias": -0.04,
+      "n": 15
+     },
+     "NBM": {
+      "mae": 0.05,
+      "bias": -0.04,
+      "n": 15
+     },
+     "RAP": {
+      "mae": 0.05,
+      "bias": -0.03,
+      "n": 15
+     },
+     "RRFS": {
+      "mae": 0.06,
+      "bias": -0.06,
+      "n": 15
+     }
+    },
+    "psa_bias": {
+     "SW01": {
+      "mae": 0.03,
+      "bias": -0.03,
+      "n": 1
+     },
+     "SW02": {
+      "mae": 0.01,
+      "bias": -0.01,
+      "n": 1
+     },
+     "SW03": {
+      "mae": 0.0,
+      "bias": 0.0,
+      "n": 1
+     },
+     "SW04": {
+      "mae": 0.12,
+      "bias": -0.12,
+      "n": 1
+     },
+     "SW05": {
+      "mae": 0.2,
+      "bias": -0.2,
+      "n": 1
+     },
+     "SW06N": {
+      "mae": 0.01,
+      "bias": 0.01,
+      "n": 1
+     },
+     "SW06S": {
+      "mae": 0.09,
+      "bias": -0.09,
+      "n": 1
+     },
+     "SW07": {
+      "mae": 0.1,
+      "bias": -0.1,
+      "n": 1
+     },
+     "SW08": {
+      "mae": 0.07,
+      "bias": -0.07,
+      "n": 1
+     },
+     "SW09": {
+      "mae": 0.0,
+      "bias": -0.0,
+      "n": 1
+     },
+     "SW10": {
+      "mae": 0.0,
+      "bias": 0.0,
+      "n": 1
+     },
+     "SW11": {
+      "mae": 0.06,
+      "bias": -0.06,
+      "n": 1
+     },
+     "SW12": {
+      "mae": 0.06,
+      "bias": 0.06,
+      "n": 1
+     },
+     "SW13": {
+      "mae": 0.0,
+      "bias": 0.0,
+      "n": 1
+     },
+     "SW14N": {
+      "mae": 0.0,
+      "bias": -0.0,
+      "n": 1
+     }
+    }
+   }
+  },
+  "weights": {
+   "tmax": {
+    "AIGEFS": 0.798,
+    "AIGFS": 0.453,
+    "GEFS": 0.477,
+    "GFS": 0.713,
+    "HRRR": 0.514,
+    "IFS": 1.23,
+    "NBM": 3.17,
+    "RAP": 0.645
+   },
+   "minrh": {
+    "GEFS": 0.847,
+    "GFS": 1.021,
+    "HRRR": 0.579,
+    "IFS": 0.828,
+    "NBM": 2.206,
+    "RAP": 0.519
+   },
+   "wind": {
+    "AIGEFS": 1.605,
+    "AIGFS": 0.961,
+    "GEFS": 0.982,
+    "GFS": 0.551,
+    "HRRR": 0.44,
+    "IFS": 0.901,
+    "NBM": 1.561
+   },
+   "gust": {
+    "GFS": 0.819,
+    "HRRR": 0.766,
+    "IFS": 0.693,
+    "NBM": 1.424,
+    "RAP": 1.297
+   }
+  },
   "bias": {},
-  "nfdrs": {},
-  "categories": {},
-  "wind_trigger": {},
+  "nfdrs": {
+   "erc": {
+    "0": {
+     "mae": 2.37,
+     "bias": 1.41,
+     "n": 15
+    },
+    "1": {
+     "mae": 2.99,
+     "bias": -1.46,
+     "n": 15
+    }
+   },
+   "psa_bias_late": {}
+  },
+  "categories": {
+   "n": 15,
+   "exact": 100,
+   "within_one": 100,
+   "too_low": 0,
+   "too_high": 0,
+   "by_lead": {
+    "1": 100
+   }
+  },
+  "wind_trigger": {
+   "observed": 0,
+   "forecast": 0,
+   "hits": 0,
+   "pod": null,
+   "far": null
+  },
   "fires": {},
   "stations": {
    "SW01": [
@@ -2554,12 +3245,12 @@
     {
      "id": "20301",
      "name": "Heber",
-     "reporting": 100
+     "reporting": 92
     },
     {
      "id": "20303",
      "name": "Lakeside",
-     "reporting": 100
+     "reporting": 92
     }
    ],
    "SW06N": [
@@ -2724,11 +3415,11 @@
    ]
   },
   "official": {
-   "n": 105,
+   "n": 210,
    "agree": 100,
    "raised": 0,
    "lowered": 0,
-   "verified_n": 15,
+   "verified_n": 45,
    "pub_exact": 100,
    "auto_exact": 100,
    "wind": {
@@ -2739,17 +3430,334 @@
     "auto_issued": 0
    }
   },
-  "area": {},
+  "area": {
+   "tmax": {
+    "unit": "\u00b0F",
+    "how": "p90",
+    "blend": {
+     "1": {
+      "mae": 4.12,
+      "bias": -2.46,
+      "n": 15
+     }
+    },
+    "models": {
+     "AIGEFS": {
+      "mae": 4.87,
+      "bias": -3.84,
+      "n": 15
+     },
+     "AIGFS": {
+      "mae": 5.05,
+      "bias": -3.79,
+      "n": 15
+     },
+     "BLEND": {
+      "mae": 4.12,
+      "bias": -2.46,
+      "n": 15
+     },
+     "GEFS": {
+      "mae": 5.42,
+      "bias": -4.74,
+      "n": 15
+     },
+     "GFS": {
+      "mae": 3.78,
+      "bias": -1.81,
+      "n": 15
+     },
+     "HRRR": {
+      "mae": 4.21,
+      "bias": -2.07,
+      "n": 15
+     },
+     "IFS": {
+      "mae": 2.96,
+      "bias": -0.96,
+      "n": 15
+     },
+     "NBM": {
+      "mae": 2.94,
+      "bias": -0.14,
+      "n": 15
+     },
+     "RAP": {
+      "mae": 4.48,
+      "bias": -2.56,
+      "n": 15
+     }
+    }
+   },
+   "minrh": {
+    "unit": "%",
+    "how": "p10",
+    "blend": {
+     "1": {
+      "mae": 6.54,
+      "bias": 1.48,
+      "n": 15
+     }
+    },
+    "models": {
+     "BLEND": {
+      "mae": 6.54,
+      "bias": 1.48,
+      "n": 15
+     },
+     "GEFS": {
+      "mae": 7.46,
+      "bias": 5.48,
+      "n": 15
+     },
+     "GFS": {
+      "mae": 5.71,
+      "bias": -3.33,
+      "n": 15
+     },
+     "HRRR": {
+      "mae": 8.14,
+      "bias": 3.69,
+      "n": 15
+     },
+     "IFS": {
+      "mae": 5.81,
+      "bias": -3.19,
+      "n": 15
+     },
+     "NBM": {
+      "mae": 6.09,
+      "bias": -0.36,
+      "n": 15
+     },
+     "RAP": {
+      "mae": 10.5,
+      "bias": 7.11,
+      "n": 15
+     }
+    }
+   },
+   "wind": {
+    "unit": "mph",
+    "how": "p90",
+    "blend": {
+     "1": {
+      "mae": 3.92,
+      "bias": -3.53,
+      "n": 15
+     }
+    },
+    "models": {
+     "AIGEFS": {
+      "mae": 6.31,
+      "bias": -6.31,
+      "n": 15
+     },
+     "AIGFS": {
+      "mae": 3.32,
+      "bias": -2.93,
+      "n": 15
+     },
+     "BLEND": {
+      "mae": 3.92,
+      "bias": -3.53,
+      "n": 15
+     },
+     "GEFS": {
+      "mae": 4.85,
+      "bias": -4.15,
+      "n": 15
+     },
+     "GFS": {
+      "mae": 2.42,
+      "bias": -1.36,
+      "n": 15
+     },
+     "HRRR": {
+      "mae": 2.76,
+      "bias": -1.21,
+      "n": 15
+     },
+     "IFS": {
+      "mae": 5.02,
+      "bias": -5.01,
+      "n": 15
+     },
+     "NBM": {
+      "mae": 3.98,
+      "bias": -3.55,
+      "n": 15
+     }
+    }
+   },
+   "gust": {
+    "unit": "mph",
+    "how": "p90",
+    "blend": {
+     "1": {
+      "mae": 4.35,
+      "bias": -3.43,
+      "n": 15
+     }
+    },
+    "models": {
+     "BLEND": {
+      "mae": 4.35,
+      "bias": -3.43,
+      "n": 15
+     },
+     "GFS": {
+      "mae": 5.73,
+      "bias": -5.7,
+      "n": 15
+     },
+     "HRRR": {
+      "mae": 3.71,
+      "bias": -1.55,
+      "n": 15
+     },
+     "IFS": {
+      "mae": 2.75,
+      "bias": -0.06,
+      "n": 15
+     },
+     "NBM": {
+      "mae": 4.46,
+      "bias": -3.99,
+      "n": 15
+     },
+     "RAP": {
+      "mae": 5.94,
+      "bias": -5.21,
+      "n": 15
+     }
+    }
+   },
+   "td": {
+    "unit": "\u00b0F",
+    "how": "median",
+    "blend": {
+     "1": {
+      "mae": 2.15,
+      "bias": -2.09,
+      "n": 12
+     }
+    },
+    "models": {
+     "BLEND": {
+      "mae": 2.15,
+      "bias": -2.09,
+      "n": 12
+     },
+     "GEFS": {
+      "mae": 3.75,
+      "bias": -3.73,
+      "n": 12
+     },
+     "GFS": {
+      "mae": 4.79,
+      "bias": -4.79,
+      "n": 12
+     },
+     "HRRR": {
+      "mae": 1.56,
+      "bias": -1.27,
+      "n": 12
+     },
+     "IFS": {
+      "mae": 3.07,
+      "bias": -3.07,
+      "n": 12
+     },
+     "NBM": {
+      "mae": 1.64,
+      "bias": -1.51,
+      "n": 12
+     },
+     "RAP": {
+      "mae": 1.88,
+      "bias": -0.88,
+      "n": 12
+     }
+    }
+   },
+   "precip": {
+    "unit": "in",
+    "how": "median",
+    "blend": {
+     "1": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     }
+    },
+    "models": {
+     "AIGEFS": {
+      "mae": 0.02,
+      "bias": -0.01,
+      "n": 15
+     },
+     "AIGFS": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     },
+     "BLEND": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     },
+     "GEFS": {
+      "mae": 0.01,
+      "bias": -0.01,
+      "n": 15
+     },
+     "GFS": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     },
+     "HRRR": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     },
+     "IFS": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     },
+     "NBM": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     },
+     "RAP": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     },
+     "RRFS": {
+      "mae": 0.02,
+      "bias": -0.02,
+      "n": 15
+     }
+    }
+   }
+  },
   "bias_area": {},
   "network": {
    "stations": 212,
    "raws": 132,
    "asos": 80,
-   "days": 11
+   "days": 12
   },
   "notes": [
-   "Verification starts once forecasts and station observations have been saved for a few days; the first numbers show up after about a week.",
-   "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS).",
+   "NBM has handled high temperatures best over the last 30 days and AIGFS the worst; the blend now leans on the better performers.",
+   "NBM has handled minimum humidity best over the last 30 days and RAP the worst; the blend now leans on the better performers.",
+   "AIGEFS has handled sustained winds best over the last 30 days and HRRR the worst; the blend now leans on the better performers.",
+   "NBM has handled gusts best over the last 30 days and IFS the worst; the blend now leans on the better performers.",
+   "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS); day-1 PSA gusts have run 1-5 mph low and minimum RH 0-3% high against them.",
    "The published 7-Day matched observed fuel dryness 100% of the time and the automated forecast 100% - about even.",
    "SW03 averages a single station, so one bad reading moves the whole PSA."
   ],
@@ -2884,15 +3892,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-03T13Z",
-     "NBM 2026-12-03T13Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z"
+     "NBM 2026-12-04T13Z",
+     "NBM 2026-12-04T13Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z"
     ],
-    "source": "NBM 2026-12-03T13Z"
+    "source": "NBM 2026-12-04T13Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -2907,15 +3915,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-03T13Z",
-     "NBM 2026-12-03T13Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z"
+     "NBM 2026-12-04T13Z",
+     "NBM 2026-12-04T13Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z"
     ],
-    "source": "NBM 2026-12-03T13Z"
+    "source": "NBM 2026-12-04T13Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -2930,15 +3938,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z"
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z"
     ],
-    "source": "GFS 2026-12-03T06Z"
+    "source": "GFS 2026-12-04T06Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -2953,24 +3961,24 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-03T13Z",
-     "NBM 2026-12-03T13Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z",
-     "GFS 2026-12-03T06Z"
+     "NBM 2026-12-04T13Z",
+     "NBM 2026-12-04T13Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z",
+     "GFS 2026-12-04T06Z"
     ],
-    "source": "NBM 2026-12-03T13Z",
+    "source": "NBM 2026-12-04T13Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-03T06Z"
+    "total_source": "GFS 2026-12-04T06Z"
    }
   },
-  "source": "NBM 2026-12-03T13Z",
+  "source": "NBM 2026-12-04T13Z",
   "featured": {
-   "field": "rh",
-   "day": 1,
-   "caption": "Minimum RH on the driest day"
+   "field": "qpf",
+   "day": "total",
+   "caption": "7-day precipitation"
   }
  }
 }

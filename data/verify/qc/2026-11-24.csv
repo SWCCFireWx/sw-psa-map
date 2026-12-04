@@ -1,2 +1,2 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-291408,Sandia Lab,SW11,2026-11-24,gust,74.0,"gust spike far above the sustained wind (6 mph), like debris or a bird on the sensor",False,,RAWS,,2026-12-03
+291408,Sandia Lab,SW11,2026-11-24,gust,74.0,"gust spike far above the sustained wind (6 mph), like debris or a bird on the sensor",False,,RAWS,,2026-12-04

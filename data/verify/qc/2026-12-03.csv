@@ -1,14 +1,12 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-ALM,Alamogordo-White,SW09,2026-12-03,minrh,66.48,66 vs 21 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-CAO,Clayton,SW13,2026-12-03,minrh,69.95,70 vs 16 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-FMN,Farmington Regional,SW04,2026-12-03,minrh,92.45,92 vs 30 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-GCN,Grand Canyon Park,SW01,2026-12-03,minrh,93.13,93 vs 26 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-HMN,Holloman Afb,SW09,2026-12-03,minrh,69.98,70 vs 21 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-LAM,Los Alamos,SW07,2026-12-03,minrh,90.56,91 vs 30 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-P33,Wilcox,SW06S,2026-12-03,minrh,87.37,87 vs 17 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-PAN,Payson,SW06N,2026-12-03,minrh,93.29,93 vs 27 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-PRC,Prescott/Love Fld,SW02,2026-12-03,minrh,79.51,80 vs 22 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-SAD,Safford Municipal,SW06S,2026-12-03,minrh,80.0,80 vs 22 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-SAF,Santa Fe Co. Muni,SW10,2026-12-03,minrh,67.65,68 vs 27 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-SRR,Ruidoso Regional,SW12,2026-12-03,minrh,58.6,59 vs 17 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-03
-RYN,Tucson/Ryan Fld,SW06S,2026-12-03,wind,63.29,63 vs 6 at 4 nearby stations,False,5.8,ASOS,,2026-12-03
+290210,Truchas,SW10,2026-12-03,minrh,82.0,82 vs 51 at 8 nearby stations,False,51.5,,,2026-12-04
+290702,Jemez,SW07,2026-12-03,minrh,85.0,85 vs 51 at 8 nearby stations,False,51.5,,,2026-12-04
+20301,Heber,SW05,2026-12-03,erc,17.7,jumped -1 in a day while nearby stations changed -16,False,,,,2026-12-04
+20303,Lakeside,"SW05,SW08",2026-12-03,erc,12.89,jumped -16 in a day while nearby stations changed -1,False,,,,2026-12-04
+291408,Sandia Lab,SW11,2026-12-03,gust,186.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-04
+21207,Rincon,SW06S,2026-12-03,minrh,100.0,100 vs 62 at 7 nearby stations,False,62.4,RAWS,,2026-12-04
+21208,Scout Camp,SW06S,2026-12-03,minrh,100.0,100 vs 57 at 6 nearby stations,False,57.4,RAWS,,2026-12-04
+21302,Hopkins,SW06S,2026-12-03,minrh,100.0,100 vs 63 at 8 nearby stations,False,63.1,RAWS,,2026-12-04
+293004,Cosmic,SW12,2026-12-03,minrh,97.0,97 vs 47 at 8 nearby stations,False,47.2,RAWS,,2026-12-04
+RYN,Tucson/Ryan Fld,SW06S,2026-12-03,wind,63.29,63 vs 8 at 8 nearby stations,False,8.1,ASOS,,2026-12-04
+417103,The Bowl,SW12,2026-12-03,gust,75.0,75 vs 36 at 7 nearby stations,False,36.0,RAWS,,2026-12-04

@@ -1,14 +1,14 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-21005,Columbine,SW06S,2026-12-02,minrh,100.0,100 vs 43 at 7 nearby stations,False,43.0,,,2026-12-03
-292103,Bosque,SW09,2026-12-02,minrh,85.0,85 vs 45 at 8 nearby stations,False,45.0,,,2026-12-03
-20115,Moss Basin,SW02,2026-12-02,bi,0.0,jumped -30 in a day while nearby stations changed +0,False,,,,2026-12-03
-21302,Hopkins,SW06S,2026-12-02,gust,102.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-03
-417103,The Bowl,SW12,2026-12-02,gust,133.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-03
-HOB,Hobbs/Lea Co.,SW14N,2026-12-02,wind,74.8,outside the possible range (0 to 70),False,,ASOS,,2026-12-03
-HOB,Hobbs/Lea Co.,SW14N,2026-12-02,gust,36.82,gust below the sustained wind (75 mph),False,,ASOS,,2026-12-03
-20307,Navajo Monument,SW04,2026-12-02,minrh,43.0,43 vs 80 at 5 nearby stations,False,80.0,RAWS,,2026-12-03
-20312,Hopi,SW04,2026-12-02,minrh,40.0,40 vs 83 at 7 nearby stations,False,83.0,RAWS,,2026-12-03
-21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 49 at 7 nearby stations,False,49.0,RAWS,,2026-12-03
-21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 47 at 6 nearby stations,False,47.3,RAWS,,2026-12-03
-21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 54 at 8 nearby stations,False,53.8,RAWS,,2026-12-03
-20508,Humbug Creek,SW02,2026-12-02,gust,80.0,80 vs 41 at 8 nearby stations,False,40.6,RAWS,,2026-12-03
+21005,Columbine,SW06S,2026-12-02,minrh,100.0,100 vs 43 at 7 nearby stations,False,43.0,,,2026-12-04
+292103,Bosque,SW09,2026-12-02,minrh,85.0,85 vs 45 at 8 nearby stations,False,45.0,,,2026-12-04
+20115,Moss Basin,SW02,2026-12-02,bi,0.0,jumped -30 in a day while nearby stations changed +0,False,,,,2026-12-04
+21302,Hopkins,SW06S,2026-12-02,gust,102.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-04
+417103,The Bowl,SW12,2026-12-02,gust,133.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-04
+HOB,Hobbs/Lea Co.,SW14N,2026-12-02,wind,74.8,outside the possible range (0 to 70),False,,ASOS,,2026-12-04
+HOB,Hobbs/Lea Co.,SW14N,2026-12-02,gust,36.82,gust below the sustained wind (75 mph),False,,ASOS,,2026-12-04
+20307,Navajo Monument,SW04,2026-12-02,minrh,43.0,43 vs 80 at 5 nearby stations,False,80.0,RAWS,,2026-12-04
+20312,Hopi,SW04,2026-12-02,minrh,40.0,40 vs 83 at 7 nearby stations,False,83.0,RAWS,,2026-12-04
+21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 49 at 7 nearby stations,False,49.0,RAWS,,2026-12-04
+21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 47 at 6 nearby stations,False,47.3,RAWS,,2026-12-04
+21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 54 at 8 nearby stations,False,53.8,RAWS,,2026-12-04
+20508,Humbug Creek,SW02,2026-12-02,gust,80.0,80 vs 41 at 8 nearby stations,False,40.6,RAWS,,2026-12-04

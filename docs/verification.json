@@ -1,12 +1,702 @@
 {
- "updated": "2026-12-03T17:07Z",
+ "updated": "2026-12-04T15:15Z",
  "window_days": 30,
- "vars": {},
- "weights": {},
+ "vars": {
+  "tmax": {
+   "unit": "\u00b0F",
+   "blend": {
+    "1": {
+     "mae": 2.65,
+     "bias": -1.48,
+     "n": 14
+    }
+   },
+   "models": {
+    "AIGEFS": {
+     "mae": 2.93,
+     "bias": -1.28,
+     "n": 14
+    },
+    "AIGFS": {
+     "mae": 3.89,
+     "bias": -3.14,
+     "n": 14
+    },
+    "BLEND": {
+     "mae": 2.65,
+     "bias": -1.48,
+     "n": 14
+    },
+    "GEFS": {
+     "mae": 3.79,
+     "bias": -2.29,
+     "n": 14
+    },
+    "GFS": {
+     "mae": 3.1,
+     "bias": -1.26,
+     "n": 14
+    },
+    "HRRR": {
+     "mae": 3.65,
+     "bias": -3.46,
+     "n": 14
+    },
+    "IFS": {
+     "mae": 2.36,
+     "bias": -0.02,
+     "n": 14
+    },
+    "NBM": {
+     "mae": 1.47,
+     "bias": 0.18,
+     "n": 14
+    },
+    "RAP": {
+     "mae": 3.26,
+     "bias": -1.99,
+     "n": 14
+    }
+   },
+   "psa_bias": {
+    "SW01": {
+     "mae": 4.33,
+     "bias": 4.33,
+     "n": 1
+    },
+    "SW02": {
+     "mae": 2.2,
+     "bias": -2.2,
+     "n": 1
+    },
+    "SW04": {
+     "mae": 3.4,
+     "bias": 3.4,
+     "n": 1
+    },
+    "SW05": {
+     "mae": 0.0,
+     "bias": 0.0,
+     "n": 1
+    },
+    "SW06N": {
+     "mae": 3.8,
+     "bias": -3.8,
+     "n": 1
+    },
+    "SW06S": {
+     "mae": 0.4,
+     "bias": 0.4,
+     "n": 1
+    },
+    "SW07": {
+     "mae": 0.47,
+     "bias": -0.47,
+     "n": 1
+    },
+    "SW08": {
+     "mae": 2.9,
+     "bias": -2.9,
+     "n": 1
+    },
+    "SW09": {
+     "mae": 3.93,
+     "bias": -3.93,
+     "n": 1
+    },
+    "SW10": {
+     "mae": 0.7,
+     "bias": -0.7,
+     "n": 1
+    },
+    "SW11": {
+     "mae": 2.9,
+     "bias": -2.9,
+     "n": 1
+    },
+    "SW12": {
+     "mae": 5.0,
+     "bias": -5.0,
+     "n": 1
+    },
+    "SW13": {
+     "mae": 3.5,
+     "bias": -3.5,
+     "n": 1
+    },
+    "SW14N": {
+     "mae": 3.5,
+     "bias": -3.5,
+     "n": 1
+    }
+   }
+  },
+  "minrh": {
+   "unit": "%",
+   "blend": {
+    "1": {
+     "mae": 7.12,
+     "bias": 1.86,
+     "n": 14
+    }
+   },
+   "models": {
+    "BLEND": {
+     "mae": 7.12,
+     "bias": 1.86,
+     "n": 14
+    },
+    "GEFS": {
+     "mae": 8.86,
+     "bias": 3.17,
+     "n": 14
+    },
+    "GFS": {
+     "mae": 8.07,
+     "bias": -1.88,
+     "n": 14
+    },
+    "HRRR": {
+     "mae": 10.72,
+     "bias": 10.18,
+     "n": 14
+    },
+    "IFS": {
+     "mae": 8.96,
+     "bias": -7.41,
+     "n": 14
+    },
+    "NBM": {
+     "mae": 5.49,
+     "bias": -0.7,
+     "n": 14
+    },
+    "RAP": {
+     "mae": 11.32,
+     "bias": 9.32,
+     "n": 14
+    }
+   },
+   "psa_bias": {
+    "SW01": {
+     "mae": 12.13,
+     "bias": -12.13,
+     "n": 1
+    },
+    "SW02": {
+     "mae": 6.27,
+     "bias": 6.27,
+     "n": 1
+    },
+    "SW04": {
+     "mae": 15.23,
+     "bias": -15.23,
+     "n": 1
+    },
+    "SW05": {
+     "mae": 1.73,
+     "bias": 1.73,
+     "n": 1
+    },
+    "SW06N": {
+     "mae": 2.6,
+     "bias": 2.6,
+     "n": 1
+    },
+    "SW06S": {
+     "mae": 8.3,
+     "bias": -8.3,
+     "n": 1
+    },
+    "SW07": {
+     "mae": 7.4,
+     "bias": 7.4,
+     "n": 1
+    },
+    "SW08": {
+     "mae": 6.4,
+     "bias": 6.4,
+     "n": 1
+    },
+    "SW09": {
+     "mae": 2.0,
+     "bias": 2.0,
+     "n": 1
+    },
+    "SW10": {
+     "mae": 12.7,
+     "bias": 12.7,
+     "n": 1
+    },
+    "SW11": {
+     "mae": 3.6,
+     "bias": 3.6,
+     "n": 1
+    },
+    "SW12": {
+     "mae": 14.57,
+     "bias": 14.57,
+     "n": 1
+    },
+    "SW13": {
+     "mae": 1.2,
+     "bias": -1.2,
+     "n": 1
+    },
+    "SW14N": {
+     "mae": 5.6,
+     "bias": 5.6,
+     "n": 1
+    }
+   }
+  },
+  "wind": {
+   "unit": "mph",
+   "blend": {
+    "1": {
+     "mae": 2.46,
+     "bias": 1.07,
+     "n": 14
+    }
+   },
+   "models": {
+    "AIGEFS": {
+     "mae": 2.12,
+     "bias": 0.19,
+     "n": 14
+    },
+    "AIGFS": {
+     "mae": 2.74,
+     "bias": 1.61,
+     "n": 14
+    },
+    "BLEND": {
+     "mae": 2.46,
+     "bias": 1.07,
+     "n": 14
+    },
+    "GEFS": {
+     "mae": 2.71,
+     "bias": 1.27,
+     "n": 14
+    },
+    "GFS": {
+     "mae": 3.62,
+     "bias": 3.05,
+     "n": 14
+    },
+    "HRRR": {
+     "mae": 4.05,
+     "bias": 2.94,
+     "n": 14
+    },
+    "IFS": {
+     "mae": 2.83,
+     "bias": -0.55,
+     "n": 14
+    },
+    "NBM": {
+     "mae": 2.15,
+     "bias": -1.0,
+     "n": 14
+    }
+   },
+   "psa_bias": {
+    "SW01": {
+     "mae": 3.83,
+     "bias": 3.83,
+     "n": 1
+    },
+    "SW02": {
+     "mae": 0.77,
+     "bias": -0.77,
+     "n": 1
+    },
+    "SW04": {
+     "mae": 4.37,
+     "bias": 4.37,
+     "n": 1
+    },
+    "SW05": {
+     "mae": 4.93,
+     "bias": 4.93,
+     "n": 1
+    },
+    "SW06N": {
+     "mae": 2.2,
+     "bias": -2.2,
+     "n": 1
+    },
+    "SW06S": {
+     "mae": 0.4,
+     "bias": 0.4,
+     "n": 1
+    },
+    "SW07": {
+     "mae": 4.07,
+     "bias": 4.07,
+     "n": 1
+    },
+    "SW08": {
+     "mae": 0.4,
+     "bias": 0.4,
+     "n": 1
+    },
+    "SW09": {
+     "mae": 1.3,
+     "bias": -1.3,
+     "n": 1
+    },
+    "SW10": {
+     "mae": 5.2,
+     "bias": 5.2,
+     "n": 1
+    },
+    "SW11": {
+     "mae": 0.0,
+     "bias": 0.0,
+     "n": 1
+    },
+    "SW12": {
+     "mae": 4.0,
+     "bias": -4.0,
+     "n": 1
+    },
+    "SW13": {
+     "mae": 1.5,
+     "bias": 1.5,
+     "n": 1
+    },
+    "SW14N": {
+     "mae": 1.5,
+     "bias": -1.5,
+     "n": 1
+    }
+   }
+  },
+  "gust": {
+   "unit": "mph",
+   "blend": {
+    "1": {
+     "mae": 3.25,
+     "bias": -1.45,
+     "n": 14
+    }
+   },
+   "models": {
+    "BLEND": {
+     "mae": 3.25,
+     "bias": -1.45,
+     "n": 14
+    },
+    "GFS": {
+     "mae": 4.14,
+     "bias": -3.37,
+     "n": 14
+    },
+    "HRRR": {
+     "mae": 4.28,
+     "bias": -0.42,
+     "n": 14
+    },
+    "IFS": {
+     "mae": 4.5,
+     "bias": 2.17,
+     "n": 14
+    },
+    "NBM": {
+     "mae": 3.14,
+     "bias": -1.97,
+     "n": 14
+    },
+    "RAP": {
+     "mae": 3.29,
+     "bias": -1.8,
+     "n": 14
+    }
+   },
+   "psa_bias": {
+    "SW01": {
+     "mae": 3.3,
+     "bias": 3.3,
+     "n": 1
+    },
+    "SW02": {
+     "mae": 5.23,
+     "bias": -5.23,
+     "n": 1
+    },
+    "SW04": {
+     "mae": 2.17,
+     "bias": 2.17,
+     "n": 1
+    },
+    "SW05": {
+     "mae": 1.93,
+     "bias": 1.93,
+     "n": 1
+    },
+    "SW06N": {
+     "mae": 0.6,
+     "bias": -0.6,
+     "n": 1
+    },
+    "SW06S": {
+     "mae": 1.2,
+     "bias": 1.2,
+     "n": 1
+    },
+    "SW07": {
+     "mae": 2.6,
+     "bias": 2.6,
+     "n": 1
+    },
+    "SW08": {
+     "mae": 0.4,
+     "bias": -0.4,
+     "n": 1
+    },
+    "SW09": {
+     "mae": 7.33,
+     "bias": -7.33,
+     "n": 1
+    },
+    "SW10": {
+     "mae": 1.3,
+     "bias": -1.3,
+     "n": 1
+    },
+    "SW11": {
+     "mae": 2.3,
+     "bias": -2.3,
+     "n": 1
+    },
+    "SW12": {
+     "mae": 10.8,
+     "bias": -10.8,
+     "n": 1
+    },
+    "SW13": {
+     "mae": 1.4,
+     "bias": 1.4,
+     "n": 1
+    },
+    "SW14N": {
+     "mae": 4.93,
+     "bias": -4.93,
+     "n": 1
+    }
+   }
+  },
+  "qpf": {
+   "unit": "in",
+   "blend": {
+    "1": {
+     "mae": 0.05,
+     "bias": -0.04,
+     "n": 15
+    }
+   },
+   "models": {
+    "AIGEFS": {
+     "mae": 0.05,
+     "bias": -0.04,
+     "n": 15
+    },
+    "AIGFS": {
+     "mae": 0.08,
+     "bias": -0.0,
+     "n": 15
+    },
+    "BLEND": {
+     "mae": 0.05,
+     "bias": -0.04,
+     "n": 15
+    },
+    "GEFS": {
+     "mae": 0.04,
+     "bias": -0.04,
+     "n": 15
+    },
+    "GFS": {
+     "mae": 0.05,
+     "bias": -0.05,
+     "n": 15
+    },
+    "HRRR": {
+     "mae": 0.05,
+     "bias": -0.03,
+     "n": 15
+    },
+    "IFS": {
+     "mae": 0.05,
+     "bias": -0.04,
+     "n": 15
+    },
+    "NBM": {
+     "mae": 0.05,
+     "bias": -0.04,
+     "n": 15
+    },
+    "RAP": {
+     "mae": 0.05,
+     "bias": -0.03,
+     "n": 15
+    },
+    "RRFS": {
+     "mae": 0.06,
+     "bias": -0.06,
+     "n": 15
+    }
+   },
+   "psa_bias": {
+    "SW01": {
+     "mae": 0.03,
+     "bias": -0.03,
+     "n": 1
+    },
+    "SW02": {
+     "mae": 0.01,
+     "bias": -0.01,
+     "n": 1
+    },
+    "SW03": {
+     "mae": 0.0,
+     "bias": 0.0,
+     "n": 1
+    },
+    "SW04": {
+     "mae": 0.12,
+     "bias": -0.12,
+     "n": 1
+    },
+    "SW05": {
+     "mae": 0.2,
+     "bias": -0.2,
+     "n": 1
+    },
+    "SW06N": {
+     "mae": 0.01,
+     "bias": 0.01,
+     "n": 1
+    },
+    "SW06S": {
+     "mae": 0.09,
+     "bias": -0.09,
+     "n": 1
+    },
+    "SW07": {
+     "mae": 0.1,
+     "bias": -0.1,
+     "n": 1
+    },
+    "SW08": {
+     "mae": 0.07,
+     "bias": -0.07,
+     "n": 1
+    },
+    "SW09": {
+     "mae": 0.0,
+     "bias": -0.0,
+     "n": 1
+    },
+    "SW10": {
+     "mae": 0.0,
+     "bias": 0.0,
+     "n": 1
+    },
+    "SW11": {
+     "mae": 0.06,
+     "bias": -0.06,
+     "n": 1
+    },
+    "SW12": {
+     "mae": 0.06,
+     "bias": 0.06,
+     "n": 1
+    },
+    "SW13": {
+     "mae": 0.0,
+     "bias": 0.0,
+     "n": 1
+    },
+    "SW14N": {
+     "mae": 0.0,
+     "bias": -0.0,
+     "n": 1
+    }
+   }
+  }
+ },
+ "weights": {
+  "tmax": {
+   "AIGEFS": 0.798,
+   "AIGFS": 0.453,
+   "GEFS": 0.477,
+   "GFS": 0.713,
+   "HRRR": 0.514,
+   "IFS": 1.23,
+   "NBM": 3.17,
+   "RAP": 0.645
+  },
+  "minrh": {
+   "GEFS": 0.847,
+   "GFS": 1.021,
+   "HRRR": 0.579,
+   "IFS": 0.828,
+   "NBM": 2.206,
+   "RAP": 0.519
+  },
+  "wind": {
+   "AIGEFS": 1.605,
+   "AIGFS": 0.961,
+   "GEFS": 0.982,
+   "GFS": 0.551,
+   "HRRR": 0.44,
+   "IFS": 0.901,
+   "NBM": 1.561
+  },
+  "gust": {
+   "GFS": 0.819,
+   "HRRR": 0.766,
+   "IFS": 0.693,
+   "NBM": 1.424,
+   "RAP": 1.297
+  }
+ },
  "bias": {},
- "nfdrs": {},
- "categories": {},
- "wind_trigger": {},
+ "nfdrs": {
+  "erc": {
+   "0": {
+    "mae": 2.37,
+    "bias": 1.41,
+    "n": 15
+   },
+   "1": {
+    "mae": 2.99,
+    "bias": -1.46,
+    "n": 15
+   }
+  },
+  "psa_bias_late": {}
+ },
+ "categories": {
+  "n": 15,
+  "exact": 100,
+  "within_one": 100,
+  "too_low": 0,
+  "too_high": 0,
+  "by_lead": {
+   "1": 100
+  }
+ },
+ "wind_trigger": {
+  "observed": 0,
+  "forecast": 0,
+  "hits": 0,
+  "pod": null,
+  "far": null
+ },
  "fires": {},
  "stations": {
   "SW01": [
@@ -76,12 +766,12 @@
    {
     "id": "20301",
     "name": "Heber",
-    "reporting": 100
+    "reporting": 92
    },
    {
     "id": "20303",
     "name": "Lakeside",
-    "reporting": 100
+    "reporting": 92
    }
   ],
   "SW06N": [
@@ -246,11 +936,11 @@
   ]
  },
  "official": {
-  "n": 105,
+  "n": 210,
   "agree": 100,
   "raised": 0,
   "lowered": 0,
-  "verified_n": 15,
+  "verified_n": 45,
   "pub_exact": 100,
   "auto_exact": 100,
   "wind": {
@@ -261,17 +951,334 @@
    "auto_issued": 0
   }
  },
- "area": {},
+ "area": {
+  "tmax": {
+   "unit": "\u00b0F",
+   "how": "p90",
+   "blend": {
+    "1": {
+     "mae": 4.12,
+     "bias": -2.46,
+     "n": 15
+    }
+   },
+   "models": {
+    "AIGEFS": {
+     "mae": 4.87,
+     "bias": -3.84,
+     "n": 15
+    },
+    "AIGFS": {
+     "mae": 5.05,
+     "bias": -3.79,
+     "n": 15
+    },
+    "BLEND": {
+     "mae": 4.12,
+     "bias": -2.46,
+     "n": 15
+    },
+    "GEFS": {
+     "mae": 5.42,
+     "bias": -4.74,
+     "n": 15
+    },
+    "GFS": {
+     "mae": 3.78,
+     "bias": -1.81,
+     "n": 15
+    },
+    "HRRR": {
+     "mae": 4.21,
+     "bias": -2.07,
+     "n": 15
+    },
+    "IFS": {
+     "mae": 2.96,
+     "bias": -0.96,
+     "n": 15
+    },
+    "NBM": {
+     "mae": 2.94,
+     "bias": -0.14,
+     "n": 15
+    },
+    "RAP": {
+     "mae": 4.48,
+     "bias": -2.56,
+     "n": 15
+    }
+   }
+  },
+  "minrh": {
+   "unit": "%",
+   "how": "p10",
+   "blend": {
+    "1": {
+     "mae": 6.54,
+     "bias": 1.48,
+     "n": 15
+    }
+   },
+   "models": {
+    "BLEND": {
+     "mae": 6.54,
+     "bias": 1.48,
+     "n": 15
+    },
+    "GEFS": {
+     "mae": 7.46,
+     "bias": 5.48,
+     "n": 15
+    },
+    "GFS": {
+     "mae": 5.71,
+     "bias": -3.33,
+     "n": 15
+    },
+    "HRRR": {
+     "mae": 8.14,
+     "bias": 3.69,
+     "n": 15
+    },
+    "IFS": {
+     "mae": 5.81,
+     "bias": -3.19,
+     "n": 15
+    },
+    "NBM": {
+     "mae": 6.09,
+     "bias": -0.36,
+     "n": 15
+    },
+    "RAP": {
+     "mae": 10.5,
+     "bias": 7.11,
+     "n": 15
+    }
+   }
+  },
+  "wind": {
+   "unit": "mph",
+   "how": "p90",
+   "blend": {
+    "1": {
+     "mae": 3.92,
+     "bias": -3.53,
+     "n": 15
+    }
+   },
+   "models": {
+    "AIGEFS": {
+     "mae": 6.31,
+     "bias": -6.31,
+     "n": 15
+    },
+    "AIGFS": {
+     "mae": 3.32,
+     "bias": -2.93,
+     "n": 15
+    },
+    "BLEND": {
+     "mae": 3.92,
+     "bias": -3.53,
+     "n": 15
+    },
+    "GEFS": {
+     "mae": 4.85,
+     "bias": -4.15,
+     "n": 15
+    },
+    "GFS": {
+     "mae": 2.42,
+     "bias": -1.36,
+     "n": 15
+    },
+    "HRRR": {
+     "mae": 2.76,
+     "bias": -1.21,
+     "n": 15
+    },
+    "IFS": {
+     "mae": 5.02,
+     "bias": -5.01,
+     "n": 15
+    },
+    "NBM": {
+     "mae": 3.98,
+     "bias": -3.55,
+     "n": 15
+    }
+   }
+  },
+  "gust": {
+   "unit": "mph",
+   "how": "p90",
+   "blend": {
+    "1": {
+     "mae": 4.35,
+     "bias": -3.43,
+     "n": 15
+    }
+   },
+   "models": {
+    "BLEND": {
+     "mae": 4.35,
+     "bias": -3.43,
+     "n": 15
+    },
+    "GFS": {
+     "mae": 5.73,
+     "bias": -5.7,
+     "n": 15
+    },
+    "HRRR": {
+     "mae": 3.71,
+     "bias": -1.55,
+     "n": 15
+    },
+    "IFS": {
+     "mae": 2.75,
+     "bias": -0.06,
+     "n": 15
+    },
+    "NBM": {
+     "mae": 4.46,
+     "bias": -3.99,
+     "n": 15
+    },
+    "RAP": {
+     "mae": 5.94,
+     "bias": -5.21,
+     "n": 15
+    }
+   }
+  },
+  "td": {
+   "unit": "\u00b0F",
+   "how": "median",
+   "blend": {
+    "1": {
+     "mae": 2.15,
+     "bias": -2.09,
+     "n": 12
+    }
+   },
+   "models": {
+    "BLEND": {
+     "mae": 2.15,
+     "bias": -2.09,
+     "n": 12
+    },
+    "GEFS": {
+     "mae": 3.75,
+     "bias": -3.73,
+     "n": 12
+    },
+    "GFS": {
+     "mae": 4.79,
+     "bias": -4.79,
+     "n": 12
+    },
+    "HRRR": {
+     "mae": 1.56,
+     "bias": -1.27,
+     "n": 12
+    },
+    "IFS": {
+     "mae": 3.07,
+     "bias": -3.07,
+     "n": 12
+    },
+    "NBM": {
+     "mae": 1.64,
+     "bias": -1.51,
+     "n": 12
+    },
+    "RAP": {
+     "mae": 1.88,
+     "bias": -0.88,
+     "n": 12
+    }
+   }
+  },
+  "precip": {
+   "unit": "in",
+   "how": "median",
+   "blend": {
+    "1": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    }
+   },
+   "models": {
+    "AIGEFS": {
+     "mae": 0.02,
+     "bias": -0.01,
+     "n": 15
+    },
+    "AIGFS": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    },
+    "BLEND": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    },
+    "GEFS": {
+     "mae": 0.01,
+     "bias": -0.01,
+     "n": 15
+    },
+    "GFS": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    },
+    "HRRR": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    },
+    "IFS": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    },
+    "NBM": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    },
+    "RAP": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    },
+    "RRFS": {
+     "mae": 0.02,
+     "bias": -0.02,
+     "n": 15
+    }
+   }
+  }
+ },
  "bias_area": {},
  "network": {
   "stations": 212,
   "raws": 132,
   "asos": 80,
-  "days": 11
+  "days": 12
  },
  "notes": [
-  "Verification starts once forecasts and station observations have been saved for a few days; the first numbers show up after about a week.",
-  "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS).",
+  "NBM has handled high temperatures best over the last 30 days and AIGFS the worst; the blend now leans on the better performers.",
+  "NBM has handled minimum humidity best over the last 30 days and RAP the worst; the blend now leans on the better performers.",
+  "AIGEFS has handled sustained winds best over the last 30 days and HRRR the worst; the blend now leans on the better performers.",
+  "NBM has handled gusts best over the last 30 days and IFS the worst; the blend now leans on the better performers.",
+  "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS); day-1 PSA gusts have run 1-5 mph low and minimum RH 0-3% high against them.",
   "The published 7-Day matched observed fuel dryness 100% of the time and the automated forecast 100% - about even.",
   "SW03 averages a single station, so one bad reading moves the whole PSA."
  ],
