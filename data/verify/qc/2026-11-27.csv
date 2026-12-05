@@ -1,2 +1,2 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-SVC,Silver City/Grant,SW08,2026-11-27,gust,18.0,gust below the sustained wind (20 mph),False,,ASOS,,2026-12-04
+SVC,Silver City/Grant,SW08,2026-11-27,gust,18.0,gust below the sustained wind (20 mph),False,,ASOS,,2026-12-05
