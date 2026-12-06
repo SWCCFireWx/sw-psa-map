@@ -1,13 +1,8 @@
 {
- "issued": "2026-12-04",
- "fetched": "2026-12-05 13:56 UTC-07:00",
+ "issued": "2026-12-05",
+ "fetched": "2026-12-06 08:51 UTC-07:00",
  "psas": {
   "SW01": [
-   {
-    "category": "green",
-    "trigger": null,
-    "date": "2026-12-04"
-   },
    {
     "category": "green",
     "trigger": null,
@@ -33,17 +28,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW02": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -66,17 +57,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW03": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -99,17 +86,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW04": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -132,17 +115,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW05": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -165,17 +144,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW06N": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -198,17 +173,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW06S": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -231,17 +202,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW07": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -264,17 +231,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW08": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -297,17 +260,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW09": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -330,17 +289,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW10": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -363,17 +318,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW11": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -396,17 +347,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW12": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -429,17 +376,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW13": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -462,17 +405,13 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ],
   "SW14N": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-04"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-05"
    },
    {
@@ -495,6 +434,7 @@
     "trigger": null,
     "date": "2026-12-09"
    },
+   null,
    null
   ]
  }

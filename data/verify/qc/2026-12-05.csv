@@ -1,7 +1,10 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-RYN,Tucson/Ryan Fld,SW06S,2026-12-05,gust,20.71,gust below the sustained wind (67 mph),False,,ASOS,,2026-12-05
-GCN,Grand Canyon Park,SW01,2026-12-05,tmax,32.0,32 vs 56 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-05
-HMN,Holloman Afb,SW09,2026-12-05,minrh,64.07,64 vs 22 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-05
-LAM,Los Alamos,SW07,2026-12-05,minrh,90.43,90 vs 33 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-05
-SXU,Santa Rosa,SW13,2026-12-05,minrh,66.26,66 vs 36 at 3 nearby stations,False,35.5,ASOS,,2026-12-05
-RYN,Tucson/Ryan Fld,SW06S,2026-12-05,wind,66.75,67 vs 12 at 4 nearby stations,False,11.5,ASOS,,2026-12-05
+21005,Columbine,SW06S,2026-12-05,minrh,94.0,94 vs 37 at 7 nearby stations,False,37.0,,,2026-12-06
+417103,The Bowl,SW12,2026-12-05,wind,86.0,outside the possible range (0 to 70),False,,RAWS,,2026-12-06
+417103,The Bowl,SW12,2026-12-05,gust,24.0,gust below the sustained wind (86 mph),False,,RAWS,,2026-12-06
+RYN,Tucson/Ryan Fld,SW06S,2026-12-05,gust,20.71,gust below the sustained wind (67 mph),False,,ASOS,,2026-12-06
+21207,Rincon,SW06S,2026-12-05,minrh,100.0,100 vs 45 at 7 nearby stations,False,45.0,RAWS,,2026-12-06
+FMN,Farmington Regional,SW04,2026-12-05,minrh,46.2,46 vs 76 at 8 nearby stations,False,76.5,ASOS,,2026-12-06
+HMN,Holloman Afb,SW09,2026-12-05,wind,40.28,40 vs 18 at 8 nearby stations,False,17.5,ASOS,,2026-12-06
+HOB,Hobbs/Lea Co.,SW14N,2026-12-05,wind,43.73,44 vs 22 at 8 nearby stations,False,21.5,ASOS,,2026-12-06
+RYN,Tucson/Ryan Fld,SW06S,2026-12-05,wind,66.75,67 vs 10 at 8 nearby stations,False,10.4,ASOS,,2026-12-06
