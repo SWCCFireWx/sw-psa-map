@@ -1,12 +1,9 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-290210,Truchas,SW10,2026-12-03,minrh,82.0,82 vs 51 at 8 nearby stations,False,51.5,,,2026-12-06
-290702,Jemez,SW07,2026-12-03,minrh,85.0,85 vs 51 at 8 nearby stations,False,51.5,,,2026-12-06
+station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
+21202,Saguaro,SW06S,2026-12-03,minrh,54.0,54 vs 100 at 3 nearby stations,False,100.0,,,2026-12-06
+290210,Truchas,SW10,2026-12-03,minrh,82.0,82 vs 47 at 5 nearby stations,False,47.0,,,2026-12-06
 20301,Heber,SW05,2026-12-03,erc,17.7,jumped -1 in a day while nearby stations changed -16,False,,,,2026-12-06
 20303,Lakeside,"SW05,SW08",2026-12-03,erc,12.89,jumped -16 in a day while nearby stations changed -1,False,,,,2026-12-06
-291408,Sandia Lab,SW11,2026-12-03,gust,186.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-06
-21207,Rincon,SW06S,2026-12-03,minrh,100.0,100 vs 62 at 7 nearby stations,False,62.4,RAWS,,2026-12-06
-21208,Scout Camp,SW06S,2026-12-03,minrh,100.0,100 vs 57 at 6 nearby stations,False,57.4,RAWS,,2026-12-06
-21302,Hopkins,SW06S,2026-12-03,minrh,100.0,100 vs 63 at 8 nearby stations,False,63.1,RAWS,,2026-12-06
-293004,Cosmic,SW12,2026-12-03,minrh,97.0,97 vs 47 at 8 nearby stations,False,47.2,RAWS,,2026-12-06
-RYN,Tucson/Ryan Fld,SW06S,2026-12-03,wind,63.29,63 vs 8 at 8 nearby stations,False,8.1,ASOS,,2026-12-06
-417103,The Bowl,SW12,2026-12-03,gust,75.0,75 vs 36 at 7 nearby stations,False,36.0,RAWS,,2026-12-06
+291408,Sandia Lab,SW11,2026-12-03,gust,186.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-06
+293004,Cosmic,SW12,2026-12-03,minrh,97.0,97 vs 54 at 6 nearby stations,False,54.0,,RAWS,2026-12-06
+293304,Laguna,SW07,2026-12-03,minrh,54.0,54 vs 85 at 4 nearby stations,False,85.0,,RAWS,2026-12-06
+417103,The Bowl,SW12,2026-12-03,gust,75.0,75 vs 36 at 6 nearby stations,False,36.0,,RAWS,2026-12-06
