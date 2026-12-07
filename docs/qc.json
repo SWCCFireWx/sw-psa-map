@@ -1,6 +1,89 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "flags": [
+  {
+   "station": "CNM",
+   "name": "Carlsbad/Cavern Cty",
+   "psa": "SW14N",
+   "date": "2026-12-07",
+   "var": "tmax",
+   "value": 44.0,
+   "reason": "44 vs 70 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "BXK",
+   "name": "Buckeye",
+   "psa": "SW03",
+   "date": "2026-12-06",
+   "var": "gust",
+   "value": 11.51,
+   "reason": "gust below the sustained wind (13 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "21207",
+   "name": "Rincon",
+   "psa": "SW06S",
+   "date": "2026-12-06",
+   "var": "minrh",
+   "value": 96.0,
+   "reason": "96 vs 30 at 7 nearby stations",
+   "kept": false,
+   "neighbors": 30.0,
+   "net": "RAWS"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-12-05",
+   "var": "gust",
+   "value": 20.71,
+   "reason": "gust below the sustained wind (67 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-12-05",
+   "var": "wind",
+   "value": 66.75,
+   "reason": "67 vs 10 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 10.4,
+   "net": "ASOS"
+  },
+  {
+   "station": "HMN",
+   "name": "Holloman Afb",
+   "psa": "SW09",
+   "date": "2026-12-05",
+   "var": "wind",
+   "value": 40.28,
+   "reason": "40 vs 18 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 17.5,
+   "net": "ASOS"
+  },
+  {
+   "station": "FMN",
+   "name": "Farmington Regional",
+   "psa": "SW04",
+   "date": "2026-12-05",
+   "var": "minrh",
+   "value": 46.2,
+   "reason": "46 vs 76 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 76.5,
+   "net": "ASOS"
+  },
   {
    "station": "417103",
    "name": "The Bowl",
@@ -30,9 +113,9 @@
    "date": "2026-12-05",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 48 at 4 nearby stations",
+   "reason": "100 vs 45 at 7 nearby stations",
    "kept": false,
-   "neighbors": 48.0,
+   "neighbors": 45.0,
    "net": "RAWS"
   },
   {
@@ -42,9 +125,79 @@
    "date": "2026-12-05",
    "var": "minrh",
    "value": 94.0,
-   "reason": "94 vs 51 at 5 nearby stations",
+   "reason": "94 vs 37 at 7 nearby stations",
    "kept": false,
-   "neighbors": 51.0
+   "neighbors": 37.0
+  },
+  {
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
+   "date": "2026-12-04",
+   "var": "wind",
+   "value": 35.67,
+   "reason": "36 vs 10 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 10.5,
+   "net": "ASOS"
+  },
+  {
+   "station": "INW",
+   "name": "Winslow (Aut)",
+   "psa": "SW04",
+   "date": "2026-12-04",
+   "var": "minrh",
+   "value": 40.28,
+   "reason": "40 vs 82 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 82.5,
+   "net": "ASOS"
+  },
+  {
+   "station": "INW",
+   "name": "Winslow (Aut)",
+   "psa": "SW04",
+   "date": "2026-12-04",
+   "var": "wind",
+   "value": 35.0,
+   "reason": "35 vs 12 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 12.5,
+   "net": "ASOS"
+  },
+  {
+   "station": "FMN",
+   "name": "Farmington Regional",
+   "psa": "SW04",
+   "date": "2026-12-04",
+   "var": "minrh",
+   "value": 48.29,
+   "reason": "48 vs 80 at 6 nearby stations",
+   "kept": false,
+   "neighbors": 80.0,
+   "net": "ASOS"
+  },
+  {
+   "station": "CHD",
+   "name": "Chandler Municipal Airport",
+   "psa": "SW06N",
+   "date": "2026-12-04",
+   "var": "wind",
+   "value": 118.53,
+   "reason": "outside the possible range (0 to 70)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "CHD",
+   "name": "Chandler Municipal Airport",
+   "psa": "SW06N",
+   "date": "2026-12-04",
+   "var": "gust",
+   "value": 24.17,
+   "reason": "gust below the sustained wind (119 mph)",
+   "kept": false,
+   "net": "ASOS"
   },
   {
    "station": "417103",
@@ -58,15 +211,39 @@
    "net": "RAWS"
   },
   {
+   "station": "293004",
+   "name": "Cosmic",
+   "psa": "SW12",
+   "date": "2026-12-04",
+   "var": "minrh",
+   "value": 83.0,
+   "reason": "83 vs 51 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 51.4,
+   "net": "RAWS"
+  },
+  {
    "station": "292702",
    "name": "Hachita Valley/Hatchett",
    "psa": "SW09",
    "date": "2026-12-04",
    "var": "minrh",
    "value": 39.0,
-   "reason": "39 vs 75 at 3 nearby stations",
+   "reason": "39 vs 71 at 8 nearby stations",
    "kept": false,
-   "neighbors": 75.0
+   "neighbors": 70.7
+  },
+  {
+   "station": "291002",
+   "name": "Bartley",
+   "psa": "SW10",
+   "date": "2026-12-04",
+   "var": "minrh",
+   "value": 28.0,
+   "reason": "28 vs 59 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 59.0,
+   "net": "RAWS"
   },
   {
    "station": "290101",
@@ -75,22 +252,9 @@
    "date": "2026-12-04",
    "var": "minrh",
    "value": 99.0,
-   "reason": "99 vs 60 at 2 nearby stations",
+   "reason": "99 vs 61 at 6 nearby stations",
    "kept": false,
-   "neighbors": 60.0
-  },
-  {
-   "station": "21505",
-   "name": "Goldfield",
-   "psa": "SW06N",
-   "date": "2026-12-04",
-   "var": "minrh",
-   "value": 68.0,
-   "reason": "68 vs 26 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "RAWS"
+   "neighbors": 61.2
   },
   {
    "station": "21208",
@@ -99,10 +263,9 @@
    "date": "2026-12-04",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 20 over its own last 7 days (no close neighbors to check)",
+   "reason": "100 vs 52 at 6 nearby stations",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
+   "neighbors": 51.5,
    "net": "RAWS"
   },
   {
@@ -112,21 +275,9 @@
    "date": "2026-12-04",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 60 at 3 nearby stations",
+   "reason": "100 vs 53 at 7 nearby stations",
    "kept": false,
-   "neighbors": 60.0,
-   "net": "RAWS"
-  },
-  {
-   "station": "21202",
-   "name": "Saguaro",
-   "psa": "SW06S",
-   "date": "2026-12-04",
-   "var": "minrh",
-   "value": 51.0,
-   "reason": "51 vs 100 at 3 nearby stations",
-   "kept": false,
-   "neighbors": 100.0,
+   "neighbors": 52.7,
    "net": "RAWS"
   },
   {
@@ -136,22 +287,9 @@
    "date": "2026-12-04",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 54 at 5 nearby stations",
+   "reason": "100 vs 52 at 7 nearby stations",
    "kept": false,
-   "neighbors": 54.0
-  },
-  {
-   "station": "20906",
-   "name": "Casa Grande",
-   "psa": "SW06N",
-   "date": "2026-12-04",
-   "var": "minrh",
-   "value": 65.0,
-   "reason": "65 vs 23 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "RAWS"
+   "neighbors": 52.0
   },
   {
    "station": "20508",
@@ -160,9 +298,9 @@
    "date": "2026-12-04",
    "var": "minrh",
    "value": 35.0,
-   "reason": "35 vs 75 at 6 nearby stations",
+   "reason": "35 vs 73 at 8 nearby stations",
    "kept": false,
-   "neighbors": 75.0,
+   "neighbors": 73.0,
    "net": "RAWS"
   },
   {
@@ -172,21 +310,21 @@
    "date": "2026-12-04",
    "var": "minrh",
    "value": 91.0,
-   "reason": "91 vs 60 at 4 nearby stations",
+   "reason": "91 vs 59 at 8 nearby stations",
    "kept": false,
-   "neighbors": 60.0
+   "neighbors": 58.9
   },
   {
-   "station": "20312",
-   "name": "Hopi",
-   "psa": "SW04",
-   "date": "2026-12-04",
-   "var": "minrh",
-   "value": 56.0,
-   "reason": "56 vs 86 at 6 nearby stations",
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-12-03",
+   "var": "wind",
+   "value": 63.29,
+   "reason": "63 vs 8 at 8 nearby stations",
    "kept": false,
-   "neighbors": 86.5,
-   "net": "RAWS"
+   "neighbors": 8.1,
+   "net": "ASOS"
   },
   {
    "station": "417103",
@@ -195,21 +333,9 @@
    "date": "2026-12-03",
    "var": "gust",
    "value": 75.0,
-   "reason": "75 vs 36 at 6 nearby stations",
+   "reason": "75 vs 36 at 7 nearby stations",
    "kept": false,
    "neighbors": 36.0,
-   "net": "RAWS"
-  },
-  {
-   "station": "293304",
-   "name": "Laguna",
-   "psa": "SW07",
-   "date": "2026-12-03",
-   "var": "minrh",
-   "value": 54.0,
-   "reason": "54 vs 85 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 85.0,
    "net": "RAWS"
   },
   {
@@ -219,9 +345,9 @@
    "date": "2026-12-03",
    "var": "minrh",
    "value": 97.0,
-   "reason": "97 vs 54 at 6 nearby stations",
+   "reason": "97 vs 47 at 8 nearby stations",
    "kept": false,
-   "neighbors": 54.0,
+   "neighbors": 47.2,
    "net": "RAWS"
   },
   {
@@ -236,26 +362,62 @@
    "net": "RAWS"
   },
   {
+   "station": "290702",
+   "name": "Jemez",
+   "psa": "SW07",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 85.0,
+   "reason": "85 vs 51 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 51.5
+  },
+  {
    "station": "290210",
    "name": "Truchas",
    "psa": "SW10",
    "date": "2026-12-03",
    "var": "minrh",
    "value": 82.0,
-   "reason": "82 vs 47 at 5 nearby stations",
+   "reason": "82 vs 51 at 8 nearby stations",
    "kept": false,
-   "neighbors": 47.0
+   "neighbors": 51.5
   },
   {
-   "station": "21202",
-   "name": "Saguaro",
+   "station": "21302",
+   "name": "Hopkins",
    "psa": "SW06S",
    "date": "2026-12-03",
    "var": "minrh",
-   "value": 54.0,
-   "reason": "54 vs 100 at 3 nearby stations",
+   "value": 100.0,
+   "reason": "100 vs 63 at 8 nearby stations",
    "kept": false,
-   "neighbors": 100.0
+   "neighbors": 63.1,
+   "net": "RAWS"
+  },
+  {
+   "station": "21208",
+   "name": "Scout Camp",
+   "psa": "SW06S",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 100.0,
+   "reason": "100 vs 57 at 6 nearby stations",
+   "kept": false,
+   "neighbors": 57.4,
+   "net": "RAWS"
+  },
+  {
+   "station": "21207",
+   "name": "Rincon",
+   "psa": "SW06S",
+   "date": "2026-12-03",
+   "var": "minrh",
+   "value": 100.0,
+   "reason": "100 vs 62 at 7 nearby stations",
+   "kept": false,
+   "neighbors": 62.4,
+   "net": "RAWS"
   },
   {
    "station": "20303",
@@ -295,35 +457,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 85.0,
-   "reason": "85 vs 45 at 5 nearby stations",
+   "reason": "85 vs 45 at 8 nearby stations",
    "kept": false,
    "neighbors": 45.0
-  },
-  {
-   "station": "21505",
-   "name": "Goldfield",
-   "psa": "SW06N",
-   "date": "2026-12-02",
-   "var": "minrh",
-   "value": 68.0,
-   "reason": "68 vs 22 over its own last 6 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "RAWS"
-  },
-  {
-   "station": "21502",
-   "name": "Oatman",
-   "psa": "SW03",
-   "date": "2026-12-02",
-   "var": "minrh",
-   "value": 72.0,
-   "reason": "72 vs 24 over its own last 6 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "RAWS"
   },
   {
    "station": "21302",
@@ -343,45 +479,34 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 56 at 2 nearby stations",
+   "reason": "100 vs 54 at 8 nearby stations",
    "kept": false,
-   "neighbors": 55.5,
+   "neighbors": 53.8,
    "net": "RAWS"
   },
   {
-   "station": "21206",
-   "name": "Sasabe",
+   "station": "21208",
+   "name": "Scout Camp",
    "psa": "SW06S",
    "date": "2026-12-02",
    "var": "minrh",
-   "value": 55.0,
-   "reason": "55 vs 12 over its own last 6 days (no close neighbors to check)",
+   "value": 100.0,
+   "reason": "100 vs 47 at 6 nearby stations",
    "kept": false,
-   "neighbors": null,
-   "nb": 0
-  },
-  {
-   "station": "21205",
-   "name": "Empire",
-   "psa": "SW06S",
-   "date": "2026-12-02",
-   "var": "minrh",
-   "value": 57.0,
-   "reason": "57 vs 94 at 3 nearby stations",
-   "kept": false,
-   "neighbors": 94.0,
+   "neighbors": 47.3,
    "net": "RAWS"
   },
   {
-   "station": "21202",
-   "name": "Saguaro",
+   "station": "21207",
+   "name": "Rincon",
    "psa": "SW06S",
    "date": "2026-12-02",
    "var": "minrh",
-   "value": 49.0,
-   "reason": "49 vs 94 at 3 nearby stations",
+   "value": 94.0,
+   "reason": "94 vs 49 at 7 nearby stations",
    "kept": false,
-   "neighbors": 94.0
+   "neighbors": 49.0,
+   "net": "RAWS"
   },
   {
    "station": "21005",
@@ -390,22 +515,9 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 100.0,
-   "reason": "100 vs 43 at 5 nearby stations",
+   "reason": "100 vs 43 at 7 nearby stations",
    "kept": false,
    "neighbors": 43.0
-  },
-  {
-   "station": "20906",
-   "name": "Casa Grande",
-   "psa": "SW06N",
-   "date": "2026-12-02",
-   "var": "minrh",
-   "value": 65.0,
-   "reason": "65 vs 21 over its own last 6 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "RAWS"
   },
   {
    "station": "20508",
@@ -414,9 +526,9 @@
    "date": "2026-12-02",
    "var": "gust",
    "value": 80.0,
-   "reason": "80 vs 40 at 6 nearby stations",
+   "reason": "80 vs 41 at 8 nearby stations",
    "kept": false,
-   "neighbors": 40.0,
+   "neighbors": 40.5,
    "net": "RAWS"
   },
   {
@@ -426,7 +538,7 @@
    "date": "2026-12-02",
    "var": "minrh",
    "value": 40.0,
-   "reason": "40 vs 83 at 5 nearby stations",
+   "reason": "40 vs 83 at 7 nearby stations",
    "kept": false,
    "neighbors": 83.0,
    "net": "RAWS"
@@ -454,6 +566,17 @@
    "kept": false
   },
   {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-12-01",
+   "var": "gust",
+   "value": 32.22,
+   "reason": "gust below the sustained wind (36 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
    "station": "291408",
    "name": "Sandia Lab",
    "psa": "SW11",
@@ -476,42 +599,50 @@
    "net": "RAWS"
   },
   {
-   "station": "21502",
-   "name": "Oatman",
-   "psa": "SW03",
+   "station": "21411",
+   "name": "Carr",
+   "psa": "SW06S",
    "date": "2026-12-01",
    "var": "wind",
-   "value": 46.0,
-   "reason": "46 vs 13 over its own last 5 days (no close neighbors to check)",
+   "value": 5.0,
+   "reason": "5 vs 28 at 8 nearby stations",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
+   "neighbors": 27.9,
    "net": "RAWS"
   },
   {
-   "station": "21502",
-   "name": "Oatman",
-   "psa": "SW03",
-   "date": "2026-12-01",
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
+   "date": "2026-11-30",
+   "var": "wind",
+   "value": 35.67,
+   "reason": "36 vs 12 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 12.5,
+   "net": "ASOS"
+  },
+  {
+   "station": "HOB",
+   "name": "Hobbs/Lea Co.",
+   "psa": "SW14N",
+   "date": "2026-11-30",
+   "var": "wind",
+   "value": 191.0,
+   "reason": "outside the possible range (0 to 70)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "HOB",
+   "name": "Hobbs/Lea Co.",
+   "psa": "SW14N",
+   "date": "2026-11-30",
    "var": "gust",
-   "value": 65.0,
-   "reason": "65 vs 19 over its own last 5 days (no close neighbors to check)",
+   "value": 21.0,
+   "reason": "gust below the sustained wind (191 mph)",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "RAWS"
-  },
-  {
-   "station": "20309",
-   "name": "Limestone Canyon",
-   "psa": "SW05",
-   "date": "2026-12-01",
-   "var": "wind",
-   "value": 32.0,
-   "reason": "32 vs 8 at 6 nearby stations",
-   "kept": false,
-   "neighbors": 8.5,
-   "net": "RAWS"
+   "net": "ASOS"
   },
   {
    "station": "417103",
@@ -525,16 +656,15 @@
    "net": "RAWS"
   },
   {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
+   "station": "AVQ",
+   "name": "Tucson - Marana",
+   "psa": "SW06S",
    "date": "2026-11-29",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "0 vs 23 at 6 nearby stations",
+   "var": "gust",
+   "value": 13.81,
+   "reason": "gust below the sustained wind (15 mph)",
    "kept": false,
-   "neighbors": 23.0,
-   "net": "RAWS"
+   "net": "ASOS"
   },
   {
    "station": "417103",
@@ -543,9 +673,9 @@
    "date": "2026-11-29",
    "var": "gust",
    "value": 0.0,
-   "reason": "0 vs 40 at 6 nearby stations",
+   "reason": "0 vs 37 at 7 nearby stations",
    "kept": false,
-   "neighbors": 39.5,
+   "neighbors": 37.0,
    "net": "RAWS"
   },
   {
@@ -569,6 +699,17 @@
    "reason": "outside the possible range (0 to 100)",
    "kept": false,
    "net": "RAWS"
+  },
+  {
+   "station": "SVC",
+   "name": "Silver City/Grant",
+   "psa": "SW08",
+   "date": "2026-11-27",
+   "var": "gust",
+   "value": 18.0,
+   "reason": "gust below the sustained wind (20 mph)",
+   "kept": false,
+   "net": "ASOS"
   }
  ],
  "repeat": [
@@ -579,6 +720,14 @@
    "days": 10,
    "last": "2026-12-05",
    "psa": "SW12"
+  },
+  {
+   "station": "21207",
+   "name": "Rincon",
+   "var": "minrh",
+   "days": 5,
+   "last": "2026-12-06",
+   "psa": "SW06S"
   },
   {
    "station": "291408",
@@ -592,7 +741,7 @@
    "station": "417103",
    "name": "The Bowl",
    "var": "wind",
-   "days": 5,
+   "days": 4,
    "last": "2026-12-05",
    "psa": "SW12"
   },
@@ -605,14 +754,22 @@
    "psa": "SW06S"
   },
   {
-   "station": "21202",
-   "name": "Saguaro",
+   "station": "21208",
+   "name": "Scout Camp",
    "var": "minrh",
    "days": 3,
    "last": "2026-12-04",
    "psa": "SW06S"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "var": "gust",
+   "days": 3,
+   "last": "2026-12-05",
+   "psa": "SW06S"
   }
  ],
- "n": 49,
+ "n": 62,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

@@ -1,16 +1,12 @@
-station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-21005,Columbine,SW06S,2026-12-02,minrh,100.0,100 vs 43 at 5 nearby stations,False,43.0,,,2026-12-06
-21202,Saguaro,SW06S,2026-12-02,minrh,49.0,49 vs 94 at 3 nearby stations,False,94.0,,,2026-12-06
-21206,Sasabe,SW06S,2026-12-02,minrh,55.0,55 vs 12 over its own last 6 days (no close neighbors to check),False,,0.0,,2026-12-06
-292103,Bosque,SW09,2026-12-02,minrh,85.0,85 vs 45 at 5 nearby stations,False,45.0,,,2026-12-06
-20115,Moss Basin,SW02,2026-12-02,bi,0.0,jumped -30 in a day while nearby stations changed +0,False,,,,2026-12-06
-21302,Hopkins,SW06S,2026-12-02,gust,102.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-06
-417103,The Bowl,SW12,2026-12-02,gust,133.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-06
-20307,Navajo Monument,SW04,2026-12-02,minrh,43.0,43 vs 80 at 5 nearby stations,False,80.0,,RAWS,2026-12-06
-20312,Hopi,SW04,2026-12-02,minrh,40.0,40 vs 83 at 5 nearby stations,False,83.0,,RAWS,2026-12-06
-20906,Casa Grande,SW06N,2026-12-02,minrh,65.0,65 vs 21 over its own last 6 days (no close neighbors to check),False,,0.0,RAWS,2026-12-06
-21205,Empire,SW06S,2026-12-02,minrh,57.0,57 vs 94 at 3 nearby stations,False,94.0,,RAWS,2026-12-06
-21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 56 at 2 nearby stations,False,55.5,,RAWS,2026-12-06
-21502,Oatman,SW03,2026-12-02,minrh,72.0,72 vs 24 over its own last 6 days (no close neighbors to check),False,,0.0,RAWS,2026-12-06
-21505,Goldfield,SW06N,2026-12-02,minrh,68.0,68 vs 22 over its own last 6 days (no close neighbors to check),False,,0.0,RAWS,2026-12-06
-20508,Humbug Creek,SW02,2026-12-02,gust,80.0,80 vs 40 at 6 nearby stations,False,40.0,,RAWS,2026-12-06
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+21005,Columbine,SW06S,2026-12-02,minrh,100.0,100 vs 43 at 7 nearby stations,False,43.0,,,2026-12-07
+292103,Bosque,SW09,2026-12-02,minrh,85.0,85 vs 45 at 8 nearby stations,False,45.0,,,2026-12-07
+20115,Moss Basin,SW02,2026-12-02,bi,0.0,jumped -30 in a day while nearby stations changed +0,False,,,,2026-12-07
+21302,Hopkins,SW06S,2026-12-02,gust,102.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-07
+417103,The Bowl,SW12,2026-12-02,gust,133.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-07
+20307,Navajo Monument,SW04,2026-12-02,minrh,43.0,43 vs 80 at 5 nearby stations,False,80.0,RAWS,,2026-12-07
+20312,Hopi,SW04,2026-12-02,minrh,40.0,40 vs 83 at 7 nearby stations,False,83.0,RAWS,,2026-12-07
+21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 49 at 7 nearby stations,False,49.0,RAWS,,2026-12-07
+21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 47 at 6 nearby stations,False,47.3,RAWS,,2026-12-07
+21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 54 at 8 nearby stations,False,53.8,RAWS,,2026-12-07
+20508,Humbug Creek,SW02,2026-12-02,gust,80.0,80 vs 41 at 8 nearby stations,False,40.5,RAWS,,2026-12-07

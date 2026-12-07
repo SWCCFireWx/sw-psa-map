@@ -1,8 +1,7 @@
 {
- "checked": "2026-12-06 14:11 MST",
+ "checked": "2026-12-07 12:59 MST",
  "notes": [
-  "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated.",
-  "The teams spreadsheet was last updated 2026-11-30; it is not used until it is updated."
+  "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
  ],
  "crews": {
   "pool": 12,
@@ -341,8 +340,8 @@
   "t3_pool": 0,
   "stress": 0,
   "level": "none",
-  "updated": "2026-11-30",
-  "stale": true,
+  "updated": "2026-12-07",
+  "stale": false,
   "rows": [
    {
     "name": "SW CIMT 1 Finch",
