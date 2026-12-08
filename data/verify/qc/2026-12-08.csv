@@ -1,3 +1,3 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-P08,Coolidge,SW06N,2026-12-08,gust,12.66,gust below the sustained wind (14 mph),False,,ASOS,,2026-12-08
-CNM,Carlsbad/Cavern Cty,SW14N,2026-12-08,tmax,43.0,43 vs 67 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-08
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+RYN,Tucson/Ryan Fld,SW06S,2026-12-08,wind,86.31,outside the possible range (0 to 70),False,,ASOS,2026-12-08
+RYN,Tucson/Ryan Fld,SW06S,2026-12-08,gust,16.11,gust below the sustained wind (86 mph),False,,ASOS,2026-12-08

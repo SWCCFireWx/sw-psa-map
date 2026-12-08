@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-08T19:09Z",
+  "created": "2026-12-08T23:56Z",
   "models": [
    {
     "model": "AIFS",
@@ -8,7 +8,7 @@
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-08T06Z"
+    "init": "2026-12-08T12Z"
    },
    {
     "model": "AIGFS",
@@ -20,27 +20,27 @@
    },
    {
     "model": "GFS",
-    "init": "2026-12-08T12Z"
+    "init": "2026-12-08T18Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-08T12Z"
+    "init": "2026-12-08T18Z"
    },
    {
     "model": "IFS",
-    "init": "2026-12-08T00Z"
+    "init": "2026-12-08T12Z"
    },
    {
     "model": "NBM",
-    "init": "2026-12-08T13Z"
+    "init": "2026-12-08T19Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-08T15Z"
+    "init": "2026-12-08T21Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-08T12Z"
+    "init": "2026-12-08T18Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -1243,9 +1243,9 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "An active, windy pattern looks to set up over the next week. Today brings gusts of 30 to 40 mph over west-central Arizona and afternoon humidity in the mid-teens over the southwest Arizona deserts and the Sangre de Cristos. Temperatures run well below normal. Tomorrow and Thursday look to bring gusts of 35 to 45 mph over central New Mexico and afternoon humidity in the low teens to mid-teens over the southwest Arizona deserts and the White Mountains and Gila. Temperatures run near normal.",
-  "Friday should bring gusts of 40 to 50 mph over parts of Arizona and New Mexico and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Saturday brings gusts of 35 to 45 mph over southern New Mexico and southeast Arizona and afternoon humidity in the mid-teens over the White Mountains and Gila. Temperatures run a few degrees below normal. Sunday looks to bring gusts of 35 to 45 mph over parts of Arizona and New Mexico and afternoon humidity in the mid-teens over west-central Arizona. Temperatures run well below normal.",
-  "Monday should bring gusts of 40 to 50 mph over western Arizona, southern New Mexico and the Mogollon Rim and afternoon humidity in the low teens to mid-teens over west-central Arizona, the White Mountains and Gila and the southern New Mexico lowlands. A cooling trend takes hold late in the period."
+  "An active, windy pattern looks to set up over the next week. Today brings gusts of 30 to 40 mph over west-central Arizona and afternoon humidity in the mid-teens over the southwest Arizona deserts and the Sangre de Cristos. Temperatures run well below normal. Tomorrow looks to bring gusts of 30 to 40 mph over the central and northern mountains and the Mogollon Rim and afternoon humidity in the low teens to mid-teens over the southwest Arizona deserts and the White Mountains and Gila. Temperatures run near normal.",
+  "Thursday should bring breezy afternoons over the eastern New Mexico plains, southeast Arizona and the south-central New Mexico mountains and afternoon humidity in the mid-teens over the White Mountains and Gila. Friday brings gusts of 40 to 50 mph over parts of Arizona and New Mexico and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Saturday looks to bring gusts of 45 to 55 mph over southern New Mexico and the central and northern mountains and afternoon humidity in the mid-teens over the White Mountains and Gila. Temperatures run a few degrees below normal.",
+  "Sunday should bring gusts of 30 to 40 mph over the south-central New Mexico mountains and afternoon humidity in the mid-teens over west-central Arizona. Temperatures run well below normal. Monday brings gusts of 40 to 50 mph across the Southwest and afternoon humidity in the low teens to mid-teens over west-central Arizona, the White Mountains and Gila and the southern New Mexico lowlands."
  ],
  "fires": [],
  "psa_meta": {
@@ -1468,11 +1468,11 @@
     "personnel": 0
    }
   ],
-  "created": "2026-12-08T18:53Z"
+  "created": "2026-12-08T23:49Z"
  },
  "official": {
   "issued": "2026-12-07",
-  "fetched": "2026-12-08 11:53 UTC-07:00",
+  "fetched": "2026-12-08 16:49 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2032,7 +2032,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-08 11:53 MST",
+  "checked": "2026-12-08 16:49 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
   ],
@@ -2478,7 +2478,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-08T19:09Z",
+  "updated": "2026-12-08T23:56Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -5109,7 +5109,7 @@
      "SW04": -2.47,
      "SW05": -3.59,
      "SW06N": -8.0,
-     "SW06S": -6.99,
+     "SW06S": -6.98,
      "SW07": -1.52,
      "SW08": -3.01,
      "SW09": -1.07,
@@ -5339,15 +5339,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-08T13Z",
-     "NBM 2026-12-08T13Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z"
+     "NBM 2026-12-08T19Z",
+     "NBM 2026-12-08T19Z",
+     "NBM 2026-12-08T19Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z"
     ],
-    "source": "NBM 2026-12-08T13Z"
+    "source": "NBM 2026-12-08T19Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -5362,15 +5362,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-08T13Z",
-     "NBM 2026-12-08T13Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z"
+     "NBM 2026-12-08T19Z",
+     "NBM 2026-12-08T19Z",
+     "NBM 2026-12-08T19Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z"
     ],
-    "source": "NBM 2026-12-08T13Z"
+    "source": "NBM 2026-12-08T19Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -5385,15 +5385,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z"
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z"
     ],
-    "source": "GFS 2026-12-08T12Z"
+    "source": "GFS 2026-12-08T18Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -5408,20 +5408,20 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-08T13Z",
-     "NBM 2026-12-08T13Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z",
-     "GFS 2026-12-08T12Z"
+     "NBM 2026-12-08T19Z",
+     "NBM 2026-12-08T19Z",
+     "NBM 2026-12-08T19Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z",
+     "GFS 2026-12-08T18Z"
     ],
-    "source": "NBM 2026-12-08T13Z",
+    "source": "NBM 2026-12-08T19Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-08T12Z"
+    "total_source": "GFS 2026-12-08T18Z"
    }
   },
-  "source": "NBM 2026-12-08T13Z",
+  "source": "NBM 2026-12-08T19Z",
   "featured": {
    "field": "rh",
    "day": 1,

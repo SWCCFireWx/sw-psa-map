@@ -2,27 +2,25 @@
  "checked": "2026-12-08",
  "flags": [
   {
-   "station": "P08",
-   "name": "Coolidge",
-   "psa": "SW06N",
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
    "date": "2026-12-08",
-   "var": "gust",
-   "value": 12.66,
-   "reason": "gust below the sustained wind (14 mph)",
+   "var": "wind",
+   "value": 86.31,
+   "reason": "outside the possible range (0 to 70)",
    "kept": false,
    "net": "ASOS"
   },
   {
-   "station": "CNM",
-   "name": "Carlsbad/Cavern Cty",
-   "psa": "SW14N",
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
    "date": "2026-12-08",
-   "var": "tmax",
-   "value": 43.0,
-   "reason": "43 vs 67 over its own last 7 days (no close neighbors to check)",
+   "var": "gust",
+   "value": 16.11,
+   "reason": "gust below the sustained wind (86 mph)",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
    "net": "ASOS"
   },
   {
@@ -758,6 +756,14 @@
    "psa": "SW12"
   },
   {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "var": "gust",
+   "days": 4,
+   "last": "2026-12-08",
+   "psa": "SW06S"
+  },
+  {
    "station": "21005",
    "name": "Columbine",
    "var": "minrh",
@@ -776,9 +782,9 @@
   {
    "station": "RYN",
    "name": "Tucson/Ryan Fld",
-   "var": "gust",
+   "var": "wind",
    "days": 3,
-   "last": "2026-12-05",
+   "last": "2026-12-08",
    "psa": "SW06S"
   }
  ],

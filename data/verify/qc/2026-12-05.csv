@@ -1,9 +1,9 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-21005,Columbine,SW06S,2026-12-05,minrh,94.0,94 vs 37 at 7 nearby stations,False,37.0,,,2026-12-08
-417103,The Bowl,SW12,2026-12-05,wind,86.0,outside the possible range (0 to 70),False,,RAWS,,2026-12-08
-417103,The Bowl,SW12,2026-12-05,gust,24.0,gust below the sustained wind (86 mph),False,,RAWS,,2026-12-08
-RYN,Tucson/Ryan Fld,SW06S,2026-12-05,gust,20.71,gust below the sustained wind (67 mph),False,,ASOS,,2026-12-08
-21207,Rincon,SW06S,2026-12-05,minrh,100.0,100 vs 45 at 7 nearby stations,False,45.0,RAWS,,2026-12-08
-FMN,Farmington Regional,SW04,2026-12-05,minrh,46.2,46 vs 76 at 8 nearby stations,False,76.5,ASOS,,2026-12-08
-HMN,Holloman Afb,SW09,2026-12-05,wind,40.28,40 vs 18 at 8 nearby stations,False,17.5,ASOS,,2026-12-08
-RYN,Tucson/Ryan Fld,SW06S,2026-12-05,wind,66.75,67 vs 10 at 8 nearby stations,False,10.4,ASOS,,2026-12-08
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+21005,Columbine,SW06S,2026-12-05,minrh,94.0,94 vs 37 at 7 nearby stations,False,37.0,,2026-12-08
+417103,The Bowl,SW12,2026-12-05,wind,86.0,outside the possible range (0 to 70),False,,RAWS,2026-12-08
+417103,The Bowl,SW12,2026-12-05,gust,24.0,gust below the sustained wind (86 mph),False,,RAWS,2026-12-08
+RYN,Tucson/Ryan Fld,SW06S,2026-12-05,gust,20.71,gust below the sustained wind (67 mph),False,,ASOS,2026-12-08
+21207,Rincon,SW06S,2026-12-05,minrh,100.0,100 vs 45 at 7 nearby stations,False,45.0,RAWS,2026-12-08
+FMN,Farmington Regional,SW04,2026-12-05,minrh,46.2,46 vs 76 at 8 nearby stations,False,76.5,ASOS,2026-12-08
+HMN,Holloman Afb,SW09,2026-12-05,wind,40.28,40 vs 18 at 8 nearby stations,False,17.5,ASOS,2026-12-08
+RYN,Tucson/Ryan Fld,SW06S,2026-12-05,wind,66.75,67 vs 10 at 8 nearby stations,False,10.4,ASOS,2026-12-08
