@@ -1,18 +1,41 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "flags": [
+  {
+   "station": "P08",
+   "name": "Coolidge",
+   "psa": "SW06N",
+   "date": "2026-12-08",
+   "var": "gust",
+   "value": 12.66,
+   "reason": "gust below the sustained wind (14 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
   {
    "station": "CNM",
    "name": "Carlsbad/Cavern Cty",
    "psa": "SW14N",
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "var": "tmax",
-   "value": 47.0,
-   "reason": "47 vs 70 over its own last 7 days (no close neighbors to check)",
+   "value": 43.0,
+   "reason": "43 vs 67 over its own last 7 days (no close neighbors to check)",
    "kept": false,
    "neighbors": null,
    "nb": 0,
    "net": "ASOS"
+  },
+  {
+   "station": "21207",
+   "name": "Rincon",
+   "psa": "SW06S",
+   "date": "2026-12-07",
+   "var": "minrh",
+   "value": 61.0,
+   "reason": "61 vs 26 at 7 nearby stations",
+   "kept": false,
+   "neighbors": 26.2,
+   "net": "RAWS"
   },
   {
    "station": "BXK",
@@ -699,17 +722,6 @@
    "reason": "outside the possible range (0 to 100)",
    "kept": false,
    "net": "RAWS"
-  },
-  {
-   "station": "SVC",
-   "name": "Silver City/Grant",
-   "psa": "SW08",
-   "date": "2026-11-27",
-   "var": "gust",
-   "value": 18.0,
-   "reason": "gust below the sustained wind (20 mph)",
-   "kept": false,
-   "net": "ASOS"
   }
  ],
  "repeat": [
@@ -725,8 +737,8 @@
    "station": "21207",
    "name": "Rincon",
    "var": "minrh",
-   "days": 5,
-   "last": "2026-12-06",
+   "days": 6,
+   "last": "2026-12-07",
    "psa": "SW06S"
   },
   {
@@ -770,6 +782,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 62,
+ "n": 63,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

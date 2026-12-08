@@ -1,5 +1,5 @@
 {
- "created": "2026-12-08T02:37Z",
+ "created": "2026-12-08T18:53Z",
  "min_acres": 100.0,
  "counts": {
   "SW01": 0,
@@ -170,7 +170,7 @@
  },
  "trend": [
   {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "sig_fires": 0,
    "acres": 0,
    "personnel": 0

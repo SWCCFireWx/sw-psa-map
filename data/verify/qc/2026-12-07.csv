@@ -1,2 +1,2 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-CNM,Carlsbad/Cavern Cty,SW14N,2026-12-07,tmax,47.0,47 vs 70 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-07
+21207,Rincon,SW06S,2026-12-07,minrh,61.0,61 vs 26 at 7 nearby stations,False,26.2,RAWS,,2026-12-08

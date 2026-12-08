@@ -1,4 +1,4 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-291408,Sandia Lab,SW11,2026-11-29,gust,188.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-07
-AVQ,Tucson - Marana,SW06S,2026-11-29,gust,13.81,gust below the sustained wind (15 mph),False,,ASOS,,2026-12-07
-417103,The Bowl,SW12,2026-11-29,gust,0.0,0 vs 37 at 7 nearby stations,False,37.0,RAWS,,2026-12-07
+291408,Sandia Lab,SW11,2026-11-29,gust,188.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-08
+AVQ,Tucson - Marana,SW06S,2026-11-29,gust,13.81,gust below the sustained wind (15 mph),False,,ASOS,,2026-12-08
+417103,The Bowl,SW12,2026-11-29,gust,0.0,0 vs 37 at 7 nearby stations,False,37.0,RAWS,,2026-12-08
