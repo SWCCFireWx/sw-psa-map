@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Southwest 7-Day Fire Potential</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: map-first console. Day tabs over a map, PSA detail beside it, grid and discussion below. */
+:root{
+  --bg:#f3f2ee;--panel:#fff;--ink:#1d2326;--muted:#5d666b;--line:#d9d7cf;--accent:#2f5d73;
+  --nodata:#9aa0a3;--green:#3f9a3f;--yellow:#e8cf2c;--brown:#8a5a2b;--orange:#f08c1e;--red:#d22b25;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#15191b;--panel:#1e2427;--ink:#e7e9e8;--muted:#9aa4a8;--line:#323b3f;--accent:#7fb2c9;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
+.wrap{max-width:1280px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+h1{font-size:2.1rem;line-height:1.05}h2{font-size:1.45rem}h3{font-size:1.15rem}
+p{margin:0;max-width:75ch}
+.eyebrow{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.updated{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font-size:.9rem}
+.updated b{font-weight:700}
+.updated .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+.updated.stale{border-color:var(--orange)}
+.updated.stale .dot{background:var(--orange)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:22px;height:16px;border-radius:2px;display:inline-grid;place-items:center;font:700 .72rem var(--f-mono);color:#1a1a1a}
+.c-nodata{background:var(--nodata)}.c-green{background:var(--green);color:#fff}.c-yellow{background:var(--yellow)}
+.c-brown{background:var(--brown);color:#fff}.c-W,.c-B{background:var(--orange)}.c-L{background:var(--red);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 .9rem var(--f-body);padding:7px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+#map{height:min(72vh,640px);min-height:380px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.side{display:flex;flex-direction:column;gap:10px}
+.side table{width:100%;border-collapse:collapse;font-size:.86rem}
+.side td,.side th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.side th{font:600 .68rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.why{margin:0;padding-left:18px;font-size:.88rem}
+.side tr.click{cursor:pointer}.side tr.click:hover td{background:var(--bg)}
+.side tr.click td:first-child{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.side tr.on td{background:var(--bg)}
+[hidden]{display:none!important}
+.drill{display:flex;flex-direction:column;gap:10px;min-width:0}
+.drill .dhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:baseline}
+.tw{overflow-x:auto;max-width:100%;min-width:0}
+.dt{border-collapse:collapse;font-size:.82rem;white-space:nowrap}
+.dt th,.dt td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:right}
+.dt th{font:600 .68rem var(--f-mono);text-transform:uppercase;color:var(--muted)}
+.dt td:first-child,.dt th:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}
+.dt td.f{color:var(--muted);font-style:italic}.dt td.today,.dt th.today{box-shadow:inset 2px 0 0 var(--accent)}
+.dt tr.avg td{font-weight:700;border-top:2px solid var(--line)}
+.dt td.na{color:var(--line)}
+.xbtn{font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 10px;border-radius:4px;cursor:pointer}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px 24px;margin-top:10px}
+.vgrid>div{min-width:0}
+.dt td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.vgrid h3{margin-bottom:6px}
+.vnotes{margin:12px 0 0;padding-left:18px}.vnotes li+li{margin-top:4px}
+.cell.pd{position:relative}.cell.pd::after{content:"";position:absolute;top:2px;right:2px;width:0;height:0;border-left:8px solid transparent;border-top:8px solid var(--ink)}
+.chip{display:inline-block;padding:3px 10px;border-radius:3px;font:700 .85rem var(--f-body)}
+.d0{background:var(--line);color:var(--ink)}.d1{background:#fee08b;color:#1a1a1a}.d2{background:var(--orange);color:#1a1a1a}.d3{background:var(--red);color:#fff}
+.tbars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:6px}
+.tbars i{flex:1;background:var(--accent);border-radius:2px 2px 0 0;min-height:2px}
+.up{color:var(--red);font-weight:700}
+.net{font:600 .62rem var(--f-mono);padding:0 4px;border-radius:2px;background:var(--line);color:var(--ink);margin-left:4px}
+details.allst summary{cursor:pointer;font-weight:600;margin:8px 0 4px}
+td.qcx{text-decoration:line-through;color:var(--red);cursor:help}td.qck{color:var(--orange);cursor:help}
+.pv td:first-child{white-space:normal;min-width:0}.pv td:not(:first-child),.pv th{white-space:nowrap}
+.bar{display:inline-block;height:8px;background:var(--accent);border-radius:2px;vertical-align:middle;margin-right:6px}
+.dl{display:inline-block;padding:1px 8px;border-radius:3px;font:700 .78rem var(--f-mono);text-transform:none;letter-spacing:0}
+.dl0{background:var(--line);color:var(--ink)}.dl1{background:#fee08b;color:#1a1a1a}.dl2{background:#f46d43;color:#1a1a1a}.dl3{background:#a50026;color:#fff}
+.dep{white-space:nowrap;display:inline-block;padding:1px 7px;border-radius:3px;font-weight:600}
+.an-n{background:#f4f4f2;color:#1a1a1a}
+.an-b1{background:#9ecae1;color:#0b2540}.an-b2{background:#2166ac;color:#fff}
+.an-a1{background:#f4a582;color:#3a0d06}.an-a2{background:#b2182b;color:#fff}
+td.an-n,td.an-b1,td.an-b2,td.an-a1,td.an-a2{font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.note{font-size:.84rem;color:var(--muted)}
+.lbl{font:700 11px var(--f-mono);color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap;text-align:center}
+.lbl b{display:inline-block;margin-left:3px;padding:0 4px;border-radius:2px;color:#fff;text-shadow:none}
+.lbl b.W,.lbl b.B{background:var(--orange);color:#111}.lbl b.L{background:var(--red)}
+.scroll{overflow-x:auto}
+.grid{border-collapse:collapse;width:100%;font-size:.85rem}
+.grid th,.grid td{padding:3px;text-align:center;border-bottom:1px solid var(--line)}
+.grid th{font:600 .7rem var(--f-mono);text-transform:uppercase;color:var(--muted)}
+.grid td:first-child,.grid th:first-child{text-align:left;font-family:var(--f-mono);font-weight:600}
+.cell{display:block;min-width:50px;height:26px;line-height:26px;border-radius:3px;font:700 .8rem var(--f-mono);cursor:pointer;border:0;width:100%}
+.cell.ov{box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.disc p{max-width:68ch}
+.fig{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.figbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.figbar .tabs button{padding:5px 10px;font-size:.84rem}
+.fig img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+.fig select{font:600 .85rem var(--f-body);padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.disc p+p{margin-top:8px}
+.auto{margin:0;padding-left:18px;font-size:.9rem}
+#msg{padding:10px 14px;border-left:4px solid var(--orange);background:var(--panel)}
+footer{font-size:.8rem;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="eyebrow">Southwest Area Predictive Services · <span id="runinfo">loading…</span></div>
+    <h1>Southwest 7-Day Significant Fire Potential</h1>
+    <div class="updated" id="updated" aria-live="polite"><span class="dot"></span><span id="updtext">Loading…</span></div>
+  </div>
+  <div class="legend">
+    <span><i class="sw c-nodata"></i>No data</span><span><i class="sw c-green"></i>Little/no risk</span>
+    <span><i class="sw c-yellow"></i>Low risk</span><span><i class="sw c-brown"></i>Moderate risk</span>
+    <span><i class="sw c-W">W</i>Wind</span><span><i class="sw c-L">L</i>Lightning</span><span><i class="sw c-B">B</i>Burn env.</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--red);border:1.5px solid #111;display:inline-block"></i>Active fire</span>
+  </div>
+</header>
+<div id="msg" hidden></div>
+<div class="tabs" id="tabs" role="group" aria-label="Forecast day"></div>
+<div class="main">
+  <div id="map" aria-label="Map of Southwest PSAs"></div>
+  <aside class="panel side" id="side"><h3>Select a PSA</h3><p class="note">Click a PSA on the map or a cell in the table to see the inputs and the reasoning behind its color.</p></aside>
+</div>
+<section class="panel drill" id="drill" hidden aria-live="polite"></section>
+<section class="panel" id="fireSec" hidden><div class="dhead"><h2>Fire on the ground and resources</h2><span id="gaccChip"></span></div>
+  <p class="note" id="fireMeta"></p><div class="vgrid" id="fireBody"></div><div id="resBody"></div></section>
+<section class="panel two">
+  <div class="disc">
+    <h2 style="margin-bottom:8px">Discussion</h2>
+    <div id="notes" hidden><h3 style="margin-bottom:4px">Forecaster notes</h3><div id="notesBody"></div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"></div>
+    <div id="disc"></div>
+    <p class="note" style="margin-top:10px">Weather discussion written automatically from the model blend each run.</p>
+  </div>
+  <figure class="fig" id="fig">
+    <div class="figbar">
+      <div class="tabs" id="ftabs" role="group" aria-label="Map field"></div>
+      <label class="note" for="fday">Day <select id="fday"></select></label>
+    </div>
+    <img id="fimg" alt="Forecast map" hidden>
+    <figcaption class="note" id="fcap">Maps appear after the next forecast run.</figcaption>
+  </figure>
+</section>
+<section class="panel scroll"><h2 style="margin-bottom:8px">7-day table</h2><table class="grid" id="grid"></table>
+  <p class="note" style="margin-top:8px">Outlined cells are forecaster overrides from <span class="num">data/overrides.csv</span>. A dark corner means the published NWCG 7-Day has a different call that day; hover or open the PSA to see it.</p></section>
+<section class="panel" id="qcSec" hidden><h2 style="margin-bottom:4px">Data checks</h2>
+  <p class="note" id="qcMeta"></p><div id="qcBody"></div></section>
+<section class="panel" id="verif"><h2 style="margin-bottom:4px">How the forecast is doing</h2>
+  <p class="note" id="vmeta">Verification appears after a few days of saved forecasts and observations.</p>
+  <div id="vbody"></div></section>
+<footer>Model guidance from HRRR, RAP, RRFS, NBM, GFS, GEFS, ECMWF IFS and AIFS, and NOAA's AIGFS and AIGEFS, blended by a skill-weighted median with each model's recent bias removed. FEMS fuels from the SWCC SIG stations; ERC and BI percentiles from the SWCC 8/25 breakpoints. Guidance only; the forecaster of record makes the call. Official product: <a href="https://fsapps.nwcg.gov/psp/npsg/forecast/#/outlooks?state=map&gaccId=10">NWCG 7-Day Significant Fire Potential</a>.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(async function(){
+const PSAS=["SW01","SW02","SW03","SW04","SW05","SW06N","SW06S","SW07","SW08","SW09","SW10","SW11","SW12","SW13","SW14N"];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim();
+const COLOR=c=>css({nodata:"nodata",green:"green",yellow:"yellow",brown:"brown",W:"orange",B:"orange",L:"red"}[c]);
+const CATNAME={nodata:"No data",green:"Little or no risk",yellow:"Low risk",brown:"Moderate risk"};
+const TRIGNAME={W:"Wind",L:"Lightning",B:"Burn environment"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get=async u=>{const r=await fetch(u+"?v="+Date.now());if(!r.ok)throw new Error(u+" "+r.status);return r.json()};
+
+let O,F,G=null,SD=null,QC=null,OD=null,day=0,sel=null;
+try{O=await get("outlook.json");F=await get("forecast.json")}catch(e){$("#msg").hidden=false;$("#msg").textContent="Forecast files are missing. Run the Forecast workflow in GitHub Actions.";return}
+try{SD=await get("stations_daily.json")}catch(e){SD=null}
+try{QC=await get("qc.json")}catch(e){QC=null}
+try{OD=await get("obs_daily.json")}catch(e){OD=null}
+try{G=await get("psa.geojson")}catch(e){$("#msg").hidden=false;$("#msg").textContent="PSA boundaries are not downloaded yet. Run the Forecast workflow once; the table and discussion below still work."}
+
+const dl=iso=>{const d=new Date(iso+"T12:00:00");return d.toLocaleDateString("en-US",{weekday:"short",month:"numeric",day:"numeric"})};
+const models=(O.run.models||[]).map(m=>m.model).join(", ")||"no models yet";
+$("#runinfo").textContent=models;
+/* when the page was updated, in New Mexico time, plus the next scheduled run */
+(function(){
+  const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(O.run.created||"");
+  if(!m){$("#updtext").textContent="Update time unknown";return}
+  const t=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));
+  const fmt=d=>d.toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+  const hrs=(Date.now()-t)/36e5;
+  const ago=hrs<1?`${Math.max(1,Math.round(hrs*60))} min ago`:hrs<48?`${Math.round(hrs)} hr ago`:`${Math.round(hrs/24)} days ago`;
+  /* scheduled runs: 12:45 and 06:30 UTC */
+  const now=new Date(),c=[];for(let d=0;d<2;d++)for(const [h,mi] of [[12,45],[6,30]]){const x=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+d,h,mi));if(x>now)c.push(x)}
+  const next=c.sort((a,b)=>a-b)[0];
+  $("#updtext").innerHTML=`Updated <b>${fmt(t)}</b> (${ago}) · Next update about ${next.toLocaleString("en-US",{timeZone:"America/Denver",hour:"numeric",minute:"2-digit",timeZoneName:"short"})}`;
+  if(hrs>20){$("#updated").classList.add("stale");$("#updtext").innerHTML+=" · <b>A scheduled update was missed</b>; check the Actions tab."}
+})();
+const cell=(p,d)=>O.outlook[p]?O.outlook[p][d]:{category:"nodata",trigger:null,why:[]};
+
+$("#tabs").innerHTML=O.days.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===0}">Day ${i+1} · ${dl(d)}</button>`).join("");
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;day=+b.dataset.d;
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+
+/* map */
+const hasMap=!!window.L;
+const map=hasMap?L.map("map",{zoomSnap:.25}).setView([34.3,-108.8],6.25):null;
+if(!hasMap)$("#map").innerHTML='<p class="note" style="padding:16px">The interactive map could not load. The table, discussion and maps below still work.</p>';
+const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+if(hasMap){
+/* Esri gray canvas basemap: no API key needed */
+L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark?"Dark":"Light"}_Gray_Base/MapServer/tile/{z}/{y}/{x}`,
+  {attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxZoom:16}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom:16,opacity:.55}).addTo(map);
+}
+let layer=null,labels=hasMap?L.layerGroup().addTo(map):null;
+if(G&&hasMap){
+  layer=L.geoJSON(G,{style:()=>({weight:1.2,color:"#222",fillOpacity:.72}),
+    onEachFeature:(f,l)=>l.on("click",()=>select(f.properties.psa))}).addTo(map);
+  map.fitBounds(layer.getBounds(),{padding:[10,10]});
+}
+function draw(){
+  if(layer){layer.setStyle(f=>{const c=cell(f.properties.psa,day);
+    return {fillColor:COLOR(c.trigger||c.category),weight:f.properties.psa===sel?3:1.2,color:f.properties.psa===sel?css("ink"):"#222",fillOpacity:.72}});
+    labels.clearLayers();
+    G.features.forEach(f=>{const p=f.properties,c=cell(p.psa,day);
+      L.marker([p.ly,p.lx],{interactive:false,icon:L.divIcon({className:"lbl",iconSize:[70,16],
+        html:`${p.psa.replace("SW","")}${c.trigger?`<b class="${c.trigger}">${c.trigger}</b>`:""}`})}).addTo(labels)})}
+  grid();if(sel)side(sel);
+}
+function grid(){
+  let h="<thead><tr><th>PSA</th>"+O.days.map(dl).map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>";
+  PSAS.forEach(p=>{h+=`<tr><td>${p}</td>`+O.days.map((_,d)=>{const c=cell(p,d),pb=pub(p,d),df=pb&&(pb.category!==c.category||(pb.trigger||"")!==(c.trigger||""));
+    return `<td><button class="cell c-${c.trigger||c.category}${c.override?" ov":""}${df?" pd":""}" ${df?`title="Published 7-Day: ${pubName(pb)}"`:""} data-p="${p}" data-d="${d}" aria-label="${p} ${dl(O.days[d])}: ${c.trigger?TRIGNAME[c.trigger]:CATNAME[c.category]}" ${d===day?'style="outline:2px solid var(--ink)"':""}>${c.trigger||""}</button></td>`}).join("")+"</tr>"});
+  $("#grid").innerHTML=h+"</tbody>";
+}
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".cell");if(!b)return;day=+b.dataset.d;
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.d===day));select(b.dataset.p)});
+
+const ROWS=[["wind","Sustained wind","mph"],["gust","Gust","mph"],["minrh","Min RH","%"],["tmax","Max temp","°F"],["qpf","QPF","in"],
+ ["thunder","Thunder coverage","%"],["lapse","700–500 lapse","°C/km"],["hdwi","HDWI",""]];
+const DLROWS=[["td","Surface dewpoint","°F"],["dpd","Dewpoint depression","°F"],["dpd700","700 mb depression","°C"],
+ ["lapse","700–500 lapse","°C/km"],["mucape","MUCAPE","J/kg"],["pwat","Precipitable water","in"],["cbase","Cloud base (AGL)","ft"],
+ ["dcape","DCAPE","J/kg"],["motion","Storm motion","kt"],["qpf90","Wettest 10% of PSA","in"],["dlp_mod","Area moderate+","%"],["dlp_high","Area high","%"]];
+const DLNAME=["None","Low","Moderate","High"];
+/* [key, label, unit, which direction is drier: +1 higher = drier, -1 lower = drier, 0 = n/a] */
+const FUEL=[["erc","ERC","",1],["bi","BI","",1],["vpd","VPD"," kPa",1],["ic","Ignition component","",1],["sc","Spread component","",1],
+ ["fm1","1-hr FM","%",-1],["fm10","10-hr FM","%",-1],["fm100","100-hr FM","%",-1],["fm1000","1000-hr FM","%",-1],
+ ["kbdi","KBDI","",1],["herb","Herbaceous FM","%",-1],["woody","Woody FM","%",-1],["gsi","GSI","",-1],
+ ["bi_pct","BI percentile","",0],["fires","Active fires (WFIGS)","",0]];
+const ord=n=>{n=Math.round(n);const t=n%100;return n+((t>10&&t<14)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"))};
+function pub(p,d){const P=O.official;if(!P||!P.psas||!P.psas[p])return null;return P.psas[p].find(x=>x&&x.date===O.days[d])||null}
+function pubName(pb){return pb.trigger?(TRIGNAME[pb.trigger]||"High Risk")+" trigger":CATNAME[pb.category]||pb.category}
+/* vs normal: below = blue, near normal = white, above = red (darker when well away from normal) */
+function anom(x,n){if(x==null||n==null||typeof x!=="number")return null;const d=x-n,tol=Math.max(Math.abs(n)*0.05,0.5),big=Math.max(Math.abs(n)*0.2,2);
+  if(Math.abs(d)<=tol)return {cls:"an-n",d};return {cls:(d<0?"an-b":"an-a")+(Math.abs(d)>=big?"2":"1"),d}}
+function select(p){sel=p;draw()}
+function side(p){
+  const c=cell(p,day),r=F.psas[p]||{},name=G?(G.features.find(f=>f.properties.psa===p)||{properties:{}}).properties.name:"";
+  const v=(k)=>r[k]&&r[k][day]!=null?r[k][day]:"–";
+  const sp=(k)=>r.spread&&r.spread[k]&&r.spread[k][day]?`${r.spread[k][day][0]}–${r.spread[k][day][1]}`:"";
+  let h=`<div class="eyebrow">${esc(p)}${name?" · "+esc(name):""} · ${dl(O.days[day])}</div>
+   <div class="badge"><i class="sw c-${c.trigger||c.category}">${c.trigger||""}</i>${c.trigger?TRIGNAME[c.trigger]+" trigger · "+CATNAME[c.category]:CATNAME[c.category]}</div>
+   <ul class="why">${(c.why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+   ${(()=>{const pb=pub(p,day);if(!pb)return "";const same=pb.category===c.category&&(pb.trigger||"")===(c.trigger||"");
+      return `<p class="note">Published 7-Day (issued ${esc(O.official.issued)}): <b>${esc(pubName(pb))}</b>${same?" · same as automated":" · differs from automated"}</p>`})()}
+   ${(()=>{const fa=O.fire_activity&&O.fire_activity.psa_activity&&O.fire_activity.psa_activity[p];if(!fa||!fa.sig_fires)return "";
+      return `<p class="note">Fire on the ground: <span class="chip d${fa.demand}">${["None","Low","Moderate","High"][fa.demand]} demand</span> ${fa.sig_fires} significant fire${fa.sig_fires>1?"s":""}, ${fa.acres.toLocaleString()} ac (${fa.acres_24h>=0?"+":""}${fa.acres_24h.toLocaleString()} in 24 h)</p>`})()}
+   ${c.model_call?`<p class="note">Model-based call: ${CATNAME[c.model_call.category]}${c.model_call.trigger?" + "+c.model_call.trigger:""}</p>`:""}
+   <div class="note">FEMS fuels · ${r.source&&r.source[day]?esc(r.source[day])+(r.n_stations&&r.n_stations[day]?" · average of "+r.n_stations[day]+" stations":""):"no data"}</div>
+   <table><thead><tr><th>Fuels</th><th>Value</th><th>Normal</th><th>vs normal</th></tr></thead><tbody>`;
+  const nrm=k=>r.normal&&r.normal[k]&&r.normal[k][day]!=null?r.normal[k][day]:null;
+  FUEL.forEach(([k,lab,u,dir])=>{const x=v(k);if(x==="–")return;const n=nrm(k);
+    let val=`${x}${u}`;if(k==="erc"&&c.erc_pct!=null)val+=` <span class="note">(~${ord(c.erc_pct)} pct)</span>`;
+    let dep="";const an=anom(x,n);if(an){const mag=an.d;
+      const fmt=Math.abs(mag)<10&&!Number.isInteger(mag)?Math.abs(mag).toFixed(1):Math.round(Math.abs(mag));
+      dep=an.cls==="an-n"?`<span class="dep an-n">near normal</span>`:`<span class="dep ${an.cls}">${mag>0?"+":"−"}${fmt}${u} ${mag>0?"above":"below"}</span>`}
+    if(k==="bi"&&r.bi_pct&&r.bi_pct[day]!=null)val+=` <span class="note">(~${ord(r.bi_pct[day])} pct)</span>`;
+    if(k==="vpd"&&r.vpd_src&&r.vpd_src[day])val+=` <span class="note">(${esc(r.vpd_src[day])})</span>`;
+    const ck=SD&&SD.psas&&SD.psas[p]&&k!=="bi_pct"&&k!=="fires";
+    h+=`<tr${ck?` class="click" data-k="${k}" data-kind="st" tabindex="0" title="Show every station"`:""}><td>${lab}</td><td class="num">${val}</td><td class="num">${n!=null?n+u:"–"}</td><td class="num">${dep||"–"}</td></tr>`});
+  h+=`</tbody></table><table><thead><tr><th>Weather</th><th>Blend</th><th>Model range</th></tr></thead><tbody>`;
+  ROWS.forEach(([k,lab,u])=>h+=`<tr class="click" data-k="${k}" data-kind="md" tabindex="0" title="Show every model"><td>${lab}</td><td class="num">${v(k)} ${v(k)!=="–"?u:""}</td><td class="num">${sp(k)}</td></tr>`);
+  h+="</tbody></table>";
+  if(DLROWS.some(([k])=>v(k)!=="–")){
+    const lv=r.dlp&&r.dlp[day]!=null?r.dlp[day]:null;
+    const mon=r.monsoon&&r.monsoon[day];
+    h+=`<table><thead><tr><th>Dry lightning</th><th colspan="2"><span class="dl dl${lv??0}">${lv!=null?DLNAME[lv]:"–"}</span>${mon?` <span class="note">monsoon ${mon==="onset"?"onset":"in place"}</span>`:""}</th></tr></thead><tbody>`;
+    DLROWS.forEach(([k,lab,u])=>{const x=v(k);const f=x==="–"?"–":(["cbase","dcape","mucape"].includes(k))?Math.round(x).toLocaleString():x;
+      h+=`<tr class="click" data-k="${k}" data-kind="md" tabindex="0" title="Show every model"><td>${lab}</td><td class="num">${f} ${x!=="–"?u:""}</td><td class="num">${sp(k)}</td></tr>`});
+    h+="</tbody></table>";
+    if(r.dlp_why&&r.dlp_why[day]&&r.dlp_why[day].length)h+=`<p class="note">${r.dlp_why[day].map(esc).join("; ")}.</p>`;
+  }
+  if(r.members&&Object.keys(r.members).length){
+    h+=`<details><summary class="note">Each model (gust / min RH / QPF)</summary><table><tbody>`+
+      Object.entries(r.members).map(([m,x])=>`<tr><td>${esc(m)}</td><td class="num">${x.gust[day]??"–"} / ${x.minrh[day]??"–"} / ${x.qpf[day]??"–"}</td></tr>`).join("")+"</tbody></table></details>";
+  }
+  h+=`<p class="note">Underlined rows open the daily values for every station or model.</p>`;
+  $("#side").innerHTML=h;
+  if(drillKey&&drillKey.p===p)drill(drillKey.p,drillKey.k,drillKey.kind,true);
+}
+/* ---------- click-through: every station or every model for one parameter ---------- */
+let drillKey=null;
+const LABEL={};[...FUEL,...ROWS,...DLROWS].forEach(([k,l,u])=>LABEL[k]=[l,(u||"").trim()]);
+Object.assign(LABEL,{tmax:["Max temp","°F"],minrh:["Min RH","%"],td:LABEL.td||["Dewpoint","°F"],precip:["Precipitation","in"]});
+const OBSKEY={tmax:"tmax",minrh:"minrh",wind:"wind",gust:"gust",qpf:"precip",td:"td",vpd:"vpd"};
+const fmt=(x,k)=>x==null?"–":(["cbase","dcape","mucape"].includes(k)?Math.round(x).toLocaleString():Math.abs(x)>=100?Math.round(x):Math.round(x*100)/100);
+function qcCell(s,k,i,x,cls){const q=s.qc&&s.qc[k]&&s.qc[k][i];
+  if(!q)return `<td class="num ${x==null?"na":""} ${cls||""}">${fmt(x,k)}</td>`;
+  return `<td class="num ${q[2]?"qck":"qcx"} ${cls||""}" title="${esc((q[2]?"Kept by forecaster: ":"Left out: ")+q[1])}">${fmt(q[0],k)}</td>`}
+function drill(p,k,kind,quiet){
+  drillKey={p,k,kind};const box=$("#drill"),r=F.psas[p]||{},[lab,u]=LABEL[k]||[k,""];
+  document.querySelectorAll("#side tr.click").forEach(t=>t.classList.toggle("on",t.dataset.k===k));
+  let h=`<div class="dhead"><div><div class="eyebrow">${esc(p)} · every ${kind==="st"?"station":"model"}</div><h2>${esc(lab)}${u?` (${esc(u)})`:""}</h2></div><button class="xbtn" id="dclose">Close</button></div>`;
+  if(kind==="st"&&SD&&SD.psas[p]){
+    const dates=SD.dates,ti=dates.indexOf(SD.today);
+    h+=`<p class="note">Daily values from FEMS for each SIG station: the past ${ti} days observed, then the NFDRS forecast in italics. The PSA value is the plain average of the stations. <span style="color:var(--red);text-decoration:line-through">Struck-through</span> readings failed a data check and are left out; hover for why.</p><div class="tw"><table class="dt"><thead><tr><th>Station</th>`+
+      dates.map((d,i)=>`<th class="${i===ti?"today":""}">${dl(d)}</th>`).join("")+`</tr></thead><tbody>`;
+    const rows=SD.psas[p];
+    rows.forEach(s=>{h+=`<tr><td>${esc(s.name||s.id)} <span class="note">${esc(s.id)}</span></td>`+dates.map((d,i)=>{const x=(s[k]||[])[i];
+      return qcCell(s,k,i,x,`${s.type&&s.type[i]==="F"?"f":""} ${i===ti?"today":""}`)}).join("")+"</tr>"});
+    const nm=r.normal&&r.normal[k];
+    h+=`<tr class="avg"><td>PSA average</td>`+dates.map((d,i)=>{const xs=rows.map(s=>(s[k]||[])[i]).filter(x=>x!=null);
+      const av=xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null,j=O.days.indexOf(d),an=nm&&j>=0?anom(av,nm[j]):null;
+      return `<td class="num ${i===ti?"today":""} ${an?an.cls:""}">${av!=null?fmt(av,k):"–"}</td>`}).join("")+"</tr>";
+    if(nm){h+=`<tr><td>Normal</td>`+dates.map((d,i)=>{const j=O.days.indexOf(d);return `<td class="num note ${i===ti?"today":""}">${j>=0&&nm[j]!=null?fmt(nm[j],k):""}</td>`}).join("")+"</tr>"}
+    h+="</tbody></table></div>";
+    if(["erc","bi"].includes(k))h+=`<p class="note">Percentiles use the SWCC 8/25 breakpoints for ${esc(p)}.</p>`;
+  }else{
+    const mem=r.members||{},models=Object.keys(mem).sort();
+    h+=`<p class="note">Each model's PSA value by day (after its recent bias is removed), the blend, and the spread. Values are PSA-wide; ${OBSKEY[k]?"station observations for recent days are below.":"there are no station observations for this one."}</p><div class="tw"><table class="dt"><thead><tr><th>Model</th>`+O.days.map(d=>`<th>${dl(d)}</th>`).join("")+`</tr></thead><tbody>`;
+    const W=(O.verification&&O.verification.weights||{})[{st_tmax:"tmax",st_minrh:"minrh",st_wind:"wind",st_gust:"gust",st_td:"td"}[k]||k];
+    models.forEach(m=>{h+=`<tr><td>${esc(m)}${W&&W[m]!=null?` <span class="note">weight ${W[m].toFixed(1)}</span>`:""}</td>`+O.days.map((d,i)=>`<td class="num">${fmt((mem[m][k]||[])[i],k)}</td>`).join("")+"</tr>"});
+    h+=`<tr class="avg"><td>Blend</td>`+O.days.map((d,i)=>`<td class="num">${fmt((r[k]||[])[i],k)}</td>`).join("")+"</tr>";
+    h+=`<tr><td>Spread</td>`+O.days.map((d,i)=>{const s=r.spread&&r.spread[k]&&r.spread[k][i];return `<td class="num note">${s?fmt(s[0],k)+"–"+fmt(s[1],k):""}</td>`}).join("")+"</tr>";
+    h+="</tbody></table></div>";
+    const ok=OBSKEY[k];
+    if(ok&&SD&&SD.psas[p]){const dates=SD.dates,ti=dates.indexOf(SD.today),past=dates.slice(0,ti+1);
+      h+=`<h3 style="margin-top:6px">Observed at the stations</h3><div class="tw"><table class="dt"><thead><tr><th>Station</th>`+past.map((d,i)=>`<th>${dl(d)}</th>`).join("")+`</tr></thead><tbody>`+
+      SD.psas[p].map(s=>`<tr><td>${esc(s.name||s.id)}</td>`+past.map((d,i)=>qcCell(s,ok,i,(s[ok]||[])[i])).join("")+"</tr>").join("")+"</tbody></table></div>";}
+    const P=OD&&OD.psas&&OD.psas[p];
+    if(ok&&P&&P.stations&&P.stations.length&&ok!=="vpd"){
+      const dates=OD.dates,HOW={gust:"90th percentile",wind:"90th percentile",tmax:"90th percentile",minrh:"10th percentile",td:"median",precip:"median"};
+      h+=`<h3 style="margin-top:10px">Every station in the PSA (RAWS + ASOS/AWOS)</h3><p class="note">The ${HOW[ok]} across all ${P.stations.length} reporting stations, built the same way as the model's PSA value, so the two compare directly. This is what PSA-wide verification and the wind trigger check use.</p><div class="tw"><table class="dt"><thead><tr><th></th>`+dates.map(d=>`<th>${dl(d)}</th>`).join("")+`</tr></thead><tbody>
+        <tr class="avg"><td>PSA-wide observed</td>`+dates.map((d,i)=>`<td class="num">${fmt(P.area[ok][i],ok)}</td>`).join("")+`</tr>
+        <tr><td class="note">Stations reporting</td>`+dates.map((d,i)=>`<td class="num note">${P.n[i]||"–"}</td>`).join("")+`</tr>`+
+        (["gust","wind","minrh"].includes(ok)?`<tr><td class="note">Stations at critical wind + RH</td>`+dates.map((d,i)=>`<td class="num note ${P.crit[i]>=2?"up":""}">${P.crit[i]||"–"}</td>`).join("")+`</tr>`:"")+
+        `</tbody></table></div><details class="allst"><summary>Show all ${P.stations.length} stations</summary><div class="tw"><table class="dt"><thead><tr><th>Station</th>`+dates.map(d=>`<th>${dl(d)}</th>`).join("")+`</tr></thead><tbody>`+
+        P.stations.map(s=>`<tr><td>${esc(s.name||s.id)}<span class="net">${s.net==="ASOS"?"ASOS/AWOS":"RAWS"}</span></td>`+dates.map((d,i)=>qcCell(s,ok,i,(s[ok]||[])[i])).join("")+"</tr>").join("")+`</tbody></table></div></details>`;
+    }
+  }
+  box.innerHTML=h;box.hidden=false;
+  $("#dclose").addEventListener("click",()=>{box.hidden=true;drillKey=null;document.querySelectorAll("#side tr.on").forEach(t=>t.classList.remove("on"))});
+  if(!quiet)box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+$("#side").addEventListener("click",e=>{const t=e.target.closest("tr.click");if(t&&sel)drill(sel,t.dataset.k,t.dataset.kind)});
+$("#side").addEventListener("keydown",e=>{const t=e.target.closest("tr.click");if(t&&sel&&(e.key==="Enter"||e.key===" ")){e.preventDefault();drill(sel,t.dataset.k,t.dataset.kind)}});
+
+/* discussion: light markdown (**bold**, paragraphs) */
+const md=t=>"<p>"+esc(t.trim()).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")+"</p>";
+if(O.discussion&&O.discussion.trim()){$("#notes").hidden=false;$("#notesBody").innerHTML=O.discussion.split(/\n\s*\n/).map(md).join("")}
+$("#disc").innerHTML=(O.auto_discussion&&O.auto_discussion.length?O.auto_discussion:["The discussion appears after the first workflow run."]).map(md).join("");
+/* fire on the ground */
+(function(){
+  const A=O.fire_activity;if(!A||!A.gacc)return;const g=A.gacc,D=["None","Low","Moderate","High"];
+  $("#fireSec").hidden=false;
+  $("#gaccChip").innerHTML=`<span class="chip d${g.level}">GACC resource demand: ${D[g.level]}</span> <span class="note">trend ${esc(g.trend)}</span>`;
+  $("#fireMeta").textContent=`NIFC WFIGS, checked every run. A fire is significant once it reaches its PSA's significant-fire size (50 to 2,000 acres). ${g.sig_fires} significant fires, ${g.acres.toLocaleString()} acres (${g.acres_24h>=0?"+":""}${g.acres_24h.toLocaleString()} in 24 h), ${g.new_sig_24h} newly significant, ${g.growing} growing${g.personnel?`, about ${g.personnel.toLocaleString()} personnel`:""}.`;
+  let h="";
+  const tr=A.trend||[];
+  if(tr.length>1){const mx=Math.max(...tr.map(t=>t.acres),1);
+    h+=`<div><h3>Significant-fire acres, last ${tr.length} days</h3><div class="tbars" role="img" aria-label="Acres by day">${tr.map(t=>`<i style="height:${Math.max(3,t.acres/mx*100)}%" title="${esc(t.date)}: ${t.acres.toLocaleString()} ac, ${t.sig_fires} fires, ${t.personnel} personnel"></i>`).join("")}</div><p class="note">${esc(tr[0].date)} to ${esc(tr[tr.length-1].date)} · peak ${mx.toLocaleString()} ac</p></div>`}
+  const pa=Object.entries(A.psa_activity||{}).filter(([p,x])=>x.sig_fires);
+  if(pa.length)h+=`<div><h3>By PSA</h3><div class="tw"><table class="dt"><thead><tr><th>PSA</th><th>Demand</th><th>Fires</th><th>Acres</th><th>24 h</th><th>People</th></tr></thead><tbody>`+
+    pa.map(([p,x])=>`<tr><td>${esc(p)}</td><td><span class="chip d${x.demand}">${D[x.demand]}</span></td><td class="num">${x.sig_fires}${x.growing?` <span class="up">(${x.growing}↑)</span>`:""}</td><td class="num">${x.acres.toLocaleString()}</td><td class="num">${x.acres_24h>=0?"+":""}${x.acres_24h.toLocaleString()}</td><td class="num">${x.personnel||"–"}</td></tr>`).join("")+`</tbody></table></div></div>`;
+  const fs=(O.fires||[]).filter(f=>f.sig).sort((a,b)=>b.acres-a.acres);
+  if(fs.length)h+=`<div style="grid-column:1/-1"><h3>Significant fires</h3><div class="tw"><table class="dt"><thead><tr><th>Fire</th><th>PSA</th><th>Acres</th><th>24 h</th><th>Contained</th><th>People</th><th>Type</th><th>Days</th></tr></thead><tbody>`+
+    fs.map(f=>`<tr><td>${esc(f.name)}${f.new_sig?' <span class="up">new</span>':""}</td><td>${esc(f.psa)}</td><td class="num">${f.acres.toLocaleString()}</td><td class="num ${f.growing?"up":""}">${f.acres_24h==null?"–":(f.acres_24h>=0?"+":"")+f.acres_24h.toLocaleString()}</td><td class="num">${f.contained??"–"}%</td><td class="num">${f.personnel??"–"}</td><td>${esc(f.complexity||"–")}</td><td class="num">${f.days??"–"}</td></tr>`).join("")+`</tbody></table></div></div>`;
+  else h+=`<p class="note">No significant fires are active.</p>`;
+  $("#fireBody").innerHTML=h;
+})();
+/* crews and teams */
+(function(){
+  const R=O.resources;if(!R||(!R.crews&&!R.teams&&!(R.notes||[]).length))return;
+  $("#fireSec").hidden=false;
+  const C=R.crews||{},T=R.teams||{},W={0:"d0",1:"d1",2:"d2",3:"d3"};
+  let h=`<h3 style="margin-top:12px">Crews and teams <span class="chip ${W[R.stress]}">${esc(R.word==="none"?"Resources OK":"Resources "+R.word)}</span></h3>`;
+  if(C.pool!=null){
+    h+=`<p class="note">Crews (SWA Type 1 IHC, SWA Type 2IA, OOA Type 1 IHC in the Southwest): <b>${C.available} of ${C.pool} available${C.pct!=null?` (${C.pct}%)`:""}</b>, availability ${esc(C.availability)}. ${C.out_of_area?`${C.out_of_area} SWA crew${C.out_of_area>1?"s are":" is"} out of area and left out of both numbers.`:""} Updated ${esc(C.updated||"–")}${C.stale?" (too old to use)":""}.</p>`;
+    const K=C.by_kind||{};
+    const ord=["SWA Type 1 IHC","SWA Type 2IA","OOA Type 1 IHC"];
+    h+=`<div class="tw"><table class="dt pv"><thead><tr><th>Crews</th><th>On the list</th><th>End of season</th><th>Out of area</th><th>Counted</th><th>Available</th><th>Committed</th></tr></thead><tbody>`+
+      Object.entries(K).sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0])).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${v.total??"–"}</td><td class="num">${v.end_season??"–"}</td><td class="num">${v.out_of_area}</td><td class="num">${v.pool}</td><td class="num">${v.available}</td><td class="num">${v.committed}</td></tr>`).join("")+`</tbody></table></div><p class="note">Counted = on the list, minus end of season (UE) and out of area. Availability is figured from the counted crews only.</p>`}
+  if(T.load!=null){
+    h+=`<p class="note" style="margin-top:8px">Teams: <b>load ${T.load}</b> (${esc(T.level)}): ${T.cimt_committed_sw} CIMT and ${T.t3_committed_sw} Type 3 committed in the Southwest, ${T.out_of_area} SWA team${T.out_of_area===1?"":"s"} out of area (counted at a quarter), ${T.t3_available} of ${T.t3_pool} Type 3 teams available. Updated ${esc(T.updated||"–")}${T.stale?" (too old to use)":""}.</p>`}
+  h+=`<p class="note" style="margin-top:6px">Weather and fuels drive the colors. When crews or teams are slim and fires are going, PSA-days already at low risk can go up to moderate; fires and resources together never add more than one level.</p>`;
+  (R.notes||[]).forEach(n=>h+=`<p class="note">${esc(n)}</p>`);
+  $("#resBody").innerHTML=h;
+})();
+/* data checks */
+(function(){
+  const vq=(O.verification&&O.verification.qc&&O.verification.qc.flags)||[];
+  if(!QC&&!vq.length)return;
+  const fl=((QC&&QC.flags)||[]).concat(vq.map(f=>Object.assign({model:1},f))),rep_=(QC&&QC.repeat)||[];
+  $("#qcSec").hidden=false;
+  const NM={tmax:"Max temp",minrh:"Min RH",td:"Dewpoint",wind:"Wind",gust:"Gust",precip:"Rain",erc:"ERC",bi:"BI",tmin:"Min temp",maxrh:"Max RH"};
+  const nn=OD&&OD.counts?` across ${OD.counts.RAWS} RAWS and ${OD.counts.ASOS} ASOS/AWOS sites`:"";
+  $("#qcMeta").textContent=`Every observed station reading${nn} is checked before it is averaged or used to score the forecast: possible range, gust against sustained wind, the closest nearby stations the same day (temperatures adjusted for elevation), the station's own recent days, stuck sensors, lone heavy rain, and one-station ERC/BI jumps. A reading that fails is left out everywhere (PSA averages, normals comparison, verification, dry lightning trends) but stays visible, struck through, in the station tables. Last check ${QC?QC.checked:"–"}: ${fl.length} reading${fl.length===1?"":"s"} flagged.`;
+  let h="";
+  if(rep_.length)h+=`<h3>Sensors failing repeatedly (last 30 days)</h3><div class="tw"><table class="dt pv"><thead><tr><th>Station</th><th>PSA</th><th>Sensor</th><th>Days</th><th>Last</th></tr></thead><tbody>`+
+    rep_.map(r=>`<tr><td>${esc(r.name||r.station)} <span class="note">${esc(r.station)}</span></td><td>${esc(r.psa||"")}</td><td>${esc(NM[r.var]||r.var)}</td><td class="num">${r.days}</td><td>${esc(r.last)}</td></tr>`).join("")+`</tbody></table></div><p class="note">Worth a maintenance check or a note to the station owner.</p>`;
+  if(fl.length){
+    // one row per station, sensor and reason (a stuck sensor is one problem, not eleven)
+    const G={};fl.forEach(f=>{const k=[f.station,f.var,f.reason.replace(/\d+ days in a row/,"N"),f.kept,f.model].join("|");(G[k]=G[k]||[]).push(f)});
+    const rows=Object.values(G).sort((a,b)=>b[0].date.localeCompare(a[0].date)),shown=rows.slice(0,30);
+    const dl2=d=>{const x=new Date(d+"T12:00");return (x.getMonth()+1)+"/"+x.getDate()};
+    h+=`<h3 style="margin-top:10px">Flagged readings</h3><div class="tw"><table class="dt pv"><thead><tr><th>Why</th><th>Station</th><th>Date</th><th>Reading</th><th>Value</th></tr></thead><tbody>`+
+    shown.map(g=>{const f=g[0],ds=g.map(x=>x.date).sort(),vs=[...new Set(g.map(x=>x.value))];
+      return `<tr><td>${esc(f.reason)}${f.kept?' <span class="note">(kept by override)</span>':""}${f.model?' <span class="note">(verification only)</span>':""}</td><td>${esc(f.name||f.station)}</td><td>${ds.length>1?dl2(ds[0])+"–"+dl2(ds[ds.length-1]):esc(ds[0])}</td><td>${esc(NM[f.var]||f.var)}</td><td class="num">${vs.length===1?(vs[0]??"–"):vs.length+" values"}</td></tr>`}).join("")+`</tbody></table></div>`+
+    (rows.length>30?`<p class="note">Showing 30 of ${rows.length}; the full list is in docs/qc.json.</p>`:"")}
+  else h+=`<p class="note">No readings failed the checks.</p>`;
+  h+=`<p class="note" style="margin-top:8px">If a flagged reading was real (a true extreme), add a row to <span class="num">data/qc_overrides.csv</span>: <span class="num">station,date,var,action,note</span> with action <span class="num">keep</span>. Use <span class="num">reject</span> to remove a reading the checks missed. Optional; the checks run on their own.</p>`;
+  $("#qcBody").innerHTML=h;
+})();
+/* verification */
+(function(){
+  const V=O.verification;if(!V||(!V.vars&&!V.official)){return}V.vars=V.vars||{};V.weights=V.weights||{};
+  const N={tmax:"High temp",minrh:"Min RH",wind:"Sustained wind",gust:"Gust",td:"Dewpoint",qpf:"Rain"};
+  $("#vmeta").textContent=`Last ${V.window_days} days, scored against the SIG stations${V.network&&V.network.stations?` and, PSA-wide, against ${V.network.stations} RAWS and ASOS/AWOS stations (critical wind days too)`:""}. Error = average miss; bias = average forecast minus observed (positive = too high).`;
+  let h=`<div class="vgrid">`;
+  const vars=Object.keys(V.vars).filter(k=>k!=="qpf");
+  if(vars.length){
+    h+=`<div><h3>Blend error by lead day</h3><div class="tw"><table class="dt"><thead><tr><th></th>`+[1,3,5,7].map(l=>`<th>Day ${l}</th>`).join("")+`</tr></thead><tbody>`+
+      vars.map(k=>{const b=V.vars[k].blend||{},u=V.vars[k].unit;return `<tr><td>${N[k]||k}</td>`+[1,3,5,7].map(l=>{const x=b[l];
+        return `<td class="num">${x?`${x.mae} <span class="note">${x.bias>0?"+":""}${x.bias}</span>`:"–"}</td>`}).join("")+"</tr>"}).join("")+
+      `</tbody></table></div><p class="note">Average miss, with the bias in gray. Units: °F, %, mph.</p></div>`;
+    const A=V.area||{},ak=["gust","wind","minrh","tmax","td"].filter(k=>A[k]&&Object.keys(A[k].blend||{}).length);
+    if(ak.length){const nw=V.network||{};
+      h+=`<div><h3>PSA-wide, every station</h3><div class="tw"><table class="dt"><thead><tr><th></th>`+[1,3,5,7].map(l=>`<th>Day ${l}</th>`).join("")+`</tr></thead><tbody>`+
+      ak.map(k=>{const b=A[k].blend||{};return `<tr><td>${N[k]||k}</td>`+[1,3,5,7].map(l=>{const x=b[l];
+        return `<td class="num">${x?`${x.mae} <span class="note">${x.bias>0?"+":""}${x.bias}</span>`:"–"}</td>`}).join("")+"</tr>"}).join("")+
+      `</tbody></table></div><p class="note">The blend's PSA value against the same statistic over ${nw.stations||"all"} stations (${nw.raws||0} RAWS, ${nw.asos||0} ASOS/AWOS). Each model's PSA-wide bias here is removed before blending.</p></div>`}
+    const mods=[...new Set(vars.flatMap(k=>Object.keys(V.vars[k].models||{})))].filter(m=>m!=="BLEND").sort();
+    h+=`<div><h3>Model error, days 1–3</h3><div class="tw"><table class="dt"><thead><tr><th>Model</th>`+vars.map(k=>`<th>${N[k]||k}</th>`).join("")+`</tr></thead><tbody>`+
+      mods.map(m=>`<tr><td>${esc(m)}</td>`+vars.map(k=>{const x=(V.vars[k].models||{})[m];const w=(V.weights[k]||{})[m];
+        return `<td class="num">${x?x.mae:"–"}${w!=null?` <span class="note">w ${w.toFixed(1)}</span>`:""}</td>`}).join("")+"</tr>").join("")+
+      `</tbody></table></div><p class="note">Lower is better. "w" is the weight the blend now gives that model (1 = average).</p></div>`;
+  }
+  const e=V.nfdrs&&V.nfdrs.erc;
+  if(e){h+=`<div><h3>FEMS ERC forecast</h3><div class="tw"><table class="dt"><thead><tr><th>Lead</th><th>Avg miss</th><th>Bias</th><th>Days</th></tr></thead><tbody>`+
+    Object.keys(e).sort((a,b)=>a-b).map(l=>e[l]?`<tr><td>Day ${l}</td><td class="num">${e[l].mae}</td><td class="num">${e[l].bias>0?"+":""}${e[l].bias}</td><td class="num">${e[l].n}</td></tr>`:"").join("")+`</tbody></table></div><p class="note">FEMS NFDRS forecast ERC against the next days' observed ERC (PSA averages).</p></div>`}
+  const c=V.categories,w=V.wind_trigger,f=V.fires;
+  if((c&&c.n)||(w&&w.observed!=null)||(f&&f.n)){h+=`<div><h3>Calls</h3><div class="tw"><table class="dt"><tbody>`;
+    if(c&&c.n)h+=`<tr><td>Color matched observed ERC</td><td class="num"><span class="bar" style="width:${c.exact*.6}px"></span>${c.exact}%</td></tr><tr><td>Within one level</td><td class="num">${c.within_one}%</td></tr><tr><td>Too low / too high</td><td class="num">${c.too_low}% / ${c.too_high}%</td></tr>`;
+    if(w&&w.observed!=null)h+=`<tr><td>Critical wind days caught (1–3 days out)</td><td class="num">${w.pod!=null?w.pod+"%":"–"}${w.observed!=null?` <span class="note">of ${w.observed}</span>`:""}</td></tr><tr><td>Wind triggers that verified</td><td class="num">${w.far!=null?(100-w.far)+"%":"–"}</td></tr>`;
+    if(f&&f.n)h+=`<tr><td>Significant fires on low-or-higher days</td><td class="num">${f.low_or_higher} of ${f.n}</td></tr><tr><td>…on moderate or trigger days</td><td class="num">${f.moderate_or_trigger} of ${f.n}</td></tr>`;
+    h+=`</tbody></table></div></div>`}
+  const of=V.official;
+  if(of&&of.n){h+=`<div style="grid-column:1/-1"><h3>Published 7-Day vs automated</h3><div class="tw"><table class="dt pv"><thead><tr><th></th><th>Published</th><th>Automated</th></tr></thead><tbody>
+    <tr><td>Color matched observed ERC</td><td class="num">${of.pub_exact!=null?of.pub_exact+"%":"–"}</td><td class="num">${of.auto_exact!=null?of.auto_exact+"%":"–"}</td></tr>
+    ${of.wind?`<tr><td>Critical wind days with a trigger out (of ${of.wind.observed})</td><td class="num">${of.wind.pub_hits}</td><td class="num">${of.wind.auto_hits}</td></tr><tr><td>Wind/High Risk triggers issued</td><td class="num">${of.wind.pub_issued}</td><td class="num">${of.wind.auto_issued}</td></tr>`:""}
+    ${of.fires?`<tr><td>Significant fires that started on low-or-higher days (of ${of.fires.n})</td><td class="num">${of.fires.pub_low_plus}</td><td class="num">${of.fires.auto_low_plus}</td></tr>`:""}
+    </tbody></table></div><p class="note">${of.n.toLocaleString()} PSA-days compared · agreed on ${of.agree}% · published raised the automated call ${of.raised} times and lowered it ${of.lowered} times${of.changes?` · of the ${of.changes.n} changed days with observed fuels, ${of.changes.better} verified better, ${of.changes.worse} worse`:""}.</p></div>`}
+  h+=`</div>`;
+  if(V.notes&&V.notes.length)h+=`<h3 style="margin-top:14px">What would make it better</h3><ul class="vnotes">${V.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`;
+  $("#vbody").innerHTML=h;
+})();
+/* discussion maps */
+const M=O.maps;
+if(M&&M.fields){
+  const order=["outlook","rh","gust","qpf","dlp"].filter(k=>M.fields[k]);
+  const lab={outlook:"Outlook",rh:"Min RH",gust:"Gusts",qpf:"Precip",dlp:"Dry lightning"};
+  let fld=M.featured?M.featured.field:"outlook",fdy=M.featured?M.featured.day:0;
+  if(!M.fields[fld])fld=order[0];
+  $("#ftabs").innerHTML=order.map(k=>`<button data-k="${k}" aria-pressed="${k===fld}">${lab[k]}</button>`).join("");
+  const opts=()=>{const f=M.fields[fld];let h=O.days.map((d,i)=>f.days[i]?`<option value="${i}">Day ${i+1} · ${dl(d)}</option>`:"").join("");
+    if(f.total)h+=`<option value="total">7-day total</option>`;$("#fday").innerHTML=h;
+    if(![...$("#fday").options].some(o=>o.value===String(fdy)))fdy=$("#fday").options[0]?$("#fday").options[0].value:0;$("#fday").value=String(fdy)};
+  const show=(isFeatured)=>{const f=M.fields[fld];const src=fdy==="total"?f.total:f.days[+fdy];
+    if(!src){$("#fimg").hidden=true;$("#fcap").textContent="No map for this day.";return}
+    $("#fimg").src=src+"?v="+encodeURIComponent(O.run.created);$("#fimg").hidden=false;
+    $("#fimg").alt=`${lab[fld]} map, ${fdy==="total"?"7-day total":dl(O.days[+fdy])}`;
+    $("#fcap").textContent=(isFeatured&&M.featured?M.featured.caption+". ":"")+(fld==="outlook"?"PSA outlook from this run.":`Source: ${(fdy==="total"?f.total_source:(f.sources||[])[+fdy])||f.source||M.source||"model"}.`)+(fld==="dlp"?" Where storms can form, points score 0–7 from precipitable water, cloud-base height, DCAPE and storm motion.":"")};
+  $("#fimg").addEventListener("error",()=>{$("#fimg").hidden=true;$("#fcap").textContent="This map didn't publish with this run; it should be back next run."});
+  opts();show(true);
+  $("#ftabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fld=b.dataset.k;
+    document.querySelectorAll("#ftabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));opts();show(false)});
+  $("#fday").addEventListener("change",e=>{fdy=e.target.value;show(false)});
+}
+/* active fires */
+if(hasMap)(O.fires||[]).forEach(f=>L.circleMarker([f.lat,f.lon],{radius:Math.max(5,Math.min(14,Math.sqrt(f.acres)/12)),color:"#111",weight:1.5,fillColor:css("red"),fillOpacity:.9})
+  .bindTooltip(`${esc(f.name)} · ${f.acres.toLocaleString()} ac · ${f.contained??"?"}% contained`).addTo(map));
+draw();
+})();
+</script>
+</body>
+</html>
