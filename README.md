@@ -133,6 +133,16 @@ Every run compares the current WFIGS fires with the last saved snapshot. A fire 
 
 The GACC level is the highest PSA level, or one higher when 3+ PSAs are moderate or above. The trend compares total significant-fire acres and personnel with the last few days. When a PSA's demand is moderate or higher, days 1-3 are raised one level, since new starts will compete for resources already committed. The page's **Fire on the ground** section shows the GACC demand, a 14-day acres chart, each PSA's demand and every significant fire. All settings are the `fires_*` values in `config/thresholds.json`.
 
+## History & skill page
+
+`history.html` (linked at the top of the map) shows, for the last 3 years:
+
+- **Do the human adjustments add skill?** The published 7-Day and the automated forecast from the same morning, both scored against what the fuels did (observed PSA-average ERC through the SWCC breakpoints), days 1-3 ahead: percent right, Heidke skill score, the points the published forecast adds or loses, a 30-day running chart, and every day the forecaster changed the automated call (raised or lowered, and whether it ended up closer to what happened). Wind triggers are scored against observed critical wind and RH.
+- **By lead day and by PSA**, the same scores.
+- **How each day's forecast changed:** for each PSA, every day's automated call issued 6, 5, ... 0 days before, the published call at the same leads, and what happened. Click a day for the ERC, gusts, RH, rain and dry lightning behind each call, and a chart of the ERC forecast closing in on the observed value.
+
+The archive behind it (`data/verify/outlook`, `official`, `obs`, `nfdrs`, `fires`) is kept 3 years; it is small (a few MB a year). Bulky model and full-network files are kept 150-400 days. "Happened" is fuels-based (the ERC category), plus observed critical wind and significant fire starts; it does not judge High Risk triggers other than wind.
+
 ## Crews and teams
 
 Every run reads SWCC's crew and team spreadsheets on FireNet SharePoint (links in `config/resources.json`; they must stay "anyone with the link can view"). What it read is logged to `docs/resources_read.txt`.

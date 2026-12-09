@@ -1667,8 +1667,15 @@ def bi_percentile(climo, psa, bi):
     return 99
 
 
-def _write_daily(kind, df, key_col, keep_days=120):
+# How long each archive is kept. The forecast history (what was forecast, what was issued, what happened)
+# is small and kept 3 years for the History & skill page; bulky model and network files are kept shorter.
+ARCHIVE_DAYS = {"outlook": 1100, "official": 1100, "obs": 1100, "nfdrs": 1100, "fires": 1100,
+                "wxobs": 400, "qc": 400, "models": 150}
+
+
+def _write_daily(kind, df, key_col, keep_days=None):
     """Archive rows as one small CSV per date: data/verify/<kind>/<date>.csv (keeps the repo from growing fast)."""
+    keep_days = keep_days or ARCHIVE_DAYS.get(kind, 120)
     if df is None or df.empty:
         return
     d = os.path.join(VERIFY_DIR, kind)
@@ -3128,6 +3135,133 @@ def cmd_official(a):
           (f" ({unk} with no level found; check docs/official_fields.txt)" if unk else ""))
 
 
+# ------------------------------------------------------------------ forecast history and human skill
+CATLVL = {"green": 1, "yellow": 2, "brown": 3}
+
+
+def _hss(f, o, k=(1, 2, 3)):
+    """Heidke skill score for categorical forecasts: 1 perfect, 0 no better than chance, below 0 worse."""
+    n = len(f)
+    if n == 0:
+        return None
+    pc = float(np.mean(f == o))
+    pe = sum(float(np.mean(f == c)) * float(np.mean(o == c)) for c in k)
+    return None if pe >= 1 else round((pc - pe) / (1 - pe), 2)
+
+
+def _cmp(d, col):
+    """Scores of one forecast column against the observed category."""
+    x = d.dropna(subset=[col, "obs"])
+    if x.empty:
+        return None
+    f, o = x[col].astype(int).values, x["obs"].astype(int).values
+    return {"n": int(len(x)), "exact": round(float(np.mean(f == o)) * 100), "miss": round(float(np.mean(np.abs(f - o))), 2),
+            "bias": round(float(np.mean(f - o)), 2), "hss": _hss(f, o)}
+
+
+def cmd_history(a):
+    """docs/history.json: every PSA-day's automated forecast at each lead, the published 7-Day, what happened,
+    and how much the human adjustments add (or take away)."""
+    cfg = json.load(open(a.config))
+    D = a.days
+    today = datetime.now(timezone.utc).astimezone(MST).date()
+    ol, off = _read_daily("outlook", D + 10), _read_daily("official", D + 10)
+    obs, wx, fi = _read_daily("obs", D + 10), _read_daily("wxobs", D + 10), _read_daily("fires", D + 10)
+    if ol.empty:
+        sys.exit("No forecast archive yet.")
+    # automated: the morning run of each issue day (the one SWCC's issued product is built alongside), pm when no am
+    ol = ol.sort_values("run").drop_duplicates(["issued", "date", "psa"], keep="first")
+    ol["lvl"] = ol.category.map(CATLVL)
+    off = off.copy() if not off.empty else pd.DataFrame(columns=["issued", "date", "lead", "psa", "category", "trigger"])
+    off["lvl"] = off.category.map(CATLVL)
+    # observed: PSA-average observed ERC -> category with the SWCC breakpoints; critical wind; fires that started
+    ob = pd.DataFrame(columns=["psa", "date"])
+    if not obs.empty and "erc" in obs:
+        ob = obs[obs.date < today.isoformat()].groupby(["psa", "date"]).agg(erc=("erc", "mean")).reset_index()
+        ob["erc_pct"] = [erc_pct(cfg, p, e) for p, e in zip(ob.psa, ob.erc)]
+        ob["obs"] = [None if pc is None else 1 if pc < cfg["erc_low_pct"] else 2 if pc < cfg["erc_mod_pct"] else 3 for pc in ob.erc_pct]
+    if not wx.empty:
+        w = _obs_wind_crit(wx[wx.date < today.isoformat()], cfg)[["psa", "date", "wcrit"]]
+        ob = ob.merge(w, on=["psa", "date"], how="outer")
+    if not fi.empty and "sig" in fi:
+        st = fi[fi.sig.astype(str).str.lower() == "true"].dropna(subset=["discovered"]).drop_duplicates("id")
+        st = st.groupby(["psa", "discovered"]).agg(sig_starts=("id", "count"), sig_names=("name", lambda x: ", ".join(map(str, x)))).reset_index()
+        ob = ob.merge(st.rename(columns={"discovered": "date"}), on=["psa", "date"], how="outer")
+    # pairs: automated and published for the same issue day, target day and PSA
+    pr = ol.merge(off[["issued", "date", "psa", "lvl", "trigger"]].rename(columns={"lvl": "pub", "trigger": "pub_trig"}),
+                  on=["issued", "date", "psa"], how="left").rename(columns={"lvl": "auto"})
+    pr = pr.merge(ob[[c for c in ("psa", "date", "obs", "wcrit") if c in ob]], on=["psa", "date"], how="left")
+    both = pr.dropna(subset=["auto", "pub"])
+    skill = {"by_lead": {}, "by_psa": {}, "rolling": [], "adjust": {}, "wind": {}}
+    for L in range(7):
+        d = both[both.lead == L]
+        skill["by_lead"][str(L)] = {"auto": _cmp(d, "auto"), "pub": _cmp(d, "pub")}
+    for p in SW_PSAS:
+        d = both[(both.psa == p) & both.lead.between(1, 3)]
+        skill["by_psa"][p] = {"auto": _cmp(d, "auto"), "pub": _cmp(d, "pub")}
+    v = both[both.lead.between(1, 3)].dropna(subset=["obs"])
+    if len(v):
+        daily = v.assign(a=(v.auto == v.obs).astype(float), b=(v.pub == v.obs).astype(float)).groupby("date")[["a", "b"]].agg(["sum", "count"])
+        dates = sorted(daily.index)
+        for i, d in enumerate(dates):
+            win = [x for x in dates[max(0, i - 29):i + 1]]
+            sub = daily.loc[win]
+            na, nb = sub[("a", "count")].sum(), sub[("b", "count")].sum()
+            skill["rolling"].append({"date": d, "auto": round(100 * sub[("a", "sum")].sum() / na) if na else None,
+                                     "pub": round(100 * sub[("b", "sum")].sum() / nb) if nb else None, "n": int(na)})
+        ch = v[v.auto != v.pub]
+        better = (ch.pub - ch.obs).abs() < (ch.auto - ch.obs).abs()
+        worse = (ch.pub - ch.obs).abs() > (ch.auto - ch.obs).abs()
+        for lab, m in (("raised", ch.pub > ch.auto), ("lowered", ch.pub < ch.auto)):
+            skill["adjust"][lab] = {"n": int(m.sum()), "better": int((m & better).sum()), "worse": int((m & worse).sum()),
+                                    "same": int((m & ~better & ~worse).sum())}
+        skill["adjust"]["changed_pct"] = round(100 * len(ch) / len(v))
+    if "wcrit" in both:
+        t = both[both.lead.between(0, 2)].dropna(subset=["wcrit"])
+        if len(t):
+            wc = t.wcrit.astype(bool)
+            for lab, col, codes in (("auto", "trigger", ("W",)), ("pub", "pub_trig", ("W", "H"))):
+                is_w = t[col].fillna("").astype(str).isin(codes)
+                skill["wind"][lab] = {"issued": int(is_w.sum()), "hits": int((is_w & wc).sum()), "observed": int(wc.sum())}
+    # per PSA, the most recent target days: every lead of both forecasts, plus what happened
+    keep = sorted(set(pr.date))[-a.table_days:]
+    rows = {}
+    pubm = off.set_index(["psa", "date", "lead"]) if not off.empty else None
+    obm = ob.set_index(["psa", "date"]) if not ob.empty else None
+    num = lambda x: None if x is None or (isinstance(x, float) and np.isnan(x)) else (round(float(x), 2) if isinstance(x, (float, np.floating)) else x)
+    cols = [c for c in ("erc", "erc_pct", "bi_pct", "gust", "minrh", "tmax", "qpf", "thunder", "dlp", "fire_demand", "res_stress", "override") if c in ol]
+    for p in SW_PSAS:
+        sub = ol[(ol.psa == p) & ol.date.isin(keep)]
+        out = []
+        for d in keep:
+            a_ = sub[sub.date == d]
+            if a_.empty:
+                continue
+            auto = {str(int(r.lead)): {"c": r.category, "t": r.trigger if isinstance(r.trigger, str) else None,
+                                       "i": r.issued, **{c: num(getattr(r, c)) for c in cols}} for r in a_.itertuples()}
+            pub = {}
+            if pubm is not None:
+                for L in range(7):
+                    if (p, d, L) in pubm.index:
+                        r = pubm.loc[(p, d, L)]
+                        r = r.iloc[0] if isinstance(r, pd.DataFrame) else r
+                        pub[str(L)] = {"c": r.category, "t": r.trigger if isinstance(r.trigger, str) else None}
+            o = {}
+            if obm is not None and (p, d) in obm.index:
+                r = obm.loc[(p, d)]
+                r = r.iloc[0] if isinstance(r, pd.DataFrame) else r
+                o = {k: num(r[k]) for k in ("erc", "erc_pct", "obs", "wcrit", "sig_starts", "sig_names") if k in r and not pd.isna(r[k])}
+                if "wcrit" in o:
+                    o["wcrit"] = bool(o["wcrit"])
+            out.append({"date": d, "auto": auto, "pub": pub, "obs": o})
+        rows[p] = out
+    js = {"updated": datetime.now(timezone.utc).astimezone(MST).strftime("%Y-%m-%d %H:%M MST"),
+          "archive_days": D, "pairs": int(len(both)), "verified": int(both.obs.notna().sum()) if "obs" in both else 0,
+          "first_published": str(off.issued.min()) if len(off) else None, "skill": skill, "psas": rows}
+    json.dump(js, open(a.out, "w"), separators=(",", ":"), default=str)
+    print(f"Wrote {a.out}: {js['pairs']} automated/published pairs, {js['verified']} with observed fuels")
+
+
 # ------------------------------------------------------------------ verification
 def _rng(x, step):
     """A rounded range around x, e.g. 3.4 -> '2-4'."""
@@ -3714,9 +3848,17 @@ def cmd_blend(a):
                     c["override"] = True
 
     issued, run = _run_tag(now)
+    gv = lambda p, f, i: (lambda x: None if x is None or (isinstance(x, float) and np.isnan(x)) else
+                          round(float(x), 2) if isinstance(x, (int, float, np.floating, np.integer)) else x)(
+        (psas[p].get(f) or [None] * 7)[i] if isinstance(psas[p].get(f), list) else None)
     ol = pd.DataFrame([{"issued": issued, "run": run, "date": d, "psa": p, "category": out[p][i]["category"],
                         "trigger": out[p][i]["trigger"],
-                        "lead": (datetime.fromisoformat(d).date() - datetime.fromisoformat(issued).date()).days}
+                        "lead": (datetime.fromisoformat(d).date() - datetime.fromisoformat(issued).date()).days,
+                        "erc": gv(p, "erc", i), "erc_pct": out[p][i].get("erc_pct"), "bi_pct": gv(p, "bi_pct", i),
+                        "gust": gv(p, "gust", i), "wind": gv(p, "wind", i), "minrh": gv(p, "minrh", i),
+                        "tmax": gv(p, "tmax", i), "qpf": gv(p, "qpf", i), "thunder": gv(p, "thunder", i),
+                        "dlp": gv(p, "dlp", i), "fire_demand": gv(p, "fire_demand", i), "res_stress": gv(p, "res_stress", i),
+                        "override": bool(out[p][i].get("override"))}
                        for p in SW_PSAS for i, d in enumerate(days)])
     ol["file"] = f"{issued}_{run}"
     _write_daily("outlook", ol, "file")
@@ -3777,6 +3919,9 @@ def main():
     sub.choices["fems"].add_argument("--past-days", type=int, default=10)
     sub.choices["fems"].add_argument("--stations-daily", default="docs/stations_daily.json")
     sub.choices["fems"].add_argument("--qc-overrides", default="data/qc_overrides.csv")
+    s = sub.add_parser("history")
+    s.add_argument("--config", default="config/thresholds.json"); s.add_argument("--out", default="docs/history.json")
+    s.add_argument("--days", type=int, default=1100); s.add_argument("--table-days", type=int, default=60)
     s = sub.add_parser("resources")
     s.add_argument("--config", default="config/thresholds.json"); s.add_argument("--sources", default="config/resources.json")
     s.add_argument("--out", default="docs/resources.json")
@@ -3805,7 +3950,7 @@ def main():
     {"fetch-psa": cmd_fetch_psa, "model": cmd_model, "blend": cmd_blend,
      "fems": cmd_fems, "fems-climo": cmd_fems_climo, "fires": cmd_fires, "maps": cmd_maps, "climo-check": cmd_climo_check,
      "stations": cmd_stations, "verify": cmd_verify,
-     "official": cmd_official, "obs": cmd_obs, "resources": cmd_resources}[a.cmd](a)
+     "official": cmd_official, "obs": cmd_obs, "resources": cmd_resources, "history": cmd_history}[a.cmd](a)
 
 
 if __name__ == "__main__":

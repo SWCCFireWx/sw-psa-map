@@ -81,7 +81,11 @@ td.qcx{text-decoration:line-through;color:var(--red);cursor:help}td.qck{color:va
 .bar{display:inline-block;height:8px;background:var(--accent);border-radius:2px;vertical-align:middle;margin-right:6px}
 .dl{display:inline-block;padding:1px 8px;border-radius:3px;font:700 .78rem var(--f-mono);text-transform:none;letter-spacing:0}
 .dl0{background:var(--line);color:var(--ink)}.dl1{background:#fee08b;color:#1a1a1a}.dl2{background:#f46d43;color:#1a1a1a}.dl3{background:#a50026;color:#fff}
-.dep{white-space:nowrap}.dep.dry{color:var(--red);font-weight:600}.dep.wet{color:var(--accent);font-weight:600}
+.dep{white-space:nowrap;display:inline-block;padding:1px 7px;border-radius:3px;font-weight:600}
+.an-n{background:#f4f4f2;color:#1a1a1a}
+.an-b1{background:#9ecae1;color:#0b2540}.an-b2{background:#2166ac;color:#fff}
+.an-a1{background:#f4a582;color:#3a0d06}.an-a2{background:#b2182b;color:#fff}
+td.an-n,td.an-b1,td.an-b2,td.an-a1,td.an-a2{font-weight:600}
 .badge{display:inline-flex;align-items:center;gap:8px;font:600 1rem var(--f-display)}
 .note{font-size:.84rem;color:var(--muted)}
 .lbl{font:700 11px var(--f-mono);color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap;text-align:center}
@@ -113,7 +117,7 @@ a{color:var(--accent)}
 <div class="wrap">
 <header>
   <div>
-    <div class="eyebrow">Southwest Area Predictive Services · <span id="runinfo">loading…</span></div>
+    <div class="eyebrow">Southwest Area Predictive Services · <span id="runinfo">loading…</span> · <a href="history.html" style="color:var(--accent)">History &amp; skill →</a></div>
     <h1>Southwest 7-Day Significant Fire Potential</h1>
     <div class="updated" id="updated" aria-live="polite"><span class="dot"></span><span id="updtext">Loading…</span></div>
   </div>
@@ -250,6 +254,9 @@ const FUEL=[["erc","ERC","",1],["bi","BI","",1],["vpd","VPD"," kPa",1],["ic","Ig
 const ord=n=>{n=Math.round(n);const t=n%100;return n+((t>10&&t<14)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"))};
 function pub(p,d){const P=O.official;if(!P||!P.psas||!P.psas[p])return null;return P.psas[p].find(x=>x&&x.date===O.days[d])||null}
 function pubName(pb){return pb.trigger?(TRIGNAME[pb.trigger]||"High Risk")+" trigger":CATNAME[pb.category]||pb.category}
+/* vs normal: below = blue, near normal = white, above = red (darker when well away from normal) */
+function anom(x,n){if(x==null||n==null||typeof x!=="number")return null;const d=x-n,tol=Math.max(Math.abs(n)*0.05,0.5),big=Math.max(Math.abs(n)*0.2,2);
+  if(Math.abs(d)<=tol)return {cls:"an-n",d};return {cls:(d<0?"an-b":"an-a")+(Math.abs(d)>=big?"2":"1"),d}}
 function select(p){sel=p;draw()}
 function side(p){
   const c=cell(p,day),r=F.psas[p]||{},name=G?(G.features.find(f=>f.properties.psa===p)||{properties:{}}).properties.name:"";
@@ -268,10 +275,9 @@ function side(p){
   const nrm=k=>r.normal&&r.normal[k]&&r.normal[k][day]!=null?r.normal[k][day]:null;
   FUEL.forEach(([k,lab,u,dir])=>{const x=v(k);if(x==="–")return;const n=nrm(k);
     let val=`${x}${u}`;if(k==="erc"&&c.erc_pct!=null)val+=` <span class="note">(~${ord(c.erc_pct)} pct)</span>`;
-    let dep="";if(n!=null&&typeof x==="number"){const d=x-n,mag=Math.abs(d)<0.05?0:d;
+    let dep="";const an=anom(x,n);if(an){const mag=an.d;
       const fmt=Math.abs(mag)<10&&!Number.isInteger(mag)?Math.abs(mag).toFixed(1):Math.round(Math.abs(mag));
-      if(mag===0)dep=`<span class="dep">near normal</span>`;
-      else{const drier=dir!==0&&Math.sign(mag)===dir;dep=`<span class="dep ${dir===0?"":drier?"dry":"wet"}">${mag>0?"+":"−"}${fmt}${u} ${mag>0?"above":"below"}</span>`}}
+      dep=an.cls==="an-n"?`<span class="dep an-n">near normal</span>`:`<span class="dep ${an.cls}">${mag>0?"+":"−"}${fmt}${u} ${mag>0?"above":"below"}</span>`}
     if(k==="bi"&&r.bi_pct&&r.bi_pct[day]!=null)val+=` <span class="note">(~${ord(r.bi_pct[day])} pct)</span>`;
     if(k==="vpd"&&r.vpd_src&&r.vpd_src[day])val+=` <span class="note">(${esc(r.vpd_src[day])})</span>`;
     const ck=SD&&SD.psas&&SD.psas[p]&&k!=="bi_pct"&&k!=="fires";
@@ -316,9 +322,10 @@ function drill(p,k,kind,quiet){
     const rows=SD.psas[p];
     rows.forEach(s=>{h+=`<tr><td>${esc(s.name||s.id)} <span class="note">${esc(s.id)}</span></td>`+dates.map((d,i)=>{const x=(s[k]||[])[i];
       return qcCell(s,k,i,x,`${s.type&&s.type[i]==="F"?"f":""} ${i===ti?"today":""}`)}).join("")+"</tr>"});
-    h+=`<tr class="avg"><td>PSA average</td>`+dates.map((d,i)=>{const xs=rows.map(s=>(s[k]||[])[i]).filter(x=>x!=null);
-      return `<td class="num ${i===ti?"today":""}">${xs.length?fmt(xs.reduce((a,b)=>a+b,0)/xs.length,k):"–"}</td>`}).join("")+"</tr>";
     const nm=r.normal&&r.normal[k];
+    h+=`<tr class="avg"><td>PSA average</td>`+dates.map((d,i)=>{const xs=rows.map(s=>(s[k]||[])[i]).filter(x=>x!=null);
+      const av=xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null,j=O.days.indexOf(d),an=nm&&j>=0?anom(av,nm[j]):null;
+      return `<td class="num ${i===ti?"today":""} ${an?an.cls:""}">${av!=null?fmt(av,k):"–"}</td>`}).join("")+"</tr>";
     if(nm){h+=`<tr><td>Normal</td>`+dates.map((d,i)=>{const j=O.days.indexOf(d);return `<td class="num note ${i===ti?"today":""}">${j>=0&&nm[j]!=null?fmt(nm[j],k):""}</td>`}).join("")+"</tr>"}
     h+="</tbody></table></div>";
     if(["erc","bi"].includes(k))h+=`<p class="note">Percentiles use the SWCC 8/25 breakpoints for ${esc(p)}.</p>`;
