@@ -2,17 +2,6 @@
  "checked": "2026-12-09",
  "flags": [
   {
-   "station": "SOW",
-   "name": "Show Low Municipal",
-   "psa": "SW05",
-   "date": "2026-12-09",
-   "var": "gust",
-   "value": 12.66,
-   "reason": "gust below the sustained wind (14 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
    "station": "GCN",
    "name": "Grand Canyon Park",
    "psa": "SW01",
@@ -836,6 +825,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 67,
+ "n": 66,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
