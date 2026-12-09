@@ -192,6 +192,9 @@ jobs:
         run: python scripts/psa_pipeline.py verify
       - name: Blend, classify, write outlook
         run: python scripts/psa_pipeline.py blend --partials partials
+      - name: Forecast history and human skill (History & skill page)
+        continue-on-error: true
+        run: python scripts/psa_pipeline.py history
       - name: Draw discussion maps
         continue-on-error: true
         run: python scripts/psa_pipeline.py maps
@@ -230,4 +233,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-
