@@ -1,17 +1,17 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-20402,Piney Hill,SW04,2026-12-04,minrh,91.0,91 vs 59 at 8 nearby stations,False,58.9,,2026-12-08
-21005,Columbine,SW06S,2026-12-04,minrh,100.0,100 vs 52 at 7 nearby stations,False,52.0,,2026-12-08
-290101,Washington Pass,SW04,2026-12-04,minrh,99.0,99 vs 61 at 6 nearby stations,False,61.2,,2026-12-08
-292702,Hachita Valley/Hatchett,SW09,2026-12-04,minrh,39.0,39 vs 71 at 8 nearby stations,False,70.7,,2026-12-08
-417103,The Bowl,SW12,2026-12-04,gust,164.0,outside the possible range (0 to 100),False,,RAWS,2026-12-08
-CHD,Chandler Municipal Airport,SW06N,2026-12-04,wind,118.53,outside the possible range (0 to 70),False,,ASOS,2026-12-08
-CHD,Chandler Municipal Airport,SW06N,2026-12-04,gust,24.17,gust below the sustained wind (119 mph),False,,ASOS,2026-12-08
-20508,Humbug Creek,SW02,2026-12-04,minrh,35.0,35 vs 73 at 8 nearby stations,False,73.0,RAWS,2026-12-08
-21207,Rincon,SW06S,2026-12-04,minrh,100.0,100 vs 53 at 7 nearby stations,False,52.7,RAWS,2026-12-08
-21208,Scout Camp,SW06S,2026-12-04,minrh,100.0,100 vs 52 at 6 nearby stations,False,51.5,RAWS,2026-12-08
-291002,Bartley,SW10,2026-12-04,minrh,28.0,28 vs 59 at 8 nearby stations,False,59.0,RAWS,2026-12-08
-293004,Cosmic,SW12,2026-12-04,minrh,83.0,83 vs 51 at 8 nearby stations,False,51.4,RAWS,2026-12-08
-FMN,Farmington Regional,SW04,2026-12-04,minrh,48.29,48 vs 80 at 6 nearby stations,False,80.0,ASOS,2026-12-08
-INW,Winslow (Aut),SW04,2026-12-04,minrh,40.28,40 vs 82 at 8 nearby stations,False,82.5,ASOS,2026-12-08
-INW,Winslow (Aut),SW04,2026-12-04,wind,35.0,35 vs 12 at 8 nearby stations,False,12.5,ASOS,2026-12-08
-JTC,Springerville,SW08,2026-12-04,wind,35.67,36 vs 10 at 8 nearby stations,False,10.5,ASOS,2026-12-08
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+20402,Piney Hill,SW04,2026-12-04,minrh,91.0,91 vs 59 at 8 nearby stations,False,58.9,,,2026-12-09
+21005,Columbine,SW06S,2026-12-04,minrh,100.0,100 vs 52 at 7 nearby stations,False,52.0,,,2026-12-09
+290101,Washington Pass,SW04,2026-12-04,minrh,99.0,99 vs 61 at 6 nearby stations,False,61.2,,,2026-12-09
+292702,Hachita Valley/Hatchett,SW09,2026-12-04,minrh,39.0,39 vs 71 at 8 nearby stations,False,70.7,,,2026-12-09
+417103,The Bowl,SW12,2026-12-04,gust,164.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-09
+CHD,Chandler Municipal Airport,SW06N,2026-12-04,wind,118.53,outside the possible range (0 to 70),False,,ASOS,,2026-12-09
+CHD,Chandler Municipal Airport,SW06N,2026-12-04,gust,24.17,gust below the sustained wind (119 mph),False,,ASOS,,2026-12-09
+20508,Humbug Creek,SW02,2026-12-04,minrh,35.0,35 vs 73 at 8 nearby stations,False,73.0,RAWS,,2026-12-09
+21207,Rincon,SW06S,2026-12-04,minrh,100.0,100 vs 53 at 7 nearby stations,False,52.7,RAWS,,2026-12-09
+21208,Scout Camp,SW06S,2026-12-04,minrh,100.0,100 vs 52 at 6 nearby stations,False,51.5,RAWS,,2026-12-09
+291002,Bartley,SW10,2026-12-04,minrh,28.0,28 vs 59 at 8 nearby stations,False,59.0,RAWS,,2026-12-09
+293004,Cosmic,SW12,2026-12-04,minrh,83.0,83 vs 51 at 8 nearby stations,False,51.4,RAWS,,2026-12-09
+FMN,Farmington Regional,SW04,2026-12-04,minrh,48.29,48 vs 80 at 6 nearby stations,False,80.0,ASOS,,2026-12-09
+INW,Winslow (Aut),SW04,2026-12-04,minrh,40.28,40 vs 82 at 8 nearby stations,False,82.5,ASOS,,2026-12-09
+INW,Winslow (Aut),SW04,2026-12-04,wind,35.0,35 vs 12 at 8 nearby stations,False,12.5,ASOS,,2026-12-09
+JTC,Springerville,SW08,2026-12-04,wind,35.67,36 vs 10 at 8 nearby stations,False,10.5,ASOS,,2026-12-09

@@ -1,2 +1,3 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-21207,Rincon,SW06S,2026-12-07,minrh,61.0,61 vs 26 at 7 nearby stations,False,26.2,RAWS,2026-12-08
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+21207,Rincon,SW06S,2026-12-07,minrh,61.0,61 vs 26 at 7 nearby stations,False,26.2,RAWS,,2026-12-09
+20508,Humbug Creek,SW02,2026-12-07,wind,36.0,36 vs 10 at 8 nearby stations,False,10.2,RAWS,,2026-12-09
