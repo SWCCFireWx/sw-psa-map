@@ -1,0 +1,2 @@
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+291408,Sandia Lab,SW11,2026-12-10,precip,4.0,"4.00"" with every nearby station dry",False,0.0,RAWS,2026-12-11

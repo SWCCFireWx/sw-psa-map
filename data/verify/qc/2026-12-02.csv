@@ -1,12 +1,12 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-21005,Columbine,SW06S,2026-12-02,minrh,100.0,100 vs 43 at 7 nearby stations,False,43.0,,2026-12-10
-292103,Bosque,SW09,2026-12-02,minrh,85.0,85 vs 45 at 8 nearby stations,False,45.0,,2026-12-10
-20115,Moss Basin,SW02,2026-12-02,bi,0.0,jumped -30 in a day while nearby stations changed +0,False,,,2026-12-10
-21302,Hopkins,SW06S,2026-12-02,gust,102.0,outside the possible range (0 to 100),False,,RAWS,2026-12-10
-417103,The Bowl,SW12,2026-12-02,gust,133.0,outside the possible range (0 to 100),False,,RAWS,2026-12-10
-20307,Navajo Monument,SW04,2026-12-02,minrh,43.0,43 vs 80 at 5 nearby stations,False,80.0,RAWS,2026-12-10
-20312,Hopi,SW04,2026-12-02,minrh,40.0,40 vs 83 at 7 nearby stations,False,83.0,RAWS,2026-12-10
-21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 49 at 7 nearby stations,False,49.0,RAWS,2026-12-10
-21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 47 at 6 nearby stations,False,47.3,RAWS,2026-12-10
-21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 54 at 8 nearby stations,False,53.8,RAWS,2026-12-10
-20508,Humbug Creek,SW02,2026-12-02,gust,80.0,80 vs 41 at 8 nearby stations,False,40.5,RAWS,2026-12-10
+21005,Columbine,SW06S,2026-12-02,minrh,100.0,100 vs 43 at 7 nearby stations,False,43.0,,2026-12-11
+292103,Bosque,SW09,2026-12-02,minrh,85.0,85 vs 45 at 8 nearby stations,False,45.0,,2026-12-11
+20115,Moss Basin,SW02,2026-12-02,bi,0.0,jumped -30 in a day while nearby stations changed +0,False,,,2026-12-11
+21302,Hopkins,SW06S,2026-12-02,gust,102.0,outside the possible range (0 to 100),False,,RAWS,2026-12-11
+417103,The Bowl,SW12,2026-12-02,gust,133.0,outside the possible range (0 to 100),False,,RAWS,2026-12-11
+20307,Navajo Monument,SW04,2026-12-02,minrh,43.0,43 vs 80 at 5 nearby stations,False,80.0,RAWS,2026-12-11
+20312,Hopi,SW04,2026-12-02,minrh,40.0,40 vs 83 at 7 nearby stations,False,83.0,RAWS,2026-12-11
+21207,Rincon,SW06S,2026-12-02,minrh,94.0,94 vs 49 at 7 nearby stations,False,49.0,RAWS,2026-12-11
+21208,Scout Camp,SW06S,2026-12-02,minrh,100.0,100 vs 47 at 6 nearby stations,False,47.3,RAWS,2026-12-11
+21302,Hopkins,SW06S,2026-12-02,minrh,100.0,100 vs 54 at 8 nearby stations,False,53.8,RAWS,2026-12-11
+20508,Humbug Creek,SW02,2026-12-02,gust,80.0,80 vs 41 at 8 nearby stations,False,40.5,RAWS,2026-12-11

@@ -1,6 +1,18 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "flags": [
+  {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "psa": "SW11",
+   "date": "2026-12-10",
+   "var": "precip",
+   "value": 4.0,
+   "reason": "4.00\" with every nearby station dry",
+   "kept": false,
+   "neighbors": 0.0,
+   "net": "RAWS"
+  },
   {
    "station": "LSB",
    "name": "Lordsburg",
@@ -18,8 +30,8 @@
    "psa": "SW04",
    "date": "2026-12-09",
    "var": "wind",
-   "value": 32.0,
-   "reason": "32 vs 6 at 8 nearby stations",
+   "value": 29.92,
+   "reason": "30 vs 6 at 8 nearby stations",
    "kept": false,
    "neighbors": 6.0,
    "net": "ASOS"
@@ -676,51 +688,6 @@
    "kept": false,
    "neighbors": 27.9,
    "net": "RAWS"
-  },
-  {
-   "station": "JTC",
-   "name": "Springerville",
-   "psa": "SW08",
-   "date": "2026-11-30",
-   "var": "wind",
-   "value": 35.67,
-   "reason": "36 vs 12 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 12.5,
-   "net": "ASOS"
-  },
-  {
-   "station": "HOB",
-   "name": "Hobbs/Lea Co.",
-   "psa": "SW14N",
-   "date": "2026-11-30",
-   "var": "wind",
-   "value": 191.0,
-   "reason": "outside the possible range (0 to 70)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "HOB",
-   "name": "Hobbs/Lea Co.",
-   "psa": "SW14N",
-   "date": "2026-11-30",
-   "var": "gust",
-   "value": 21.0,
-   "reason": "gust below the sustained wind (191 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-11-30",
-   "var": "gust",
-   "value": 136.0,
-   "reason": "outside the possible range (0 to 100)",
-   "kept": false,
-   "net": "RAWS"
   }
  ],
  "repeat": [
@@ -781,6 +748,14 @@
    "psa": "SW06S"
   },
   {
+   "station": "291408",
+   "name": "Sandia Lab",
+   "var": "precip",
+   "days": 3,
+   "last": "2026-12-10",
+   "psa": "SW11"
+  },
+  {
    "station": "RYN",
    "name": "Tucson/Ryan Fld",
    "var": "wind",
@@ -789,6 +764,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 63,
+ "n": 60,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
