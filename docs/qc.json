@@ -30,8 +30,8 @@
    "psa": "SW04",
    "date": "2026-12-09",
    "var": "wind",
-   "value": 29.92,
-   "reason": "30 vs 6 at 8 nearby stations",
+   "value": 32.0,
+   "reason": "32 vs 6 at 8 nearby stations",
    "kept": false,
    "neighbors": 6.0,
    "net": "ASOS"

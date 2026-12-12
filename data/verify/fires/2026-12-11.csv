@@ -1,2 +1,2 @@
 date,id,name,psa,acres,discovered,sig,contained,personnel,complexity
-2026-12-11,2026-AZCRD-001093,Marsh 2,SW03,100,2026-12-11,False,,,Type 4 Incident
+2026-12-11,2026-AZCRD-001093,Marsh 2,SW03,900,2026-12-11,True,,,Type 4 Incident

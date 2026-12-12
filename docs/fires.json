@@ -1,5 +1,5 @@
 {
- "created": "2026-12-11T23:48Z",
+ "created": "2026-12-12T06:11Z",
  "min_acres": 100.0,
  "counts": {
   "SW01": 0,
@@ -22,17 +22,17 @@
   {
    "name": "Marsh 2",
    "psa": "SW03",
-   "acres": 100,
+   "acres": 900,
    "contained": null,
    "lat": 32.8711,
    "lon": -114.4553,
    "discovered": "2026-12-11",
-   "sig": false,
+   "sig": true,
    "personnel": null,
    "complexity": "Type 4 Incident",
    "id": "2026-AZCRD-001093",
    "acres_24h": null,
-   "new_sig": false,
+   "new_sig": true,
    "growing": false,
    "days": 0
   }
@@ -57,12 +57,12 @@
    "sig_acres": 300
   },
   "SW03": {
-   "sig_fires": 0,
-   "growing": 0,
-   "acres": 0,
+   "sig_fires": 1,
+   "growing": 1,
+   "acres": 900,
    "acres_24h": 0,
    "personnel": 0,
-   "demand": 0,
+   "demand": 2,
    "sig_acres": 300
   },
   "SW04": {
@@ -175,22 +175,22 @@
   }
  },
  "gacc": {
-  "demand": "none",
-  "level": 0,
+  "demand": "moderate",
+  "level": 2,
   "trend": "steady",
-  "sig_fires": 0,
-  "new_sig_24h": 0,
+  "sig_fires": 1,
+  "new_sig_24h": 1,
   "growing": 0,
-  "acres": 0,
+  "acres": 900,
   "acres_24h": 0,
   "personnel": 0,
-  "psas_moderate_plus": 0
+  "psas_moderate_plus": 1
  },
  "trend": [
   {
    "date": "2026-12-11",
-   "sig_fires": 0,
-   "acres": 0,
+   "sig_fires": 1,
+   "acres": 900,
    "personnel": 0
   }
  ]

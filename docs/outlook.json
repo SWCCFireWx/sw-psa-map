@@ -1,30 +1,30 @@
 {
  "run": {
-  "created": "2026-12-11T23:57Z",
+  "created": "2026-12-12T06:20Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-11T12Z"
+    "init": "2026-12-12T00Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-11T12Z"
+    "init": "2026-12-11T18Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-11T12Z"
+    "init": "2026-12-12T00Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-11T12Z"
+    "init": "2026-12-12T00Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-11T18Z"
+    "init": "2026-12-12T00Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-11T18Z"
+    "init": "2026-12-12T00Z"
    },
    {
     "model": "IFS",
@@ -32,15 +32,15 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-11T19Z"
+    "init": "2026-12-12T01Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-11T21Z"
+    "init": "2026-12-12T03Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-11T18Z"
+    "init": "2026-12-12T00Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -221,6 +221,7 @@
     "why": [
      "ERC 36.3 (fcst) is about the 12th percentile -> green.",
      "Fuel moisture: 100-hr 12.1%, 1000-hr 15.4%; KBDI 637.0.",
+     "Fire on the ground: moderate resource demand.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 12
@@ -232,6 +233,7 @@
     "why": [
      "ERC 37.2 (fcst) is about the 14th percentile -> green.",
      "Fuel moisture: 100-hr 11.9%, 1000-hr 15.1%; KBDI 637.0.",
+     "Fire on the ground: moderate resource demand.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 14
@@ -243,6 +245,7 @@
     "why": [
      "ERC 40 (fcst) is about the 18th percentile -> green.",
      "Fuel moisture: 100-hr 11.4%, 1000-hr 14.7%; KBDI 637.0.",
+     "Fire on the ground: moderate resource demand.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 18
@@ -1243,25 +1246,25 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "An active, windy pattern looks to set up over the next week. Today brings gusts of 40 to 50 mph over parts of Arizona and New Mexico and afternoon humidity in the low teens to mid-teens over parts of Arizona and New Mexico. Temperatures run near normal. Tomorrow looks to bring gusts of 35 to 45 mph over the central and northern mountains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the low teens to mid-teens over southeast Arizona, the White Mountains and Gila and the southern New Mexico lowlands. Temperatures run a few degrees below normal.",
-  "Sunday should bring gusts of 40 to 50 mph over the Rim country and White Mountains, west-central Arizona and the southern New Mexico lowlands, afternoon humidity in the single digits over southern Arizona, west-central Arizona and the White Mountains and Gila, and a good chance of wetting rain over the northeast New Mexico plains. Temperatures run well below normal. Monday brings gusts of 30 to 40 mph over west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the low teens to mid-teens over parts of Arizona and New Mexico.",
-  "Tuesday looks to bring gusts of 30 to 40 mph over central New Mexico and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Wednesday should bring gusts of 30 to 40 mph over the Sangre de Cristos. Temperatures run near normal. Thursday brings breezy afternoons over the eastern New Mexico plains, west-central Arizona and southeast Arizona and afternoon humidity in the mid-teens over the Sangre de Cristos. Temperatures run a few degrees below normal."
+  "An active, windy pattern looks to set up over the next week. Today brings gusts of 35 to 45 mph over parts of Arizona and New Mexico and afternoon humidity in the mid-teens over the northeast New Mexico plains. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 35 to 45 mph over the central and northern mountains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the low teens to mid-teens over southern New Mexico, southeast Arizona and the White Mountains and Gila.",
+  "Sunday should bring gusts of 40 to 50 mph over parts of Arizona and New Mexico, afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico, and a good chance of wetting rain over northern New Mexico. Temperatures run well below normal. Monday brings gusts of 30 to 40 mph over west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over southern Arizona, west-central Arizona and the southern New Mexico lowlands.",
+  "Tuesday looks to bring gusts of 30 to 40 mph over central New Mexico and the south-central New Mexico mountains. Temperatures run a few degrees below normal. Wednesday should bring breezy afternoons over parts of Arizona and New Mexico. Temperatures run near normal. Thursday brings breezy afternoons over the eastern New Mexico plains, west-central Arizona and southeast Arizona and afternoon humidity in the mid-teens over the White Mountains and Gila. Temperatures run a few degrees below normal."
  ],
  "fires": [
   {
    "name": "Marsh 2",
    "psa": "SW03",
-   "acres": 100,
+   "acres": 900,
    "contained": null,
    "lat": 32.8711,
    "lon": -114.4553,
    "discovered": "2026-12-11",
-   "sig": false,
+   "sig": true,
    "personnel": null,
    "complexity": "Type 4 Incident",
    "id": "2026-AZCRD-001093",
    "acres_24h": null,
-   "new_sig": false,
+   "new_sig": true,
    "growing": false,
    "days": 0
   }
@@ -1349,12 +1352,12 @@
     "sig_acres": 300
    },
    "SW03": {
-    "sig_fires": 0,
-    "growing": 0,
-    "acres": 0,
+    "sig_fires": 1,
+    "growing": 1,
+    "acres": 900,
     "acres_24h": 0,
     "personnel": 0,
-    "demand": 0,
+    "demand": 2,
     "sig_acres": 300
    },
    "SW04": {
@@ -1467,37 +1470,32 @@
    }
   },
   "gacc": {
-   "demand": "none",
-   "level": 0,
+   "demand": "moderate",
+   "level": 2,
    "trend": "steady",
-   "sig_fires": 0,
-   "new_sig_24h": 0,
+   "sig_fires": 1,
+   "new_sig_24h": 1,
    "growing": 0,
-   "acres": 0,
+   "acres": 900,
    "acres_24h": 0,
    "personnel": 0,
-   "psas_moderate_plus": 0
+   "psas_moderate_plus": 1
   },
   "trend": [
    {
     "date": "2026-12-11",
-    "sig_fires": 0,
-    "acres": 0,
+    "sig_fires": 1,
+    "acres": 900,
     "personnel": 0
    }
   ],
-  "created": "2026-12-11T23:48Z"
+  "created": "2026-12-12T06:11Z"
  },
  "official": {
-  "issued": "2026-12-10",
-  "fetched": "2026-12-11 16:48 UTC-07:00",
+  "issued": "2026-12-11",
+  "fetched": "2026-12-11 23:11 UTC-07:00",
   "psas": {
    "SW01": [
-    {
-     "category": "green",
-     "trigger": null,
-     "date": "2026-12-10"
-    },
     {
      "category": "green",
      "trigger": null,
@@ -1527,17 +1525,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW02": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1564,17 +1562,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW03": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1601,17 +1599,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW04": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1638,17 +1636,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW05": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1675,17 +1673,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW06N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1712,17 +1710,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW06S": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1749,17 +1747,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW07": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1786,17 +1784,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW08": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1823,17 +1821,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW09": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1860,17 +1858,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW10": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1897,17 +1895,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW11": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1934,17 +1932,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW12": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -1971,17 +1969,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW13": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -2008,17 +2006,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ],
    "SW14N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-10"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-11"
     },
     {
@@ -2045,12 +2043,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-16"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-17"
     }
    ]
   }
  },
  "resources": {
-  "checked": "2026-12-11 16:48 MST",
+  "checked": "2026-12-11 23:11 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
   ],
@@ -2496,7 +2499,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-11T23:57Z",
+  "updated": "2026-12-12T06:20Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -3920,13 +3923,28 @@
    }
   },
   "wind_trigger": {
-   "observed": 3,
+   "observed": 6,
    "forecast": 0,
    "hits": 0,
    "pod": 0,
    "far": null
   },
-  "fires": {},
+  "fires": {
+   "n": 1,
+   "fires": [
+    {
+     "name": "Marsh 2",
+     "psa": "SW03",
+     "date": "2026-12-11",
+     "acres": 900,
+     "category": "green",
+     "trigger": null,
+     "lead": 1
+    }
+   ],
+   "low_or_higher": 0,
+   "moderate_or_trigger": 0
+  },
   "stations": {
    "SW01": [
     {
@@ -4165,7 +4183,7 @@
    ]
   },
   "official": {
-   "n": 900,
+   "n": 1005,
    "agree": 100,
    "raised": 0,
    "lowered": 0,
@@ -4173,11 +4191,16 @@
    "pub_exact": 100,
    "auto_exact": 100,
    "wind": {
-    "observed": 3,
+    "observed": 6,
     "pub_hits": 0,
     "pub_issued": 0,
     "auto_hits": 0,
     "auto_issued": 0
+   },
+   "fires": {
+    "n": 1,
+    "pub_low_plus": 0,
+    "auto_low_plus": 0
    }
   },
   "area": {
@@ -4352,80 +4375,80 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 4.06,
-      "bias": -2.78,
+      "mae": 4.08,
+      "bias": -2.89,
       "n": 120
      },
      "2": {
-      "mae": 4.42,
-      "bias": -3.41,
+      "mae": 4.46,
+      "bias": -3.55,
       "n": 105
      },
      "3": {
-      "mae": 4.84,
-      "bias": -4.27,
+      "mae": 4.94,
+      "bias": -4.42,
       "n": 90
      },
      "4": {
-      "mae": 5.58,
-      "bias": -5.29,
+      "mae": 5.78,
+      "bias": -5.48,
       "n": 75
      },
      "5": {
-      "mae": 7.59,
-      "bias": -7.57,
+      "mae": 7.82,
+      "bias": -7.8,
       "n": 60
      },
      "6": {
-      "mae": 6.8,
-      "bias": -6.76,
+      "mae": 7.12,
+      "bias": -7.08,
       "n": 45
      }
     },
     "models": {
      "AIFS": {
-      "mae": 7.13,
-      "bias": -7.11,
+      "mae": 7.29,
+      "bias": -7.27,
       "n": 270
      },
      "AIGEFS": {
-      "mae": 7.01,
-      "bias": -6.99,
+      "mae": 7.14,
+      "bias": -7.13,
       "n": 315
      },
      "AIGFS": {
-      "mae": 4.48,
-      "bias": -3.69,
+      "mae": 4.56,
+      "bias": -3.81,
       "n": 210
      },
      "BLEND": {
-      "mae": 4.4,
-      "bias": -3.41,
+      "mae": 4.45,
+      "bias": -3.55,
       "n": 315
      },
      "GEFS": {
-      "mae": 5.94,
-      "bias": -5.77,
+      "mae": 6.08,
+      "bias": -5.9,
       "n": 315
      },
      "GFS": {
-      "mae": 4.05,
-      "bias": -2.54,
+      "mae": 4.17,
+      "bias": -2.67,
       "n": 315
      },
      "HRRR": {
-      "mae": 3.95,
-      "bias": -1.59,
+      "mae": 3.97,
+      "bias": -1.76,
       "n": 165
      },
      "IFS": {
-      "mae": 5.39,
-      "bias": -5.28,
+      "mae": 5.53,
+      "bias": -5.41,
       "n": 315
      },
      "NBM": {
-      "mae": 4.93,
-      "bias": -4.53,
+      "mae": 5.1,
+      "bias": -4.7,
       "n": 165
      }
     }
@@ -4435,65 +4458,65 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 5.34,
-      "bias": -2.95,
+      "mae": 5.32,
+      "bias": -2.92,
       "n": 120
      },
      "2": {
-      "mae": 6.51,
-      "bias": -3.59,
+      "mae": 6.49,
+      "bias": -3.56,
       "n": 105
      },
      "3": {
-      "mae": 6.79,
-      "bias": -4.8,
+      "mae": 6.76,
+      "bias": -4.77,
       "n": 90
      },
      "4": {
-      "mae": 6.62,
-      "bias": -5.06,
+      "mae": 6.58,
+      "bias": -5.02,
       "n": 75
      },
      "5": {
-      "mae": 7.91,
-      "bias": -7.55,
+      "mae": 7.86,
+      "bias": -7.5,
       "n": 60
      },
      "6": {
-      "mae": 8.02,
-      "bias": -7.4,
+      "mae": 7.96,
+      "bias": -7.34,
       "n": 45
      }
     },
     "models": {
      "BLEND": {
-      "mae": 6.15,
-      "bias": -3.69,
+      "mae": 6.12,
+      "bias": -3.66,
       "n": 315
      },
      "GFS": {
-      "mae": 8.14,
-      "bias": -7.46,
+      "mae": 8.12,
+      "bias": -7.44,
       "n": 315
      },
      "HRRR": {
-      "mae": 5.98,
-      "bias": -3.36,
+      "mae": 5.97,
+      "bias": -3.32,
       "n": 165
      },
      "IFS": {
-      "mae": 4.49,
-      "bias": -2.51,
+      "mae": 4.5,
+      "bias": -2.49,
       "n": 315
      },
      "NBM": {
-      "mae": 6.65,
-      "bias": -6.37,
+      "mae": 6.62,
+      "bias": -6.34,
       "n": 165
      },
      "RAP": {
-      "mae": 6.99,
-      "bias": -5.05,
+      "mae": 6.96,
+      "bias": -5.02,
       "n": 165
      }
     }
@@ -4949,140 +4972,140 @@
    },
    "wind": {
     "AIFS": {
-     "SW01": -3.45,
+     "SW01": -3.6,
      "SW02": -10.0,
-     "SW03": -7.16,
-     "SW04": -5.67,
-     "SW05": -6.98,
-     "SW06N": -7.26,
-     "SW06S": -8.33,
+     "SW03": -7.34,
+     "SW04": -5.68,
+     "SW05": -7.25,
+     "SW06N": -7.48,
+     "SW06S": -8.51,
      "SW07": -2.28,
-     "SW08": -4.22,
-     "SW09": -8.02,
+     "SW08": -4.07,
+     "SW09": -8.39,
      "SW10": -10.0,
      "SW11": -7.07,
      "SW12": -7.0,
-     "SW13": -6.88,
-     "SW14N": -6.59
+     "SW13": -7.4,
+     "SW14N": -6.54
     },
     "AIGEFS": {
-     "SW01": -4.2,
+     "SW01": -4.33,
      "SW02": -10.0,
-     "SW03": -6.36,
-     "SW04": -6.42,
-     "SW05": -5.97,
-     "SW06N": -6.73,
-     "SW06S": -8.15,
+     "SW03": -6.52,
+     "SW04": -6.43,
+     "SW05": -6.2,
+     "SW06N": -6.92,
+     "SW06S": -8.31,
      "SW07": -2.43,
-     "SW08": -4.16,
-     "SW09": -8.5,
+     "SW08": -4.04,
+     "SW09": -8.81,
      "SW10": -10.0,
      "SW11": -7.82,
      "SW12": -5.78,
-     "SW13": -8.36,
-     "SW14N": -6.95
+     "SW13": -8.82,
+     "SW14N": -6.91
     },
     "AIGFS": {
-     "SW01": 1.1,
+     "SW01": 0.98,
      "SW02": -9.33,
-     "SW03": -4.17,
-     "SW04": -4.08,
-     "SW05": -0.8,
-     "SW06N": -4.36,
-     "SW06S": -5.12,
+     "SW03": -4.33,
+     "SW04": -4.1,
+     "SW05": -1.02,
+     "SW06N": -4.54,
+     "SW06S": -5.27,
      "SW07": 0.09,
-     "SW08": -2.14,
-     "SW09": -5.93,
-     "SW10": -6.5,
+     "SW08": -2.02,
+     "SW09": -6.22,
+     "SW10": -7.0,
      "SW11": -3.63,
      "SW12": -2.43,
-     "SW13": -3.75,
-     "SW14N": -4.33
+     "SW13": -4.1,
+     "SW14N": -4.31
     },
     "GEFS": {
-     "SW01": -2.26,
+     "SW01": -2.39,
      "SW02": -10.0,
-     "SW03": -5.83,
-     "SW04": -5.22,
-     "SW05": -5.99,
-     "SW06N": -5.92,
-     "SW06S": -6.9,
+     "SW03": -5.99,
+     "SW04": -5.23,
+     "SW05": -6.22,
+     "SW06N": -6.11,
+     "SW06S": -7.05,
      "SW07": -0.85,
-     "SW08": -3.88,
-     "SW09": -8.45,
-     "SW10": -8.36,
+     "SW08": -3.76,
+     "SW09": -8.77,
+     "SW10": -8.91,
      "SW11": -4.9,
      "SW12": -4.29,
-     "SW13": -7.13,
-     "SW14N": -5.37
+     "SW13": -7.58,
+     "SW14N": -5.32
     },
     "GFS": {
-     "SW01": 0.36,
+     "SW01": 0.23,
      "SW02": -9.63,
-     "SW03": -2.65,
+     "SW03": -2.81,
      "SW04": -1.98,
-     "SW05": -3.14,
-     "SW06N": -4.14,
-     "SW06S": -4.29,
+     "SW05": -3.37,
+     "SW06N": -4.33,
+     "SW06S": -4.44,
      "SW07": 2.51,
-     "SW08": -0.26,
-     "SW09": -5.35,
-     "SW10": -3.04,
+     "SW08": -0.14,
+     "SW09": -5.66,
+     "SW10": -3.59,
      "SW11": -0.94,
      "SW12": -0.47,
-     "SW13": -2.79,
-     "SW14N": -2.25
+     "SW13": -3.24,
+     "SW14N": -2.21
     },
     "HRRR": {
-     "SW01": 3.64,
+     "SW01": 3.47,
      "SW02": -8.34,
-     "SW03": -3.08,
-     "SW04": -2.35,
-     "SW05": 0.46,
-     "SW06N": 1.17,
-     "SW06S": -1.06,
+     "SW03": -3.28,
+     "SW04": -2.36,
+     "SW05": 0.18,
+     "SW06N": 0.93,
+     "SW06S": -1.25,
      "SW07": 1.66,
-     "SW08": 1.93,
-     "SW09": -3.67,
-     "SW10": -0.08,
+     "SW08": 2.09,
+     "SW09": -4.06,
+     "SW10": -0.78,
      "SW11": -3.4,
      "SW12": -1.22,
-     "SW13": -4.86,
-     "SW14N": -4.72
+     "SW13": -5.44,
+     "SW14N": -4.66
     },
     "IFS": {
-     "SW01": -2.49,
+     "SW01": -2.63,
      "SW02": -10.0,
-     "SW03": -3.72,
+     "SW03": -3.88,
      "SW04": -4.7,
-     "SW05": -5.05,
-     "SW06N": -5.17,
-     "SW06S": -5.74,
+     "SW05": -5.27,
+     "SW06N": -5.35,
+     "SW06S": -5.89,
      "SW07": -1.14,
-     "SW08": -3.06,
-     "SW09": -6.16,
-     "SW10": -7.12,
+     "SW08": -2.94,
+     "SW09": -6.47,
+     "SW10": -7.68,
      "SW11": -6.16,
      "SW12": -3.78,
-     "SW13": -7.41,
-     "SW14N": -5.6
+     "SW13": -7.86,
+     "SW14N": -5.55
     },
     "NBM": {
-     "SW01": -2.01,
+     "SW01": -2.18,
      "SW02": -10.0,
-     "SW03": -5.32,
-     "SW04": -4.35,
-     "SW05": -4.54,
-     "SW06N": -3.68,
-     "SW06S": -4.73,
+     "SW03": -5.52,
+     "SW04": -4.36,
+     "SW05": -4.83,
+     "SW06N": -3.91,
+     "SW06S": -4.92,
      "SW07": -0.63,
-     "SW08": -1.9,
-     "SW09": -5.73,
-     "SW10": -3.49,
+     "SW08": -1.74,
+     "SW09": -6.13,
+     "SW10": -4.2,
      "SW11": -4.6,
      "SW12": -3.62,
-     "SW13": -6.12,
-     "SW14N": -5.52
+     "SW13": -6.7,
+     "SW14N": -5.46
     }
    },
    "gust": {
@@ -5097,10 +5120,10 @@
      "SW07": -1.26,
      "SW08": -6.26,
      "SW09": -10.48,
-     "SW10": -5.48,
+     "SW10": -5.17,
      "SW11": -5.65,
      "SW12": -9.09,
-     "SW13": -6.44,
+     "SW13": -6.37,
      "SW14N": -6.48
     },
     "HRRR": {
@@ -5114,10 +5137,10 @@
      "SW07": -0.48,
      "SW08": -0.51,
      "SW09": -5.92,
-     "SW10": 1.93,
+     "SW10": 2.33,
      "SW11": -5.98,
      "SW12": -6.83,
-     "SW13": -6.39,
+     "SW13": -6.31,
      "SW14N": -6.11
     },
     "IFS": {
@@ -5131,10 +5154,10 @@
      "SW07": 2.59,
      "SW08": 0.27,
      "SW09": -4.11,
-     "SW10": 0.78,
+     "SW10": 1.1,
      "SW11": -3.44,
      "SW12": -4.45,
-     "SW13": -4.73,
+     "SW13": -4.67,
      "SW14N": -3.9
     },
     "NBM": {
@@ -5148,11 +5171,11 @@
      "SW07": -1.4,
      "SW08": -4.9,
      "SW09": -7.51,
-     "SW10": -2.6,
+     "SW10": -2.19,
      "SW11": -6.18,
      "SW12": -10.56,
-     "SW13": -9.54,
-     "SW14N": -8.04
+     "SW13": -9.46,
+     "SW14N": -8.03
     },
     "RAP": {
      "SW01": 0.52,
@@ -5165,10 +5188,10 @@
      "SW07": -1.87,
      "SW08": -1.7,
      "SW09": -6.79,
-     "SW10": -0.84,
+     "SW10": -0.44,
      "SW11": -8.08,
      "SW12": -9.58,
-     "SW13": -8.68,
+     "SW13": -8.6,
      "SW14N": -7.56
     }
    },
@@ -5425,15 +5448,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-11T19Z",
-     "NBM 2026-12-11T19Z",
-     "NBM 2026-12-11T19Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z"
+     "GFS 2026-12-12T00Z",
+     "NBM 2026-12-12T01Z",
+     "NBM 2026-12-12T01Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z"
     ],
-    "source": "NBM 2026-12-11T19Z"
+    "source": "GFS 2026-12-12T00Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -5448,15 +5471,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-11T19Z",
-     "NBM 2026-12-11T19Z",
-     "NBM 2026-12-11T19Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z"
+     "GFS 2026-12-12T00Z",
+     "NBM 2026-12-12T01Z",
+     "NBM 2026-12-12T01Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z"
     ],
-    "source": "NBM 2026-12-11T19Z"
+    "source": "GFS 2026-12-12T00Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -5471,15 +5494,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z"
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z"
     ],
-    "source": "GFS 2026-12-11T18Z"
+    "source": "GFS 2026-12-12T00Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -5494,23 +5517,23 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-11T19Z",
-     "NBM 2026-12-11T19Z",
-     "NBM 2026-12-11T19Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z",
-     "GFS 2026-12-11T18Z"
+     "NBM 2026-12-12T01Z",
+     "NBM 2026-12-12T01Z",
+     "NBM 2026-12-12T01Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z",
+     "GFS 2026-12-12T00Z"
     ],
-    "source": "NBM 2026-12-11T19Z",
+    "source": "NBM 2026-12-12T01Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-11T18Z"
+    "total_source": "GFS 2026-12-12T00Z"
    }
   },
-  "source": "NBM 2026-12-11T19Z",
+  "source": "NBM 2026-12-12T01Z",
   "featured": {
    "field": "rh",
-   "day": 0,
+   "day": 2,
    "caption": "Minimum RH on the driest day"
   }
  }
