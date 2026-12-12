@@ -1,6 +1,51 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "flags": [
+  {
+   "station": "RTN",
+   "name": "Raton/Crews Fld",
+   "psa": "SW10",
+   "date": "2026-12-11",
+   "var": "gust",
+   "value": 71.35,
+   "reason": "71 vs 33 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 33.1,
+   "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-11",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "psa": "SW02",
+   "date": "2026-12-11",
+   "var": "wind",
+   "value": 9.0,
+   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-10",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
   {
    "station": "291408",
    "name": "Sandia Lab",
@@ -11,6 +56,17 @@
    "reason": "4.00\" with every nearby station dry",
    "kept": false,
    "neighbors": 0.0,
+   "net": "RAWS"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "psa": "SW02",
+   "date": "2026-12-10",
+   "var": "wind",
+   "value": 9.0,
+   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "kept": false,
    "net": "RAWS"
   },
   {
@@ -37,6 +93,28 @@
    "net": "ASOS"
   },
   {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-09",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "psa": "SW02",
+   "date": "2026-12-09",
+   "var": "wind",
+   "value": 9.0,
+   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
    "station": "RYN",
    "name": "Tucson/Ryan Fld",
    "psa": "SW06S",
@@ -59,6 +137,17 @@
    "net": "ASOS"
   },
   {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-08",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
    "station": "291408",
    "name": "Sandia Lab",
    "psa": "SW11",
@@ -66,6 +155,39 @@
    "var": "gust",
    "value": 166.0,
    "reason": "outside the possible range (0 to 100)",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "psa": "SW02",
+   "date": "2026-12-08",
+   "var": "wind",
+   "value": 9.0,
+   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-07",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "psa": "SW02",
+   "date": "2026-12-07",
+   "var": "wind",
+   "value": 9.0,
+   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -103,6 +225,28 @@
    "reason": "gust below the sustained wind (13 mph)",
    "kept": false,
    "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-06",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "psa": "SW02",
+   "date": "2026-12-06",
+   "var": "wind",
+   "value": 9.0,
+   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
   },
   {
    "station": "21207",
@@ -182,6 +326,17 @@
    "var": "gust",
    "value": 24.0,
    "reason": "gust below the sustained wind (86 mph)",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "psa": "SW02",
+   "date": "2026-12-05",
+   "var": "wind",
+   "value": 9.0,
+   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -633,61 +788,6 @@
    "kept": false,
    "neighbors": 80.0,
    "net": "RAWS"
-  },
-  {
-   "station": "20115",
-   "name": "Moss Basin",
-   "psa": "SW02",
-   "date": "2026-12-02",
-   "var": "bi",
-   "value": 0.0,
-   "reason": "jumped -30 in a day while nearby stations changed +0",
-   "kept": false
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-12-01",
-   "var": "gust",
-   "value": 32.22,
-   "reason": "gust below the sustained wind (36 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-12-01",
-   "var": "precip",
-   "value": 9.0,
-   "reason": "outside the possible range (0 to 6)",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-12-01",
-   "var": "gust",
-   "value": 19.0,
-   "reason": "gust below the sustained wind (21 mph)",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21411",
-   "name": "Carr",
-   "psa": "SW06S",
-   "date": "2026-12-01",
-   "var": "wind",
-   "value": 5.0,
-   "reason": "5 vs 28 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 27.9,
-   "net": "RAWS"
   }
  ],
  "repeat": [
@@ -698,6 +798,22 @@
    "days": 10,
    "last": "2026-12-05",
    "psa": "SW12"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "var": "wind",
+   "days": 10,
+   "last": "2026-12-11",
+   "psa": "SW12"
+  },
+  {
+   "station": "21501",
+   "name": "Smith Peak",
+   "var": "wind",
+   "days": 7,
+   "last": "2026-12-11",
+   "psa": "SW02"
   },
   {
    "station": "21207",
@@ -714,14 +830,6 @@
    "days": 6,
    "last": "2026-12-08",
    "psa": "SW11"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "var": "wind",
-   "days": 4,
-   "last": "2026-12-05",
-   "psa": "SW12"
   },
   {
    "station": "RYN",
@@ -764,6 +872,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 60,
+ "n": 69,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
