@@ -7,7 +7,7 @@
    "psa": "SW10",
    "date": "2026-12-11",
    "var": "gust",
-   "value": 71.35,
+   "value": 71.0,
    "reason": "71 vs 33 at 8 nearby stations",
    "kept": false,
    "neighbors": 33.1,

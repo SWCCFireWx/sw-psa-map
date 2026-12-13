@@ -1,4 +1,4 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,checked
 21501,Smith Peak,SW02,2026-12-11,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
 417103,The Bowl,SW12,2026-12-11,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
-RTN,Raton/Crews Fld,SW10,2026-12-11,gust,71.35,71 vs 33 at 8 nearby stations,False,33.1,ASOS,2026-12-12
+RTN,Raton/Crews Fld,SW10,2026-12-11,gust,71.0,71 vs 33 at 8 nearby stations,False,33.1,ASOS,2026-12-12
