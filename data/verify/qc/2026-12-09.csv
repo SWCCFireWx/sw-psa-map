@@ -1,5 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-LSB,Lordsburg,SW09,2026-12-09,gust,9.21,gust below the sustained wind (14 mph),False,,ASOS,2026-12-12
-21501,Smith Peak,SW02,2026-12-09,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
-417103,The Bowl,SW12,2026-12-09,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
-FMN,Farmington Regional,SW04,2026-12-09,wind,32.0,32 vs 6 at 8 nearby stations,False,6.0,ASOS,2026-12-12
+LSB,Lordsburg,SW09,2026-12-09,gust,9.21,gust below the sustained wind (14 mph),False,,ASOS,2026-12-13
+21501,Smith Peak,SW02,2026-12-09,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13
+417103,The Bowl,SW12,2026-12-09,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13
+FMN,Farmington Regional,SW04,2026-12-09,wind,32.0,32 vs 6 at 8 nearby stations,False,6.0,ASOS,2026-12-13

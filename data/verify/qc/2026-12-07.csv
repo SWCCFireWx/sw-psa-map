@@ -1,5 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-21207,Rincon,SW06S,2026-12-07,minrh,61.0,61 vs 26 at 7 nearby stations,False,26.2,RAWS,2026-12-12
-20508,Humbug Creek,SW02,2026-12-07,wind,36.0,36 vs 12 at 8 nearby stations,False,11.5,RAWS,2026-12-12
-21501,Smith Peak,SW02,2026-12-07,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
-417103,The Bowl,SW12,2026-12-07,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
+21207,Rincon,SW06S,2026-12-07,minrh,61.0,61 vs 26 at 7 nearby stations,False,26.2,RAWS,2026-12-13
+20508,Humbug Creek,SW02,2026-12-07,wind,36.0,36 vs 12 at 8 nearby stations,False,11.5,RAWS,2026-12-13
+21501,Smith Peak,SW02,2026-12-07,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13
+417103,The Bowl,SW12,2026-12-07,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13

@@ -1,6 +1,6 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-291408,Sandia Lab,SW11,2026-12-08,gust,166.0,outside the possible range (0 to 100),False,,RAWS,2026-12-12
-RYN,Tucson/Ryan Fld,SW06S,2026-12-08,wind,86.31,outside the possible range (0 to 70),False,,ASOS,2026-12-12
-RYN,Tucson/Ryan Fld,SW06S,2026-12-08,gust,16.11,gust below the sustained wind (86 mph),False,,ASOS,2026-12-12
-21501,Smith Peak,SW02,2026-12-08,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
-417103,The Bowl,SW12,2026-12-08,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,2026-12-12
+291408,Sandia Lab,SW11,2026-12-08,gust,166.0,outside the possible range (0 to 100),False,,RAWS,2026-12-13
+RYN,Tucson/Ryan Fld,SW06S,2026-12-08,wind,86.31,outside the possible range (0 to 70),False,,ASOS,2026-12-13
+RYN,Tucson/Ryan Fld,SW06S,2026-12-08,gust,16.11,gust below the sustained wind (86 mph),False,,ASOS,2026-12-13
+21501,Smith Peak,SW02,2026-12-08,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13
+417103,The Bowl,SW12,2026-12-08,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13
