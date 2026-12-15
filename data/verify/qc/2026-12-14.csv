@@ -1,0 +1,4 @@
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+20509,Stanton,SW02,2026-12-14,wind,37.0,37 vs 12 at 4 nearby stations,False,12.0,,2026-12-14
+AVQ,Tucson - Marana,SW06S,2026-12-14,gust,11.51,gust below the sustained wind (15 mph),False,,ASOS,2026-12-14
+N24,Questa,SW10,2026-12-14,minrh,18.22,18 vs 48 at 3 nearby stations,False,48.3,ASOS,2026-12-14

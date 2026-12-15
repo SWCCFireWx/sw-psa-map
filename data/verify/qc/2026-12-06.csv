@@ -1,5 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-BXK,Buckeye,SW03,2026-12-06,gust,11.51,gust below the sustained wind (13 mph),False,,ASOS,2026-12-13
-21207,Rincon,SW06S,2026-12-06,minrh,96.0,96 vs 30 at 7 nearby stations,False,30.0,RAWS,2026-12-13
-21501,Smith Peak,SW02,2026-12-06,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13
-417103,The Bowl,SW12,2026-12-06,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-13
+BXK,Buckeye,SW03,2026-12-06,gust,11.51,gust below the sustained wind (13 mph),False,,ASOS,2026-12-14
+21207,Rincon,SW06S,2026-12-06,minrh,96.0,96 vs 30 at 7 nearby stations,False,30.0,RAWS,2026-12-14
+21501,Smith Peak,SW02,2026-12-06,wind,9.0,same reading (9) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-14
+417103,The Bowl,SW12,2026-12-06,wind,0.0,same reading (0) 8 days in a row - sensor may be stuck,False,,RAWS,2026-12-14
