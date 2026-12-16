@@ -2,38 +2,14 @@
  "checked": "2026-12-16",
  "flags": [
   {
-   "station": "SOW",
-   "name": "Show Low Municipal",
-   "psa": "SW05",
+   "station": "FHU",
+   "name": "Fort Huachuca/Libby",
+   "psa": "SW06S",
    "date": "2026-12-16",
    "var": "gust",
-   "value": 12.66,
-   "reason": "gust below the sustained wind (14 mph)",
+   "value": 74.8,
+   "reason": "gust spike far above the sustained wind (0 mph), like debris or a bird on the sensor",
    "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-12-16",
-   "var": "tmax",
-   "value": 30.2,
-   "reason": "30 vs 50 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 49.9,
-   "net": "ASOS"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-12-16",
-   "var": "minrh",
-   "value": 80.06,
-   "reason": "80 vs 38 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 38.1,
    "net": "ASOS"
   },
   {
@@ -465,6 +441,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 34,
+ "n": 32,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

@@ -1,22 +1,22 @@
 {
  "run": {
-  "created": "2026-12-16T17:38Z",
+  "created": "2026-12-16T21:38Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-16T00Z"
+    "init": "2026-12-16T12Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-16T06Z"
+    "init": "2026-12-16T12Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-16T06Z"
+    "init": "2026-12-16T12Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-16T06Z"
+    "init": "2026-12-16T12Z"
    },
    {
     "model": "GFS",
@@ -24,7 +24,7 @@
    },
    {
     "model": "HRRR",
-    "init": "2026-12-16T12Z"
+    "init": "2026-12-16T18Z"
    },
    {
     "model": "IFS",
@@ -32,7 +32,7 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-16T13Z"
+    "init": "2026-12-16T19Z"
    },
    {
     "model": "RAP",
@@ -40,7 +40,7 @@
    },
    {
     "model": "RRFS",
-    "init": "2026-12-16T12Z"
+    "init": "2026-12-16T18Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -1153,12 +1153,15 @@
    },
    {
     "category": "brown",
-    "trigger": null,
-    "all_triggers": [],
+    "trigger": "W",
+    "all_triggers": [
+     "W"
+    ],
     "why": [
      "ERC 39.1 (fcst) is about the 61st percentile -> yellow.",
      "Fuel moisture: 100-hr 11.6%, 1000-hr 14.3%; KBDI 17.3.",
-     "Raised one level: critical crew/team availability with fires going."
+     "Raised one level: critical crew/team availability with fires going.",
+     "W: wind 33.5 / gust 55.9 mph with min RH 13.1%."
     ],
     "erc_pct": 61
    },
@@ -1350,9 +1353,9 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "An active, windy pattern looks to set up over the next week. Today brings gusts of 45 to 55 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of New Mexico, west-central Arizona and southeast Arizona. Temperatures run a few degrees below normal. Tomorrow and Friday look to bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal.",
-  "Saturday and Sunday should bring breezy afternoons over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees above normal. Monday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens over the northeast New Mexico plains, and a good chance of wetting rain over the Mogollon Rim. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely.",
-  "Tuesday looks to bring gusts over 50 mph over much of New Mexico, west-central Arizona and southeast Arizona, afternoon humidity in the low teens to mid-teens over western Arizona, and a good chance of wetting rain over the Rim country and White Mountains and northern New Mexico. Temperatures run well below normal. A cooling trend takes hold late in the period."
+  "There are a couple of periods of real concern in the week ahead. Today brings gusts of 45 to 55 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of New Mexico, west-central Arizona and southeast Arizona. Temperatures run a few degrees below normal. Tomorrow and Friday look to bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal.",
+  "Saturday and Sunday should bring breezy afternoons over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees above normal. Monday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens to mid-teens over the south-central New Mexico mountains and the northeast New Mexico plains, and a good chance of wetting rain over the Mogollon Rim. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely. Critical wind and very low humidity line up over the south-central New Mexico mountains, enough for a High Risk wind event.",
+  "Tuesday looks to bring gusts over 50 mph over much of New Mexico, west-central Arizona and southeast Arizona, afternoon humidity in the low teens to mid-teens over western Arizona, and a good chance of wetting rain over northern New Mexico and the White Mountains and Gila. Temperatures run well below normal. A cooling trend takes hold late in the period."
  ],
  "fires": [
   {
@@ -1623,11 +1626,11 @@
     "personnel": 42
    }
   ],
-  "created": "2026-12-16T17:27Z"
+  "created": "2026-12-16T21:25Z"
  },
  "official": {
   "issued": "2026-12-15",
-  "fetched": "2026-12-16 10:27 UTC-07:00",
+  "fetched": "2026-12-16 14:25 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2187,7 +2190,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-16 10:27 MST",
+  "checked": "2026-12-16 14:25 MST",
   "notes": [],
   "crews": {
    "pool": 11,
@@ -2631,7 +2634,7 @@
   "word": "critical"
  },
  "verification": {
-  "updated": "2026-12-16T17:38Z",
+  "updated": "2026-12-16T21:38Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -3031,7 +3034,7 @@
      },
      "SW02": {
       "mae": 4.16,
-      "bias": -2.88,
+      "bias": -2.87,
       "n": 36
      },
      "SW04": {
@@ -3185,7 +3188,7 @@
      },
      "SW06N": {
       "mae": 6.34,
-      "bias": -0.68,
+      "bias": -0.67,
       "n": 36
      },
      "SW06S": {
@@ -3658,7 +3661,7 @@
     },
     "IFS": {
      "SW01": 0.22,
-     "SW02": 8.32,
+     "SW02": 8.33,
      "SW04": -6.54,
      "SW05": 0.59,
      "SW06N": 9.26,
@@ -4794,7 +4797,7 @@
      },
      "GFS": {
       "mae": 0.01,
-      "bias": -0.01,
+      "bias": -0.0,
       "n": 540
      },
      "HRRR": {
@@ -5366,7 +5369,7 @@
      "SW07": -3.31,
      "SW08": -2.83,
      "SW09": -1.22,
-     "SW10": -0.78,
+     "SW10": -0.79,
      "SW13": -2.48,
      "SW14N": -6.17
     },
@@ -5579,15 +5582,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-16T13Z",
-     "NBM 2026-12-16T13Z",
-     "GFS 2026-12-16T12Z",
+     "NBM 2026-12-16T19Z",
+     "NBM 2026-12-16T19Z",
+     "NBM 2026-12-16T19Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z"
     ],
-    "source": "NBM 2026-12-16T13Z"
+    "source": "NBM 2026-12-16T19Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -5602,15 +5605,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-16T13Z",
-     "NBM 2026-12-16T13Z",
-     "GFS 2026-12-16T12Z",
+     "NBM 2026-12-16T19Z",
+     "NBM 2026-12-16T19Z",
+     "NBM 2026-12-16T19Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z"
     ],
-    "source": "NBM 2026-12-16T13Z"
+    "source": "NBM 2026-12-16T19Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -5648,24 +5651,24 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-16T13Z",
-     "NBM 2026-12-16T13Z",
-     "GFS 2026-12-16T12Z",
+     "NBM 2026-12-16T19Z",
+     "NBM 2026-12-16T19Z",
+     "NBM 2026-12-16T19Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z",
      "GFS 2026-12-16T12Z"
     ],
-    "source": "NBM 2026-12-16T13Z",
+    "source": "NBM 2026-12-16T19Z",
     "total": "maps/qpf_total.png",
     "total_source": "GFS 2026-12-16T12Z"
    }
   },
-  "source": "NBM 2026-12-16T13Z",
+  "source": "NBM 2026-12-16T19Z",
   "featured": {
-   "field": "outlook",
+   "field": "gust",
    "day": 5,
-   "caption": "PSA outlook on the first day of concern"
+   "caption": "Peak gusts on the first wind trigger day"
   }
  }
 }
