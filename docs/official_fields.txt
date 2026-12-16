@@ -1,9 +1,9 @@
 Day 1 attributes for one PSA:
 drynesscode = 1
 symbol = None
-timestampdate = 1797292800000
-forecastdatapointid = 9783075
+timestampdate = 1797379200000
+forecastdatapointid = 9783131
 type = None
-isvalid = 1
+isvalid = 0
 nat_code = 'SW04'
 gacc = 'Southwest'

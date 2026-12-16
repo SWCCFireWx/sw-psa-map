@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T02:42Z",
+ "updated": "2026-12-16T06:19Z",
  "window_days": 30,
  "vars": {
   "tmax": {
@@ -1683,10 +1683,10 @@
   ]
  },
  "official": {
-  "n": 1305,
+  "n": 1410,
   "agree": 100,
   "raised": 0,
-  "lowered": 0,
+  "lowered": 1,
   "verified_n": 1005,
   "pub_exact": 100,
   "auto_exact": 100,

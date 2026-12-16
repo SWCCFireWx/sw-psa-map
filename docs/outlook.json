@@ -1,10 +1,10 @@
 {
  "run": {
-  "created": "2026-12-16T02:42Z",
+  "created": "2026-12-16T06:19Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-15T12Z"
+    "init": "2026-12-16T00Z"
    },
    {
     "model": "AIGEFS",
@@ -12,15 +12,15 @@
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-15T18Z"
+    "init": "2026-12-16T00Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-15T18Z"
+    "init": "2026-12-16T00Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-15T18Z"
+    "init": "2026-12-16T00Z"
    },
    {
     "model": "HRRR",
@@ -32,15 +32,15 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-15T19Z"
+    "init": "2026-12-16T01Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-15T21Z"
+    "init": "2026-12-16T03Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-15T18Z"
+    "init": "2026-12-16T00Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -1082,7 +1082,7 @@
     "why": [
      "ERC 39.2 (fcst) is about the 61st percentile -> yellow.",
      "Fuel moisture: 100-hr 11.5%, 1000-hr 14.2%; KBDI 16.0.",
-     "W: wind 26.0 / gust 50.5 mph with min RH 13.3%."
+     "W: wind 28.5 / gust 50.5 mph with min RH 14.5%."
     ],
     "erc_pct": 61
    }
@@ -1248,9 +1248,9 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "There are a couple of periods of real concern in the week ahead. Today brings gusts of 30 to 40 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains and afternoon humidity in the low teens over southeast Arizona. Temperatures run a few degrees below normal. Tomorrow looks to bring gusts of 45 to 55 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of New Mexico, west-central Arizona and southeast Arizona.",
-  "Thursday and Friday should bring gusts of 30 to 40 mph over the eastern New Mexico plains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run near normal. Saturday brings breezy afternoons over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the low teens to mid-teens over west-central Arizona and southeast Arizona. Sunday looks to bring breezy afternoons over parts of Arizona and New Mexico and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees above normal.",
-  "Monday should bring gusts of 50 to 60 mph across the Southwest, afternoon humidity in the mid-teens over southeast Arizona, the White Mountains and Gila and the south-central New Mexico mountains, and a good chance of wetting rain over northwest Arizona. Temperatures run near normal. Critical wind and very low humidity line up over the south-central New Mexico mountains, enough for a High Risk wind event. Temperatures trend warmer late in the period."
+  "There are a couple of periods of real concern in the week ahead. Today brings gusts of 30 to 40 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains. Temperatures run well below normal. Tomorrow looks to bring gusts of 40 to 50 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of New Mexico, west-central Arizona and southeast Arizona. Temperatures run a few degrees below normal.",
+  "Thursday and Friday should bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal. Saturday brings breezy afternoons over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the low teens to mid-teens over west-central Arizona and southeast Arizona. Sunday looks to bring breezy afternoons over parts of Arizona and New Mexico and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees above normal.",
+  "Monday should bring gusts of 50 to 60 mph across the Southwest, afternoon humidity in the mid-teens over southeast Arizona, the White Mountains and Gila and the south-central New Mexico mountains, and a good chance of wetting rain over northern Arizona. Temperatures run near normal. Critical wind and very low humidity line up over the south-central New Mexico mountains, enough for a High Risk wind event. Temperatures trend warmer late in the period."
  ],
  "fires": [
   {
@@ -1515,18 +1515,13 @@
     "personnel": 42
    }
   ],
-  "created": "2026-12-16T02:33Z"
+  "created": "2026-12-16T06:08Z"
  },
  "official": {
-  "issued": "2026-12-14",
-  "fetched": "2026-12-15 19:33 UTC-07:00",
+  "issued": "2026-12-15",
+  "fetched": "2026-12-15 23:08 UTC-07:00",
   "psas": {
    "SW01": [
-    {
-     "category": "green",
-     "trigger": null,
-     "date": "2026-12-14"
-    },
     {
      "category": "green",
      "trigger": null,
@@ -1556,17 +1551,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW02": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1593,17 +1588,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW03": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1630,17 +1625,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW04": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1667,17 +1662,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW05": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1704,17 +1699,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW06N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1741,17 +1736,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW06S": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1778,17 +1773,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW07": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1815,17 +1810,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW08": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1852,17 +1847,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW09": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1889,17 +1884,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW10": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1926,17 +1921,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW11": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -1963,17 +1958,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW12": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -2000,17 +1995,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW13": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -2037,17 +2032,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ],
    "SW14N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-14"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-15"
     },
     {
@@ -2074,12 +2069,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-20"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-21"
     }
    ]
   }
  },
  "resources": {
-  "checked": "2026-12-15 19:33 MST",
+  "checked": "2026-12-15 23:08 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
   ],
@@ -2525,7 +2525,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-16T02:42Z",
+  "updated": "2026-12-16T06:19Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -4209,10 +4209,10 @@
    ]
   },
   "official": {
-   "n": 1305,
+   "n": 1410,
    "agree": 100,
    "raised": 0,
-   "lowered": 0,
+   "lowered": 1,
    "verified_n": 1005,
    "pub_exact": 100,
    "auto_exact": 100,
@@ -5472,15 +5472,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-15T19Z",
-     "NBM 2026-12-15T19Z",
-     "NBM 2026-12-15T19Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z"
+     "GFS 2026-12-16T00Z",
+     "NBM 2026-12-16T01Z",
+     "NBM 2026-12-16T01Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z"
     ],
-    "source": "NBM 2026-12-15T19Z"
+    "source": "GFS 2026-12-16T00Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -5495,15 +5495,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-15T19Z",
-     "NBM 2026-12-15T19Z",
-     "NBM 2026-12-15T19Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z"
+     "GFS 2026-12-16T00Z",
+     "NBM 2026-12-16T01Z",
+     "NBM 2026-12-16T01Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z"
     ],
-    "source": "NBM 2026-12-15T19Z"
+    "source": "GFS 2026-12-16T00Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -5518,15 +5518,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z"
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z"
     ],
-    "source": "GFS 2026-12-15T18Z"
+    "source": "GFS 2026-12-16T00Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -5541,20 +5541,20 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-15T19Z",
-     "NBM 2026-12-15T19Z",
-     "NBM 2026-12-15T19Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z",
-     "GFS 2026-12-15T18Z"
+     "NBM 2026-12-16T01Z",
+     "NBM 2026-12-16T01Z",
+     "NBM 2026-12-16T01Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z",
+     "GFS 2026-12-16T00Z"
     ],
-    "source": "NBM 2026-12-15T19Z",
+    "source": "NBM 2026-12-16T01Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-15T18Z"
+    "total_source": "GFS 2026-12-16T00Z"
    }
   },
-  "source": "NBM 2026-12-15T19Z",
+  "source": "NBM 2026-12-16T01Z",
   "featured": {
    "field": "gust",
    "day": 6,
