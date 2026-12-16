@@ -1,16 +1,14 @@
 {
- "checked": "2026-12-15 23:08 MST",
- "notes": [
-  "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
- ],
+ "checked": "2026-12-16 10:27 MST",
+ "notes": [],
  "crews": {
-  "pool": 12,
+  "pool": 11,
   "available": 0,
   "committed": 0,
   "out_of_area": 0,
   "pct": 0,
   "availability": "minimum",
-  "stress": 0,
+  "stress": 3,
   "by_kind": {
    "SWA Type 1 IHC": {
     "total": 20,
@@ -22,15 +20,15 @@
    },
    "SWA Type 2IA": {
     "total": 13,
-    "end_season": 1,
-    "pool": 12,
+    "end_season": 2,
+    "pool": 11,
     "available": 0,
     "committed": 0,
     "out_of_area": 0
    }
   },
-  "updated": "2026-11-12",
-  "stale": true,
+  "updated": "2026-12-16",
+  "stale": false,
   "rows": [
    {
     "name": "Aravaipa",
@@ -213,15 +211,6 @@
     "incident": ""
    },
    {
-    "name": "Pecos River*",
-    "kind": "SWA Type 2IA",
-    "status": "U",
-    "type": "CR2I",
-    "gacc": "",
-    "state": "",
-    "incident": ""
-   },
-   {
     "name": "San Carlos 1",
     "kind": "SWA Type 2IA",
     "status": "U",
@@ -321,6 +310,15 @@
     "incident": ""
    },
    {
+    "name": "Pecos River*",
+    "kind": "SWA Type 2IA",
+    "status": "UE",
+    "type": "CR2I",
+    "gacc": "",
+    "state": "",
+    "incident": ""
+   },
+   {
     "name": "Mimbres*",
     "kind": "SWA Type 2IA",
     "status": "UE",
@@ -340,7 +338,7 @@
   "t3_pool": 0,
   "stress": 0,
   "level": "none",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "stale": false,
   "rows": [
    {
@@ -441,6 +439,6 @@
    }
   ]
  },
- "stress": 0,
- "word": "none"
+ "stress": 3,
+ "word": "critical"
 }

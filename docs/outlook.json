@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-16T06:19Z",
+  "created": "2026-12-16T17:38Z",
   "models": [
    {
     "model": "AIFS",
@@ -8,51 +8,51 @@
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-15T18Z"
+    "init": "2026-12-16T06Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-16T00Z"
+    "init": "2026-12-16T06Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-16T00Z"
+    "init": "2026-12-16T06Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-16T00Z"
+    "init": "2026-12-16T12Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-16T00Z"
+    "init": "2026-12-16T12Z"
    },
    {
     "model": "IFS",
-    "init": "2026-12-15T12Z"
+    "init": "2026-12-16T00Z"
    },
    {
     "model": "NBM",
-    "init": "2026-12-16T01Z"
+    "init": "2026-12-16T13Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-16T03Z"
+    "init": "2026-12-16T15Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-16T00Z"
+    "init": "2026-12-16T12Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
  },
  "days": [
-  "2026-12-15",
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
   "2026-12-19",
   "2026-12-20",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22"
  ],
  "outlook": {
   "SW01": [
@@ -61,109 +61,9 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.3 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 17.7%, 1000-hr 18.8%; KBDI 1.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 24
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.9 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 17.1%, 1000-hr 18.7%; KBDI 1.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 27
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 24.9 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 16.4%, 1000-hr 18.6%; KBDI 1.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 31
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 25.7 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 15.7%, 1000-hr 18.4%; KBDI 1.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 32
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 26.7 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 15.0%, 1000-hr 18.2%; KBDI 1.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 34
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 28.1 (fcst) is about the 37th percentile -> green.",
-     "Fuel moisture: 100-hr 14.3%, 1000-hr 17.9%; KBDI 1.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 37
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 28.5 (fcst) is about the 38th percentile -> green.",
-     "Fuel moisture: 100-hr 13.8%, 1000-hr 17.6%; KBDI 1.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 38
-   }
-  ],
-  "SW02": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.3 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 12.5%, 1000-hr 15.8%; KBDI 6.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 21
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 34.4 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 12.3%, 1000-hr 15.5%; KBDI 7.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 23
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 35.9 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 12.0%, 1000-hr 15.3%; KBDI 8.0.",
+     "ERC 22.2 (fcst) is about the 26th percentile -> green.",
+     "Fuel moisture: 100-hr 17.4%, 1000-hr 18.8%; KBDI 1.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 26
@@ -173,19 +73,21 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 11.6%, 1000-hr 15.0%; KBDI 9.3.",
+     "ERC 24.1 (fcst) is about the 29th percentile -> green.",
+     "Fuel moisture: 100-hr 16.8%, 1000-hr 18.6%; KBDI 1.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 28
+    "erc_pct": 29
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.3 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 11.2%, 1000-hr 14.7%; KBDI 10.0.",
+     "ERC 25 (fcst) is about the 31st percentile -> green.",
+     "Fuel moisture: 100-hr 16.2%, 1000-hr 18.5%; KBDI 1.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 31
@@ -195,8 +97,9 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 39.3 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 10.8%, 1000-hr 14.4%; KBDI 11.0.",
+     "ERC 25.9 (fcst) is about the 33rd percentile -> green.",
+     "Fuel moisture: 100-hr 15.4%, 1000-hr 18.3%; KBDI 1.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 33
@@ -206,11 +109,122 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 39.6 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 10.6%, 1000-hr 14.2%; KBDI 12.3.",
+     "ERC 27.5 (fcst) is about the 36th percentile -> green.",
+     "Fuel moisture: 100-hr 14.7%, 1000-hr 18.1%; KBDI 1.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 34
+    "erc_pct": 36
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 27.7 (fcst) is about the 36th percentile -> green.",
+     "Fuel moisture: 100-hr 14.2%, 1000-hr 17.8%; KBDI 1.7.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 36
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 19 (fcst) is about the 21st percentile -> green.",
+     "Fuel moisture: 100-hr 14.4%, 1000-hr 17.8%; KBDI 1.7.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 21
+   }
+  ],
+  "SW02": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.3 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 12.2%, 1000-hr 15.5%; KBDI 7.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 23
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35.7 (fcst) is about the 26th percentile -> green.",
+     "Fuel moisture: 100-hr 12.1%, 1000-hr 15.3%; KBDI 8.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 26
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 36.8 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 11.7%, 1000-hr 15.1%; KBDI 9.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 28
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 37.7 (fcst) is about the 30th percentile -> green.",
+     "Fuel moisture: 100-hr 11.4%, 1000-hr 14.8%; KBDI 10.7.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 30
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 38.9 (fcst) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 11.0%, 1000-hr 14.5%; KBDI 12.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 32
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 38.9 (fcst) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 10.8%, 1000-hr 14.2%; KBDI 13.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 32
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.1 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 10.9%, 1000-hr 14.1%; KBDI 14.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 23
    }
   ],
   "SW03": [
@@ -220,8 +234,9 @@
     "all_triggers": [],
     "why": [
      "ERC 38.5 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.4%; KBDI 637.0.",
+     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.2%; KBDI 637.0.",
      "Fire on the ground: low resource demand.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 16
@@ -231,32 +246,35 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 39.1 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 11.6%, 1000-hr 14.2%; KBDI 637.0.",
+     "ERC 39.8 (fcst) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.0%; KBDI 637.0.",
      "Fire on the ground: low resource demand.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 16
+    "erc_pct": 17
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 40.5 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 11.3%, 1000-hr 13.9%; KBDI 637.0.",
+     "ERC 41.4 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 11.2%, 1000-hr 13.8%; KBDI 637.0.",
      "Fire on the ground: low resource demand.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 18
+    "erc_pct": 20
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 42.5 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 10.9%, 1000-hr 13.6%; KBDI 637.0.",
+     "ERC 43 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 10.8%, 1000-hr 13.4%; KBDI 637.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 22
@@ -266,8 +284,21 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 44.1 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 10.5%, 1000-hr 13.3%; KBDI 637.0.",
+     "ERC 44.4 (fcst) is about the 25th percentile -> green.",
+     "Fuel moisture: 100-hr 10.4%, 1000-hr 13.1%; KBDI 637.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 25
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 43.8 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 10.2%, 1000-hr 12.8%; KBDI 637.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 24
@@ -277,19 +308,9 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 45.5 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 10.1%, 1000-hr 13.0%; KBDI 637.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 27
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 45.1 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 9.8%, 1000-hr 12.7%; KBDI 637.0.",
+     "ERC 44.8 (fcst) is about the 26th percentile -> green.",
+     "Fuel moisture: 100-hr 10.2%, 1000-hr 12.6%; KBDI 637.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 26
@@ -301,120 +322,9 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 18.6%, 1000-hr 18.6%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 30
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.2 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 17.9%, 1000-hr 18.7%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 32
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23.8 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 17.3%, 1000-hr 18.6%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 34
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 24.2 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 16.7%, 1000-hr 18.5%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 34
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 24.9 (fcst) is about the 35th percentile -> green.",
-     "Fuel moisture: 100-hr 16.1%, 1000-hr 18.4%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 35
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 25.5 (fcst) is about the 36th percentile -> green.",
-     "Fuel moisture: 100-hr 15.4%, 1000-hr 18.2%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 36
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 26.2 (fcst) is about the 37th percentile -> green.",
-     "Fuel moisture: 100-hr 14.8%, 1000-hr 18.1%; KBDI 0.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 37
-   }
-  ],
-  "SW05": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.7 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 17.3%, 1000-hr 18.8%; KBDI 1.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 24
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23.6 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 16.5%, 1000-hr 18.7%; KBDI 1.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 26
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 25.6 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 15.8%, 1000-hr 18.5%; KBDI 1.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 30
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 26 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 15.1%, 1000-hr 18.4%; KBDI 1.3.",
+     "ERC 21.6 (fcst) is about the 31st percentile -> green.",
+     "Fuel moisture: 100-hr 18.2%, 1000-hr 18.7%; KBDI 0.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 31
@@ -424,166 +334,21 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.4 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 14.4%, 1000-hr 18.0%; KBDI 1.3.",
+     "ERC 22.7 (fcst) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 17.8%, 1000-hr 18.7%; KBDI 0.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 34
+    "erc_pct": 32
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.4 (fcst) is about the 37th percentile -> green.",
-     "Fuel moisture: 100-hr 13.8%, 1000-hr 17.7%; KBDI 1.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 37
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 29 (fcst) is about the 38th percentile -> green.",
-     "Fuel moisture: 100-hr 13.4%, 1000-hr 17.4%; KBDI 2.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 38
-   }
-  ],
-  "SW06N": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 29 (fcst) is about the 14th percentile -> green.",
-     "Fuel moisture: 100-hr 13.4%, 1000-hr 17.4%; KBDI 13.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 14
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 30.1 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 17.1%; KBDI 13.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 15
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31.5 (fcst) is about the 17th percentile -> green.",
-     "Fuel moisture: 100-hr 12.8%, 1000-hr 16.7%; KBDI 15.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 17
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 32.6 (fcst) is about the 19th percentile -> green.",
-     "Fuel moisture: 100-hr 12.4%, 1000-hr 16.3%; KBDI 16.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 19
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 34 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 12.1%, 1000-hr 16.0%; KBDI 17.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 21
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 34.9 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 11.8%, 1000-hr 15.6%; KBDI 19.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 36.1 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 11.6%, 1000-hr 15.2%; KBDI 20.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 24
-   }
-  ],
-  "SW06S": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 27.4 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 16.0%, 1000-hr 17.6%; KBDI 156.2.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 20
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 28.9 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 15.5%, 1000-hr 17.4%; KBDI 157.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 23
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 30.5 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 14.8%, 1000-hr 17.1%; KBDI 158.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 27
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31.6 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 14.2%, 1000-hr 16.8%; KBDI 159.2.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 29
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.4 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 13.6%, 1000-hr 16.6%; KBDI 160.0.",
+     "ERC 23.2 (fcst) is about the 33rd percentile -> green.",
+     "Fuel moisture: 100-hr 17.3%, 1000-hr 18.6%; KBDI 0.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 33
@@ -593,122 +358,71 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35 (fcst) is about the 37th percentile -> green.",
-     "Fuel moisture: 100-hr 13.0%, 1000-hr 16.2%; KBDI 160.8.",
+     "ERC 23.6 (fcst) is about the 34th percentile -> green.",
+     "Fuel moisture: 100-hr 16.6%, 1000-hr 18.5%; KBDI 0.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 37
+    "erc_pct": 34
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.3 (fcst) is about the 40th percentile -> green.",
-     "Fuel moisture: 100-hr 12.4%, 1000-hr 15.9%; KBDI 162.2.",
+     "ERC 24.6 (fcst) is about the 35th percentile -> green.",
+     "Fuel moisture: 100-hr 15.9%, 1000-hr 18.3%; KBDI 0.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 40
+    "erc_pct": 35
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 25.6 (fcst) is about the 36th percentile -> green.",
+     "Fuel moisture: 100-hr 15.3%, 1000-hr 18.2%; KBDI 0.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 36
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 23.3 (fcst) is about the 33rd percentile -> green.",
+     "Fuel moisture: 100-hr 15.2%, 1000-hr 18.2%; KBDI 0.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 33
    }
   ],
-  "SW07": [
+  "SW05": [
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 18.4 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 21.0%, 1000-hr 18.8%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 20
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 19.9 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 20.1%, 1000-hr 19.1%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 20.9 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 19.4%, 1000-hr 19.1%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 23
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 17.3 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 18.9%, 1000-hr 19.2%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 18
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 20.1 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 18.4%, 1000-hr 19.3%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 21.8 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 17.8%, 1000-hr 19.3%; KBDI 20.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 24
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.8 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 16.9%, 1000-hr 19.2%; KBDI 20.3.",
+     "ERC 23.4 (fcst) is about the 26th percentile -> green.",
+     "Fuel moisture: 100-hr 16.5%, 1000-hr 18.6%; KBDI 2.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 26
-   }
-  ],
-  "SW08": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 27.1 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 16.4%, 1000-hr 17.3%; KBDI 2.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 27
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 15.8%, 1000-hr 17.3%; KBDI 2.8.",
+     "ERC 25.1 (fcst) is about the 29th percentile -> green.",
+     "Fuel moisture: 100-hr 15.8%, 1000-hr 18.5%; KBDI 2.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 29
@@ -718,8 +432,353 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.8 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 15.2%, 1000-hr 17.2%; KBDI 3.0.",
+     "ERC 25.5 (fcst) is about the 30th percentile -> green.",
+     "Fuel moisture: 100-hr 15.2%, 1000-hr 18.4%; KBDI 2.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 30
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 26.5 (fcst) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 14.6%, 1000-hr 18.1%; KBDI 2.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 32
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 27.9 (fcst) is about the 36th percentile -> green.",
+     "Fuel moisture: 100-hr 14.0%, 1000-hr 17.7%; KBDI 2.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 36
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 28.4 (fcst) is about the 37th percentile -> green.",
+     "Fuel moisture: 100-hr 13.6%, 1000-hr 17.4%; KBDI 3.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 37
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 20.9 (fcst) is about the 21st percentile -> green.",
+     "Fuel moisture: 100-hr 13.8%, 1000-hr 17.5%; KBDI 3.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 21
+   }
+  ],
+  "SW06N": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.9 (fcst) is about the 15th percentile -> green.",
+     "Fuel moisture: 100-hr 13.2%, 1000-hr 17.1%; KBDI 13.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 15
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 31.1 (fcst) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 13.0%, 1000-hr 16.8%; KBDI 15.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 17
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.1 (fcst) is about the 18th percentile -> green.",
+     "Fuel moisture: 100-hr 12.6%, 1000-hr 16.4%; KBDI 16.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 18
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.3 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 12.3%, 1000-hr 16.0%; KBDI 18.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 20
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.3 (fcst) is about the 21st percentile -> green.",
+     "Fuel moisture: 100-hr 12.0%, 1000-hr 15.6%; KBDI 19.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 21
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35.4 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 11.9%, 1000-hr 15.3%; KBDI 21.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 23
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 25.9 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 11.9%, 1000-hr 15.4%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 10
+   }
+  ],
+  "SW06S": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 28.4 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 15.7%, 1000-hr 17.4%; KBDI 157.2.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 22
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.8 (fcst) is about the 25th percentile -> green.",
+     "Fuel moisture: 100-hr 15.1%, 1000-hr 17.2%; KBDI 158.2.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 25
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 31.2 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 14.5%, 1000-hr 17.0%; KBDI 159.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 28
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.8 (fcst) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 13.9%, 1000-hr 16.7%; KBDI 161.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 32
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.6 (fcst) is about the 36th percentile -> green.",
+     "Fuel moisture: 100-hr 13.2%, 1000-hr 16.3%; KBDI 161.8.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 36
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35.9 (fcst) is about the 39th percentile -> green.",
+     "Fuel moisture: 100-hr 12.6%, 1000-hr 16.1%; KBDI 163.2.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 39
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 31.6 (fcst) is about the 29th percentile -> green.",
+     "Fuel moisture: 100-hr 12.6%, 1000-hr 15.8%; KBDI 164.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 29
+   }
+  ],
+  "SW07": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 18.8 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 20.6%, 1000-hr 19.1%; KBDI 20.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 20
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 20.5 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 19.9%, 1000-hr 19.2%; KBDI 20.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 22
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 20.4 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 19.3%, 1000-hr 19.3%; KBDI 20.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 22
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 20.1 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 18.5%, 1000-hr 19.2%; KBDI 20.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 22
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 21.9 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 17.7%, 1000-hr 19.3%; KBDI 20.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 24
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 23.1 (fcst) is about the 26th percentile -> green.",
+     "Fuel moisture: 100-hr 16.7%, 1000-hr 19.2%; KBDI 20.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 26
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 21.4 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 16.3%, 1000-hr 19.1%; KBDI 20.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 24
+   }
+  ],
+  "SW08": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 27.4 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 16.1%, 1000-hr 17.3%; KBDI 2.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 28
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 28.7 (fcst) is about the 31st percentile -> green.",
+     "Fuel moisture: 100-hr 15.5%, 1000-hr 17.3%; KBDI 2.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 31
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.7 (fcst) is about the 34th percentile -> green.",
+     "Fuel moisture: 100-hr 15.0%, 1000-hr 17.1%; KBDI 2.8.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 34
@@ -730,7 +789,8 @@
     "all_triggers": [],
     "why": [
      "ERC 30.3 (fcst) is about the 35th percentile -> green.",
-     "Fuel moisture: 100-hr 14.6%, 1000-hr 17.1%; KBDI 3.2.",
+     "Fuel moisture: 100-hr 14.3%, 1000-hr 17.0%; KBDI 3.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 35
@@ -740,19 +800,9 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31 (fcst) is about the 37th percentile -> green.",
-     "Fuel moisture: 100-hr 14.0%, 1000-hr 16.9%; KBDI 3.2.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 37
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31.5 (fcst) is about the 38th percentile -> green.",
-     "Fuel moisture: 100-hr 13.4%, 1000-hr 16.7%; KBDI 3.5.",
+     "ERC 31.2 (fcst) is about the 38th percentile -> green.",
+     "Fuel moisture: 100-hr 13.7%, 1000-hr 16.8%; KBDI 3.5.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 38
@@ -762,11 +812,24 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.4 (fcst) is about the 41st percentile -> green.",
-     "Fuel moisture: 100-hr 12.9%, 1000-hr 16.5%; KBDI 4.0.",
+     "ERC 31.9 (fcst) is about the 39th percentile -> green.",
+     "Fuel moisture: 100-hr 13.2%, 1000-hr 16.6%; KBDI 4.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 41
+    "erc_pct": 39
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.3 (fcst) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 13.2%, 1000-hr 16.6%; KBDI 4.2.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 32
    }
   ],
   "SW09": [
@@ -775,19 +838,21 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.3 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 12.9%, 1000-hr 15.7%; KBDI 151.0.",
+     "ERC 34.1 (fcst) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 12.7%, 1000-hr 15.5%; KBDI 151.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 16
+    "erc_pct": 17
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.8 (fcst) is about the 19th percentile -> green.",
-     "Fuel moisture: 100-hr 12.6%, 1000-hr 15.5%; KBDI 151.0.",
+     "ERC 35 (fcst) is about the 19th percentile -> green.",
+     "Fuel moisture: 100-hr 12.4%, 1000-hr 15.3%; KBDI 151.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 19
@@ -797,166 +862,33 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.6 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 12.2%, 1000-hr 15.3%; KBDI 151.3.",
+     "ERC 36 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 12.1%, 1000-hr 15.1%; KBDI 151.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 21
+    "erc_pct": 22
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.5 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 11.9%, 1000-hr 15.1%; KBDI 151.3.",
+     "ERC 36.9 (fcst) is about the 25th percentile -> green.",
+     "Fuel moisture: 100-hr 11.8%, 1000-hr 14.9%; KBDI 151.7.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 24
+    "erc_pct": 25
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.6 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 11.6%, 1000-hr 14.8%; KBDI 151.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 27
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 38.5 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 11.2%, 1000-hr 14.6%; KBDI 151.7.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 30
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 39.6 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 11.0%, 1000-hr 14.3%; KBDI 152.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 33
-   }
-  ],
-  "SW10": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 12.6 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 18.5%, 1000-hr 18.4%; KBDI 8.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 15
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 12.9 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 18.8%, 1000-hr 18.4%; KBDI 8.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 16
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 8.9 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 19.7%, 1000-hr 18.7%; KBDI 8.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 9
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 8.1 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 20.5%, 1000-hr 18.7%; KBDI 8.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 8
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 7.6 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 21.1%, 1000-hr 18.9%; KBDI 8.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 8
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 6.9 (fcst) is about the 7th percentile -> green.",
-     "Fuel moisture: 100-hr 21.6%, 1000-hr 19.1%; KBDI 8.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 7
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 11.2 (fcst) is about the 13th percentile -> green.",
-     "Fuel moisture: 100-hr 22.0%, 1000-hr 19.2%; KBDI 8.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 13
-   }
-  ],
-  "SW11": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 30.8 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 13.5%, 1000-hr 16.1%; KBDI 22.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 20
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 32 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 15.9%; KBDI 22.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 24
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.2 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 12.8%, 1000-hr 15.7%; KBDI 22.5.",
+     "ERC 38 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 11.5%, 1000-hr 14.7%; KBDI 152.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 28
@@ -966,8 +898,145 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.9 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 12.5%, 1000-hr 15.6%; KBDI 22.5.",
+     "ERC 39.2 (fcst) is about the 32nd percentile -> green.",
+     "Fuel moisture: 100-hr 11.2%, 1000-hr 14.4%; KBDI 152.7.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 32
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 38.1 (fcst) is about the 29th percentile -> green.",
+     "Fuel moisture: 100-hr 11.1%, 1000-hr 14.2%; KBDI 153.7.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 29
+   }
+  ],
+  "SW10": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 13.3 (fcst) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 18.8%, 1000-hr 18.4%; KBDI 3.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 16
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 13.1 (fcst) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 19.8%, 1000-hr 18.5%; KBDI 3.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 16
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 8.4 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 20.6%, 1000-hr 18.8%; KBDI 3.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 7.5 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 21.2%, 1000-hr 18.9%; KBDI 3.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 8
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 8.8 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 21.7%, 1000-hr 19.1%; KBDI 3.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 9
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 12.9 (fcst) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 21.7%, 1000-hr 19.2%; KBDI 4.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 16
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 12.4 (fcst) is about the 15th percentile -> green.",
+     "Fuel moisture: 100-hr 21.5%, 1000-hr 19.5%; KBDI 4.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 15
+   }
+  ],
+  "SW11": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.1 (fcst) is about the 25th percentile -> green.",
+     "Fuel moisture: 100-hr 13.2%, 1000-hr 15.9%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 25
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.1 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 12.9%, 1000-hr 15.8%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 28
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.8 (fcst) is about the 30th percentile -> green.",
+     "Fuel moisture: 100-hr 12.6%, 1000-hr 15.6%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 30
@@ -977,19 +1046,21 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.7 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 12.2%, 1000-hr 15.4%; KBDI 22.5.",
+     "ERC 34 (fcst) is about the 31st percentile -> green.",
+     "Fuel moisture: 100-hr 12.3%, 1000-hr 15.4%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 33
+    "erc_pct": 31
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 11.9%, 1000-hr 15.1%; KBDI 22.5.",
+     "ERC 34.9 (fcst) is about the 34th percentile -> green.",
+     "Fuel moisture: 100-hr 12.0%, 1000-hr 15.2%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 34
@@ -999,11 +1070,24 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.9 (fcst) is about the 37th percentile -> green.",
-     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.9%; KBDI 22.5.",
+     "ERC 35.8 (fcst) is about the 36th percentile -> green.",
+     "Fuel moisture: 100-hr 11.8%, 1000-hr 15.0%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 37
+    "erc_pct": 36
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34 (fcst) is about the 31st percentile -> green.",
+     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.8%; KBDI 22.5.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 31
    }
   ],
   "SW12": [
@@ -1012,19 +1096,21 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.5 (fcst) is about the 42nd percentile -> green.",
-     "Fuel moisture: 100-hr 13.1%, 1000-hr 15.0%; KBDI 13.7.",
+     "ERC 34.8 (fcst) is about the 47th percentile -> green.",
+     "Fuel moisture: 100-hr 13.1%, 1000-hr 15.0%; KBDI 14.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 42
+    "erc_pct": 47
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.4 (fcst) is about the 49th percentile -> green.",
-     "Fuel moisture: 100-hr 12.9%, 1000-hr 14.9%; KBDI 13.7.",
+     "ERC 35.5 (fcst) is about the 49th percentile -> green.",
+     "Fuel moisture: 100-hr 13.1%, 1000-hr 14.9%; KBDI 14.7.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 49
@@ -1034,19 +1120,9 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.6 (fcst) is about the 50th percentile -> green.",
-     "Fuel moisture: 100-hr 12.7%, 1000-hr 14.8%; KBDI 14.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 50
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 36.3 (fcst) is about the 52nd percentile -> green.",
-     "Fuel moisture: 100-hr 12.5%, 1000-hr 14.7%; KBDI 14.7.",
+     "ERC 36.4 (fcst) is about the 52nd percentile -> green.",
+     "Fuel moisture: 100-hr 12.8%, 1000-hr 14.8%; KBDI 15.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 52
@@ -1056,35 +1132,47 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.2 (fcst) is about the 55th percentile -> green.",
-     "Fuel moisture: 100-hr 12.2%, 1000-hr 14.5%; KBDI 14.7.",
+     "ERC 36.7 (fcst) is about the 53rd percentile -> green.",
+     "Fuel moisture: 100-hr 12.4%, 1000-hr 14.7%; KBDI 15.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 55
+    "erc_pct": 53
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38 (fcst) is about the 57th percentile -> green.",
-     "Fuel moisture: 100-hr 11.8%, 1000-hr 14.4%; KBDI 15.0.",
+     "ERC 37.9 (fcst) is about the 57th percentile -> green.",
+     "Fuel moisture: 100-hr 12.0%, 1000-hr 14.5%; KBDI 16.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 57
    },
    {
-    "category": "yellow",
-    "trigger": "W",
-    "all_triggers": [
-     "W"
-    ],
+    "category": "brown",
+    "trigger": null,
+    "all_triggers": [],
     "why": [
-     "ERC 39.2 (fcst) is about the 61st percentile -> yellow.",
-     "Fuel moisture: 100-hr 11.5%, 1000-hr 14.2%; KBDI 16.0.",
-     "W: wind 28.5 / gust 50.5 mph with min RH 14.5%."
+     "ERC 39.1 (fcst) is about the 61st percentile -> yellow.",
+     "Fuel moisture: 100-hr 11.6%, 1000-hr 14.3%; KBDI 17.3.",
+     "Raised one level: critical crew/team availability with fires going."
     ],
     "erc_pct": 61
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 37.1 (fcst) is about the 54th percentile -> green.",
+     "Fuel moisture: 100-hr 11.6%, 1000-hr 14.2%; KBDI 18.7.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 54
    }
   ],
   "SW13": [
@@ -1093,19 +1181,21 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.4 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 14.5%, 1000-hr 16.7%; KBDI 54.5.",
+     "ERC 28.2 (fcst) is about the 17th percentile -> green.",
+     "Fuel moisture: 100-hr 15.0%, 1000-hr 16.7%; KBDI 55.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 15
+    "erc_pct": 17
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.6 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 14.7%, 1000-hr 16.6%; KBDI 54.5.",
+     "ERC 28.7 (fcst) is about the 18th percentile -> green.",
+     "Fuel moisture: 100-hr 15.0%, 1000-hr 16.6%; KBDI 55.5.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 18
@@ -1116,7 +1206,8 @@
     "all_triggers": [],
     "why": [
      "ERC 28.8 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 14.6%, 1000-hr 16.5%; KBDI 55.0.",
+     "Fuel moisture: 100-hr 14.6%, 1000-hr 16.5%; KBDI 56.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 18
@@ -1126,19 +1217,9 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.5 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 14.2%, 1000-hr 16.3%; KBDI 55.5.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 18
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 29.4 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 14.0%, 1000-hr 16.1%; KBDI 55.5.",
+     "ERC 29.3 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 14.2%, 1000-hr 16.3%; KBDI 56.0.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 20
@@ -1148,8 +1229,83 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30.7 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 13.7%, 1000-hr 15.9%; KBDI 56.0.",
+     "ERC 30.5 (fcst) is about the 23rd percentile -> green.",
+     "Fuel moisture: 100-hr 13.9%, 1000-hr 16.1%; KBDI 56.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 23
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.1 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 13.5%, 1000-hr 15.8%; KBDI 57.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 28
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.8 (fcst) is about the 31st percentile -> green.",
+     "Fuel moisture: 100-hr 13.1%, 1000-hr 15.6%; KBDI 58.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 31
+   }
+  ],
+  "SW14N": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 31.7 (fcst) is about the 19th percentile -> green.",
+     "Fuel moisture: 100-hr 14.6%, 1000-hr 15.7%; KBDI 41.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 19
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.2 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 14.6%, 1000-hr 15.7%; KBDI 42.0.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 20
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.7 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 14.1%, 1000-hr 15.6%; KBDI 42.3.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 22
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.4 (fcst) is about the 24th percentile -> green.",
+     "Fuel moisture: 100-hr 13.5%, 1000-hr 15.4%; KBDI 42.3.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 24
@@ -1159,98 +1315,44 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.4 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 13.4%, 1000-hr 15.7%; KBDI 57.0.",
+     "ERC 34.9 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 13.0%, 1000-hr 15.2%; KBDI 42.7.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 29
-   }
-  ],
-  "SW14N": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 30.7 (fcst) is about the 17th percentile -> green.",
-     "Fuel moisture: 100-hr 13.7%, 1000-hr 15.6%; KBDI 40.7.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 17
+    "erc_pct": 28
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.9 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 13.9%, 1000-hr 15.6%; KBDI 40.7.",
+     "ERC 36.2 (fcst) is about the 31st percentile -> green.",
+     "Fuel moisture: 100-hr 12.5%, 1000-hr 14.9%; KBDI 43.7.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 22
+    "erc_pct": 31
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.7 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 13.7%, 1000-hr 15.4%; KBDI 41.7.",
+     "ERC 36.6 (fcst) is about the 33rd percentile -> green.",
+     "Fuel moisture: 100-hr 12.1%, 1000-hr 14.7%; KBDI 44.7.",
+     "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 32.9 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 13.4%, 1000-hr 15.3%; KBDI 42.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 22
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 34.1 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 13.0%, 1000-hr 15.1%; KBDI 42.0.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 26
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 35.6 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 12.6%, 1000-hr 14.9%; KBDI 42.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 30
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 37.1 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 12.2%, 1000-hr 14.7%; KBDI 43.3.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 34
+    "erc_pct": 33
    }
   ]
  },
  "discussion": "",
  "auto_discussion": [
-  "There are a couple of periods of real concern in the week ahead. Today brings gusts of 30 to 40 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains. Temperatures run well below normal. Tomorrow looks to bring gusts of 40 to 50 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of New Mexico, west-central Arizona and southeast Arizona. Temperatures run a few degrees below normal.",
-  "Thursday and Friday should bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal. Saturday brings breezy afternoons over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the low teens to mid-teens over west-central Arizona and southeast Arizona. Sunday looks to bring breezy afternoons over parts of Arizona and New Mexico and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees above normal.",
-  "Monday should bring gusts of 50 to 60 mph across the Southwest, afternoon humidity in the mid-teens over southeast Arizona, the White Mountains and Gila and the south-central New Mexico mountains, and a good chance of wetting rain over northern Arizona. Temperatures run near normal. Critical wind and very low humidity line up over the south-central New Mexico mountains, enough for a High Risk wind event. Temperatures trend warmer late in the period."
+  "An active, windy pattern looks to set up over the next week. Today brings gusts of 45 to 55 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of New Mexico, west-central Arizona and southeast Arizona. Temperatures run a few degrees below normal. Tomorrow and Friday look to bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal.",
+  "Saturday and Sunday should bring breezy afternoons over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees above normal. Monday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens over the northeast New Mexico plains, and a good chance of wetting rain over the Mogollon Rim. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely.",
+  "Tuesday looks to bring gusts over 50 mph over much of New Mexico, west-central Arizona and southeast Arizona, afternoon humidity in the low teens to mid-teens over western Arizona, and a good chance of wetting rain over the Rim country and White Mountains and northern New Mexico. Temperatures run well below normal. A cooling trend takes hold late in the period."
  ],
  "fires": [
   {
@@ -1268,7 +1370,7 @@
    "acres_24h": 0,
    "new_sig": false,
    "growing": false,
-   "days": 4
+   "days": 5
   }
  ],
  "psa_meta": {
@@ -1513,13 +1615,19 @@
     "sig_fires": 1,
     "acres": 908,
     "personnel": 42
+   },
+   {
+    "date": "2026-12-16",
+    "sig_fires": 1,
+    "acres": 908,
+    "personnel": 42
    }
   ],
-  "created": "2026-12-16T06:08Z"
+  "created": "2026-12-16T17:27Z"
  },
  "official": {
   "issued": "2026-12-15",
-  "fetched": "2026-12-15 23:08 UTC-07:00",
+  "fetched": "2026-12-16 10:27 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2079,18 +2187,16 @@
   }
  },
  "resources": {
-  "checked": "2026-12-15 23:08 MST",
-  "notes": [
-   "The crews spreadsheet was last updated 2026-11-12; it is not used until it is updated."
-  ],
+  "checked": "2026-12-16 10:27 MST",
+  "notes": [],
   "crews": {
-   "pool": 12,
+   "pool": 11,
    "available": 0,
    "committed": 0,
    "out_of_area": 0,
    "pct": 0,
    "availability": "minimum",
-   "stress": 0,
+   "stress": 3,
    "by_kind": {
     "SWA Type 1 IHC": {
      "total": 20,
@@ -2102,15 +2208,15 @@
     },
     "SWA Type 2IA": {
      "total": 13,
-     "end_season": 1,
-     "pool": 12,
+     "end_season": 2,
+     "pool": 11,
      "available": 0,
      "committed": 0,
      "out_of_area": 0
     }
    },
-   "updated": "2026-11-12",
-   "stale": true,
+   "updated": "2026-12-16",
+   "stale": false,
    "rows": [
     {
      "name": "Aravaipa",
@@ -2293,15 +2399,6 @@
      "incident": ""
     },
     {
-     "name": "Pecos River*",
-     "kind": "SWA Type 2IA",
-     "status": "U",
-     "type": "CR2I",
-     "gacc": "",
-     "state": "",
-     "incident": ""
-    },
-    {
      "name": "San Carlos 1",
      "kind": "SWA Type 2IA",
      "status": "U",
@@ -2401,6 +2498,15 @@
      "incident": ""
     },
     {
+     "name": "Pecos River*",
+     "kind": "SWA Type 2IA",
+     "status": "UE",
+     "type": "CR2I",
+     "gacc": "",
+     "state": "",
+     "incident": ""
+    },
+    {
      "name": "Mimbres*",
      "kind": "SWA Type 2IA",
      "status": "UE",
@@ -2420,7 +2526,7 @@
    "t3_pool": 0,
    "stress": 0,
    "level": "none",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "stale": false,
    "rows": [
     {
@@ -2521,169 +2627,169 @@
     }
    ]
   },
-  "stress": 0,
-  "word": "none"
+  "stress": 3,
+  "word": "critical"
  },
  "verification": {
-  "updated": "2026-12-16T06:19Z",
+  "updated": "2026-12-16T17:38Z",
   "window_days": 30,
   "vars": {
    "tmax": {
     "unit": "\u00b0F",
     "blend": {
      "1": {
-      "mae": 2.09,
-      "bias": -1.2,
-      "n": 168
+      "mae": 2.13,
+      "bias": -1.3,
+      "n": 182
      },
      "2": {
-      "mae": 3.16,
-      "bias": -2.39,
-      "n": 154
+      "mae": 3.06,
+      "bias": -2.32,
+      "n": 168
      },
      "3": {
-      "mae": 3.42,
-      "bias": -2.45,
-      "n": 140
+      "mae": 3.38,
+      "bias": -2.5,
+      "n": 154
      },
      "4": {
-      "mae": 4.34,
-      "bias": -3.0,
-      "n": 126
+      "mae": 4.12,
+      "bias": -2.8,
+      "n": 140
      },
      "5": {
-      "mae": 5.48,
-      "bias": -4.4,
-      "n": 112
+      "mae": 5.25,
+      "bias": -3.7,
+      "n": 126
      },
      "6": {
-      "mae": 6.4,
-      "bias": -5.04,
-      "n": 98
+      "mae": 5.95,
+      "bias": -4.58,
+      "n": 112
      }
     },
     "models": {
      "AIFS": {
-      "mae": 5.16,
-      "bias": -5.07,
-      "n": 420
+      "mae": 5.44,
+      "bias": -5.36,
+      "n": 462
      },
      "AIGEFS": {
-      "mae": 5.39,
-      "bias": -5.18,
-      "n": 462
+      "mae": 5.73,
+      "bias": -5.53,
+      "n": 504
      },
      "AIGFS": {
-      "mae": 6.99,
-      "bias": -6.95,
-      "n": 406
+      "mae": 7.46,
+      "bias": -7.42,
+      "n": 448
      },
      "BLEND": {
-      "mae": 2.85,
-      "bias": -1.98,
-      "n": 462
+      "mae": 2.82,
+      "bias": -2.01,
+      "n": 504
      },
      "GEFS": {
-      "mae": 4.67,
-      "bias": -4.24,
-      "n": 462
+      "mae": 5.01,
+      "bias": -4.61,
+      "n": 504
      },
      "GFS": {
-      "mae": 2.73,
-      "bias": -2.04,
-      "n": 462
+      "mae": 2.89,
+      "bias": -2.25,
+      "n": 504
      },
      "HRRR": {
-      "mae": 5.08,
-      "bias": -4.88,
-      "n": 322
+      "mae": 4.97,
+      "bias": -4.77,
+      "n": 350
      },
      "IFS": {
-      "mae": 3.03,
-      "bias": -2.49,
-      "n": 462
+      "mae": 3.19,
+      "bias": -2.69,
+      "n": 504
      },
      "NBM": {
-      "mae": 5.22,
-      "bias": -4.92,
-      "n": 322
+      "mae": 5.11,
+      "bias": -4.84,
+      "n": 350
      },
      "RAP": {
-      "mae": 4.84,
-      "bias": -4.39,
-      "n": 322
+      "mae": 4.7,
+      "bias": -4.25,
+      "n": 350
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 2.52,
-      "bias": -1.7,
-      "n": 33
+      "mae": 2.85,
+      "bias": -2.1,
+      "n": 36
      },
      "SW02": {
-      "mae": 1.8,
-      "bias": -1.36,
-      "n": 33
+      "mae": 1.73,
+      "bias": -1.32,
+      "n": 36
      },
      "SW04": {
-      "mae": 2.18,
-      "bias": -1.32,
-      "n": 33
+      "mae": 2.21,
+      "bias": -1.43,
+      "n": 36
      },
      "SW05": {
-      "mae": 2.71,
-      "bias": -1.75,
-      "n": 33
+      "mae": 2.85,
+      "bias": -1.97,
+      "n": 36
      },
      "SW06N": {
-      "mae": 3.03,
-      "bias": -2.07,
-      "n": 33
+      "mae": 2.84,
+      "bias": -1.84,
+      "n": 36
      },
      "SW06S": {
-      "mae": 2.65,
-      "bias": -1.94,
-      "n": 33
+      "mae": 2.69,
+      "bias": -2.04,
+      "n": 36
      },
      "SW07": {
-      "mae": 2.89,
-      "bias": -2.5,
-      "n": 33
+      "mae": 2.75,
+      "bias": -2.38,
+      "n": 36
      },
      "SW08": {
-      "mae": 2.97,
-      "bias": -1.75,
-      "n": 33
+      "mae": 2.75,
+      "bias": -1.62,
+      "n": 36
      },
      "SW09": {
-      "mae": 2.52,
-      "bias": -2.01,
-      "n": 33
+      "mae": 2.4,
+      "bias": -1.86,
+      "n": 36
      },
      "SW10": {
-      "mae": 3.12,
-      "bias": -1.78,
-      "n": 33
+      "mae": 3.3,
+      "bias": -2.06,
+      "n": 36
      },
      "SW11": {
-      "mae": 3.15,
-      "bias": -2.32,
-      "n": 33
+      "mae": 2.94,
+      "bias": -2.16,
+      "n": 36
      },
      "SW12": {
-      "mae": 3.26,
-      "bias": -2.92,
-      "n": 33
+      "mae": 3.11,
+      "bias": -2.79,
+      "n": 36
      },
      "SW13": {
-      "mae": 3.71,
-      "bias": -2.42,
-      "n": 33
+      "mae": 3.91,
+      "bias": -2.72,
+      "n": 36
      },
      "SW14N": {
-      "mae": 3.33,
-      "bias": -1.82,
-      "n": 33
+      "mae": 3.2,
+      "bias": -1.81,
+      "n": 36
      }
     }
    },
@@ -2691,148 +2797,148 @@
     "unit": "%",
     "blend": {
      "1": {
-      "mae": 5.29,
-      "bias": 2.39,
-      "n": 168
+      "mae": 5.23,
+      "bias": 2.38,
+      "n": 182
      },
      "2": {
-      "mae": 5.68,
-      "bias": 2.94,
-      "n": 154
+      "mae": 5.56,
+      "bias": 2.86,
+      "n": 168
      },
      "3": {
-      "mae": 6.55,
-      "bias": 3.01,
-      "n": 140
+      "mae": 6.44,
+      "bias": 3.16,
+      "n": 154
      },
      "4": {
-      "mae": 6.58,
-      "bias": 3.47,
-      "n": 126
+      "mae": 6.59,
+      "bias": 3.78,
+      "n": 140
      },
      "5": {
-      "mae": 9.13,
-      "bias": 6.79,
-      "n": 112
+      "mae": 8.92,
+      "bias": 6.84,
+      "n": 126
      },
      "6": {
-      "mae": 10.41,
-      "bias": 9.42,
-      "n": 98
+      "mae": 9.9,
+      "bias": 8.91,
+      "n": 112
      }
     },
     "models": {
      "AIFS": {
-      "mae": 7.87,
-      "bias": 6.73,
-      "n": 420
+      "mae": 8.02,
+      "bias": 6.99,
+      "n": 462
      },
      "BLEND": {
-      "mae": 5.8,
-      "bias": 2.76,
-      "n": 462
+      "mae": 5.71,
+      "bias": 2.78,
+      "n": 504
      },
      "GEFS": {
-      "mae": 6.98,
-      "bias": 4.94,
-      "n": 462
+      "mae": 7.19,
+      "bias": 5.31,
+      "n": 504
      },
      "GFS": {
-      "mae": 6.17,
-      "bias": -0.44,
-      "n": 462
+      "mae": 6.21,
+      "bias": 0.15,
+      "n": 504
      },
      "HRRR": {
-      "mae": 7.76,
-      "bias": 4.19,
-      "n": 266
+      "mae": 7.35,
+      "bias": 3.91,
+      "n": 294
      },
      "IFS": {
-      "mae": 7.68,
-      "bias": 2.75,
-      "n": 462
+      "mae": 7.59,
+      "bias": 2.84,
+      "n": 504
      },
      "NBM": {
-      "mae": 7.13,
-      "bias": 5.22,
-      "n": 266
+      "mae": 7.01,
+      "bias": 5.27,
+      "n": 294
      },
      "RAP": {
-      "mae": 8.85,
-      "bias": 6.13,
-      "n": 266
+      "mae": 8.43,
+      "bias": 5.9,
+      "n": 294
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 9.36,
-      "bias": 5.18,
-      "n": 33
+      "mae": 9.39,
+      "bias": 5.56,
+      "n": 36
      },
      "SW02": {
-      "mae": 4.36,
-      "bias": 3.85,
-      "n": 33
+      "mae": 4.13,
+      "bias": 3.59,
+      "n": 36
      },
      "SW04": {
-      "mae": 7.75,
-      "bias": 0.85,
-      "n": 33
+      "mae": 7.55,
+      "bias": 1.23,
+      "n": 36
      },
      "SW05": {
-      "mae": 6.32,
-      "bias": 2.04,
-      "n": 33
+      "mae": 6.06,
+      "bias": 2.13,
+      "n": 36
      },
      "SW06N": {
-      "mae": 4.08,
-      "bias": 2.48,
-      "n": 33
+      "mae": 4.07,
+      "bias": 2.61,
+      "n": 36
      },
      "SW06S": {
-      "mae": 5.38,
-      "bias": 3.92,
-      "n": 33
+      "mae": 5.19,
+      "bias": 3.84,
+      "n": 36
      },
      "SW07": {
-      "mae": 5.29,
-      "bias": 1.07,
-      "n": 33
+      "mae": 5.06,
+      "bias": 1.2,
+      "n": 36
      },
      "SW08": {
-      "mae": 3.95,
-      "bias": 0.72,
-      "n": 33
+      "mae": 3.99,
+      "bias": 0.29,
+      "n": 36
      },
      "SW09": {
-      "mae": 3.37,
-      "bias": 2.66,
-      "n": 33
+      "mae": 3.3,
+      "bias": 2.35,
+      "n": 36
      },
      "SW10": {
-      "mae": 6.23,
-      "bias": 2.52,
-      "n": 33
+      "mae": 6.34,
+      "bias": 2.94,
+      "n": 36
      },
      "SW11": {
-      "mae": 5.37,
-      "bias": 4.42,
-      "n": 33
+      "mae": 5.09,
+      "bias": 3.88,
+      "n": 36
      },
      "SW12": {
-      "mae": 4.91,
-      "bias": 3.04,
-      "n": 33
+      "mae": 4.8,
+      "bias": 2.61,
+      "n": 36
      },
      "SW13": {
-      "mae": 9.55,
-      "bias": 3.86,
-      "n": 33
+      "mae": 9.84,
+      "bias": 4.62,
+      "n": 36
      },
      "SW14N": {
-      "mae": 5.29,
-      "bias": 2.05,
-      "n": 33
+      "mae": 5.13,
+      "bias": 2.07,
+      "n": 36
      }
     }
    },
@@ -2840,153 +2946,153 @@
     "unit": "mph",
     "blend": {
      "1": {
-      "mae": 2.39,
-      "bias": -0.63,
-      "n": 168
+      "mae": 2.35,
+      "bias": -0.66,
+      "n": 182
      },
      "2": {
-      "mae": 2.55,
-      "bias": -0.78,
-      "n": 154
+      "mae": 2.49,
+      "bias": -0.79,
+      "n": 168
      },
      "3": {
-      "mae": 2.62,
-      "bias": -1.02,
-      "n": 140
+      "mae": 2.54,
+      "bias": -1.01,
+      "n": 154
      },
      "4": {
-      "mae": 2.98,
-      "bias": -1.93,
-      "n": 126
+      "mae": 2.87,
+      "bias": -1.84,
+      "n": 140
      },
      "5": {
-      "mae": 3.48,
-      "bias": -3.1,
-      "n": 112
+      "mae": 3.36,
+      "bias": -2.95,
+      "n": 126
      },
      "6": {
-      "mae": 3.72,
-      "bias": -3.15,
-      "n": 98
+      "mae": 3.6,
+      "bias": -2.94,
+      "n": 112
      }
     },
     "models": {
      "AIFS": {
       "mae": 3.76,
-      "bias": -3.17,
-      "n": 420
+      "bias": -3.22,
+      "n": 462
      },
      "AIGEFS": {
-      "mae": 3.28,
-      "bias": -2.25,
-      "n": 462
+      "mae": 3.31,
+      "bias": -2.31,
+      "n": 504
      },
      "AIGFS": {
-      "mae": 3.21,
-      "bias": -0.27,
-      "n": 350
+      "mae": 3.2,
+      "bias": -0.39,
+      "n": 378
      },
      "BLEND": {
-      "mae": 2.51,
-      "bias": -0.79,
-      "n": 462
+      "mae": 2.46,
+      "bias": -0.81,
+      "n": 504
      },
      "GEFS": {
       "mae": 3.25,
-      "bias": -1.1,
-      "n": 462
+      "bias": -1.19,
+      "n": 504
      },
      "GFS": {
-      "mae": 3.66,
-      "bias": 0.76,
-      "n": 462
+      "mae": 3.57,
+      "bias": 0.62,
+      "n": 504
      },
      "HRRR": {
-      "mae": 4.54,
-      "bias": 2.17,
-      "n": 266
+      "mae": 4.38,
+      "bias": 1.97,
+      "n": 294
      },
      "IFS": {
-      "mae": 3.49,
-      "bias": -2.22,
-      "n": 462
+      "mae": 3.5,
+      "bias": -2.27,
+      "n": 504
      },
      "NBM": {
       "mae": 3.13,
-      "bias": -2.13,
-      "n": 266
+      "bias": -2.22,
+      "n": 294
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 2.79,
-      "bias": -0.38,
-      "n": 33
+      "mae": 2.76,
+      "bias": -0.55,
+      "n": 36
      },
      "SW02": {
-      "mae": 4.35,
-      "bias": -2.95,
-      "n": 33
+      "mae": 4.16,
+      "bias": -2.88,
+      "n": 36
      },
      "SW04": {
-      "mae": 2.38,
-      "bias": 0.38,
-      "n": 33
+      "mae": 2.42,
+      "bias": 0.1,
+      "n": 36
      },
      "SW05": {
-      "mae": 2.21,
-      "bias": 0.9,
-      "n": 33
+      "mae": 2.28,
+      "bias": 0.57,
+      "n": 36
      },
      "SW06N": {
-      "mae": 3.91,
-      "bias": -0.09,
-      "n": 33
+      "mae": 3.71,
+      "bias": -0.22,
+      "n": 36
      },
      "SW06S": {
-      "mae": 1.42,
-      "bias": -1.12,
-      "n": 33
+      "mae": 1.48,
+      "bias": -1.2,
+      "n": 36
      },
      "SW07": {
-      "mae": 1.58,
-      "bias": 0.77,
-      "n": 33
+      "mae": 1.55,
+      "bias": 0.6,
+      "n": 36
      },
      "SW08": {
-      "mae": 1.72,
-      "bias": 0.67,
-      "n": 33
+      "mae": 1.76,
+      "bias": 0.43,
+      "n": 36
      },
      "SW09": {
-      "mae": 2.35,
-      "bias": -1.82,
-      "n": 33
+      "mae": 2.19,
+      "bias": -1.64,
+      "n": 36
      },
      "SW10": {
       "mae": 1.81,
-      "bias": 0.13,
-      "n": 33
+      "bias": 0.27,
+      "n": 36
      },
      "SW11": {
-      "mae": 2.05,
-      "bias": -1.8,
-      "n": 33
+      "mae": 1.96,
+      "bias": -1.73,
+      "n": 36
      },
      "SW12": {
-      "mae": 2.28,
-      "bias": -0.96,
-      "n": 33
+      "mae": 2.38,
+      "bias": -0.59,
+      "n": 36
      },
      "SW13": {
-      "mae": 2.5,
-      "bias": -1.29,
-      "n": 33
+      "mae": 2.39,
+      "bias": -1.28,
+      "n": 36
      },
      "SW14N": {
-      "mae": 3.8,
-      "bias": -3.55,
-      "n": 33
+      "mae": 3.52,
+      "bias": -3.22,
+      "n": 36
      }
     }
    },
@@ -2994,138 +3100,138 @@
     "unit": "mph",
     "blend": {
      "1": {
-      "mae": 3.92,
-      "bias": -1.31,
-      "n": 168
+      "mae": 3.84,
+      "bias": -1.25,
+      "n": 182
      },
      "2": {
-      "mae": 4.77,
-      "bias": -2.0,
-      "n": 154
+      "mae": 4.6,
+      "bias": -1.88,
+      "n": 168
      },
      "3": {
-      "mae": 5.1,
-      "bias": -3.07,
-      "n": 140
+      "mae": 4.92,
+      "bias": -2.82,
+      "n": 154
      },
      "4": {
-      "mae": 5.68,
-      "bias": -4.01,
-      "n": 126
+      "mae": 5.39,
+      "bias": -3.64,
+      "n": 140
      },
      "5": {
-      "mae": 6.57,
-      "bias": -5.34,
-      "n": 112
+      "mae": 6.29,
+      "bias": -4.59,
+      "n": 126
      },
      "6": {
-      "mae": 6.69,
-      "bias": -3.42,
-      "n": 98
+      "mae": 6.38,
+      "bias": -2.9,
+      "n": 112
      }
     },
     "models": {
      "BLEND": {
-      "mae": 4.56,
-      "bias": -2.07,
-      "n": 462
+      "mae": 4.42,
+      "bias": -1.94,
+      "n": 504
      },
      "GFS": {
-      "mae": 6.92,
-      "bias": -5.79,
-      "n": 462
+      "mae": 6.9,
+      "bias": -5.84,
+      "n": 504
      },
      "HRRR": {
-      "mae": 5.37,
-      "bias": -1.35,
-      "n": 266
+      "mae": 5.3,
+      "bias": -1.56,
+      "n": 294
      },
      "IFS": {
-      "mae": 4.86,
-      "bias": -0.17,
-      "n": 462
+      "mae": 4.8,
+      "bias": -0.19,
+      "n": 504
      },
      "NBM": {
-      "mae": 4.9,
-      "bias": -3.9,
-      "n": 266
+      "mae": 4.85,
+      "bias": -3.93,
+      "n": 294
      },
      "RAP": {
-      "mae": 5.45,
-      "bias": -2.25,
-      "n": 266
+      "mae": 5.33,
+      "bias": -2.27,
+      "n": 294
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 5.52,
-      "bias": -1.21,
-      "n": 33
+      "mae": 5.18,
+      "bias": -1.06,
+      "n": 36
      },
      "SW02": {
-      "mae": 8.72,
-      "bias": -7.03,
-      "n": 33
+      "mae": 8.26,
+      "bias": -6.71,
+      "n": 36
      },
      "SW04": {
-      "mae": 3.79,
-      "bias": -0.62,
-      "n": 33
+      "mae": 3.8,
+      "bias": -0.9,
+      "n": 36
      },
      "SW05": {
-      "mae": 2.8,
-      "bias": 0.24,
-      "n": 33
+      "mae": 2.69,
+      "bias": 0.09,
+      "n": 36
      },
      "SW06N": {
-      "mae": 6.64,
-      "bias": -0.46,
-      "n": 33
+      "mae": 6.34,
+      "bias": -0.68,
+      "n": 36
      },
      "SW06S": {
-      "mae": 4.69,
-      "bias": -3.17,
-      "n": 33
+      "mae": 4.7,
+      "bias": -3.3,
+      "n": 36
      },
      "SW07": {
-      "mae": 2.99,
-      "bias": -0.81,
-      "n": 33
+      "mae": 2.81,
+      "bias": -0.71,
+      "n": 36
      },
      "SW08": {
-      "mae": 2.98,
-      "bias": -0.36,
-      "n": 33
+      "mae": 3.03,
+      "bias": -0.63,
+      "n": 36
      },
      "SW09": {
-      "mae": 4.94,
-      "bias": -3.22,
-      "n": 33
+      "mae": 4.78,
+      "bias": -2.71,
+      "n": 36
      },
      "SW10": {
-      "mae": 3.52,
-      "bias": -1.07,
-      "n": 33
+      "mae": 3.47,
+      "bias": -0.73,
+      "n": 36
      },
      "SW11": {
-      "mae": 3.96,
+      "mae": 3.86,
       "bias": -2.72,
-      "n": 33
+      "n": 36
      },
      "SW12": {
-      "mae": 3.83,
-      "bias": -1.41,
-      "n": 33
+      "mae": 3.91,
+      "bias": -0.89,
+      "n": 36
      },
      "SW13": {
-      "mae": 3.67,
-      "bias": -2.53,
-      "n": 33
+      "mae": 3.54,
+      "bias": -2.14,
+      "n": 36
      },
      "SW14N": {
-      "mae": 5.86,
-      "bias": -4.7,
-      "n": 33
+      "mae": 5.56,
+      "bias": -4.11,
+      "n": 36
      }
     }
    },
@@ -3135,806 +3241,806 @@
      "1": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 180
+      "n": 195
      },
      "2": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 165
+      "n": 180
      },
      "3": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 150
+      "n": 165
      },
      "4": {
       "mae": 0.01,
-      "bias": -0.0,
-      "n": 135
+      "bias": -0.01,
+      "n": 150
      },
      "5": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 120
+      "n": 135
      },
      "6": {
       "mae": 0.0,
       "bias": -0.0,
-      "n": 105
+      "n": 120
      }
     },
     "models": {
      "AIFS": {
-      "mae": 14.33,
-      "bias": 14.19,
-      "n": 450
+      "mae": 13.03,
+      "bias": 12.9,
+      "n": 495
      },
      "AIGEFS": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 495
+      "n": 540
      },
      "AIGFS": {
       "mae": 0.02,
       "bias": 0.0,
-      "n": 465
+      "n": 510
      },
      "BLEND": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 495
+      "n": 540
      },
      "GEFS": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 495
+      "n": 540
      },
      "GFS": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 495
+      "n": 540
      },
      "HRRR": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 345
+      "n": 375
      },
      "IFS": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 495
+      "n": 540
      },
      "NBM": {
       "mae": 0.02,
       "bias": -0.02,
-      "n": 345
+      "n": 375
      },
      "RAP": {
-      "mae": 0.03,
+      "mae": 0.02,
       "bias": -0.01,
-      "n": 345
+      "n": 375
      },
      "RRFS": {
       "mae": 0.02,
       "bias": -0.02,
-      "n": 495
+      "n": 540
      }
     },
     "psa_bias": {
      "SW01": {
       "mae": 0.02,
       "bias": -0.02,
-      "n": 33
+      "n": 36
      },
      "SW02": {
       "mae": 0.02,
       "bias": -0.02,
-      "n": 33
+      "n": 36
      },
      "SW03": {
       "mae": 0.0,
       "bias": 0.0,
-      "n": 33
+      "n": 36
      },
      "SW04": {
-      "mae": 0.02,
-      "bias": -0.02,
-      "n": 33
+      "mae": 0.01,
+      "bias": -0.01,
+      "n": 36
      },
      "SW05": {
       "mae": 0.04,
       "bias": -0.04,
-      "n": 33
+      "n": 36
      },
      "SW06N": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 33
+      "n": 36
      },
      "SW06S": {
       "mae": 0.03,
       "bias": -0.02,
-      "n": 33
+      "n": 36
      },
      "SW07": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 33
+      "n": 36
      },
      "SW08": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 33
+      "n": 36
      },
      "SW09": {
       "mae": 0.0,
       "bias": -0.0,
-      "n": 33
+      "n": 36
      },
      "SW10": {
-      "mae": 0.04,
-      "bias": 0.01,
-      "n": 33
+      "mae": 0.05,
+      "bias": -0.0,
+      "n": 36
      },
      "SW11": {
       "mae": 0.01,
       "bias": 0.01,
-      "n": 33
+      "n": 36
      },
      "SW12": {
       "mae": 0.03,
       "bias": -0.02,
-      "n": 33
+      "n": 36
      },
      "SW13": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 33
+      "n": 36
      },
      "SW14N": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 33
+      "n": 36
      }
     }
    }
   },
   "weights": {
    "tmax": {
-    "AIFS": 0.677,
-    "AIGEFS": 0.62,
-    "AIGFS": 0.369,
-    "GEFS": 0.826,
-    "GFS": 2.417,
-    "HRRR": 0.698,
-    "IFS": 1.962,
-    "NBM": 0.661,
-    "RAP": 0.769
+    "AIFS": 0.655,
+    "AIGEFS": 0.591,
+    "AIGFS": 0.348,
+    "GEFS": 0.773,
+    "GFS": 2.322,
+    "HRRR": 0.785,
+    "IFS": 1.906,
+    "NBM": 0.743,
+    "RAP": 0.878
    },
    "minrh": {
-    "AIFS": 0.877,
-    "GEFS": 1.114,
-    "GFS": 1.426,
-    "HRRR": 0.902,
-    "IFS": 0.92,
-    "NBM": 1.068,
-    "RAP": 0.693
+    "AIFS": 0.83,
+    "GEFS": 1.033,
+    "GFS": 1.384,
+    "HRRR": 0.988,
+    "IFS": 0.927,
+    "NBM": 1.086,
+    "RAP": 0.751
    },
    "wind": {
-    "AIFS": 0.854,
-    "AIGEFS": 1.122,
-    "AIGFS": 1.171,
-    "GEFS": 1.143,
-    "GFS": 0.901,
-    "HRRR": 0.586,
-    "IFS": 0.991,
-    "NBM": 1.232
+    "AIFS": 0.846,
+    "AIGEFS": 1.092,
+    "AIGFS": 1.168,
+    "GEFS": 1.133,
+    "GFS": 0.939,
+    "HRRR": 0.624,
+    "IFS": 0.977,
+    "NBM": 1.221
    },
    "gust": {
-    "GFS": 0.603,
-    "HRRR": 1.001,
-    "IFS": 1.222,
-    "NBM": 1.202,
-    "RAP": 0.972
+    "GFS": 0.591,
+    "HRRR": 1.002,
+    "IFS": 1.221,
+    "NBM": 1.196,
+    "RAP": 0.99
    }
   },
   "bias": {
    "tmax": {
     "AIFS": {
-     "SW01": -2.7,
-     "SW02": -2.8,
-     "SW04": -2.94,
-     "SW05": -5.44,
-     "SW06N": -6.92,
-     "SW06S": -3.11,
-     "SW07": -6.39,
-     "SW08": -5.74,
-     "SW09": -3.78,
-     "SW10": -5.27,
-     "SW11": -6.07,
-     "SW12": -6.54,
-     "SW13": -7.63,
-     "SW14N": -5.63
+     "SW01": -3.32,
+     "SW02": -2.89,
+     "SW04": -3.28,
+     "SW05": -6.06,
+     "SW06N": -6.6,
+     "SW06S": -3.37,
+     "SW07": -6.62,
+     "SW08": -6.15,
+     "SW09": -3.7,
+     "SW10": -5.98,
+     "SW11": -6.2,
+     "SW12": -6.88,
+     "SW13": -8.0,
+     "SW14N": -5.76
     },
     "AIGEFS": {
-     "SW01": -3.0,
-     "SW02": -3.23,
-     "SW04": -3.72,
-     "SW05": -5.15,
-     "SW06N": -6.46,
-     "SW06S": -4.89,
-     "SW07": -5.98,
-     "SW08": -5.12,
-     "SW09": -5.64,
-     "SW10": -4.34,
-     "SW11": -6.3,
-     "SW12": -6.66,
-     "SW13": -7.21,
-     "SW14N": -4.83
+     "SW01": -3.65,
+     "SW02": -3.42,
+     "SW04": -4.16,
+     "SW05": -5.77,
+     "SW06N": -6.36,
+     "SW06S": -5.35,
+     "SW07": -6.34,
+     "SW08": -5.47,
+     "SW09": -5.74,
+     "SW10": -4.83,
+     "SW11": -6.45,
+     "SW12": -7.07,
+     "SW13": -7.73,
+     "SW14N": -5.12
     },
     "AIGFS": {
-     "SW01": -5.74,
-     "SW02": -5.24,
-     "SW04": -4.94,
-     "SW05": -6.99,
-     "SW06N": -7.81,
-     "SW06S": -7.47,
-     "SW07": -7.11,
-     "SW08": -6.83,
-     "SW09": -6.98,
-     "SW10": -6.58,
-     "SW11": -7.43,
+     "SW01": -6.54,
+     "SW02": -5.53,
+     "SW04": -5.38,
+     "SW05": -7.68,
+     "SW06N": -7.92,
+     "SW06S": -8.0,
+     "SW07": -7.44,
+     "SW08": -7.45,
+     "SW09": -7.29,
+     "SW10": -7.12,
+     "SW11": -7.67,
      "SW12": -8.0,
      "SW13": -8.0,
-     "SW14N": -6.31
+     "SW14N": -6.63
     },
     "GEFS": {
-     "SW01": -1.54,
-     "SW02": -1.89,
-     "SW04": -2.67,
-     "SW05": -1.79,
-     "SW06N": -7.08,
-     "SW06S": -4.2,
-     "SW07": -4.53,
-     "SW08": -4.55,
-     "SW09": -6.87,
-     "SW10": -2.11,
-     "SW11": -6.23,
-     "SW12": -5.35,
-     "SW13": -6.22,
-     "SW14N": -4.34
+     "SW01": -2.3,
+     "SW02": -2.09,
+     "SW04": -3.08,
+     "SW05": -2.41,
+     "SW06N": -6.95,
+     "SW06S": -4.67,
+     "SW07": -4.7,
+     "SW08": -4.94,
+     "SW09": -6.99,
+     "SW10": -2.85,
+     "SW11": -6.29,
+     "SW12": -5.82,
+     "SW13": -6.87,
+     "SW14N": -4.64
     },
     "GFS": {
-     "SW01": -0.44,
-     "SW02": -1.12,
-     "SW04": 0.2,
-     "SW05": -0.58,
-     "SW06N": -4.02,
-     "SW06S": -2.41,
-     "SW07": -1.57,
-     "SW08": -1.65,
-     "SW09": -2.07,
-     "SW10": -2.36,
-     "SW11": -2.89,
-     "SW12": -6.43,
-     "SW13": -2.23,
-     "SW14N": -0.94
+     "SW01": -0.97,
+     "SW02": -1.19,
+     "SW04": -0.04,
+     "SW05": -0.99,
+     "SW06N": -4.03,
+     "SW06S": -2.74,
+     "SW07": -1.6,
+     "SW08": -1.7,
+     "SW09": -2.09,
+     "SW10": -2.76,
+     "SW11": -2.88,
+     "SW12": -6.55,
+     "SW13": -2.75,
+     "SW14N": -1.21
     },
     "HRRR": {
-     "SW01": -3.76,
-     "SW02": -6.67,
-     "SW04": -3.17,
-     "SW05": -4.41,
-     "SW06N": -4.73,
-     "SW06S": -6.91,
-     "SW07": -5.61,
-     "SW08": -4.83,
-     "SW09": -4.48,
-     "SW10": -4.22,
-     "SW11": -3.49,
-     "SW12": -5.34,
-     "SW13": -5.7,
-     "SW14N": -5.01
+     "SW01": -3.93,
+     "SW02": -6.47,
+     "SW04": -3.05,
+     "SW05": -4.71,
+     "SW06N": -4.47,
+     "SW06S": -6.85,
+     "SW07": -5.53,
+     "SW08": -4.76,
+     "SW09": -4.29,
+     "SW10": -4.18,
+     "SW11": -3.14,
+     "SW12": -5.18,
+     "SW13": -5.5,
+     "SW14N": -4.76
     },
     "IFS": {
-     "SW01": -0.93,
-     "SW02": -2.9,
-     "SW04": -0.2,
-     "SW05": -1.66,
-     "SW06N": -5.33,
-     "SW06S": -2.73,
-     "SW07": -2.84,
-     "SW08": -1.92,
-     "SW09": -2.47,
-     "SW10": 0.16,
-     "SW11": -3.08,
-     "SW12": -5.01,
-     "SW13": -4.0,
-     "SW14N": -1.92
+     "SW01": -1.38,
+     "SW02": -3.02,
+     "SW04": -0.35,
+     "SW05": -1.94,
+     "SW06N": -5.41,
+     "SW06S": -3.0,
+     "SW07": -2.95,
+     "SW08": -1.91,
+     "SW09": -2.51,
+     "SW10": -0.34,
+     "SW11": -3.13,
+     "SW12": -4.98,
+     "SW13": -4.66,
+     "SW14N": -2.13
     },
     "NBM": {
-     "SW01": -4.26,
-     "SW02": -4.61,
-     "SW04": -4.06,
-     "SW05": -5.04,
-     "SW06N": -4.2,
-     "SW06S": -5.99,
-     "SW07": -4.39,
-     "SW08": -4.71,
-     "SW09": -4.61,
-     "SW10": -4.42,
-     "SW11": -5.33,
-     "SW12": -6.16,
-     "SW13": -5.91,
-     "SW14N": -5.15
+     "SW01": -4.44,
+     "SW02": -4.42,
+     "SW04": -4.14,
+     "SW05": -5.13,
+     "SW06N": -3.88,
+     "SW06S": -6.02,
+     "SW07": -4.24,
+     "SW08": -4.47,
+     "SW09": -4.36,
+     "SW10": -4.6,
+     "SW11": -5.06,
+     "SW12": -6.03,
+     "SW13": -5.94,
+     "SW14N": -4.99
     },
     "RAP": {
-     "SW01": -2.67,
-     "SW02": -4.14,
-     "SW04": -0.88,
-     "SW05": -4.63,
-     "SW06N": -6.8,
-     "SW06S": -4.22,
-     "SW07": -3.7,
-     "SW08": -4.39,
-     "SW09": -4.85,
-     "SW10": -2.0,
-     "SW11": -4.39,
-     "SW12": -7.83,
-     "SW13": -6.38,
-     "SW14N": -4.63
+     "SW01": -2.79,
+     "SW02": -3.95,
+     "SW04": -0.7,
+     "SW05": -4.86,
+     "SW06N": -6.48,
+     "SW06S": -4.24,
+     "SW07": -3.51,
+     "SW08": -4.32,
+     "SW09": -4.61,
+     "SW10": -1.96,
+     "SW11": -3.89,
+     "SW12": -7.59,
+     "SW13": -6.25,
+     "SW14N": -4.35
     }
    },
    "minrh": {
     "AIFS": {
-     "SW01": 5.74,
-     "SW02": 7.9,
-     "SW04": 4.81,
-     "SW05": 7.14,
-     "SW06N": 8.69,
-     "SW06S": 4.99,
-     "SW07": 5.16,
-     "SW08": 7.2,
-     "SW09": 7.37,
-     "SW10": 6.74,
+     "SW01": 6.5,
+     "SW02": 7.89,
+     "SW04": 5.11,
+     "SW05": 7.49,
+     "SW06N": 8.83,
+     "SW06S": 5.06,
+     "SW07": 5.35,
+     "SW08": 6.85,
+     "SW09": 7.04,
+     "SW10": 7.86,
      "SW11": 10.0,
-     "SW12": 5.94,
-     "SW13": 6.95,
-     "SW14N": 5.34
+     "SW12": 6.16,
+     "SW13": 7.82,
+     "SW14N": 5.4
     },
     "GEFS": {
-     "SW01": 4.39,
-     "SW02": 4.89,
-     "SW04": 1.02,
-     "SW05": 1.98,
-     "SW06N": 3.19,
-     "SW06S": 4.51,
-     "SW07": 6.32,
-     "SW08": 6.27,
-     "SW09": 6.98,
-     "SW10": 7.47,
-     "SW11": 9.25,
-     "SW12": 8.88,
-     "SW13": 1.91,
-     "SW14N": 2.1
+     "SW01": 5.49,
+     "SW02": 4.92,
+     "SW04": 1.29,
+     "SW05": 2.4,
+     "SW06N": 3.57,
+     "SW06S": 5.02,
+     "SW07": 6.26,
+     "SW08": 6.13,
+     "SW09": 7.01,
+     "SW10": 8.76,
+     "SW11": 9.01,
+     "SW12": 9.08,
+     "SW13": 2.94,
+     "SW14N": 2.48
     },
     "GFS": {
-     "SW01": 1.6,
-     "SW02": 1.58,
-     "SW04": -4.87,
-     "SW05": -2.97,
-     "SW06N": -1.11,
-     "SW06S": 0.76,
-     "SW07": -3.1,
-     "SW08": 1.85,
-     "SW09": -0.57,
-     "SW10": 2.99,
-     "SW11": 1.92,
-     "SW12": 4.06,
-     "SW13": -4.38,
-     "SW14N": -3.85
+     "SW01": 2.4,
+     "SW02": 1.81,
+     "SW04": -4.21,
+     "SW05": -2.22,
+     "SW06N": -0.44,
+     "SW06S": 1.29,
+     "SW07": -2.61,
+     "SW08": 2.0,
+     "SW09": -0.33,
+     "SW10": 4.15,
+     "SW11": 2.23,
+     "SW12": 4.53,
+     "SW13": -3.26,
+     "SW14N": -3.27
     },
     "HRRR": {
-     "SW01": 3.72,
+     "SW01": 4.06,
      "SW02": 10.0,
-     "SW04": -2.23,
-     "SW05": 8.11,
-     "SW06N": 6.56,
-     "SW06S": 2.97,
-     "SW07": 0.91,
-     "SW08": 4.02,
-     "SW09": 1.43,
-     "SW10": 1.3,
-     "SW11": 3.86,
-     "SW12": 8.42,
-     "SW13": 4.26,
-     "SW14N": 2.85
+     "SW04": -2.22,
+     "SW05": 8.07,
+     "SW06N": 6.19,
+     "SW06S": 2.93,
+     "SW07": 1.19,
+     "SW08": 3.45,
+     "SW09": 1.11,
+     "SW10": 1.05,
+     "SW11": 3.18,
+     "SW12": 7.43,
+     "SW13": 4.25,
+     "SW14N": 2.44
     },
     "IFS": {
-     "SW01": -0.33,
-     "SW02": 8.14,
-     "SW04": -6.86,
-     "SW05": 0.65,
-     "SW06N": 8.78,
-     "SW06S": 9.74,
-     "SW07": -3.93,
-     "SW08": -0.28,
-     "SW09": 5.06,
-     "SW10": -0.99,
-     "SW11": 4.73,
-     "SW12": 3.33,
-     "SW13": 3.69,
-     "SW14N": 6.78
+     "SW01": 0.22,
+     "SW02": 8.32,
+     "SW04": -6.54,
+     "SW05": 0.59,
+     "SW06N": 9.26,
+     "SW06S": 9.76,
+     "SW07": -3.68,
+     "SW08": -0.97,
+     "SW09": 4.62,
+     "SW10": -0.66,
+     "SW11": 4.54,
+     "SW12": 2.74,
+     "SW13": 4.71,
+     "SW14N": 6.87
     },
     "NBM": {
-     "SW01": 4.46,
-     "SW02": 8.24,
-     "SW04": 0.84,
-     "SW05": 4.7,
-     "SW06N": 3.89,
-     "SW06S": 4.68,
-     "SW07": 1.37,
-     "SW08": 4.2,
-     "SW09": 5.07,
-     "SW10": 2.61,
-     "SW11": 8.61,
-     "SW12": 7.54,
-     "SW13": 9.47,
-     "SW14N": 7.42
+     "SW01": 4.99,
+     "SW02": 8.05,
+     "SW04": 1.27,
+     "SW05": 4.82,
+     "SW06N": 4.17,
+     "SW06S": 4.58,
+     "SW07": 1.82,
+     "SW08": 3.73,
+     "SW09": 4.73,
+     "SW10": 3.6,
+     "SW11": 8.31,
+     "SW12": 7.0,
+     "SW13": 9.69,
+     "SW14N": 7.0
     },
     "RAP": {
-     "SW01": 6.08,
+     "SW01": 6.17,
      "SW02": 10.0,
-     "SW04": -2.5,
-     "SW05": 9.6,
+     "SW04": -2.33,
+     "SW05": 9.32,
      "SW06N": 10.0,
-     "SW06S": 7.33,
-     "SW07": 1.76,
-     "SW08": 4.96,
-     "SW09": 3.13,
-     "SW10": 2.41,
-     "SW11": 6.1,
+     "SW06S": 6.89,
+     "SW07": 1.75,
+     "SW08": 4.57,
+     "SW09": 2.69,
+     "SW10": 2.32,
+     "SW11": 5.23,
      "SW12": 10.0,
-     "SW13": 5.62,
-     "SW14N": 1.99
+     "SW13": 6.35,
+     "SW14N": 2.19
     }
    },
    "wind": {
     "AIFS": {
-     "SW01": -2.31,
-     "SW02": -8.77,
-     "SW04": 0.63,
-     "SW05": 0.74,
-     "SW06N": -4.25,
-     "SW06S": -3.61,
-     "SW07": 0.63,
-     "SW08": -0.56,
-     "SW09": -5.63,
-     "SW10": -1.41,
-     "SW11": -4.84,
-     "SW12": -4.35,
-     "SW13": -3.48,
-     "SW14N": -7.17
+     "SW01": -2.34,
+     "SW02": -8.87,
+     "SW04": 0.35,
+     "SW05": 0.56,
+     "SW06N": -4.43,
+     "SW06S": -3.76,
+     "SW07": 0.49,
+     "SW08": -0.79,
+     "SW09": -5.49,
+     "SW10": -1.21,
+     "SW11": -4.88,
+     "SW12": -4.04,
+     "SW13": -3.61,
+     "SW14N": -7.01
     },
     "AIGEFS": {
-     "SW01": 0.02,
-     "SW02": -7.21,
-     "SW04": 1.25,
-     "SW05": 1.75,
-     "SW06N": -3.17,
-     "SW06S": -1.97,
-     "SW07": 0.72,
-     "SW08": -0.51,
-     "SW09": -4.17,
-     "SW10": -0.35,
-     "SW11": -4.22,
-     "SW12": -3.8,
-     "SW13": -3.22,
-     "SW14N": -6.55
+     "SW01": -0.16,
+     "SW02": -7.42,
+     "SW04": 0.97,
+     "SW05": 1.5,
+     "SW06N": -3.34,
+     "SW06S": -2.09,
+     "SW07": 0.58,
+     "SW08": -0.7,
+     "SW09": -4.25,
+     "SW10": -0.1,
+     "SW11": -4.31,
+     "SW12": -3.4,
+     "SW13": -3.31,
+     "SW14N": -6.34
     },
     "AIGFS": {
-     "SW01": 1.84,
-     "SW02": -5.53,
-     "SW04": 2.51,
-     "SW05": 4.68,
-     "SW06N": -1.25,
-     "SW06S": -0.8,
-     "SW07": 2.21,
-     "SW08": 1.78,
-     "SW09": -3.46,
-     "SW10": 3.13,
+     "SW01": 1.63,
+     "SW02": -5.82,
+     "SW04": 2.21,
+     "SW05": 4.3,
+     "SW06N": -1.48,
+     "SW06S": -0.94,
+     "SW07": 1.99,
+     "SW08": 1.47,
+     "SW09": -3.48,
+     "SW10": 3.28,
      "SW11": -1.65,
-     "SW12": -1.23,
-     "SW13": -1.34,
-     "SW14N": -4.63
+     "SW12": -0.93,
+     "SW13": -1.48,
+     "SW14N": -4.54
     },
     "GEFS": {
-     "SW01": 0.82,
-     "SW02": -6.01,
-     "SW04": 1.77,
-     "SW05": 3.2,
-     "SW06N": -2.72,
-     "SW06S": -0.7,
-     "SW07": 1.59,
-     "SW08": 1.83,
-     "SW09": -4.42,
-     "SW10": 1.53,
-     "SW11": -2.12,
-     "SW12": -1.09,
+     "SW01": 0.48,
+     "SW02": -6.24,
+     "SW04": 1.46,
+     "SW05": 2.78,
+     "SW06N": -2.86,
+     "SW06S": -0.84,
+     "SW07": 1.56,
+     "SW08": 1.48,
+     "SW09": -4.38,
+     "SW10": 1.76,
+     "SW11": -2.18,
+     "SW12": -0.77,
      "SW13": -2.93,
-     "SW14N": -6.19
+     "SW14N": -6.0
     },
     "GFS": {
-     "SW01": 2.56,
-     "SW02": -6.25,
-     "SW04": 4.3,
-     "SW05": 5.19,
-     "SW06N": -2.52,
-     "SW06S": -0.48,
-     "SW07": 3.47,
-     "SW08": 3.72,
-     "SW09": -2.53,
-     "SW10": 3.96,
-     "SW11": 0.64,
-     "SW12": 0.88,
-     "SW13": 0.21,
-     "SW14N": -2.54
+     "SW01": 2.23,
+     "SW02": -6.41,
+     "SW04": 4.07,
+     "SW05": 4.95,
+     "SW06N": -2.62,
+     "SW06S": -0.75,
+     "SW07": 3.23,
+     "SW08": 3.42,
+     "SW09": -2.5,
+     "SW10": 4.06,
+     "SW11": 0.53,
+     "SW12": 1.01,
+     "SW13": 0.1,
+     "SW14N": -2.63
     },
     "HRRR": {
-     "SW01": 7.72,
-     "SW02": -0.75,
-     "SW04": 6.1,
-     "SW05": 7.65,
-     "SW06N": -0.32,
-     "SW06S": 3.35,
-     "SW07": 5.52,
-     "SW08": 5.34,
-     "SW09": -1.79,
-     "SW10": 5.26,
-     "SW11": -0.09,
-     "SW12": -0.39,
-     "SW13": -1.64,
+     "SW01": 7.19,
+     "SW02": -1.18,
+     "SW04": 5.85,
+     "SW05": 7.26,
+     "SW06N": -0.42,
+     "SW06S": 2.96,
+     "SW07": 5.41,
+     "SW08": 4.96,
+     "SW09": -1.81,
+     "SW10": 5.3,
+     "SW11": -0.23,
+     "SW12": -0.36,
+     "SW13": -1.69,
      "SW14N": -5.59
     },
     "IFS": {
-     "SW01": -0.97,
-     "SW02": -8.46,
-     "SW04": 0.75,
-     "SW05": 2.71,
-     "SW06N": -3.57,
-     "SW06S": -2.66,
-     "SW07": 1.65,
-     "SW08": -0.27,
-     "SW09": -4.57,
-     "SW10": 1.33,
-     "SW11": -2.58,
-     "SW12": -4.92,
-     "SW13": -2.78,
-     "SW14N": -6.79
+     "SW01": -0.98,
+     "SW02": -8.59,
+     "SW04": 0.56,
+     "SW05": 2.56,
+     "SW06N": -3.75,
+     "SW06S": -2.95,
+     "SW07": 1.68,
+     "SW08": -0.41,
+     "SW09": -4.41,
+     "SW10": 1.4,
+     "SW11": -2.68,
+     "SW12": -4.76,
+     "SW13": -2.76,
+     "SW14N": -6.76
     },
     "NBM": {
-     "SW01": -0.32,
-     "SW02": -6.33,
-     "SW04": 2.01,
-     "SW05": 2.33,
-     "SW06N": -2.94,
-     "SW06S": -2.5,
-     "SW07": 0.82,
-     "SW08": -1.19,
-     "SW09": -3.82,
-     "SW10": -1.9,
-     "SW11": -4.11,
-     "SW12": -3.3,
-     "SW13": -2.18,
-     "SW14N": -6.35
+     "SW01": -0.45,
+     "SW02": -6.56,
+     "SW04": 1.7,
+     "SW05": 2.04,
+     "SW06N": -3.14,
+     "SW06S": -2.71,
+     "SW07": 0.67,
+     "SW08": -1.33,
+     "SW09": -3.74,
+     "SW10": -1.74,
+     "SW11": -4.22,
+     "SW12": -3.01,
+     "SW13": -2.29,
+     "SW14N": -6.33
     }
    },
    "gust": {
     "GFS": {
-     "SW01": -3.32,
+     "SW01": -3.43,
      "SW02": -12.0,
-     "SW04": -2.28,
-     "SW05": -1.31,
-     "SW06N": -8.34,
-     "SW06S": -6.9,
-     "SW07": -2.31,
-     "SW08": -2.67,
-     "SW09": -10.49,
-     "SW10": -2.02,
-     "SW11": -5.97,
-     "SW12": -4.11,
-     "SW13": -5.18,
-     "SW14N": -9.28
+     "SW04": -2.61,
+     "SW05": -1.44,
+     "SW06N": -8.56,
+     "SW06S": -7.26,
+     "SW07": -2.41,
+     "SW08": -2.98,
+     "SW09": -10.28,
+     "SW10": -1.79,
+     "SW11": -6.16,
+     "SW12": -3.7,
+     "SW13": -5.13,
+     "SW14N": -9.09
     },
     "HRRR": {
-     "SW01": 7.21,
-     "SW02": -6.78,
-     "SW04": 2.56,
-     "SW05": 5.19,
-     "SW06N": -3.69,
-     "SW06S": 1.39,
-     "SW07": 2.07,
-     "SW08": 1.68,
-     "SW09": -6.4,
-     "SW10": 1.83,
-     "SW11": -5.04,
-     "SW12": -4.72,
-     "SW13": -4.73,
-     "SW14N": -9.53
+     "SW01": 6.65,
+     "SW02": -7.18,
+     "SW04": 2.26,
+     "SW05": 4.73,
+     "SW06N": -3.82,
+     "SW06S": 0.77,
+     "SW07": 1.99,
+     "SW08": 1.05,
+     "SW09": -6.35,
+     "SW10": 2.01,
+     "SW11": -5.49,
+     "SW12": -4.65,
+     "SW13": -4.56,
+     "SW14N": -9.31
     },
     "IFS": {
-     "SW01": 2.47,
-     "SW02": -9.25,
-     "SW04": 2.81,
-     "SW05": 6.16,
-     "SW06N": 0.76,
-     "SW06S": 0.74,
-     "SW07": 5.21,
-     "SW08": 2.18,
-     "SW09": -2.69,
-     "SW10": 4.7,
-     "SW11": -1.83,
-     "SW12": -2.75,
-     "SW13": -2.74,
-     "SW14N": -8.12
+     "SW01": 2.75,
+     "SW02": -9.38,
+     "SW04": 2.49,
+     "SW05": 6.06,
+     "SW06N": 0.4,
+     "SW06S": 0.24,
+     "SW07": 5.31,
+     "SW08": 1.84,
+     "SW09": -2.43,
+     "SW10": 4.87,
+     "SW11": -2.02,
+     "SW12": -2.41,
+     "SW13": -2.55,
+     "SW14N": -7.88
     },
     "NBM": {
-     "SW01": -2.43,
-     "SW02": -10.79,
-     "SW04": 0.42,
-     "SW05": 1.53,
-     "SW06N": -3.07,
-     "SW06S": -1.77,
-     "SW07": 0.75,
-     "SW08": -3.48,
-     "SW09": -6.08,
-     "SW10": -2.45,
-     "SW11": -6.22,
-     "SW12": -5.27,
-     "SW13": -5.59,
-     "SW14N": -10.2
+     "SW01": -2.34,
+     "SW02": -10.91,
+     "SW04": -0.09,
+     "SW05": 1.37,
+     "SW06N": -3.48,
+     "SW06S": -2.11,
+     "SW07": 0.68,
+     "SW08": -3.77,
+     "SW09": -5.77,
+     "SW10": -2.22,
+     "SW11": -6.39,
+     "SW12": -4.72,
+     "SW13": -5.46,
+     "SW14N": -9.86
     },
     "RAP": {
-     "SW01": 4.53,
-     "SW02": -8.42,
-     "SW04": 0.21,
-     "SW05": 4.65,
-     "SW06N": -0.97,
-     "SW06S": 0.08,
-     "SW07": 0.78,
-     "SW08": 0.2,
-     "SW09": -6.14,
-     "SW10": -0.53,
-     "SW11": -5.28,
-     "SW12": -4.5,
-     "SW13": -5.25,
-     "SW14N": -10.92
+     "SW01": 4.39,
+     "SW02": -8.66,
+     "SW04": 0.01,
+     "SW05": 4.3,
+     "SW06N": -1.39,
+     "SW06S": -0.01,
+     "SW07": 1.0,
+     "SW08": -0.06,
+     "SW09": -6.08,
+     "SW10": -0.13,
+     "SW11": -5.55,
+     "SW12": -3.93,
+     "SW13": -4.94,
+     "SW14N": -10.69
     }
    }
   },
   "nfdrs": {
    "erc": {
     "0": {
-     "mae": 2.38,
-     "bias": 1.78,
-     "n": 150
-    },
-    "1": {
-     "mae": 2.9,
-     "bias": 1.45,
-     "n": 180
-    },
-    "2": {
-     "mae": 2.93,
-     "bias": 1.37,
+     "mae": 2.33,
+     "bias": 1.71,
      "n": 165
     },
+    "1": {
+     "mae": 2.84,
+     "bias": 1.38,
+     "n": 195
+    },
+    "2": {
+     "mae": 3.0,
+     "bias": 1.18,
+     "n": 180
+    },
     "3": {
-     "mae": 2.88,
-     "bias": 1.12,
-     "n": 150
+     "mae": 2.96,
+     "bias": 0.88,
+     "n": 165
     },
     "4": {
-     "mae": 3.24,
-     "bias": 0.95,
-     "n": 135
+     "mae": 3.21,
+     "bias": 0.99,
+     "n": 150
     },
     "5": {
-     "mae": 3.08,
-     "bias": 1.36,
-     "n": 120
+     "mae": 3.17,
+     "bias": 1.23,
+     "n": 135
     },
     "6": {
-     "mae": 3.06,
+     "mae": 3.08,
      "bias": 1.04,
-     "n": 105
+     "n": 120
     },
     "7": {
      "mae": 3.29,
-     "bias": 0.34,
-     "n": 90
+     "bias": 0.7,
+     "n": 105
     }
    },
    "psa_bias_late": {
     "SW01": {
-     "mae": 3.64,
-     "bias": 3.64,
-     "n": 21
+     "mae": 3.94,
+     "bias": 3.94,
+     "n": 24
     },
     "SW02": {
-     "mae": 0.86,
-     "bias": -0.58,
-     "n": 21
+     "mae": 0.79,
+     "bias": -0.52,
+     "n": 24
     },
     "SW03": {
-     "mae": 1.32,
-     "bias": 0.72,
-     "n": 21
+     "mae": 1.59,
+     "bias": 1.06,
+     "n": 24
     },
     "SW04": {
-     "mae": 5.13,
-     "bias": 3.92,
-     "n": 21
+     "mae": 5.34,
+     "bias": 4.28,
+     "n": 24
     },
     "SW05": {
-     "mae": 2.86,
-     "bias": 2.0,
-     "n": 21
+     "mae": 2.69,
+     "bias": 1.93,
+     "n": 24
     },
     "SW06N": {
-     "mae": 0.74,
-     "bias": -0.01,
-     "n": 21
+     "mae": 0.69,
+     "bias": -0.02,
+     "n": 24
     },
     "SW06S": {
-     "mae": 5.86,
-     "bias": 5.86,
-     "n": 21
+     "mae": 5.87,
+     "bias": 5.87,
+     "n": 24
     },
     "SW07": {
-     "mae": 8.52,
-     "bias": 8.01,
-     "n": 21
+     "mae": 7.98,
+     "bias": 7.54,
+     "n": 24
     },
     "SW08": {
-     "mae": 3.53,
-     "bias": 1.66,
-     "n": 21
+     "mae": 3.73,
+     "bias": 2.09,
+     "n": 24
     },
     "SW09": {
      "mae": 0.85,
-     "bias": -0.67,
-     "n": 21
+     "bias": -0.68,
+     "n": 24
     },
     "SW10": {
-     "mae": 2.59,
-     "bias": -1.14,
-     "n": 21
+     "mae": 2.4,
+     "bias": -1.13,
+     "n": 24
     },
     "SW11": {
-     "mae": 2.34,
-     "bias": -2.26,
-     "n": 21
+     "mae": 2.53,
+     "bias": -2.46,
+     "n": 24
     },
     "SW12": {
-     "mae": 4.41,
-     "bias": -4.3,
-     "n": 21
+     "mae": 4.72,
+     "bias": -4.49,
+     "n": 24
     },
     "SW13": {
-     "mae": 2.1,
-     "bias": -1.54,
-     "n": 21
+     "mae": 2.25,
+     "bias": -1.76,
+     "n": 24
     },
     "SW14N": {
-     "mae": 2.25,
-     "bias": -0.87,
-     "n": 21
+     "mae": 2.27,
+     "bias": -0.46,
+     "n": 24
     }
    }
   },
   "categories": {
-   "n": 855,
+   "n": 945,
    "exact": 100,
    "within_one": 100,
    "too_low": 0,
@@ -3949,7 +4055,7 @@
    }
   },
   "wind_trigger": {
-   "observed": 60,
+   "observed": 57,
    "forecast": 0,
    "hits": 0,
    "pod": 0,
@@ -4213,11 +4319,11 @@
    "agree": 100,
    "raised": 0,
    "lowered": 1,
-   "verified_n": 1005,
+   "verified_n": 1110,
    "pub_exact": 100,
    "auto_exact": 100,
    "wind": {
-    "observed": 60,
+    "observed": 57,
     "pub_hits": 0,
     "pub_issued": 0,
     "auto_hits": 0,
@@ -4235,86 +4341,86 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 2.37,
-      "bias": -1.04,
-      "n": 180
+      "mae": 2.32,
+      "bias": -1.08,
+      "n": 195
      },
      "2": {
-      "mae": 3.39,
-      "bias": -2.25,
-      "n": 165
+      "mae": 3.24,
+      "bias": -2.09,
+      "n": 180
      },
      "3": {
-      "mae": 3.52,
-      "bias": -2.36,
-      "n": 150
+      "mae": 3.41,
+      "bias": -2.32,
+      "n": 165
      },
      "4": {
-      "mae": 4.18,
-      "bias": -2.9,
-      "n": 135
+      "mae": 3.95,
+      "bias": -2.54,
+      "n": 150
      },
      "5": {
-      "mae": 5.79,
-      "bias": -4.65,
-      "n": 120
+      "mae": 5.64,
+      "bias": -3.75,
+      "n": 135
      },
      "6": {
-      "mae": 6.98,
-      "bias": -5.61,
-      "n": 105
+      "mae": 6.43,
+      "bias": -4.84,
+      "n": 120
      }
     },
     "models": {
      "AIFS": {
-      "mae": 4.84,
-      "bias": -4.42,
-      "n": 450
+      "mae": 4.9,
+      "bias": -4.51,
+      "n": 495
      },
      "AIGEFS": {
-      "mae": 6.25,
-      "bias": -6.0,
-      "n": 495
+      "mae": 6.39,
+      "bias": -6.16,
+      "n": 540
      },
      "AIGFS": {
-      "mae": 6.82,
-      "bias": -6.57,
-      "n": 435
+      "mae": 7.12,
+      "bias": -6.89,
+      "n": 480
      },
      "BLEND": {
-      "mae": 3.06,
-      "bias": -1.84,
-      "n": 495
+      "mae": 2.96,
+      "bias": -1.8,
+      "n": 540
      },
      "GEFS": {
-      "mae": 6.16,
-      "bias": -5.95,
-      "n": 495
+      "mae": 6.35,
+      "bias": -6.16,
+      "n": 540
      },
      "GFS": {
-      "mae": 3.01,
-      "bias": -1.87,
-      "n": 495
+      "mae": 3.05,
+      "bias": -1.99,
+      "n": 540
      },
      "HRRR": {
-      "mae": 4.84,
-      "bias": -3.26,
-      "n": 345
+      "mae": 4.57,
+      "bias": -3.04,
+      "n": 375
      },
      "IFS": {
-      "mae": 2.91,
-      "bias": -1.8,
-      "n": 495
+      "mae": 2.97,
+      "bias": -1.96,
+      "n": 540
      },
      "NBM": {
-      "mae": 5.28,
-      "bias": -4.21,
-      "n": 345
+      "mae": 5.03,
+      "bias": -4.03,
+      "n": 375
      },
      "RAP": {
-      "mae": 5.03,
-      "bias": -3.89,
-      "n": 345
+      "mae": 4.74,
+      "bias": -3.61,
+      "n": 375
      }
     }
    },
@@ -4323,76 +4429,76 @@
     "how": "p10",
     "blend": {
      "1": {
-      "mae": 5.0,
-      "bias": 1.67,
-      "n": 180
+      "mae": 4.84,
+      "bias": 1.55,
+      "n": 195
      },
      "2": {
-      "mae": 5.56,
-      "bias": 2.92,
-      "n": 165
+      "mae": 5.37,
+      "bias": 2.59,
+      "n": 180
      },
      "3": {
-      "mae": 5.6,
-      "bias": 3.12,
-      "n": 150
+      "mae": 5.4,
+      "bias": 3.01,
+      "n": 165
      },
      "4": {
-      "mae": 6.46,
-      "bias": 3.67,
-      "n": 135
+      "mae": 6.23,
+      "bias": 3.62,
+      "n": 150
      },
      "5": {
-      "mae": 9.13,
-      "bias": 6.71,
-      "n": 120
+      "mae": 8.61,
+      "bias": 6.24,
+      "n": 135
      },
      "6": {
-      "mae": 10.5,
-      "bias": 9.47,
-      "n": 105
+      "mae": 9.8,
+      "bias": 8.49,
+      "n": 120
      }
     },
     "models": {
      "AIFS": {
-      "mae": 8.1,
-      "bias": 6.79,
-      "n": 450
+      "mae": 7.94,
+      "bias": 6.7,
+      "n": 495
      },
      "BLEND": {
-      "mae": 5.37,
-      "bias": 2.52,
-      "n": 495
+      "mae": 5.19,
+      "bias": 2.34,
+      "n": 540
      },
      "GEFS": {
-      "mae": 7.59,
-      "bias": 6.8,
-      "n": 495
+      "mae": 7.64,
+      "bias": 6.92,
+      "n": 540
      },
      "GFS": {
-      "mae": 5.24,
-      "bias": -0.7,
-      "n": 495
+      "mae": 5.15,
+      "bias": -0.31,
+      "n": 540
      },
      "HRRR": {
-      "mae": 5.18,
-      "bias": 0.29,
-      "n": 285
+      "mae": 5.0,
+      "bias": 0.03,
+      "n": 315
      },
      "IFS": {
-      "mae": 5.95,
-      "bias": 2.5,
-      "n": 495
+      "mae": 5.69,
+      "bias": 2.37,
+      "n": 540
      },
      "NBM": {
-      "mae": 6.74,
-      "bias": 4.85,
-      "n": 285
+      "mae": 6.45,
+      "bias": 4.71,
+      "n": 315
      },
      "RAP": {
-      "mae": 6.1,
-      "bias": 2.26,
-      "n": 285
+      "mae": 5.73,
+      "bias": 1.96,
+      "n": 315
      }
     }
    },
@@ -4401,81 +4507,81 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 3.56,
-      "bias": -2.18,
-      "n": 180
+      "mae": 3.49,
+      "bias": -1.95,
+      "n": 195
      },
      "2": {
-      "mae": 3.76,
-      "bias": -2.39,
-      "n": 165
+      "mae": 3.67,
+      "bias": -2.14,
+      "n": 180
      },
      "3": {
-      "mae": 4.02,
-      "bias": -2.9,
-      "n": 150
+      "mae": 3.84,
+      "bias": -2.6,
+      "n": 165
      },
      "4": {
-      "mae": 4.66,
-      "bias": -3.75,
-      "n": 135
+      "mae": 4.39,
+      "bias": -3.32,
+      "n": 150
      },
      "5": {
-      "mae": 5.97,
-      "bias": -5.71,
-      "n": 120
+      "mae": 5.52,
+      "bias": -5.13,
+      "n": 135
      },
      "6": {
-      "mae": 6.32,
-      "bias": -5.98,
-      "n": 105
+      "mae": 5.81,
+      "bias": -5.34,
+      "n": 120
      }
     },
     "models": {
      "AIFS": {
-      "mae": 7.72,
-      "bias": -7.7,
-      "n": 450
+      "mae": 7.63,
+      "bias": -7.61,
+      "n": 495
      },
      "AIGEFS": {
-      "mae": 7.43,
-      "bias": -7.4,
-      "n": 495
+      "mae": 7.33,
+      "bias": -7.29,
+      "n": 540
      },
      "AIGFS": {
-      "mae": 4.87,
-      "bias": -3.87,
-      "n": 375
+      "mae": 4.81,
+      "bias": -3.86,
+      "n": 405
      },
      "BLEND": {
-      "mae": 3.77,
-      "bias": -2.47,
-      "n": 495
+      "mae": 3.66,
+      "bias": -2.21,
+      "n": 540
      },
      "GEFS": {
-      "mae": 6.36,
-      "bias": -6.05,
-      "n": 495
+      "mae": 6.27,
+      "bias": -5.96,
+      "n": 540
      },
      "GFS": {
-      "mae": 4.42,
-      "bias": -2.58,
-      "n": 495
+      "mae": 4.39,
+      "bias": -2.6,
+      "n": 540
      },
      "HRRR": {
-      "mae": 4.21,
-      "bias": -1.76,
-      "n": 285
+      "mae": 4.12,
+      "bias": -1.74,
+      "n": 315
      },
      "IFS": {
-      "mae": 5.92,
-      "bias": -5.78,
-      "n": 495
+      "mae": 5.82,
+      "bias": -5.68,
+      "n": 540
      },
      "NBM": {
-      "mae": 5.16,
-      "bias": -4.58,
-      "n": 285
+      "mae": 5.1,
+      "bias": -4.5,
+      "n": 315
      }
     }
    },
@@ -4484,66 +4590,66 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 4.63,
-      "bias": -2.02,
-      "n": 180
+      "mae": 4.57,
+      "bias": -1.83,
+      "n": 195
      },
      "2": {
-      "mae": 5.46,
-      "bias": -2.09,
-      "n": 165
+      "mae": 5.27,
+      "bias": -1.91,
+      "n": 180
      },
      "3": {
-      "mae": 5.59,
-      "bias": -3.27,
-      "n": 150
+      "mae": 5.4,
+      "bias": -2.9,
+      "n": 165
      },
      "4": {
-      "mae": 6.01,
-      "bias": -3.66,
-      "n": 135
+      "mae": 5.72,
+      "bias": -3.22,
+      "n": 150
      },
      "5": {
-      "mae": 7.04,
-      "bias": -5.53,
-      "n": 120
+      "mae": 7.0,
+      "bias": -4.49,
+      "n": 135
      },
      "6": {
-      "mae": 7.11,
-      "bias": -3.98,
-      "n": 105
+      "mae": 6.83,
+      "bias": -3.3,
+      "n": 120
      }
     },
     "models": {
      "BLEND": {
-      "mae": 5.2,
-      "bias": -2.42,
-      "n": 495
+      "mae": 5.05,
+      "bias": -2.18,
+      "n": 540
      },
      "GFS": {
-      "mae": 7.92,
-      "bias": -7.25,
-      "n": 495
+      "mae": 7.98,
+      "bias": -7.23,
+      "n": 540
      },
      "HRRR": {
-      "mae": 5.93,
-      "bias": -3.3,
-      "n": 285
+      "mae": 5.94,
+      "bias": -3.34,
+      "n": 315
      },
      "IFS": {
-      "mae": 4.59,
-      "bias": -2.72,
-      "n": 495
+      "mae": 4.56,
+      "bias": -2.66,
+      "n": 540
      },
      "NBM": {
-      "mae": 6.4,
-      "bias": -6.11,
-      "n": 285
+      "mae": 6.41,
+      "bias": -6.01,
+      "n": 315
      },
      "RAP": {
-      "mae": 7.14,
-      "bias": -5.26,
-      "n": 285
+      "mae": 7.04,
+      "bias": -5.2,
+      "n": 315
      }
     }
    },
@@ -4552,76 +4658,76 @@
     "how": "median",
     "blend": {
      "1": {
-      "mae": 2.29,
-      "bias": -0.69,
-      "n": 144
+      "mae": 2.4,
+      "bias": -0.41,
+      "n": 156
      },
      "2": {
-      "mae": 2.56,
-      "bias": -0.98,
-      "n": 132
+      "mae": 2.62,
+      "bias": -0.78,
+      "n": 144
      },
      "3": {
-      "mae": 3.07,
-      "bias": -1.35,
-      "n": 120
+      "mae": 3.08,
+      "bias": -1.04,
+      "n": 132
      },
      "4": {
-      "mae": 3.49,
-      "bias": -1.44,
-      "n": 108
+      "mae": 3.62,
+      "bias": -0.89,
+      "n": 120
      },
      "5": {
-      "mae": 3.8,
-      "bias": -0.46,
-      "n": 96
+      "mae": 4.15,
+      "bias": 0.27,
+      "n": 108
      },
      "6": {
-      "mae": 4.03,
-      "bias": 0.67,
-      "n": 84
+      "mae": 4.3,
+      "bias": 1.28,
+      "n": 96
      }
     },
     "models": {
      "AIFS": {
       "mae": 3.48,
-      "bias": -2.51,
-      "n": 360
+      "bias": -2.32,
+      "n": 396
      },
      "BLEND": {
-      "mae": 2.62,
-      "bias": -0.98,
-      "n": 396
+      "mae": 2.68,
+      "bias": -0.72,
+      "n": 432
      },
      "GEFS": {
-      "mae": 4.13,
-      "bias": -2.97,
-      "n": 396
+      "mae": 4.06,
+      "bias": -2.66,
+      "n": 432
      },
      "GFS": {
-      "mae": 4.93,
-      "bias": -4.15,
-      "n": 396
+      "mae": 4.81,
+      "bias": -3.76,
+      "n": 432
      },
      "HRRR": {
-      "mae": 5.07,
-      "bias": -4.43,
-      "n": 228
+      "mae": 5.04,
+      "bias": -4.37,
+      "n": 252
      },
      "IFS": {
-      "mae": 2.93,
-      "bias": -0.67,
-      "n": 396
+      "mae": 2.91,
+      "bias": -0.66,
+      "n": 432
      },
      "NBM": {
-      "mae": 2.63,
-      "bias": -0.99,
-      "n": 228
+      "mae": 2.62,
+      "bias": -0.75,
+      "n": 252
      },
      "RAP": {
-      "mae": 4.29,
-      "bias": -3.21,
-      "n": 228
+      "mae": 4.26,
+      "bias": -3.13,
+      "n": 252
      }
     }
    },
@@ -4632,89 +4738,89 @@
      "1": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 180
+      "n": 195
      },
      "2": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 165
+      "n": 180
      },
      "3": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 150
+      "n": 165
      },
      "4": {
       "mae": 0.0,
       "bias": -0.0,
-      "n": 135
+      "n": 150
      },
      "5": {
       "mae": 0.0,
       "bias": 0.0,
-      "n": 120
+      "n": 135
      },
      "6": {
       "mae": 0.0,
       "bias": -0.0,
-      "n": 105
+      "n": 120
      }
     },
     "models": {
      "AIFS": {
-      "mae": 11.73,
-      "bias": 11.73,
-      "n": 450
+      "mae": 10.66,
+      "bias": 10.66,
+      "n": 495
      },
      "AIGEFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 495
+      "n": 540
      },
      "AIGFS": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 465
+      "n": 510
      },
      "BLEND": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 495
+      "n": 540
      },
      "GEFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 495
+      "n": 540
      },
      "GFS": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 495
+      "n": 540
      },
      "HRRR": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 345
+      "n": 375
      },
      "IFS": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 495
+      "n": 540
      },
      "NBM": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 345
+      "n": 375
      },
      "RAP": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 345
+      "n": 375
      },
      "RRFS": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 495
+      "n": 540
      }
     }
    }
@@ -4722,603 +4828,603 @@
   "bias_area": {
    "tmax": {
     "AIFS": {
-     "SW01": 2.24,
-     "SW02": -3.59,
-     "SW03": -0.58,
-     "SW04": -3.19,
+     "SW01": 1.74,
+     "SW02": -3.46,
+     "SW03": -0.53,
+     "SW04": -3.09,
      "SW05": -8.0,
-     "SW06N": -3.3,
-     "SW06S": -5.6,
-     "SW07": -6.28,
-     "SW08": -5.22,
-     "SW09": -3.02,
-     "SW10": -4.44,
+     "SW06N": -3.31,
+     "SW06S": -5.57,
+     "SW07": -6.34,
+     "SW08": -5.35,
+     "SW09": -2.83,
+     "SW10": -5.34,
      "SW11": -6.31,
-     "SW12": -6.54,
-     "SW13": -6.22,
-     "SW14N": -5.55
+     "SW12": -6.62,
+     "SW13": -6.26,
+     "SW14N": -5.64
     },
     "AIGEFS": {
-     "SW01": 0.36,
-     "SW02": -6.21,
-     "SW03": -4.64,
-     "SW04": -6.17,
+     "SW01": -0.27,
+     "SW02": -6.25,
+     "SW03": -4.73,
+     "SW04": -6.18,
      "SW05": -8.0,
-     "SW06N": -5.9,
-     "SW06S": -8.0,
-     "SW07": -7.99,
-     "SW08": -6.18,
-     "SW09": -5.5,
-     "SW10": -4.97,
-     "SW11": -6.78,
-     "SW12": -6.59,
-     "SW13": -6.6,
-     "SW14N": -5.93
-    },
-    "AIGFS": {
-     "SW01": 0.25,
-     "SW02": -6.12,
-     "SW03": -4.95,
-     "SW04": -6.78,
-     "SW05": -8.0,
-     "SW06N": -5.98,
+     "SW06N": -6.08,
      "SW06S": -8.0,
      "SW07": -8.0,
-     "SW08": -7.22,
-     "SW09": -6.48,
-     "SW10": -5.87,
-     "SW11": -7.87,
-     "SW12": -7.2,
-     "SW13": -7.17,
-     "SW14N": -6.56
+     "SW08": -6.42,
+     "SW09": -5.4,
+     "SW10": -5.32,
+     "SW11": -6.89,
+     "SW12": -6.67,
+     "SW13": -6.7,
+     "SW14N": -6.17
+    },
+    "AIGFS": {
+     "SW01": -0.65,
+     "SW02": -6.45,
+     "SW03": -5.32,
+     "SW04": -6.88,
+     "SW05": -8.0,
+     "SW06N": -6.45,
+     "SW06S": -8.0,
+     "SW07": -8.0,
+     "SW08": -7.61,
+     "SW09": -6.64,
+     "SW10": -6.35,
+     "SW11": -8.0,
+     "SW12": -7.35,
+     "SW13": -7.25,
+     "SW14N": -6.87
     },
     "GEFS": {
-     "SW01": -0.28,
-     "SW02": -7.69,
-     "SW03": -5.4,
-     "SW04": -5.42,
-     "SW05": -6.41,
-     "SW06N": -6.94,
-     "SW06S": -7.82,
-     "SW07": -6.26,
-     "SW08": -6.31,
-     "SW09": -5.91,
-     "SW10": -4.47,
-     "SW11": -6.57,
-     "SW12": -7.22,
-     "SW13": -6.74,
-     "SW14N": -5.86
+     "SW01": -1.09,
+     "SW02": -7.77,
+     "SW03": -5.46,
+     "SW04": -5.6,
+     "SW05": -6.52,
+     "SW06N": -7.13,
+     "SW06S": -7.95,
+     "SW07": -6.57,
+     "SW08": -6.54,
+     "SW09": -5.89,
+     "SW10": -5.03,
+     "SW11": -6.61,
+     "SW12": -7.31,
+     "SW13": -6.84,
+     "SW14N": -6.11
     },
     "GFS": {
-     "SW01": 4.63,
-     "SW02": -3.8,
-     "SW03": -2.28,
-     "SW04": -2.08,
-     "SW05": -3.16,
-     "SW06N": -2.99,
-     "SW06S": -4.36,
-     "SW07": -2.65,
-     "SW08": -2.27,
-     "SW09": -2.0,
-     "SW10": 0.12,
-     "SW11": -3.09,
+     "SW01": 3.87,
+     "SW02": -3.97,
+     "SW03": -2.4,
+     "SW04": -2.18,
+     "SW05": -3.21,
+     "SW06N": -3.16,
+     "SW06S": -4.4,
+     "SW07": -2.69,
+     "SW08": -2.36,
+     "SW09": -1.89,
+     "SW10": -0.28,
+     "SW11": -2.99,
      "SW12": -2.28,
-     "SW13": -0.98,
-     "SW14N": -0.78
+     "SW13": -0.95,
+     "SW14N": -0.93
     },
     "HRRR": {
-     "SW01": 7.09,
-     "SW02": -4.86,
-     "SW03": -3.8,
-     "SW04": -2.56,
-     "SW05": -6.87,
-     "SW06N": -3.44,
-     "SW06S": -4.5,
-     "SW07": -3.41,
-     "SW08": -3.36,
-     "SW09": -3.6,
-     "SW10": -2.22,
-     "SW11": -3.4,
-     "SW12": -4.25,
-     "SW13": -5.13,
-     "SW14N": -4.63
+     "SW01": 6.61,
+     "SW02": -4.61,
+     "SW03": -3.55,
+     "SW04": -2.4,
+     "SW05": -6.76,
+     "SW06N": -3.17,
+     "SW06S": -4.25,
+     "SW07": -3.26,
+     "SW08": -3.23,
+     "SW09": -3.31,
+     "SW10": -1.95,
+     "SW11": -2.99,
+     "SW12": -3.95,
+     "SW13": -4.47,
+     "SW14N": -4.29
     },
     "IFS": {
-     "SW01": 4.88,
-     "SW02": -3.5,
-     "SW03": -1.66,
-     "SW04": -1.85,
-     "SW05": -3.73,
-     "SW06N": -3.22,
-     "SW06S": -4.09,
-     "SW07": -2.69,
-     "SW08": -1.88,
-     "SW09": -1.54,
-     "SW10": -0.13,
-     "SW11": -2.05,
-     "SW12": -1.98,
-     "SW13": -1.94,
-     "SW14N": -1.68
+     "SW01": 4.15,
+     "SW02": -3.55,
+     "SW03": -1.64,
+     "SW04": -1.93,
+     "SW05": -3.89,
+     "SW06N": -3.18,
+     "SW06S": -4.13,
+     "SW07": -2.79,
+     "SW08": -2.02,
+     "SW09": -1.5,
+     "SW10": -0.66,
+     "SW11": -2.12,
+     "SW12": -2.15,
+     "SW13": -2.16,
+     "SW14N": -1.84
     },
     "NBM": {
-     "SW01": 5.41,
-     "SW02": -5.45,
-     "SW03": -4.65,
-     "SW04": -3.96,
-     "SW05": -6.23,
-     "SW06N": -4.5,
-     "SW06S": -5.9,
-     "SW07": -4.46,
-     "SW08": -3.86,
-     "SW09": -5.12,
-     "SW10": -3.23,
-     "SW11": -5.19,
-     "SW12": -4.89,
-     "SW13": -5.62,
-     "SW14N": -5.42
+     "SW01": 5.01,
+     "SW02": -5.2,
+     "SW03": -4.41,
+     "SW04": -3.8,
+     "SW05": -6.01,
+     "SW06N": -4.23,
+     "SW06S": -5.62,
+     "SW07": -4.26,
+     "SW08": -3.63,
+     "SW09": -4.73,
+     "SW10": -3.33,
+     "SW11": -4.94,
+     "SW12": -4.66,
+     "SW13": -5.46,
+     "SW14N": -5.24
     },
     "RAP": {
-     "SW01": 4.71,
-     "SW02": -5.47,
-     "SW03": -4.06,
-     "SW04": -2.84,
-     "SW05": -7.18,
-     "SW06N": -4.3,
-     "SW06S": -5.58,
-     "SW07": -3.67,
-     "SW08": -4.08,
-     "SW09": -4.11,
-     "SW10": -2.96,
-     "SW11": -3.73,
-     "SW12": -5.18,
-     "SW13": -5.1,
-     "SW14N": -4.86
+     "SW01": 4.4,
+     "SW02": -5.15,
+     "SW03": -3.74,
+     "SW04": -2.61,
+     "SW05": -7.07,
+     "SW06N": -3.95,
+     "SW06S": -5.26,
+     "SW07": -3.44,
+     "SW08": -3.89,
+     "SW09": -3.82,
+     "SW10": -2.75,
+     "SW11": -3.25,
+     "SW12": -4.72,
+     "SW13": -4.42,
+     "SW14N": -4.51
     }
    },
    "minrh": {
     "AIFS": {
-     "SW01": 4.53,
-     "SW02": 6.7,
-     "SW03": -4.25,
-     "SW04": 6.03,
+     "SW01": 5.43,
+     "SW02": 6.06,
+     "SW03": -4.16,
+     "SW04": 5.92,
      "SW05": 10.0,
-     "SW06N": 7.75,
-     "SW06S": 5.99,
-     "SW07": 8.45,
-     "SW08": 9.29,
-     "SW09": 8.29,
-     "SW10": 9.2,
+     "SW06N": 7.37,
+     "SW06S": 5.58,
+     "SW07": 8.77,
+     "SW08": 8.67,
+     "SW09": 7.88,
+     "SW10": 9.76,
      "SW11": 10.0,
      "SW12": 7.55,
-     "SW13": 7.72,
-     "SW14N": 3.25
+     "SW13": 7.55,
+     "SW14N": 3.41
     },
     "GEFS": {
-     "SW01": 3.28,
-     "SW02": 7.46,
-     "SW03": 2.54,
-     "SW04": 4.87,
-     "SW05": 5.32,
-     "SW06N": 5.05,
-     "SW06S": 7.31,
-     "SW07": 7.54,
-     "SW08": 10.0,
-     "SW09": 8.9,
+     "SW01": 4.33,
+     "SW02": 7.35,
+     "SW03": 2.73,
+     "SW04": 5.15,
+     "SW05": 5.35,
+     "SW06N": 5.37,
+     "SW06S": 7.48,
+     "SW07": 7.78,
+     "SW08": 9.87,
+     "SW09": 8.79,
      "SW10": 10.0,
-     "SW11": 10.0,
-     "SW12": 7.82,
-     "SW13": 8.42,
-     "SW14N": 2.88
+     "SW11": 9.69,
+     "SW12": 7.96,
+     "SW13": 8.37,
+     "SW14N": 3.45
     },
     "GFS": {
-     "SW01": -3.5,
-     "SW02": 2.46,
-     "SW03": -1.47,
-     "SW04": -1.24,
-     "SW05": -0.83,
-     "SW06N": -1.93,
-     "SW06S": 1.39,
-     "SW07": -0.08,
-     "SW08": 4.79,
-     "SW09": 0.54,
-     "SW10": -2.34,
-     "SW11": 2.19,
-     "SW12": 0.94,
-     "SW13": -4.82,
-     "SW14N": -6.64
+     "SW01": -2.17,
+     "SW02": 2.49,
+     "SW03": -1.31,
+     "SW04": -0.86,
+     "SW05": -0.39,
+     "SW06N": -1.53,
+     "SW06S": 1.68,
+     "SW07": 0.43,
+     "SW08": 4.7,
+     "SW09": 0.58,
+     "SW10": -1.97,
+     "SW11": 2.29,
+     "SW12": 1.45,
+     "SW13": -4.19,
+     "SW14N": -5.77
     },
     "HRRR": {
-     "SW01": -6.17,
-     "SW02": 5.52,
-     "SW03": 0.42,
-     "SW04": -2.23,
-     "SW05": 3.29,
-     "SW06N": 1.99,
-     "SW06S": 0.29,
-     "SW07": -0.54,
-     "SW08": 3.82,
-     "SW09": -0.3,
-     "SW10": -1.58,
-     "SW11": -1.11,
-     "SW12": 3.04,
-     "SW13": 0.41,
-     "SW14N": -2.43
+     "SW01": -5.39,
+     "SW02": 4.9,
+     "SW03": 0.03,
+     "SW04": -2.09,
+     "SW05": 3.32,
+     "SW06N": 1.62,
+     "SW06S": -0.04,
+     "SW07": -0.43,
+     "SW08": 3.09,
+     "SW09": -0.48,
+     "SW10": -1.97,
+     "SW11": -1.56,
+     "SW12": 2.44,
+     "SW13": -0.51,
+     "SW14N": -2.44
     },
     "IFS": {
-     "SW01": -2.1,
-     "SW02": 8.49,
-     "SW03": 1.63,
-     "SW04": 1.27,
-     "SW05": 1.29,
-     "SW06N": 6.04,
-     "SW06S": 9.06,
-     "SW07": -0.15,
-     "SW08": 3.78,
-     "SW09": 5.09,
-     "SW10": 0.13,
-     "SW11": 1.02,
-     "SW12": 2.22,
-     "SW13": 0.29,
-     "SW14N": -0.64
+     "SW01": -1.15,
+     "SW02": 7.99,
+     "SW03": 1.21,
+     "SW04": 1.16,
+     "SW05": 1.28,
+     "SW06N": 5.67,
+     "SW06S": 8.63,
+     "SW07": -0.13,
+     "SW08": 3.08,
+     "SW09": 4.62,
+     "SW10": 0.16,
+     "SW11": 0.78,
+     "SW12": 2.09,
+     "SW13": 0.57,
+     "SW14N": -0.41
     },
     "NBM": {
-     "SW01": -0.76,
-     "SW02": 9.96,
-     "SW03": 4.2,
-     "SW04": 2.0,
-     "SW05": 4.75,
-     "SW06N": 5.87,
-     "SW06S": 8.7,
-     "SW07": 2.35,
-     "SW08": 6.65,
-     "SW09": 7.0,
-     "SW10": 0.76,
-     "SW11": 7.65,
-     "SW12": 5.17,
-     "SW13": 2.47,
-     "SW14N": 5.93
+     "SW01": 0.06,
+     "SW02": 9.45,
+     "SW03": 3.99,
+     "SW04": 1.88,
+     "SW05": 5.01,
+     "SW06N": 5.89,
+     "SW06S": 8.16,
+     "SW07": 2.38,
+     "SW08": 6.07,
+     "SW09": 6.41,
+     "SW10": 1.05,
+     "SW11": 6.87,
+     "SW12": 4.82,
+     "SW13": 2.72,
+     "SW14N": 5.95
     },
     "RAP": {
-     "SW01": -1.57,
-     "SW02": 7.47,
-     "SW03": -0.49,
-     "SW04": 0.49,
-     "SW05": 3.76,
-     "SW06N": 6.14,
-     "SW06S": 3.32,
-     "SW07": 0.84,
-     "SW08": 5.5,
-     "SW09": 1.31,
-     "SW10": 1.46,
-     "SW11": 1.25,
-     "SW12": 6.92,
-     "SW13": 0.07,
-     "SW14N": -2.62
+     "SW01": -1.1,
+     "SW02": 6.68,
+     "SW03": -0.78,
+     "SW04": 0.32,
+     "SW05": 3.69,
+     "SW06N": 5.56,
+     "SW06S": 2.86,
+     "SW07": 0.97,
+     "SW08": 4.93,
+     "SW09": 1.07,
+     "SW10": 1.4,
+     "SW11": 0.7,
+     "SW12": 6.22,
+     "SW13": -0.61,
+     "SW14N": -2.45
     }
    },
    "wind": {
     "AIFS": {
-     "SW01": -2.94,
+     "SW01": -2.92,
      "SW02": -10.0,
-     "SW03": -8.03,
-     "SW04": -7.14,
-     "SW05": -7.67,
-     "SW06N": -7.3,
-     "SW06S": -9.19,
-     "SW07": -2.56,
-     "SW08": -3.84,
-     "SW09": -8.61,
+     "SW03": -7.65,
+     "SW04": -6.82,
+     "SW05": -7.6,
+     "SW06N": -7.41,
+     "SW06S": -9.23,
+     "SW07": -2.67,
+     "SW08": -4.08,
+     "SW09": -8.35,
      "SW10": -10.0,
-     "SW11": -7.23,
-     "SW12": -6.92,
-     "SW13": -7.88,
-     "SW14N": -8.75
+     "SW11": -7.08,
+     "SW12": -7.34,
+     "SW13": -7.49,
+     "SW14N": -8.54
     },
     "AIGEFS": {
-     "SW01": -3.51,
+     "SW01": -3.49,
      "SW02": -10.0,
-     "SW03": -7.0,
-     "SW04": -7.43,
-     "SW05": -6.63,
-     "SW06N": -6.65,
-     "SW06S": -8.87,
-     "SW07": -2.33,
-     "SW08": -3.43,
-     "SW09": -8.85,
+     "SW03": -6.74,
+     "SW04": -7.15,
+     "SW05": -6.65,
+     "SW06N": -6.8,
+     "SW06S": -8.9,
+     "SW07": -2.4,
+     "SW08": -3.62,
+     "SW09": -8.65,
      "SW10": -10.0,
-     "SW11": -8.15,
-     "SW12": -5.75,
-     "SW13": -8.81,
-     "SW14N": -8.87
+     "SW11": -7.94,
+     "SW12": -6.01,
+     "SW13": -8.31,
+     "SW14N": -8.53
     },
     "AIGFS": {
-     "SW01": 1.25,
-     "SW02": -7.97,
-     "SW03": -4.9,
-     "SW04": -4.78,
-     "SW05": -0.49,
-     "SW06N": -3.78,
-     "SW06S": -5.94,
-     "SW07": 0.97,
-     "SW08": -0.7,
-     "SW09": -6.09,
-     "SW10": -9.19,
-     "SW11": -4.09,
-     "SW12": -1.32,
-     "SW13": -4.77,
-     "SW14N": -6.27
+     "SW01": 1.02,
+     "SW02": -8.51,
+     "SW03": -4.69,
+     "SW04": -4.61,
+     "SW05": -0.9,
+     "SW06N": -4.01,
+     "SW06S": -5.98,
+     "SW07": 0.8,
+     "SW08": -0.97,
+     "SW09": -6.0,
+     "SW10": -8.41,
+     "SW11": -3.73,
+     "SW12": -1.63,
+     "SW13": -4.25,
+     "SW14N": -6.05
     },
     "GEFS": {
-     "SW01": -1.38,
+     "SW01": -1.56,
      "SW02": -10.0,
-     "SW03": -6.78,
-     "SW04": -5.89,
-     "SW05": -6.11,
-     "SW06N": -5.64,
-     "SW06S": -7.13,
-     "SW07": -0.31,
-     "SW08": -2.89,
-     "SW09": -8.51,
+     "SW03": -6.6,
+     "SW04": -5.82,
+     "SW05": -6.24,
+     "SW06N": -5.7,
+     "SW06S": -7.15,
+     "SW07": -0.45,
+     "SW08": -3.19,
+     "SW09": -8.19,
      "SW10": -10.0,
-     "SW11": -4.96,
-     "SW12": -4.55,
-     "SW13": -7.79,
-     "SW14N": -7.52
+     "SW11": -4.32,
+     "SW12": -4.85,
+     "SW13": -7.4,
+     "SW14N": -7.1
     },
     "GFS": {
-     "SW01": 0.69,
-     "SW02": -8.59,
-     "SW03": -3.78,
-     "SW04": -2.85,
-     "SW05": -3.32,
-     "SW06N": -3.6,
-     "SW06S": -4.3,
-     "SW07": 3.41,
-     "SW08": 1.14,
-     "SW09": -4.65,
-     "SW10": -5.83,
-     "SW11": -0.66,
-     "SW12": 0.77,
-     "SW13": -3.73,
-     "SW14N": -3.36
+     "SW01": 0.48,
+     "SW02": -9.09,
+     "SW03": -3.69,
+     "SW04": -2.64,
+     "SW05": -3.38,
+     "SW06N": -3.93,
+     "SW06S": -4.58,
+     "SW07": 3.45,
+     "SW08": 0.82,
+     "SW09": -4.55,
+     "SW10": -5.39,
+     "SW11": -0.31,
+     "SW12": 0.23,
+     "SW13": -3.25,
+     "SW14N": -3.18
     },
     "HRRR": {
-     "SW01": 4.55,
-     "SW02": -5.92,
-     "SW03": -3.99,
-     "SW04": -3.4,
-     "SW05": 0.29,
-     "SW06N": 1.98,
-     "SW06S": -1.6,
-     "SW07": 2.08,
-     "SW08": 2.98,
-     "SW09": -3.84,
-     "SW10": -3.13,
-     "SW11": -2.93,
-     "SW12": -0.89,
-     "SW13": -5.72,
-     "SW14N": -6.81
+     "SW01": 4.14,
+     "SW02": -6.49,
+     "SW03": -3.6,
+     "SW04": -3.03,
+     "SW05": 0.22,
+     "SW06N": 2.01,
+     "SW06S": -1.33,
+     "SW07": 2.16,
+     "SW08": 2.55,
+     "SW09": -3.78,
+     "SW10": -2.35,
+     "SW11": -2.87,
+     "SW12": -1.41,
+     "SW13": -5.82,
+     "SW14N": -6.5
     },
     "IFS": {
-     "SW01": -1.88,
+     "SW01": -1.84,
      "SW02": -10.0,
-     "SW03": -5.12,
-     "SW04": -5.98,
-     "SW05": -5.77,
-     "SW06N": -5.0,
-     "SW06S": -6.31,
-     "SW07": -1.57,
-     "SW08": -2.94,
-     "SW09": -6.27,
-     "SW10": -9.77,
-     "SW11": -6.14,
-     "SW12": -3.35,
-     "SW13": -8.18,
-     "SW14N": -7.22
+     "SW03": -4.76,
+     "SW04": -5.73,
+     "SW05": -5.71,
+     "SW06N": -5.05,
+     "SW06S": -6.25,
+     "SW07": -1.61,
+     "SW08": -3.07,
+     "SW09": -6.08,
+     "SW10": -9.08,
+     "SW11": -6.13,
+     "SW12": -3.61,
+     "SW13": -7.9,
+     "SW14N": -6.89
     },
     "NBM": {
-     "SW01": -1.09,
-     "SW02": -9.55,
-     "SW03": -6.31,
-     "SW04": -5.24,
-     "SW05": -4.73,
-     "SW06N": -3.11,
+     "SW01": -1.15,
+     "SW02": -10.0,
+     "SW03": -6.06,
+     "SW04": -5.01,
+     "SW05": -4.84,
+     "SW06N": -3.2,
      "SW06S": -4.83,
-     "SW07": 0.05,
-     "SW08": -0.48,
-     "SW09": -5.46,
-     "SW10": -6.62,
-     "SW11": -4.58,
-     "SW12": -2.74,
-     "SW13": -7.03,
-     "SW14N": -7.0
+     "SW07": -0.05,
+     "SW08": -0.87,
+     "SW09": -5.36,
+     "SW10": -5.27,
+     "SW11": -4.49,
+     "SW12": -3.07,
+     "SW13": -6.5,
+     "SW14N": -6.69
     }
    },
    "gust": {
     "GFS": {
-     "SW01": -4.03,
+     "SW01": -4.4,
      "SW02": -12.0,
-     "SW03": -8.01,
-     "SW04": -5.32,
-     "SW05": -5.64,
-     "SW06N": -9.38,
-     "SW06S": -10.45,
-     "SW07": -0.51,
-     "SW08": -5.74,
-     "SW09": -8.93,
-     "SW10": -6.55,
-     "SW11": -4.94,
-     "SW12": -8.94,
-     "SW13": -5.65,
-     "SW14N": -8.55
+     "SW03": -8.14,
+     "SW04": -5.31,
+     "SW05": -6.3,
+     "SW06N": -9.64,
+     "SW06S": -10.72,
+     "SW07": -0.38,
+     "SW08": -5.83,
+     "SW09": -9.17,
+     "SW10": -6.24,
+     "SW11": -4.5,
+     "SW12": -8.82,
+     "SW13": -4.46,
+     "SW14N": -7.79
     },
     "HRRR": {
-     "SW01": 4.4,
-     "SW02": -8.45,
-     "SW03": -5.77,
-     "SW04": -4.22,
-     "SW05": 2.71,
-     "SW06N": 1.17,
-     "SW06S": -4.02,
-     "SW07": -0.68,
-     "SW08": -0.95,
-     "SW09": -5.22,
-     "SW10": 0.55,
-     "SW11": -5.46,
-     "SW12": -7.64,
-     "SW13": -5.89,
-     "SW14N": -10.07
+     "SW01": 3.55,
+     "SW02": -9.38,
+     "SW03": -5.39,
+     "SW04": -3.98,
+     "SW05": 1.66,
+     "SW06N": 1.47,
+     "SW06S": -3.78,
+     "SW07": -0.14,
+     "SW08": -1.41,
+     "SW09": -5.56,
+     "SW10": 1.25,
+     "SW11": -5.36,
+     "SW12": -7.34,
+     "SW13": -6.18,
+     "SW14N": -9.55
     },
     "IFS": {
-     "SW01": 0.96,
-     "SW02": -10.83,
-     "SW03": -3.01,
-     "SW04": -2.05,
-     "SW05": 0.7,
-     "SW06N": -1.76,
-     "SW06S": -4.03,
-     "SW07": 1.56,
-     "SW08": -0.6,
-     "SW09": -3.36,
-     "SW10": -0.02,
-     "SW11": -2.84,
-     "SW12": -4.52,
-     "SW13": -4.25,
-     "SW14N": -6.7
+     "SW01": 0.97,
+     "SW02": -11.44,
+     "SW03": -2.72,
+     "SW04": -1.99,
+     "SW05": 0.12,
+     "SW06N": -1.74,
+     "SW06S": -4.05,
+     "SW07": 1.77,
+     "SW08": -0.72,
+     "SW09": -3.45,
+     "SW10": 0.66,
+     "SW11": -3.07,
+     "SW12": -4.18,
+     "SW13": -4.09,
+     "SW14N": -5.9
     },
     "NBM": {
-     "SW01": -2.03,
+     "SW01": -2.24,
      "SW02": -12.0,
-     "SW03": -4.4,
-     "SW04": -5.8,
-     "SW05": -3.19,
-     "SW06N": -5.09,
-     "SW06S": -6.03,
-     "SW07": -1.16,
-     "SW08": -4.5,
-     "SW09": -6.39,
-     "SW10": -4.35,
-     "SW11": -6.11,
-     "SW12": -10.68,
-     "SW13": -8.54,
-     "SW14N": -11.09
+     "SW03": -4.49,
+     "SW04": -5.78,
+     "SW05": -3.87,
+     "SW06N": -4.99,
+     "SW06S": -6.05,
+     "SW07": -1.03,
+     "SW08": -4.65,
+     "SW09": -6.58,
+     "SW10": -2.96,
+     "SW11": -6.19,
+     "SW12": -10.15,
+     "SW13": -7.78,
+     "SW14N": -10.29
     },
     "RAP": {
-     "SW01": 2.49,
-     "SW02": -10.75,
-     "SW03": -7.35,
-     "SW04": -5.39,
-     "SW05": 0.76,
-     "SW06N": -0.67,
-     "SW06S": -5.82,
-     "SW07": -2.27,
-     "SW08": -2.97,
-     "SW09": -6.59,
-     "SW10": -2.69,
-     "SW11": -7.96,
-     "SW12": -11.0,
-     "SW13": -7.6,
-     "SW14N": -11.09
+     "SW01": 2.04,
+     "SW02": -11.5,
+     "SW03": -6.94,
+     "SW04": -4.83,
+     "SW05": -0.03,
+     "SW06N": -0.68,
+     "SW06S": -5.55,
+     "SW07": -1.71,
+     "SW08": -3.12,
+     "SW09": -6.76,
+     "SW10": -1.92,
+     "SW11": -8.08,
+     "SW12": -10.56,
+     "SW13": -7.79,
+     "SW14N": -10.62
     }
    },
    "td": {
     "AIFS": {
-     "SW02": -2.36,
-     "SW03": -3.91,
-     "SW04": -1.08,
-     "SW05": -0.76,
-     "SW06N": -5.3,
-     "SW06S": -4.99,
-     "SW07": -3.25,
-     "SW08": -3.33,
-     "SW09": 1.55,
-     "SW10": -0.9,
-     "SW13": -0.58,
-     "SW14N": -5.24
+     "SW02": -2.18,
+     "SW03": -4.35,
+     "SW04": -0.67,
+     "SW05": -0.32,
+     "SW06N": -5.06,
+     "SW06S": -4.88,
+     "SW07": -2.95,
+     "SW08": -2.91,
+     "SW09": 1.48,
+     "SW10": -0.18,
+     "SW13": -0.51,
+     "SW14N": -5.31
     },
     "GEFS": {
-     "SW02": -3.74,
-     "SW03": -3.59,
-     "SW04": -2.65,
-     "SW05": -1.37,
+     "SW02": -3.44,
+     "SW03": -3.74,
+     "SW04": -2.14,
+     "SW05": -0.91,
      "SW06N": -8.0,
-     "SW06S": -5.81,
-     "SW07": -2.5,
-     "SW08": -2.21,
-     "SW09": 0.17,
-     "SW10": 1.79,
-     "SW13": -1.88,
-     "SW14N": -5.22
+     "SW06S": -5.41,
+     "SW07": -2.21,
+     "SW08": -1.7,
+     "SW09": 0.22,
+     "SW10": 2.46,
+     "SW13": -1.65,
+     "SW14N": -5.21
     },
     "GFS": {
-     "SW02": -4.28,
-     "SW03": -4.0,
-     "SW04": -3.39,
-     "SW05": -2.61,
+     "SW02": -3.99,
+     "SW03": -4.13,
+     "SW04": -2.86,
+     "SW05": -2.04,
      "SW06N": -8.0,
-     "SW06S": -6.69,
-     "SW07": -3.75,
-     "SW08": -3.49,
-     "SW09": -1.38,
-     "SW10": -1.61,
-     "SW13": -2.83,
-     "SW14N": -6.21
+     "SW06S": -6.21,
+     "SW07": -3.31,
+     "SW08": -2.83,
+     "SW09": -1.22,
+     "SW10": -0.78,
+     "SW13": -2.48,
+     "SW14N": -6.17
     },
     "HRRR": {
-     "SW02": -2.99,
-     "SW03": -2.27,
-     "SW04": -3.68,
-     "SW05": -1.1,
-     "SW06N": -7.1,
+     "SW02": -2.89,
+     "SW03": -2.84,
+     "SW04": -3.18,
+     "SW05": -0.77,
+     "SW06N": -6.98,
      "SW06S": -8.0,
-     "SW07": -5.09,
-     "SW08": -4.94,
-     "SW09": -3.23,
-     "SW10": -3.56,
-     "SW13": -3.7,
-     "SW14N": -5.83
+     "SW07": -4.83,
+     "SW08": -4.73,
+     "SW09": -3.26,
+     "SW10": -3.08,
+     "SW13": -3.93,
+     "SW14N": -6.23
     },
     "IFS": {
-     "SW02": 1.36,
-     "SW03": 0.58,
-     "SW04": -0.42,
-     "SW05": -0.08,
-     "SW06N": -2.27,
-     "SW06S": -0.04,
-     "SW07": -3.26,
-     "SW08": -2.0,
-     "SW09": 2.55,
-     "SW10": -1.79,
-     "SW13": -0.92,
-     "SW14N": -1.8
+     "SW02": 1.44,
+     "SW03": -0.05,
+     "SW04": -0.2,
+     "SW05": 0.1,
+     "SW06N": -2.12,
+     "SW06S": 0.1,
+     "SW07": -3.17,
+     "SW08": -1.91,
+     "SW09": 2.26,
+     "SW10": -1.41,
+     "SW13": -0.88,
+     "SW14N": -2.06
     },
     "NBM": {
-     "SW02": -0.1,
-     "SW03": 1.18,
-     "SW04": -1.24,
-     "SW05": 0.34,
-     "SW06N": -4.88,
-     "SW06S": -1.97,
-     "SW07": -2.65,
-     "SW08": -1.59,
-     "SW09": 2.2,
-     "SW10": -1.98,
-     "SW13": -0.54,
-     "SW14N": -0.63
+     "SW02": 0.09,
+     "SW03": 0.89,
+     "SW04": -0.78,
+     "SW05": 0.76,
+     "SW06N": -4.44,
+     "SW06S": -1.8,
+     "SW07": -2.27,
+     "SW08": -1.2,
+     "SW09": 2.11,
+     "SW10": -1.2,
+     "SW13": -0.3,
+     "SW14N": -0.85
     },
     "RAP": {
-     "SW02": -1.96,
-     "SW03": -2.35,
-     "SW04": -1.89,
-     "SW05": 0.26,
-     "SW06N": -4.52,
-     "SW06S": -7.41,
-     "SW07": -3.75,
-     "SW08": -3.68,
-     "SW09": -1.5,
-     "SW10": -2.16,
-     "SW13": -3.61,
-     "SW14N": -5.92
+     "SW02": -1.95,
+     "SW03": -3.06,
+     "SW04": -1.56,
+     "SW05": 0.31,
+     "SW06N": -4.34,
+     "SW06S": -7.58,
+     "SW07": -3.42,
+     "SW08": -3.39,
+     "SW09": -1.65,
+     "SW10": -1.33,
+     "SW13": -3.54,
+     "SW14N": -6.1
     }
    }
   },
@@ -5326,10 +5432,11 @@
    "stations": 212,
    "raws": 132,
    "asos": 80,
-   "days": 23
+   "days": 24
   },
   "notes": [
    "GFS has handled high temperatures best over the last 30 days and AIGFS the worst; the blend now leans on the better performers.",
+   "Blended high temperatures at the stations have run 1-4 \u00b0F too low for days 1-3; each model's bias is now removed before blending.",
    "GFS has handled minimum humidity best over the last 30 days and RAP the worst; the blend now leans on the better performers.",
    "Blended minimum humidity at the stations have run 1-4 % too high for days 1-3; each model's bias is now removed before blending.",
    "Minimum humidity in SW01 are off the most (too high). The stations there may sit in more or less sheltered spots than the model grid; local knowledge or an added station would help.",
@@ -5472,15 +5579,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-16T00Z",
-     "NBM 2026-12-16T01Z",
-     "NBM 2026-12-16T01Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z"
+     "NBM 2026-12-16T13Z",
+     "NBM 2026-12-16T13Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z"
     ],
-    "source": "GFS 2026-12-16T00Z"
+    "source": "NBM 2026-12-16T13Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -5495,15 +5602,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-16T00Z",
-     "NBM 2026-12-16T01Z",
-     "NBM 2026-12-16T01Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z"
+     "NBM 2026-12-16T13Z",
+     "NBM 2026-12-16T13Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z"
     ],
-    "source": "GFS 2026-12-16T00Z"
+    "source": "NBM 2026-12-16T13Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -5518,15 +5625,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z"
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z"
     ],
-    "source": "GFS 2026-12-16T00Z"
+    "source": "GFS 2026-12-16T12Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -5541,24 +5648,24 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-16T01Z",
-     "NBM 2026-12-16T01Z",
-     "NBM 2026-12-16T01Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z",
-     "GFS 2026-12-16T00Z"
+     "NBM 2026-12-16T13Z",
+     "NBM 2026-12-16T13Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z",
+     "GFS 2026-12-16T12Z"
     ],
-    "source": "NBM 2026-12-16T01Z",
+    "source": "NBM 2026-12-16T13Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-16T00Z"
+    "total_source": "GFS 2026-12-16T12Z"
    }
   },
-  "source": "NBM 2026-12-16T01Z",
+  "source": "NBM 2026-12-16T13Z",
   "featured": {
-   "field": "gust",
-   "day": 6,
-   "caption": "Peak gusts on the first wind trigger day"
+   "field": "outlook",
+   "day": 5,
+   "caption": "PSA outlook on the first day of concern"
   }
  }
 }

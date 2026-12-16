@@ -1,0 +1,4 @@
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+SOW,Show Low Municipal,SW05,2026-12-16,gust,12.66,gust below the sustained wind (14 mph),False,,ASOS,2026-12-16
+RYN,Tucson/Ryan Fld,SW06S,2026-12-16,tmax,30.2,30 vs 50 at 4 nearby stations,False,49.9,ASOS,2026-12-16
+RYN,Tucson/Ryan Fld,SW06S,2026-12-16,minrh,80.06,80 vs 38 at 4 nearby stations,False,38.1,ASOS,2026-12-16

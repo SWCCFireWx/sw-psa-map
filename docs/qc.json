@@ -1,6 +1,64 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "flags": [
+  {
+   "station": "SOW",
+   "name": "Show Low Municipal",
+   "psa": "SW05",
+   "date": "2026-12-16",
+   "var": "gust",
+   "value": 12.66,
+   "reason": "gust below the sustained wind (14 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-12-16",
+   "var": "tmax",
+   "value": 30.2,
+   "reason": "30 vs 50 at 4 nearby stations",
+   "kept": false,
+   "neighbors": 49.9,
+   "net": "ASOS"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
+   "date": "2026-12-16",
+   "var": "minrh",
+   "value": 80.06,
+   "reason": "80 vs 38 at 4 nearby stations",
+   "kept": false,
+   "neighbors": 38.1,
+   "net": "ASOS"
+  },
+  {
+   "station": "AXX",
+   "name": "Angel Fire",
+   "psa": "SW10",
+   "date": "2026-12-15",
+   "var": "wind",
+   "value": 29.92,
+   "reason": "30 vs 8 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 7.5,
+   "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-15",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
   {
    "station": "AVQ",
    "name": "Tucson - Marana",
@@ -19,7 +77,7 @@
    "date": "2026-12-14",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -41,7 +99,7 @@
    "date": "2026-12-13",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -158,18 +216,7 @@
    "date": "2026-12-11",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21501",
-   "name": "Smith Peak",
-   "psa": "SW02",
-   "date": "2026-12-11",
-   "var": "wind",
-   "value": 9.0,
-   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -180,7 +227,7 @@
    "date": "2026-12-10",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -194,17 +241,6 @@
    "reason": "4.00\" with every nearby station dry",
    "kept": false,
    "neighbors": 0.0,
-   "net": "RAWS"
-  },
-  {
-   "station": "21501",
-   "name": "Smith Peak",
-   "psa": "SW02",
-   "date": "2026-12-10",
-   "var": "wind",
-   "value": 9.0,
-   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
-   "kept": false,
    "net": "RAWS"
   },
   {
@@ -237,18 +273,7 @@
    "date": "2026-12-09",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21501",
-   "name": "Smith Peak",
-   "psa": "SW02",
-   "date": "2026-12-09",
-   "var": "wind",
-   "value": 9.0,
-   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -281,7 +306,7 @@
    "date": "2026-12-08",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -297,35 +322,13 @@
    "net": "RAWS"
   },
   {
-   "station": "21501",
-   "name": "Smith Peak",
-   "psa": "SW02",
-   "date": "2026-12-08",
-   "var": "wind",
-   "value": 9.0,
-   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
    "station": "417103",
    "name": "The Bowl",
    "psa": "SW12",
    "date": "2026-12-07",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21501",
-   "name": "Smith Peak",
-   "psa": "SW02",
-   "date": "2026-12-07",
-   "var": "wind",
-   "value": 9.0,
-   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -371,18 +374,7 @@
    "date": "2026-12-06",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21501",
-   "name": "Smith Peak",
-   "psa": "SW02",
-   "date": "2026-12-06",
-   "var": "wind",
-   "value": 9.0,
-   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -397,109 +389,6 @@
    "kept": false,
    "neighbors": 30.0,
    "net": "RAWS"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-12-05",
-   "var": "gust",
-   "value": 20.71,
-   "reason": "gust below the sustained wind (67 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-12-05",
-   "var": "wind",
-   "value": 66.75,
-   "reason": "67 vs 10 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 10.4,
-   "net": "ASOS"
-  },
-  {
-   "station": "HMN",
-   "name": "Holloman Afb",
-   "psa": "SW09",
-   "date": "2026-12-05",
-   "var": "wind",
-   "value": 40.28,
-   "reason": "40 vs 18 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 17.5,
-   "net": "ASOS"
-  },
-  {
-   "station": "FMN",
-   "name": "Farmington Regional",
-   "psa": "SW04",
-   "date": "2026-12-05",
-   "var": "minrh",
-   "value": 46.2,
-   "reason": "46 vs 76 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 76.5,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-05",
-   "var": "wind",
-   "value": 86.0,
-   "reason": "outside the possible range (0 to 70)",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-05",
-   "var": "gust",
-   "value": 24.0,
-   "reason": "gust below the sustained wind (86 mph)",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21501",
-   "name": "Smith Peak",
-   "psa": "SW02",
-   "date": "2026-12-05",
-   "var": "wind",
-   "value": 9.0,
-   "reason": "same reading (9) 7 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21207",
-   "name": "Rincon",
-   "psa": "SW06S",
-   "date": "2026-12-05",
-   "var": "minrh",
-   "value": 100.0,
-   "reason": "100 vs 45 at 7 nearby stations",
-   "kept": false,
-   "neighbors": 45.0,
-   "net": "RAWS"
-  },
-  {
-   "station": "21005",
-   "name": "Columbine",
-   "psa": "SW06S",
-   "date": "2026-12-05",
-   "var": "minrh",
-   "value": 94.0,
-   "reason": "94 vs 37 at 7 nearby stations",
-   "kept": false,
-   "neighbors": 37.0
   }
  ],
  "repeat": [
@@ -507,8 +396,8 @@
    "station": "417103",
    "name": "The Bowl",
    "var": "wind",
-   "days": 13,
-   "last": "2026-12-14",
+   "days": 14,
+   "last": "2026-12-15",
    "psa": "SW12"
   },
   {
@@ -518,14 +407,6 @@
    "days": 11,
    "last": "2026-12-12",
    "psa": "SW12"
-  },
-  {
-   "station": "21501",
-   "name": "Smith Peak",
-   "var": "wind",
-   "days": 7,
-   "last": "2026-12-11",
-   "psa": "SW02"
   },
   {
    "station": "291408",
@@ -584,6 +465,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 44,
+ "n": 34,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
