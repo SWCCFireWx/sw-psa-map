@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-17T13:42Z",
+  "created": "2026-12-17T14:36Z",
   "models": [
    {
     "model": "AIFS",
@@ -24,7 +24,7 @@
    },
    {
     "model": "HRRR",
-    "init": "2026-12-17T06Z"
+    "init": "2026-12-17T12Z"
    },
    {
     "model": "IFS",
@@ -61,84 +61,263 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 24.1 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 16.8%, 1000-hr 18.6%; KBDI 1.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 24.1 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 29
+    "erc_pct": 29,
+    "prob": 0.27,
+    "prob_raw": 0.27,
+    "ev": {
+     "erc_pct": 29,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 29th pct)",
+       0.69
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 16.2%, 1000-hr 18.5%; KBDI 1.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 25 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 31
+    "erc_pct": 31,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 31,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 31th pct)",
+       0.72
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.9 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 15.4%, 1000-hr 18.3%; KBDI 1.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 25.9 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 33
+    "erc_pct": 33,
+    "prob": 0.29,
+    "prob_raw": 0.29,
+    "ev": {
+     "erc_pct": 33,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 33th pct)",
+       0.76
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.5 (fcst) is about the 36th percentile -> green.",
-     "Fuel moisture: 100-hr 14.7%, 1000-hr 18.1%; KBDI 1.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 27.5 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36
+    "erc_pct": 36,
+    "prob": 0.32,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.7 (fcst) is about the 36th percentile -> green.",
-     "Fuel moisture: 100-hr 14.2%, 1000-hr 17.8%; KBDI 1.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 27.7 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1; light rain (0.1\") x0.5.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 36
+    "erc_pct": 36,
+    "prob": 0.16,
+    "prob_raw": 0.16,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ],
+      [
+       "light rain (0.1\")",
+       0.5
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 19 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 14.4%, 1000-hr 17.8%; KBDI 1.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 19 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 21
+    "erc_pct": 21,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 21,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 21th pct)",
+       0.61
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 12.4 (fcst) is about the 11th percentile -> green.",
-     "Fuel moisture: 100-hr 14.4%, 1000-hr 18.1%; KBDI 1.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 12.4 (fcst) is about the 11th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 11
+    "erc_pct": 11,
+    "prob": 0.2,
+    "prob_raw": 0.2,
+    "ev": {
+     "erc_pct": 11,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 11th pct)",
+       0.51
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW02": [
@@ -147,84 +326,267 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.7 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 12.1%, 1000-hr 15.3%; KBDI 8.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 35.7 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 26
+    "erc_pct": 26,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 26,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 26th pct)",
+       0.66
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.8 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 11.7%, 1000-hr 15.1%; KBDI 9.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36.8 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 28
+    "erc_pct": 28,
+    "prob": 0.26,
+    "prob_raw": 0.26,
+    "ev": {
+     "erc_pct": 28,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 28th pct)",
+       0.68
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.7 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 11.4%, 1000-hr 14.8%; KBDI 10.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 37.7 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 30
+    "erc_pct": 30,
+    "prob": 0.27,
+    "prob_raw": 0.27,
+    "ev": {
+     "erc_pct": 30,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 30th pct)",
+       0.7
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.9 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 11.0%, 1000-hr 14.5%; KBDI 12.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 38.9 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 32
+    "erc_pct": 32,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.9 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 10.8%, 1000-hr 14.2%; KBDI 13.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 38.9 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 32
+    "erc_pct": 32,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.1 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 10.9%, 1000-hr 14.1%; KBDI 14.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34.1 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 43.0 mph, min RH 12.7%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.5%."
     ],
-    "erc_pct": 23
+    "erc_pct": 23,
+    "prob": 0.53,
+    "prob_raw": 0.53,
+    "ev": {
+     "erc_pct": 23,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 23th pct)",
+       0.63
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 43.0 mph, min RH 12.7%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.7 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 10.9%, 1000-hr 14.3%; KBDI 14.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 32.7 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 38.4 mph, min RH 11.8%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.5%."
     ],
-    "erc_pct": 20
+    "erc_pct": 20,
+    "prob": 0.51,
+    "prob_raw": 0.51,
+    "ev": {
+     "erc_pct": 20,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 20th pct)",
+       0.6
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 38.4 mph, min RH 11.8%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW03": [
@@ -233,87 +595,264 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 39.8 (fcst) is about the 17th percentile -> green.",
-     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.0%; KBDI 637.0.",
-     "Fire on the ground: low resource demand.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 39.8 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 17
+    "erc_pct": 17,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 17,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 17th pct)",
+       0.57
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 41.4 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 11.2%, 1000-hr 13.8%; KBDI 637.0.",
-     "Fire on the ground: low resource demand.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 41.4 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 20
+    "erc_pct": 20,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 20,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 20th pct)",
+       0.6
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 43 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 10.8%, 1000-hr 13.4%; KBDI 637.0.",
-     "Fire on the ground: low resource demand.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 43 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 22
+    "erc_pct": 22,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 44.4 (fcst) is about the 25th percentile -> green.",
-     "Fuel moisture: 100-hr 10.4%, 1000-hr 13.1%; KBDI 637.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 44.4 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 25
+    "erc_pct": 25,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 25,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 25th pct)",
+       0.65
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 43.8 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 10.2%, 1000-hr 12.8%; KBDI 637.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 43.8 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%.",
+     "Monsoon moisture arriving (dewpoints climbing)."
     ],
-    "erc_pct": 24
+    "erc_pct": 24,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 24,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 24th pct)",
+       0.64
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 44.8 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 10.2%, 1000-hr 12.6%; KBDI 637.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 44.8 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 26
+    "erc_pct": 26,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 26,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 26th pct)",
+       0.66
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 46.7 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 10.3%, 1000-hr 12.5%; KBDI 637.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 46.7 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 30.5 mph, min RH 13.7%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.6%."
     ],
-    "erc_pct": 29
+    "erc_pct": 29,
+    "prob": 0.58,
+    "prob_raw": 0.58,
+    "ev": {
+     "erc_pct": 29,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 29th pct)",
+       0.69
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 30.5 mph, min RH 13.7%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW04": [
@@ -322,84 +861,259 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 22.7 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 17.8%, 1000-hr 18.7%; KBDI 0.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 22.7 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 32
+    "erc_pct": 32,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.2 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 17.3%, 1000-hr 18.6%; KBDI 0.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 23.2 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 33
+    "erc_pct": 33,
+    "prob": 0.29,
+    "prob_raw": 0.29,
+    "ev": {
+     "erc_pct": 33,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 33th pct)",
+       0.76
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.6 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 16.6%, 1000-hr 18.5%; KBDI 0.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 23.6 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 34
+    "erc_pct": 34,
+    "prob": 0.3,
+    "prob_raw": 0.3,
+    "ev": {
+     "erc_pct": 34,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 34th pct)",
+       0.78
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 24.6 (fcst) is about the 35th percentile -> green.",
-     "Fuel moisture: 100-hr 15.9%, 1000-hr 18.3%; KBDI 0.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 24.6 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 35
+    "erc_pct": 35,
+    "prob": 0.31,
+    "prob_raw": 0.31,
+    "ev": {
+     "erc_pct": 35,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 35th pct)",
+       0.8
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.6 (fcst) is about the 36th percentile -> green.",
-     "Fuel moisture: 100-hr 15.3%, 1000-hr 18.2%; KBDI 0.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 25.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36
+    "erc_pct": 36,
+    "prob": 0.32,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.3 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 15.2%, 1000-hr 18.2%; KBDI 0.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 23.3 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 33
+    "erc_pct": 33,
+    "prob": 0.29,
+    "prob_raw": 0.29,
+    "ev": {
+     "erc_pct": 33,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 33th pct)",
+       0.76
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 11.6 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 15.5%, 1000-hr 18.4%; KBDI 0.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 11.6 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 18
+    "erc_pct": 18,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 18,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 18th pct)",
+       0.58
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW05": [
@@ -408,84 +1122,291 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.1 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 15.8%, 1000-hr 18.5%; KBDI 2.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 25.1 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 29
+    "erc_pct": 29,
+    "prob": 0.21,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 29,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 29th pct)",
+       0.69
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.5 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 15.2%, 1000-hr 18.4%; KBDI 2.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 25.5 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 30
+    "erc_pct": 30,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 30,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 30th pct)",
+       0.7
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.5 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 14.6%, 1000-hr 18.1%; KBDI 2.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 26.5 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 32
+    "erc_pct": 32,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.9 (fcst) is about the 36th percentile -> green.",
-     "Fuel moisture: 100-hr 14.0%, 1000-hr 17.7%; KBDI 2.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 27.9 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36
+    "erc_pct": 36,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.4 (fcst) is about the 37th percentile -> green.",
-     "Fuel moisture: 100-hr 13.6%, 1000-hr 17.4%; KBDI 3.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 28.4 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 37
+    "erc_pct": 37,
+    "prob": 0.26,
+    "prob_raw": 0.26,
+    "ev": {
+     "erc_pct": 37,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 37th pct)",
+       0.84
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.9 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 13.8%, 1000-hr 17.5%; KBDI 3.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 20.9 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1; light rain (0.12\") x0.5.",
+     "Chance of a significant fire: about 0.1%."
     ],
-    "erc_pct": 21
+    "erc_pct": 21,
+    "prob": 0.09,
+    "prob_raw": 0.09,
+    "ev": {
+     "erc_pct": 21,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 21th pct)",
+       0.61
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ],
+      [
+       "light rain (0.12\")",
+       0.5
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 13 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 13.9%, 1000-hr 17.8%; KBDI 1.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 13 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 9
+    "erc_pct": 9,
+    "prob": 0.15,
+    "prob_raw": 0.15,
+    "ev": {
+     "erc_pct": 9,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 9th pct)",
+       0.49
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW06N": [
@@ -494,84 +1415,259 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.1 (fcst) is about the 17th percentile -> green.",
-     "Fuel moisture: 100-hr 13.0%, 1000-hr 16.8%; KBDI 15.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 31.1 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 17
+    "erc_pct": 17,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 17,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 17th pct)",
+       0.57
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.1 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 12.6%, 1000-hr 16.4%; KBDI 16.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 32.1 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 18
+    "erc_pct": 18,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 18,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 18th pct)",
+       0.58
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.3 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 12.3%, 1000-hr 16.0%; KBDI 18.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 33.3 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 20
+    "erc_pct": 20,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 20,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 20th pct)",
+       0.6
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.3 (fcst) is about the 21st percentile -> green.",
-     "Fuel moisture: 100-hr 12.0%, 1000-hr 15.6%; KBDI 19.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34.3 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 21
+    "erc_pct": 21,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 21,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 21th pct)",
+       0.61
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.4 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 11.9%, 1000-hr 15.3%; KBDI 21.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 35.4 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 23
+    "erc_pct": 23,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 23,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 23th pct)",
+       0.63
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.9 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 11.9%, 1000-hr 15.4%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 25.9 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 10
+    "erc_pct": 10,
+    "prob": 0.19,
+    "prob_raw": 0.19,
+    "ev": {
+     "erc_pct": 10,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 10th pct)",
+       0.5
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 22 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 12.4%, 1000-hr 15.6%; KBDI 19.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 22 (fcst) is about the 8th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 8
+    "erc_pct": 8,
+    "prob": 0.18,
+    "prob_raw": 0.18,
+    "ev": {
+     "erc_pct": 8,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 8th pct)",
+       0.48
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW06S": [
@@ -580,84 +1676,263 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.8 (fcst) is about the 25th percentile -> green.",
-     "Fuel moisture: 100-hr 15.1%, 1000-hr 17.2%; KBDI 158.2.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 29.8 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 25
+    "erc_pct": 25,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 25,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 25th pct)",
+       0.65
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.2 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 14.5%, 1000-hr 17.0%; KBDI 159.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 31.2 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 28
+    "erc_pct": 28,
+    "prob": 0.26,
+    "prob_raw": 0.26,
+    "ev": {
+     "erc_pct": 28,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 28th pct)",
+       0.68
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.8 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 13.9%, 1000-hr 16.7%; KBDI 161.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 32.8 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 32
+    "erc_pct": 32,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.6 (fcst) is about the 36th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 16.3%; KBDI 161.8.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36
+    "erc_pct": 36,
+    "prob": 0.32,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.9 (fcst) is about the 39th percentile -> green.",
-     "Fuel moisture: 100-hr 12.6%, 1000-hr 16.1%; KBDI 163.2.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 35.9 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 39
+    "erc_pct": 39,
+    "prob": 0.34,
+    "prob_raw": 0.34,
+    "ev": {
+     "erc_pct": 39,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 39th pct)",
+       0.88
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.6 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 12.6%, 1000-hr 15.8%; KBDI 164.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 31.6 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 29
+    "erc_pct": 29,
+    "prob": 0.27,
+    "prob_raw": 0.27,
+    "ev": {
+     "erc_pct": 29,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 29th pct)",
+       0.69
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.9 (fcst) is about the 25th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 15.8%; KBDI 164.2.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 29.9 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 28.9 mph, min RH 13.5%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.6%."
     ],
-    "erc_pct": 25
+    "erc_pct": 25,
+    "prob": 0.55,
+    "prob_raw": 0.55,
+    "ev": {
+     "erc_pct": 25,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 25th pct)",
+       0.65
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 28.9 mph, min RH 13.5%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW07": [
@@ -666,84 +1941,263 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.5 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 19.9%, 1000-hr 19.2%; KBDI 20.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 20.5 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 22
+    "erc_pct": 22,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.4 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 19.3%, 1000-hr 19.3%; KBDI 20.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 20.4 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 22
+    "erc_pct": 22,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.1 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 18.5%, 1000-hr 19.2%; KBDI 20.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 20.1 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 22
+    "erc_pct": 22,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.9 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 17.7%, 1000-hr 19.3%; KBDI 20.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 21.9 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 24
+    "erc_pct": 24,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 24,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 24th pct)",
+       0.64
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.1 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 16.7%, 1000-hr 19.2%; KBDI 20.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 23.1 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 26
+    "erc_pct": 26,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 26,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 26th pct)",
+       0.66
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.4 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 16.3%, 1000-hr 19.1%; KBDI 20.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 21.4 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1; light rain (0.12\") x0.5.",
+     "Chance of a significant fire: about 0.1%."
     ],
-    "erc_pct": 24
+    "erc_pct": 24,
+    "prob": 0.12,
+    "prob_raw": 0.12,
+    "ev": {
+     "erc_pct": 24,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 24th pct)",
+       0.64
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ],
+      [
+       "light rain (0.12\")",
+       0.5
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 14.2 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 16.5%, 1000-hr 19.1%; KBDI 20.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 14.2 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 15
+    "erc_pct": 15,
+    "prob": 0.21,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 15,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 15th pct)",
+       0.55
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW08": [
@@ -752,84 +2206,263 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.7 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 15.5%, 1000-hr 17.3%; KBDI 2.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 28.7 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 31
+    "erc_pct": 31,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 31,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 31th pct)",
+       0.72
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.7 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 15.0%, 1000-hr 17.1%; KBDI 2.8.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 29.7 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 34
+    "erc_pct": 34,
+    "prob": 0.3,
+    "prob_raw": 0.3,
+    "ev": {
+     "erc_pct": 34,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 34th pct)",
+       0.78
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30.3 (fcst) is about the 35th percentile -> green.",
-     "Fuel moisture: 100-hr 14.3%, 1000-hr 17.0%; KBDI 3.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 30.3 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 35
+    "erc_pct": 35,
+    "prob": 0.31,
+    "prob_raw": 0.31,
+    "ev": {
+     "erc_pct": 35,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 35th pct)",
+       0.8
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.2 (fcst) is about the 38th percentile -> green.",
-     "Fuel moisture: 100-hr 13.7%, 1000-hr 16.8%; KBDI 3.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 31.2 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 38
+    "erc_pct": 38,
+    "prob": 0.33,
+    "prob_raw": 0.33,
+    "ev": {
+     "erc_pct": 38,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 38th pct)",
+       0.86
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.9 (fcst) is about the 39th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 16.6%; KBDI 4.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 31.9 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 39
+    "erc_pct": 39,
+    "prob": 0.34,
+    "prob_raw": 0.34,
+    "ev": {
+     "erc_pct": 39,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 39th pct)",
+       0.88
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.3 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 16.6%; KBDI 4.2.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 29.3 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1; light rain (0.14\") x0.5.",
+     "Chance of a significant fire: about 0.1%."
     ],
-    "erc_pct": 32
+    "erc_pct": 32,
+    "prob": 0.14,
+    "prob_raw": 0.14,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ],
+      [
+       "light rain (0.14\")",
+       0.5
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 15.7 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 13.4%, 1000-hr 16.9%; KBDI 4.2.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 15.7 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 9
+    "erc_pct": 9,
+    "prob": 0.19,
+    "prob_raw": 0.19,
+    "ev": {
+     "erc_pct": 9,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 9th pct)",
+       0.49
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW09": [
@@ -838,84 +2471,259 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35 (fcst) is about the 19th percentile -> green.",
-     "Fuel moisture: 100-hr 12.4%, 1000-hr 15.3%; KBDI 151.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 35 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 19
+    "erc_pct": 19,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 19,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 19th pct)",
+       0.59
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 12.1%, 1000-hr 15.1%; KBDI 151.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 22
+    "erc_pct": 22,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.9 (fcst) is about the 25th percentile -> green.",
-     "Fuel moisture: 100-hr 11.8%, 1000-hr 14.9%; KBDI 151.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36.9 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 25
+    "erc_pct": 25,
+    "prob": 0.25,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 25,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 25th pct)",
+       0.65
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 11.5%, 1000-hr 14.7%; KBDI 152.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 38 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 28
+    "erc_pct": 28,
+    "prob": 0.26,
+    "prob_raw": 0.26,
+    "ev": {
+     "erc_pct": 28,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 28th pct)",
+       0.68
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 39.2 (fcst) is about the 32nd percentile -> green.",
-     "Fuel moisture: 100-hr 11.2%, 1000-hr 14.4%; KBDI 152.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 39.2 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 32
+    "erc_pct": 32,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.1 (fcst) is about the 29th percentile -> green.",
-     "Fuel moisture: 100-hr 11.1%, 1000-hr 14.2%; KBDI 153.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 38.1 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 29
+    "erc_pct": 29,
+    "prob": 0.27,
+    "prob_raw": 0.27,
+    "ev": {
+     "erc_pct": 29,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 29th pct)",
+       0.69
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 11.1%, 1000-hr 14.2%; KBDI 153.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 22
+    "erc_pct": 22,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW10": [
@@ -924,84 +2732,267 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 13.1 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 19.8%, 1000-hr 18.5%; KBDI 3.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 13.1 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 34.9 mph, min RH 14.5%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.5%."
     ],
-    "erc_pct": 16
+    "erc_pct": 16,
+    "prob": 0.47,
+    "prob_raw": 0.47,
+    "ev": {
+     "erc_pct": 16,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 16th pct)",
+       0.56
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 34.9 mph, min RH 14.5%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 8.4 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 20.6%, 1000-hr 18.8%; KBDI 3.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 8.4 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 9
+    "erc_pct": 9,
+    "prob": 0.19,
+    "prob_raw": 0.19,
+    "ev": {
+     "erc_pct": 9,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 9th pct)",
+       0.49
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 7.5 (fcst) is about the 8th percentile -> green.",
-     "Fuel moisture: 100-hr 21.2%, 1000-hr 18.9%; KBDI 3.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 7.5 (fcst) is about the 8th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 8
+    "erc_pct": 8,
+    "prob": 0.18,
+    "prob_raw": 0.18,
+    "ev": {
+     "erc_pct": 8,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 8th pct)",
+       0.48
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 8.8 (fcst) is about the 9th percentile -> green.",
-     "Fuel moisture: 100-hr 21.7%, 1000-hr 19.1%; KBDI 3.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 8.8 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 9
+    "erc_pct": 9,
+    "prob": 0.19,
+    "prob_raw": 0.19,
+    "ev": {
+     "erc_pct": 9,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 9th pct)",
+       0.49
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 12.9 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 21.7%, 1000-hr 19.2%; KBDI 4.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 12.9 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 16
+    "erc_pct": 16,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 16,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 16th pct)",
+       0.56
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 12.4 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 21.5%, 1000-hr 19.5%; KBDI 4.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 12.4 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1; light rain (0.15\") x0.5.",
+     "Chance of a significant fire: about 0.1%."
     ],
-    "erc_pct": 15
+    "erc_pct": 15,
+    "prob": 0.11,
+    "prob_raw": 0.11,
+    "ev": {
+     "erc_pct": 15,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 15th pct)",
+       0.55
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ],
+      [
+       "light rain (0.15\")",
+       0.5
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 6.4 (fcst) is about the 7th percentile -> green.",
-     "Fuel moisture: 100-hr 21.5%, 1000-hr 20.0%; KBDI 4.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 6.4 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 7
+    "erc_pct": 7,
+    "prob": 0.18,
+    "prob_raw": 0.18,
+    "ev": {
+     "erc_pct": 7,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 7th pct)",
+       0.47
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW11": [
@@ -1010,84 +3001,263 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.1 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 12.9%, 1000-hr 15.8%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 33.1 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 34.3 mph, min RH 14.2%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.6%."
     ],
-    "erc_pct": 28
+    "erc_pct": 28,
+    "prob": 0.58,
+    "prob_raw": 0.58,
+    "ev": {
+     "erc_pct": 28,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 28th pct)",
+       0.68
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 34.3 mph, min RH 14.2%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.8 (fcst) is about the 30th percentile -> green.",
-     "Fuel moisture: 100-hr 12.6%, 1000-hr 15.6%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 33.8 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 30
+    "erc_pct": 30,
+    "prob": 0.27,
+    "prob_raw": 0.27,
+    "ev": {
+     "erc_pct": 30,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 30th pct)",
+       0.7
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 12.3%, 1000-hr 15.4%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 31
+    "erc_pct": 31,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 31,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 31th pct)",
+       0.72
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.9 (fcst) is about the 34th percentile -> green.",
-     "Fuel moisture: 100-hr 12.0%, 1000-hr 15.2%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34.9 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 34
+    "erc_pct": 34,
+    "prob": 0.3,
+    "prob_raw": 0.3,
+    "ev": {
+     "erc_pct": 34,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 34th pct)",
+       0.78
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.8 (fcst) is about the 36th percentile -> green.",
-     "Fuel moisture: 100-hr 11.8%, 1000-hr 15.0%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 35.8 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36
+    "erc_pct": 36,
+    "prob": 0.32,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.8%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 31
+    "erc_pct": 31,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 31,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 31th pct)",
+       0.72
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.1 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.8%; KBDI 22.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 33.1 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 28
+    "erc_pct": 28,
+    "prob": 0.26,
+    "prob_raw": 0.26,
+    "ev": {
+     "erc_pct": 28,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 28th pct)",
+       0.68
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW12": [
@@ -1096,86 +3266,269 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.5 (fcst) is about the 49th percentile -> green.",
-     "Fuel moisture: 100-hr 13.1%, 1000-hr 14.9%; KBDI 14.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 35.5 (fcst) is about the 49th percentile: about 1.1% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.4%."
     ],
-    "erc_pct": 49
+    "erc_pct": 49,
+    "prob": 0.42,
+    "prob_raw": 0.42,
+    "ev": {
+     "erc_pct": 49,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 49th pct)",
+       1.08
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.4 (fcst) is about the 52nd percentile -> green.",
-     "Fuel moisture: 100-hr 12.8%, 1000-hr 14.8%; KBDI 15.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36.4 (fcst) is about the 52nd percentile: about 1.2% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.5%."
     ],
-    "erc_pct": 52
+    "erc_pct": 52,
+    "prob": 0.48,
+    "prob_raw": 0.48,
+    "ev": {
+     "erc_pct": 52,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 52th pct)",
+       1.24
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.7 (fcst) is about the 53rd percentile -> green.",
-     "Fuel moisture: 100-hr 12.4%, 1000-hr 14.7%; KBDI 15.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36.7 (fcst) is about the 53rd percentile: about 1.3% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.5%."
     ],
-    "erc_pct": 53
+    "erc_pct": 53,
+    "prob": 0.5,
+    "prob_raw": 0.5,
+    "ev": {
+     "erc_pct": 53,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 53th pct)",
+       1.31
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
-    "category": "green",
+    "category": "yellow",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.9 (fcst) is about the 57th percentile -> green.",
-     "Fuel moisture: 100-hr 12.0%, 1000-hr 14.5%; KBDI 16.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 37.9 (fcst) is about the 57th percentile: about 1.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.6%.",
+     "Raised to low risk so the week builds gradually (a moderate risk day is next to it)."
     ],
-    "erc_pct": 57
+    "erc_pct": 57,
+    "prob": 0.61,
+    "prob_raw": 0.61,
+    "ev": {
+     "erc_pct": 57,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 57th pct)",
+       1.59
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    },
+    "smoothed": true
    },
    {
     "category": "brown",
-    "trigger": "W",
-    "all_triggers": [
-     "W"
-    ],
+    "trigger": null,
+    "all_triggers": [],
     "why": [
-     "ERC 39.1 (fcst) is about the 61st percentile -> yellow.",
-     "Fuel moisture: 100-hr 11.6%, 1000-hr 14.3%; KBDI 17.3.",
-     "Raised one level: critical crew/team availability with fires going.",
-     "W: wind 33.4 / gust 50.9 mph with min RH 12.9%."
+     "ERC 39.1 (fcst) is about the 61st percentile: about 1.9% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 50.9 mph, min RH 12.9%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 1.6%.",
+     "Kept within one step of the last issuance (High Risk) -> moderate risk."
     ],
-    "erc_pct": 61
+    "erc_pct": 61,
+    "prob": 1.61,
+    "prob_raw": 1.61,
+    "ev": {
+     "erc_pct": 61,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 61th pct)",
+       1.9
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 50.9 mph, min RH 12.9%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    },
+    "smoothed": true
+   },
+   {
+    "category": "yellow",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 37.1 (fcst) is about the 54th percentile: about 1.4% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.5%.",
+     "Raised to low risk so the week builds gradually (a moderate risk day is next to it)."
+    ],
+    "erc_pct": 54,
+    "prob": 0.53,
+    "prob_raw": 0.53,
+    "ev": {
+     "erc_pct": 54,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 54th pct)",
+       1.38
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    },
+    "smoothed": true
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.1 (fcst) is about the 54th percentile -> green.",
-     "Fuel moisture: 100-hr 11.6%, 1000-hr 14.2%; KBDI 18.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 21.9 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 54
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 21.9 (fcst) is about the 10th percentile -> green.",
-     "Fuel moisture: 100-hr 11.8%, 1000-hr 14.5%; KBDI 18.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 10
+    "erc_pct": 10,
+    "prob": 0.19,
+    "prob_raw": 0.19,
+    "ev": {
+     "erc_pct": 10,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 10th pct)",
+       0.5
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW13": [
@@ -1184,84 +3537,267 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.7 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 15.0%, 1000-hr 16.6%; KBDI 55.5.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 28.7 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 40.0 mph, min RH 14.5%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.5%."
     ],
-    "erc_pct": 18
+    "erc_pct": 18,
+    "prob": 0.49,
+    "prob_raw": 0.49,
+    "ev": {
+     "erc_pct": 18,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 18th pct)",
+       0.58
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 40.0 mph, min RH 14.5%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.8 (fcst) is about the 18th percentile -> green.",
-     "Fuel moisture: 100-hr 14.6%, 1000-hr 16.5%; KBDI 56.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 28.8 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 18
+    "erc_pct": 18,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 18,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 18th pct)",
+       0.58
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.3 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 14.2%, 1000-hr 16.3%; KBDI 56.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 29.3 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 20
+    "erc_pct": 20,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 20,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 20th pct)",
+       0.6
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30.5 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 13.9%, 1000-hr 16.1%; KBDI 56.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 30.5 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 23
+    "erc_pct": 23,
+    "prob": 0.24,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 23,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 23th pct)",
+       0.63
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.1 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 13.5%, 1000-hr 15.8%; KBDI 57.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 32.1 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 46.8 mph, min RH 11.7%) x2.2; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.6%."
     ],
-    "erc_pct": 28
+    "erc_pct": 28,
+    "prob": 0.58,
+    "prob_raw": 0.58,
+    "ev": {
+     "erc_pct": 28,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 28th pct)",
+       0.68
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 46.8 mph, min RH 11.7%)",
+       2.2
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.8 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 13.1%, 1000-hr 15.6%; KBDI 58.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 32.8 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 31
+    "erc_pct": 31,
+    "prob": 0.28,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 31,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 31th pct)",
+       0.72
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.8 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 13.1%, 1000-hr 15.5%; KBDI 59.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 27.8 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 16
+    "erc_pct": 16,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 16,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 16th pct)",
+       0.56
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ],
   "SW14N": [
@@ -1270,91 +3806,294 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.2 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 14.6%, 1000-hr 15.7%; KBDI 42.0.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 32.2 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 20
+    "erc_pct": 20,
+    "prob": 0.18,
+    "prob_raw": 0.18,
+    "ev": {
+     "erc_pct": 20,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 20th pct)",
+       0.6
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.7 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 14.1%, 1000-hr 15.6%; KBDI 42.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 32.7 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 22
+    "erc_pct": 22,
+    "prob": 0.19,
+    "prob_raw": 0.19,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.4 (fcst) is about the 24th percentile -> green.",
-     "Fuel moisture: 100-hr 13.5%, 1000-hr 15.4%; KBDI 42.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 33.4 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 24
+    "erc_pct": 24,
+    "prob": 0.2,
+    "prob_raw": 0.2,
+    "ev": {
+     "erc_pct": 24,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 24th pct)",
+       0.64
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.9 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 13.0%, 1000-hr 15.2%; KBDI 42.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34.9 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 28
+    "erc_pct": 28,
+    "prob": 0.21,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 28,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 28th pct)",
+       0.68
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.2 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 12.5%, 1000-hr 14.9%; KBDI 43.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36.2 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 31
+    "erc_pct": 31,
+    "prob": 0.22,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 31,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 31th pct)",
+       0.72
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.6 (fcst) is about the 33rd percentile -> green.",
-     "Fuel moisture: 100-hr 12.1%, 1000-hr 14.7%; KBDI 44.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 36.6 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 33
+    "erc_pct": 33,
+    "prob": 0.23,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 33,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 33th pct)",
+       0.76
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.7 (fcst) is about the 27th percentile -> green.",
-     "Fuel moisture: 100-hr 12.0%, 1000-hr 14.6%; KBDI 45.7.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
+     "ERC 34.7 (fcst) is about the 27th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 27
+    "erc_pct": 27,
+    "prob": 0.21,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 27,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 27th pct)",
+       0.67
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "slim crews/teams with fires going",
+       1.1
+      ]
+     ]
+    }
    }
   ]
  },
  "discussion": "",
  "auto_discussion": [
-  "There are a couple of periods of real concern in the week ahead. Today and tomorrow bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal. Saturday looks to bring breezy afternoons over parts of Arizona and New Mexico and afternoon humidity in the low teens over west-central Arizona and southeast Arizona. Temperatures run a few degrees above normal. Sunday should bring afternoon humidity in the low teens to mid-teens over southern Arizona and the Sangre de Cristos.",
-  "Monday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens over the south-central New Mexico mountains and the northeast New Mexico plains, and a good chance of wetting rain over northwest Arizona. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely. Critical wind and very low humidity line up over the south-central New Mexico mountains, enough for a High Risk wind event.",
+  "An active, windy pattern looks to set up over the next week. Today and tomorrow bring gusts of 35 to 45 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal. Saturday looks to bring breezy afternoons over parts of Arizona and New Mexico and afternoon humidity in the low teens over west-central Arizona and southeast Arizona. Temperatures run a few degrees above normal. Sunday should bring afternoon humidity in the low teens to mid-teens over southern Arizona and the Sangre de Cristos.",
+  "Monday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens over the south-central New Mexico mountains and the northeast New Mexico plains, and a good chance of wetting rain over northwest Arizona. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely.",
   "Tuesday looks to bring gusts over 50 mph over parts of Arizona and New Mexico, afternoon humidity in the low teens over west-central Arizona, and a good chance of wetting rain over the Rim country and White Mountains and northern New Mexico. Temperatures run well below normal. Wednesday should bring gusts of 35 to 45 mph over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains, afternoon humidity in the low teens to mid-teens over southern Arizona and west-central Arizona, and a few light showers over northern New Mexico, central New Mexico and the south-central New Mexico mountains. A cooling trend takes hold late in the period."
  ],
  "fires": [
@@ -1632,11 +4371,11 @@
     "personnel": 42
    }
   ],
-  "created": "2026-12-17T13:34Z"
+  "created": "2026-12-17T14:29Z"
  },
  "official": {
   "issued": "2026-12-16",
-  "fetched": "2026-12-17 06:34 UTC-07:00",
+  "fetched": "2026-12-17 07:29 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2196,7 +4935,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-17 06:34 MST",
+  "checked": "2026-12-17 07:29 MST",
   "notes": [],
   "crews": {
    "pool": 11,
@@ -2640,7 +5379,7 @@
   "word": "critical"
  },
  "verification": {
-  "updated": "2026-12-17T13:42Z",
+  "updated": "2026-12-17T14:36Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -2900,7 +5639,7 @@
       "n": 36
      },
      "SW06N": {
-      "mae": 4.08,
+      "mae": 4.07,
       "bias": 2.61,
       "n": 36
      },
@@ -5559,7 +8298,51 @@
   "res_min_pool": 4,
   "res_team_ooa_weight": 0.25,
   "res_t3_weight": 0.5,
-  "res_max_age_days": 3
+  "res_max_age_days": 3,
+  "season_months": {
+   "winter": [
+    12,
+    1,
+    2
+   ],
+   "spring": [
+    3,
+    4,
+    5
+   ],
+   "summer": [
+    6,
+    7,
+    8
+   ],
+   "fall": [
+    9,
+    10,
+    11
+   ]
+  },
+  "erc_mod_pct_season": {
+   "fall": 95,
+   "winter": 97
+  },
+  "raise_to_mod_min_pct": 80,
+  "wind_trigger_erc_pct": {
+   "spring": 80,
+   "fall": 80,
+   "winter": 80,
+   "summer": 60
+  },
+  "lightning_dry_erc_pct": 80,
+  "lightning_dry_coverage_pct": 15,
+  "category_method": "chance",
+  "prob_bands": [
+   1,
+   5,
+   10,
+   20
+  ],
+  "smooth_week": true,
+  "smooth_from_previous_lead": 2
  },
  "maps": {
   "fields": {
@@ -5672,9 +8455,9 @@
   },
   "source": "NBM 2026-12-17T07Z",
   "featured": {
-   "field": "gust",
+   "field": "outlook",
    "day": 4,
-   "caption": "Peak gusts on the first wind trigger day"
+   "caption": "PSA outlook on the first day of concern"
   }
  }
 }

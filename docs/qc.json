@@ -97,7 +97,7 @@
    "psa": "SW11",
    "date": "2026-12-17",
    "var": "minrh",
-   "value": 81.43,
+   "value": 80.66,
    "reason": "81 vs 42 at 4 nearby stations",
    "kept": false,
    "neighbors": 41.6,
