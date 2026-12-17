@@ -869,6 +869,34 @@ def bi_pct_cfg(cfg, psa, bi):
     return bp_pct(cfg.get("bi_percentiles", cfg["erc_percentiles"]), cfg["psas"].get(psa, {}).get("bi"), bi)
 
 
+# Calibration from the review of issued forecasts against significant fires (Dec 2026):
+#  - Moderate and High Risk were issued too often on days with unremarkable fuels; a fire was rare below the
+#    80th ERC percentile, and Moderate below the 50th had fewer fires than an average day.
+#  - Wind triggers forecast the wind well, but fires followed only over dry fuels (7.5% below the 80th ERC
+#    percentile, 18.6% at or above), and spring and fall wind days missed the 20% High Risk benchmark.
+#  - Lightning was under-forecast: unflagged lightning days still had a fire 24% of the time.
+#  - October Moderate days had a fire only 3% of the time; in SW05 and SW14N Moderate was no better than any day.
+CAL_DEFAULTS = {
+    "season_months": {"winter": [12, 1, 2], "spring": [3, 4, 5], "summer": [6, 7, 8], "fall": [9, 10, 11]},
+    "erc_mod_pct_season": {"fall": 95, "winter": 97},     # Moderate needs a higher ERC percentile out of season
+    "raise_to_mod_min_pct": 80,                            # BI/HDWI/fires/resources can only make Moderate at 80th+
+    "wind_trigger_erc_pct": {"spring": 80, "fall": 80, "winter": 80, "summer": 60},
+    "lightning_dry_erc_pct": 80,                           # moderate dry lightning over fuels this dry -> L
+    "lightning_dry_coverage_pct": 15,                      # or storms this widespread with little rain over dry fuels
+}
+
+
+def _cal(cfg):
+    return {**CAL_DEFAULTS, **{k: cfg[k] for k in CAL_DEFAULTS if k in cfg}}
+
+
+def _season(cfg, date):
+    if not date:
+        return "summer"
+    m = int(str(date)[5:7])
+    return next((s for s, ms in _cal(cfg)["season_months"].items() if m in ms), "summer")
+
+
 def classify(cfg, psa, rec, d):
     gv = lambda f, i: (rec.get(f) or [None] * 7)[i] if 0 <= i < 7 else None
     why = []
@@ -876,10 +904,16 @@ def classify(cfg, psa, rec, d):
     if erc is None:
         return {"category": "nodata", "trigger": None, "why": ["No ERC for this PSA-day."]}
     p = erc_pct(cfg, psa, erc)
-    lvl = 1 if p < cfg["erc_low_pct"] else 2 if p < cfg["erc_mod_pct"] else 3
+    cal = _cal(cfg)
+    season = _season(cfg, (rec.get("dates") or [None] * 7)[d])
+    # Moderate threshold: the usual 90th, higher in fall/winter and in PSAs where Moderate hasn't verified
+    mod_pct = max(cfg["erc_mod_pct"], cal["erc_mod_pct_season"].get(season, 0),
+                  cfg["psas"].get(psa, {}).get("erc_mod_pct") or 0)
+    lvl = 1 if p < cfg["erc_low_pct"] else 2 if p < mod_pct else 3
     sfx = "th" if 10 <= p % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(p % 10, "th")
     src = gv("source", d)
-    why.append(f"ERC {erc:g}{' (' + src + ')' if src else ''} is about the {p}{sfx} percentile -> {NAMES[lvl]}.")
+    why.append(f"ERC {erc:g}{' (' + src + ')' if src else ''} is about the {p}{sfx} percentile -> {NAMES[lvl]}"
+               + (f" (Moderate needs the {mod_pct}th here in {season})" if mod_pct != cfg["erc_mod_pct"] and lvl == 2 else "") + ".")
     f100, f1000, kb = gv("fm100", d), gv("fm1000", d), gv("kbdi", d)
     if f100 is not None or f1000 is not None:
         why.append(f"Fuel moisture: 100-hr {f100}%, 1000-hr {f1000}%; KBDI {kb}.")
@@ -888,7 +922,8 @@ def classify(cfg, psa, rec, d):
     fire_up = fd is not None and fd >= cfg.get("fires_raise_level", 2)
     rs = gv("res_stress", d)
     res_up = rs is not None and rs >= cfg.get("res_raise_level", 2) and gv("res_active", d)
-    if lvl < 3 and ((bi is not None and bi >= cfg["bi_raise_pct"]) or (hd is not None and hd >= cfg["hdwi_raise"])):
+    can_mod = p >= cal["raise_to_mod_min_pct"]
+    if (lvl == 1 or (lvl == 2 and can_mod)) and ((bi is not None and bi >= cfg["bi_raise_pct"]) or (hd is not None and hd >= cfg["hdwi_raise"])):
         lvl += 1
         r = []
         if bi is not None and bi >= cfg["bi_raise_pct"]:
@@ -898,7 +933,7 @@ def classify(cfg, psa, rec, d):
         why.append("Raised one level: " + ", ".join(r) + ".")
     # Fire on the ground and slim resources are a supporting piece, never the driver: at most one level,
     # and only where fuels and weather already make it low risk or higher.
-    if lvl == 2 and (fire_up or res_up):
+    if lvl == 2 and can_mod and (fire_up or res_up):
         lvl = 3
         r = ([f"{DEMAND[fd]} fire activity on the ground"] if fire_up else []) + \
             ([f"{['', 'moderate', 'slim', 'critical'][rs]} crew/team availability with fires going"] if res_up else [])
@@ -938,8 +973,17 @@ def classify(cfg, psa, rec, d):
             trig.append("L")
             why.append("L: high dry lightning potential (" + ", ".join(ing) + ")" +
                        (" - " + "; ".join(extra) if extra else "") + ".")
+        elif dl == 2 and p >= cal["lightning_dry_erc_pct"]:
+            trig.append("L")
+            why.append(f"L: moderate dry lightning potential over dry fuels (ERC {p}th percentile)" +
+                       (" - " + "; ".join(extra) if extra else "") + ".")
         elif dl == 2:
             why.append(f"Moderate dry lightning potential" + (" - " + "; ".join(extra) if extra else "") + ".")
+        q90 = gv("qpf90", d)
+        if "L" not in trig and th is not None and th >= cal["lightning_dry_coverage_pct"] and p >= cal["lightning_dry_erc_pct"] \
+                and (q90 is None or q90 < cfg.get("dlp_storm_qpf_in", 0.10)) and rh is not None and rh < cfg["lightning_rh_below"] + 5:
+            trig.append("L")
+            why.append(f"L: storms over {th:.0f}% of the PSA with little rain over dry fuels (ERC {p}th percentile).")
         mon = (rec.get("monsoon") or [None] * 7)[d]
         if mon:
             why.append("Monsoon moisture " + ("arriving (dewpoints climbing)." if mon == "onset" else "in place."))
@@ -952,15 +996,247 @@ def classify(cfg, psa, rec, d):
                 why.append(f"L: thunder {th:.0f}% with min RH {rh:.0f}%, {hot_n} hot day(s) before, dry or windy after.")
             else:
                 why.append(f"Thunder {th:.0f}% but L not met (hot days {hot_n}).")
-        if wind_ok(d):
+        w_need = cal["wind_trigger_erc_pct"].get(season, 60)
+        if wind_ok(d) and p >= w_need:
             trig.append("W")
-            why.append(f"W: wind {gv('wind', d)} / gust {gv('gust', d)} mph with min RH {rh}%.")
+            why.append(f"W: wind {gv('wind', d)} / gust {gv('gust', d)} mph with min RH {rh}% over dry fuels.")
+        elif wind_ok(d):
+            why.append(f"Critical wind and RH, but no W: in {season}, wind days only verify with ERC at the "
+                       f"{w_need}th percentile or higher (now {p}th).")
         if tx is not None and tx >= peak and rh is not None and rh <= cfg["burn_rh_max"] and la is not None and la >= cfg["burn_lapse_c_km"]:
             trig.append("B")
             why.append(f"B: Tmax {tx}F >= {peak}F, min RH {rh}%, lapse {la} C/km.")
     else:
         why.append("Fuels too moist for High Risk triggers.")
     return {"category": NAMES[lvl], "trigger": trig[0] if trig else None, "all_triggers": trig, "why": why, "erc_pct": p}
+
+
+# ------------------------------------------------------------------ chance of a significant fire
+# Each PSA-day gets an estimated chance of a significant fire (a new one, or significant growth on one).
+# The colors follow it: under 1% little/no risk, 1-5% low, 5-10% moderate, 10-20% a wind or burn-environment
+# High Risk day, above 20% a lightning High Risk day. The starting numbers come from the Dec 2026 review of
+# issued forecasts; the History step then rescales them by season and PSA from what actually happened.
+PROB_DEFAULTS = {
+    "prob_bands": [1, 5, 10, 20],                  # % : green | yellow | brown | W/B | L
+    # chance by ERC percentile before weather (%), linear between points
+    "prob_erc_knots": [[0, 0.4], [30, 0.7], [50, 1.1], [60, 1.8], [70, 2.8], [80, 4.2], [90, 6.2], [95, 7.8], [97, 9.5], [100, 11]],
+    "prob_season": {"winter": 0.35, "spring": 1.0, "summer": 1.25, "fall": 0.6},
+    "prob_psa": {"SW05": 0.8, "SW14N": 0.8},       # PSAs where Moderate hasn't verified
+    "prob_wind": 2.2,                              # critical wind + RH
+    "prob_burn": 2.0,                              # burn environment
+    "prob_dlp": {"2": 2.5, "3": 3.5},              # moderate / high dry lightning potential
+    "prob_storms_dry": 2.5,                        # storms over 15%+ with little rain
+    "prob_thunder": 1.8,                           # scattered storms with low RH after hot days
+    "prob_bi_hdwi": 1.3,                           # BI at its 90th percentile or HDWI at threshold
+    "prob_fires": 1.5,                             # significant fires growing in the PSA (growth days count)
+    "prob_resources": 1.1,                         # slim crews/teams with fires going
+    "prob_rain_wetting": 0.15, "prob_rain_light": 0.5,
+    "prob_cap": 60,
+    "smooth_week": True,                           # neighbouring days move at most one step
+    "smooth_from_previous_lead": 2,                # from this lead on, at most one step from the last issuance
+}
+LEVEL = {"green": 1, "yellow": 2, "brown": 3}
+
+
+def _prob_cfg(cfg):
+    c = {k: (dict(v) if isinstance(v, dict) else v) for k, v in PROB_DEFAULTS.items()}
+    for k, v in cfg.items():
+        if k in PROB_DEFAULTS:
+            c[k] = {**c[k], **v} if isinstance(c[k], dict) and isinstance(v, dict) else v
+    return c
+
+
+def _interp(knots, x):
+    xs, ys = [k[0] for k in knots], [k[1] for k in knots]
+    return float(np.interp(x, xs, ys))
+
+
+def fire_chance(cfg, psa, rec, d, learned=None):
+    """(chance %, chance before the learned correction, evidence dict, reasons) for one PSA-day."""
+    pc = _prob_cfg(cfg)
+    gv = lambda f, i: (rec.get(f) or [None] * 7)[i] if 0 <= i < 7 else None
+    erc = gv("erc", d)
+    if erc is None:
+        return None, None, {}, ["No ERC for this PSA-day."]
+    pct = erc_pct(cfg, psa, erc)
+    season = _season(cfg, (rec.get("dates") or [None] * 7)[d])
+    rh, tx, th, la, q90 = gv("minrh", d), gv("tmax", d), gv("thunder", d), gv("lapse", d), gv("qpf90", d)
+    def wind_ok(i):
+        w, g, r = gv("wind", i), gv("gust", i), gv("minrh", i)
+        return r is not None and r <= cfg["wind_rh_max"] and ((w or 0) >= cfg["wind_sustained_mph"] or (g or 0) >= cfg["wind_gust_mph"])
+    ps = cfg["psas"].get(psa, {})
+    hot = ps.get("hot_day_f") or cfg["hot_day_default_f"]
+    peak = ps.get("peak_tmax_f") or cfg["much_above_peak_default_f"]
+    dl = gv("dlp", d) or 0
+    storms_dry = th is not None and th >= cfg.get("lightning_dry_coverage_pct", 15) and \
+        (q90 is None or q90 < cfg.get("dlp_storm_qpf_in", 0.10)) and rh is not None and rh < cfg["lightning_rh_below"] + 5
+    thunder = False
+    if th is not None and th >= cfg["lightning_coverage_pct"] and rh is not None and rh < cfg["lightning_rh_below"]:
+        hot_n = sum(1 for k in range(d - 3, d) if k >= 0 and (gv("tmax", k) or -999) >= hot)
+        thunder = hot_n >= min(cfg["lightning_hot_days"], d)
+    ev = {"erc_pct": pct, "season": season, "wind": wind_ok(d),
+          "burn": tx is not None and tx >= peak and rh is not None and rh <= cfg["burn_rh_max"] and la is not None and la >= cfg["burn_lapse_c_km"],
+          "dlp": dl, "storms_dry": storms_dry, "thunder": thunder}
+    ev["lightning"] = dl >= 2 or storms_dry or thunder
+    ev = {k: (bool(v) if isinstance(v, (bool, np.bool_)) else v) for k, v in ev.items()}
+    ev["dlp"] = int(dl)
+    why = []
+    p0 = _interp(pc["prob_erc_knots"], pct)
+    sfx = "th" if 10 <= pct % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(pct % 10, "th")
+    src = gv("source", d)
+    why.append(f"ERC {erc:g}{' (' + src + ')' if src else ''} is about the {pct}{sfx} percentile: about {p0:.1f}% on fuels alone.")
+    f = [("season (" + season + ")", pc["prob_season"].get(season, 1.0))]
+    if pc["prob_psa"].get(psa):
+        f.append(("this PSA's record", pc["prob_psa"][psa]))
+    if ev["wind"]:
+        f.append((f"critical wind (gust {gv('gust', d)} mph, min RH {rh}%)", pc["prob_wind"]))
+    lm = max(pc["prob_dlp"].get(str(dl), 1.0), pc["prob_storms_dry"] if storms_dry else 1.0, pc["prob_thunder"] if thunder else 1.0)
+    if lm > 1:
+        f.append(("dry lightning (" + ", ".join(x for x, y in ((["", "", "moderate potential", "high potential"][dl], dl >= 2),
+                                                              ("storms with little rain", storms_dry), ("storms after hot days", thunder)) if y) + ")", lm))
+    if ev["burn"]:
+        f.append((f"burn environment (Tmax {tx}F, min RH {rh}%, lapse {la})", pc["prob_burn"]))
+    bi, hd = gv("bi_pct", d), gv("hdwi", d)
+    if (bi is not None and bi >= cfg["bi_raise_pct"]) or (hd is not None and hd >= cfg["hdwi_raise"]):
+        f.append((f"BI ~{bi}th pct / HDWI {hd}", pc["prob_bi_hdwi"]))
+    fd = gv("fire_demand", d)
+    if fd is not None and fd >= cfg.get("fires_raise_level", 2):
+        f.append((f"{DEMAND[fd]} fire activity on the ground", pc["prob_fires"]))
+    rs = gv("res_stress", d)
+    if rs is not None and rs >= cfg.get("res_raise_level", 2) and gv("res_active", d):
+        f.append(("slim crews/teams with fires going", pc["prob_resources"]))
+    q, qp = gv("qpf", d), gv("qpf", d - 1)
+    if (q or 0) >= cfg["wetting_rain_in"] or (qp or 0) >= cfg["wetting_rain_in"]:
+        f.append((f'wetting rain ({q or 0}" today, {qp or 0}" yesterday)', pc["prob_rain_wetting"]))
+    elif q is not None and q >= cfg["light_rain_in"]:
+        f.append((f'light rain ({q}")', pc["prob_rain_light"]))
+    raw = p0
+    for _, m in f:
+        raw *= m
+    lc = 1.0
+    if learned:
+        lc = (learned.get("season", {}).get(season, 1.0)) * (learned.get("psa", {}).get(psa, 1.0))
+        if abs(lc - 1) >= 0.05:
+            f.append(("correction learned from past fires", lc))
+    prob = min(pc["prob_cap"], raw * lc)
+    raw = min(pc["prob_cap"], raw)
+    if f:
+        why.append("Then " + "; ".join(f"{t} x{m:.2g}" for t, m in f) + ".")
+    why.append(f"Chance of a significant fire: about {prob:.1f}%.")
+    ev["factors"] = [["fuels (ERC %dth pct)" % pct, round(p0, 2)]] + [[t, round(float(m), 3)] for t, m in f]
+    return round(prob, 2), round(raw, 2), ev, why
+
+
+def category_from_chance(prob, ev, cfg):
+    """Color and trigger from the chance, using the trigger the weather supports."""
+    b = _prob_cfg(cfg)["prob_bands"]
+    if prob is None:
+        return "nodata", None
+    if prob < b[0]:
+        return "green", None
+    if prob < b[1]:
+        return "yellow", None
+    if prob < b[2]:
+        return "brown", None
+    if ev.get("lightning") and prob >= b[3]:
+        return "brown", "L"
+    if ev.get("wind"):
+        return "brown", "W"
+    if ev.get("burn"):
+        return "brown", "B"
+    return "brown", None              # likely enough, but no High Risk event to name
+
+
+def _lvl(c):
+    return 0 if c["category"] == "nodata" else 4 if c.get("trigger") else LEVEL[c["category"]]
+
+
+def _set_lvl(c, lv, ev, note):
+    """Move one PSA-day to level lv (1-4), keeping a trigger only where the weather supports one."""
+    if lv >= 4:
+        t = "L" if ev.get("lightning") else "W" if ev.get("wind") else "B" if ev.get("burn") else None
+        if t is None:
+            lv = 3
+        else:
+            c["category"], c["trigger"] = "brown", t
+    if lv <= 3:
+        c["category"], c["trigger"] = {1: "green", 2: "yellow", 3: "brown"}[lv], None
+    c["all_triggers"] = [c["trigger"]] if c.get("trigger") else []
+    c["why"].append(note)
+    c["smoothed"] = True
+
+
+def smooth_week(cells, cfg, prev=None, days=None):
+    """No jumps: neighbouring days differ by at most one step (little/no, low, moderate, High Risk), and from
+    lead smooth_from_previous_lead on a day moves at most one step from the previous issuance. A step is
+    closed by raising the quieter day when its chance is at least half way to the next band; otherwise the
+    busier day comes down a step."""
+    pc = _prob_cfg(cfg)
+    b = pc["prob_bands"]
+    names = {1: "little/no risk", 2: "low risk", 3: "moderate risk", 4: "High Risk"}
+    if prev and days:
+        for i, c in enumerate(cells):
+            pv = prev.get(days[i])
+            if i < pc["smooth_from_previous_lead"] or pv is None or c["category"] == "nodata":
+                continue
+            lv = _lvl(c)
+            if abs(lv - pv) > 1:
+                to = pv + (1 if lv > pv else -1)
+                _set_lvl(c, to, c.get("ev", {}), f"Kept within one step of the last issuance ({names[pv]}) -> {names[to]}.")
+    if not pc["smooth_week"]:
+        return cells
+    for _ in range(20):
+        changed = False
+        for i in range(len(cells) - 1):
+            a, z = cells[i], cells[i + 1]
+            la, lz = _lvl(a), _lvl(z)
+            if 0 in (la, lz) or abs(la - lz) < 2:
+                continue
+            lo, hi = (a, z) if la < lz else (z, a)
+            llo, lhi = min(la, lz), max(la, lz)
+            nxt = b[llo - 1]                       # the chance where the quieter day's next band starts
+            if (lo.get("prob") or 0) >= 0.5 * nxt:
+                _set_lvl(lo, llo + 1, lo.get("ev", {}), f"Raised to {names[llo + 1]} so the week builds gradually "
+                                                        f"(a {names[lhi]} day is next to it).")
+            else:
+                _set_lvl(hi, lhi - 1, hi.get("ev", {}), f"Eased to {names[lhi - 1]} so the week changes gradually "
+                                                        f"(next to a {names[llo]} day).")
+            changed = True
+        if not changed:
+            break
+    return cells
+
+
+def classify_chance(cfg, psa, rec, d, learned=None):
+    prob, raw, ev, why = fire_chance(cfg, psa, rec, d, learned)
+    cat, trig = category_from_chance(prob, ev, cfg)
+    if prob is not None and prob >= _prob_cfg(cfg)["prob_bands"][2] and not trig:
+        why.append("Likely enough for High Risk, but no wind, lightning or burn-environment event to name: moderate.")
+    if prob is not None and ev.get("lightning") and trig != "L" and prob >= _prob_cfg(cfg)["prob_bands"][2]:
+        why.append(f"Lightning expected, but L needs {_prob_cfg(cfg)['prob_bands'][3]}%+.")
+    mon = (rec.get("monsoon") or [None] * 7)[d]
+    if mon:
+        why.append("Monsoon moisture " + ("arriving (dewpoints climbing)." if mon == "onset" else "in place."))
+    return {"category": cat, "trigger": trig, "all_triggers": [trig] if trig else [], "why": why,
+            "erc_pct": ev.get("erc_pct"), "prob": prob, "prob_raw": raw, "ev": ev}
+
+
+def _previous_issuance(issued, run):
+    """{psa: {date: level}} from the last archived run before this one."""
+    d = os.path.join(VERIFY_DIR, "outlook")
+    if not os.path.isdir(d):
+        return {}
+    tag = f"{issued}_{run}"
+    files = sorted(f for f in os.listdir(d) if f.endswith(".csv") and f[:-4] < tag)
+    if not files:
+        return {}
+    x = pd.read_csv(os.path.join(d, files[-1]))
+    out = {}
+    for r in x.itertuples():
+        lv = 4 if isinstance(r.trigger, str) and r.trigger else LEVEL.get(r.category)
+        if lv:
+            out.setdefault(r.psa, {})[r.date] = lv
+    return out
 
 
 TRIG_NAME = {"W": "Wind", "L": "Lightning", "B": "Burn environment"}
@@ -3159,6 +3435,184 @@ def _cmp(d, col):
             "bias": round(float(np.mean(f - o)), 2), "hss": _hss(f, o)}
 
 
+def _fire_days(fi, cfg, today):
+    """PSA-days with a significant fire: a new one discovered that day, or one that grew at least
+    fires_growth_acres or fires_growth_pct since the day before (the product covers growth too)."""
+    if fi.empty or "acres" not in fi:
+        return pd.DataFrame(columns=["psa", "date", "new", "growth"])
+    c = {**FIRE_DEFAULTS, **{k: v for k, v in cfg.items() if k.startswith("fires_")}}
+    f = fi.copy()
+    f["sig"] = f.sig.astype(str).str.lower() == "true"
+    new = f[f.sig].dropna(subset=["discovered"]).drop_duplicates("id")[["psa", "discovered"]].rename(columns={"discovered": "date"})
+    new = new.assign(new=1).groupby(["psa", "date"]).new.sum().reset_index()
+    f = f.sort_values(["id", "date"])
+    f["prev"] = f.groupby("id").acres.shift()
+    f["gap"] = (pd.to_datetime(f.date) - pd.to_datetime(f.groupby("id").date.shift())).dt.days
+    g = f[f.sig & (f.gap <= 2) & (((f.acres - f.prev) >= c["fires_growth_acres"]) |
+                                  ((f.acres - f.prev) >= f.prev * c["fires_growth_pct"] / 100))]
+    grow = g.assign(growth=1).groupby(["psa", "date"]).growth.sum().reset_index()
+    out = new.merge(grow, on=["psa", "date"], how="outer").fillna(0)
+    return out[out.date < today.isoformat()]
+
+
+def _issue_files(a, ob, today, days=60):
+    """docs/hist/<issued>_<run>.json: everything behind each forecast of the last `days` days, for the History page's
+    'check the inputs' view: the blended inputs and chance multipliers per PSA and day, each model's values,
+    and what was observed."""
+    out_dir = os.path.join(os.path.dirname(a.out) or ".", "hist")
+    os.makedirs(out_dir, exist_ok=True)
+    ol = _read_daily("outlook", days + 2)
+    md = _read_daily("models", days + 2)
+    if ol.empty:
+        return
+    obm = ob.set_index(["psa", "date"]) if not ob.empty else None
+    clean = lambda v: None if v is None or (isinstance(v, float) and np.isnan(v)) else (round(float(v), 2) if isinstance(v, (float, np.floating, int, np.integer)) and not isinstance(v, bool) else v)
+    keep = set()
+    for fkey, g in ol.groupby("file"):
+        res = {"file": fkey, "issued": g.issued.iloc[0], "run": g.run.iloc[0], "psas": {}}
+        m = md[md.file == fkey] if not md.empty and "file" in md else pd.DataFrame()
+        mcols = [c for c in m.columns if c not in ("psa", "date", "model", "file", "lead")] if not m.empty else []
+        for r in g.to_dict("records"):
+            fac = [x.rsplit("=", 1) for x in str(r.get("factors") or "").split("|") if "=" in x]
+            cell = {k: clean(v) for k, v in r.items() if k not in ("file", "psa", "date", "factors", "issued", "run")}
+            cell["factors"] = [[t, float(v)] for t, v in fac]
+            if not m.empty:
+                mm = m[(m.psa == r["psa"]) & (m.date == r["date"])]
+                cell["models"] = {x["model"]: {c: clean(x[c]) for c in mcols} for x in mm.to_dict("records")}
+            if obm is not None and (r["psa"], r["date"]) in obm.index:
+                o = obm.loc[(r["psa"], r["date"])]
+                o = o.iloc[0] if isinstance(o, pd.DataFrame) else o
+                cell["obs"] = {k: clean(o[k]) for k in o.index if not pd.isna(o[k])}
+            res["psas"].setdefault(r["psa"], {})[r["date"]] = cell
+        fn = f"{fkey}.json"
+        keep.add(fn)
+        json.dump(res, open(os.path.join(out_dir, fn), "w"), separators=(",", ":"), default=str)
+    for f in os.listdir(out_dir):
+        if f.endswith(".json") and f not in keep:
+            os.remove(os.path.join(out_dir, f))
+
+
+def _disagreements(pr, fd, max_rows=400):
+    """Every PSA-day (days 0-2 ahead) where the published call and the automated call differed, and which was right.
+    By fuels: the call closer to the observed ERC category. By fire: a Moderate/High Risk call is right when a
+    significant fire (or significant growth) followed and a Little/Low call is right when none did."""
+    if pr.empty or "pub" not in pr:
+        return {}
+    x = pr[pr.lead.between(0, 2)].dropna(subset=["auto", "pub"]).copy()
+    if x.empty:
+        return {}
+    ta, tp = x.trigger.fillna("").astype(str), x.pub_trig.fillna("").astype(str)
+    x = x[(x.auto != x.pub) | (ta != tp)].copy()
+    if x.empty:
+        return {"rows": [], "summary": {}}
+    if not fd.empty:
+        x = x.merge(fd, on=["psa", "date"], how="left")
+        x["fire"] = (x.new.fillna(0) + x.growth.fillna(0)) > 0
+        known = x.date <= fd.date.max()
+    else:
+        x["fire"], known = False, pd.Series(False, index=x.index)
+    ta, tp = x.trigger.fillna("").astype(str), x.pub_trig.fillna("").astype(str)
+    la = np.where(ta != "", 4, x.auto)
+    lp = np.where(tp != "", 4, x.pub)
+
+    def by_fuel(r_obs, a, p):
+        if pd.isna(r_obs):
+            return "not yet"
+        da, dp = abs(min(a, 3) - r_obs), abs(min(p, 3) - r_obs)
+        return "forecaster" if dp < da else "automated" if da < dp else ("both right" if da == 0 else "both off")
+
+    def by_fire(f, a, p, k):
+        if not k:
+            return "not yet"
+        ra, rp = (a >= 3) == f, (p >= 3) == f
+        return "both right" if ra and rp else "forecaster" if rp else "automated" if ra else "both off"
+    x["v_fuel"] = [by_fuel(o, a, p) for o, a, p in zip(x.obs, la, lp)]
+    x["v_fire"] = [by_fire(bool(f), a, p, k) for f, a, p, k in zip(x.fire, la, lp, known)]
+    summ = {}
+    for col in ("v_fuel", "v_fire"):
+        summ[col] = {k: int((x[col] == k).sum()) for k in ("forecaster", "automated", "both right", "both off", "not yet")}
+        for L in (0, 1, 2):
+            summ[f"{col}_lead{L}"] = {k: int(((x[col] == k) & (x.lead == L)).sum()) for k in ("forecaster", "automated", "both off")}
+    name = lambda c, t: (t if t else {1: "green", 2: "yellow", 3: "brown"}.get(int(c), "?"))
+    rows = [{"psa": r.psa, "date": r.date, "lead": int(r.lead), "issued": r.issued,
+             "auto": name(r.auto, r.trigger if isinstance(r.trigger, str) else ""),
+             "pub": name(r.pub, r.pub_trig if isinstance(r.pub_trig, str) else ""),
+             "dir": "raised" if lp_ > la_ else "lowered" if lp_ < la_ else "other trigger",
+             "obs": None if pd.isna(r.obs) else int(r.obs), "fire": bool(r.fire), "wcrit": None if "wcrit" not in x or pd.isna(r.wcrit) else bool(r.wcrit),
+             "v_fuel": r.v_fuel, "v_fire": r.v_fire}
+            for r, la_, lp_ in zip(x.itertuples(), la, lp)]
+    rows.sort(key=lambda r: (r["date"], r["psa"]), reverse=True)
+    return {"rows": rows[:max_rows], "total": len(rows), "summary": summ}
+
+
+def _learn_chance(cfg, ol, fi, today, k_season=10.0, k_psa=5.0):
+    """Rescale the fire-chance estimate from what happened: by season, then by PSA, as
+    (observed fire days + k) / (expected fire days + k), so a few days barely move it and a season of data does.
+    Uses the chance before any earlier correction (p_raw), Day 1-3, morning runs."""
+    if ol.empty or "p_raw" not in ol:
+        return None
+    fd = _fire_days(fi, cfg, today)
+    if fd.empty:
+        return None
+    x = ol[ol.lead.between(0, 2) & (ol.date >= fd.date.min()) & (ol.date < today.isoformat())].dropna(subset=["p_raw"]).copy()
+    if x.empty:
+        return None
+    x = x.merge(fd, on=["psa", "date"], how="left")
+    x["fire"] = ((x.new.fillna(0) + x.growth.fillna(0)) > 0).astype(float)
+    x["e"] = x.p_raw.astype(float) / 100
+    x["season"] = [_season(cfg, d) for d in x.date]
+    clip = lambda v: round(float(min(2.0, max(0.5, v))), 3)
+    out = {"season": {}, "psa": {}, "n": int(len(x)), "observed": int(x.fire.sum()), "expected": round(float(x.e.sum()), 1),
+           "note": "factor = (observed fire days + k) / (expected + k); 1 = no change"}
+    for s_, g in x.groupby("season"):
+        out["season"][s_] = clip((g.fire.sum() + k_season) / (g.e.sum() + k_season))
+    x["e2"] = x.e * x.season.map(out["season"]).fillna(1.0)
+    for p, g in x.groupby("psa"):
+        out["psa"][p] = clip((g.fire.sum() + k_psa) / (g.e2.sum() + k_psa))
+    return out
+
+
+def _fire_skill(cfg, ol, off, fi, today):
+    """How often a significant fire followed each kind of call, Day 1 (issued that morning) and Day 2."""
+    fd = _fire_days(fi, cfg, today)
+    if fd.empty:
+        return {}
+    first = fi.date.min() if "date" in fi else None
+    res = {"benchmark_hr": 20, "since": first, "note": "A fire day has a new significant fire or significant growth on one."}
+    cal = _cal(cfg)
+    for name, src, lead in (("auto", ol, 0), ("pub", off, 0), ("auto_d2", ol, 1), ("pub_d2", off, 1)):
+        if src is None or src.empty:
+            continue
+        x = src[(src.lead == lead) & (src.date >= first) & (src.date < today.isoformat())].copy()
+        if x.empty:
+            continue
+        if "erc_pct" not in x and "erc_pct" in ol:      # published rows: the fuel percentile from the same morning
+            x = x.merge(ol[["issued", "date", "psa", "erc_pct"]].drop_duplicates(["issued", "date", "psa"]),
+                        on=["issued", "date", "psa"], how="left")
+        x = x.merge(fd, on=["psa", "date"], how="left")
+        x["fire"] = (x.new.fillna(0) + x.growth.fillna(0)) > 0
+        trig = x.trigger.fillna("").astype(str)
+        x["kind"] = np.where(trig != "", "high", x.category)
+        rate = lambda m: {"n": int(m.sum()), "fire": round(100 * float(x.fire[m].mean()), 1) if m.sum() else None}
+        r = {"n": int(len(x)), "base": round(100 * float(x.fire.mean()), 1), "fire_days": int(x.fire.sum()),
+             "issued_mod_hr": round(100 * float(x.kind.isin(["brown", "high"]).mean()), 1),
+             "by_kind": {k: rate(x.kind == k) for k in ("green", "yellow", "brown", "high")},
+             "by_trigger": {t: rate(trig == t) for t in ("W", "L", "B")},
+             "fires_on_quiet_days": round(100 * float(x[x.fire].kind.isin(["green", "yellow"]).mean()), 1) if x.fire.any() else None}
+        if "erc_pct" in x:
+            ep = pd.to_numeric(x.erc_pct, errors="coerce")
+            r["w_by_erc"] = {"below80": rate((trig == "W") & (ep < 80)), "80plus": rate((trig == "W") & (ep >= 80))}
+            r["modhr_below80_pct"] = round(100 * float((x.kind.isin(["brown", "high"]) & (ep < 80)).sum() /
+                                                 max(1, x.kind.isin(["brown", "high"]).sum())), 1)
+        x["season"] = [_season(cfg, d) for d in x.date]
+        r["by_season"] = {s: {"modhr": rate((x.season == s) & x.kind.isin(["brown", "high"])),
+                              "base": rate(x.season == s)} for s in ("winter", "spring", "summer", "fall")}
+        r["by_psa"] = {p: {"modhr": rate((x.psa == p) & x.kind.isin(["brown", "high"])), "base": rate(x.psa == p)}
+                       for p in SW_PSAS}
+        res[name] = r
+    return res
+
+
 def cmd_history(a):
     """docs/history.json: every PSA-day's automated forecast at each lead, the published 7-Day, what happened,
     and how much the human adjustments add (or take away)."""
@@ -3183,6 +3637,10 @@ def cmd_history(a):
     if not wx.empty:
         w = _obs_wind_crit(wx[wx.date < today.isoformat()], cfg)[["psa", "date", "wcrit"]]
         ob = ob.merge(w, on=["psa", "date"], how="outer")
+        ar = _area_obs(wx[wx.date < today.isoformat()])
+        if not ar.empty:
+            ar = ar[["psa", "date"] + [v for v in OBS_AREA if v in ar]].rename(columns={v: "o_" + v for v in OBS_AREA})
+            ob = ob.merge(ar, on=["psa", "date"], how="outer")
     if not fi.empty and "sig" in fi:
         st = fi[fi.sig.astype(str).str.lower() == "true"].dropna(subset=["discovered"]).drop_duplicates("id")
         st = st.groupby(["psa", "discovered"]).agg(sig_starts=("id", "count"), sig_names=("name", lambda x: ", ".join(map(str, x)))).reset_index()
@@ -3229,7 +3687,7 @@ def cmd_history(a):
     pubm = off.set_index(["psa", "date", "lead"]) if not off.empty else None
     obm = ob.set_index(["psa", "date"]) if not ob.empty else None
     num = lambda x: None if x is None or (isinstance(x, float) and np.isnan(x)) else (round(float(x), 2) if isinstance(x, (float, np.floating)) else x)
-    cols = [c for c in ("erc", "erc_pct", "bi_pct", "gust", "minrh", "tmax", "qpf", "thunder", "dlp", "fire_demand", "res_stress", "override") if c in ol]
+    cols = [c for c in ("p_fire", "erc", "erc_pct", "bi_pct", "wind", "td", "gust", "minrh", "tmax", "qpf", "thunder", "dlp", "fire_demand", "res_stress", "override") if c in ol]
     for p in SW_PSAS:
         sub = ol[(ol.psa == p) & ol.date.isin(keep)]
         out = []
@@ -3238,7 +3696,7 @@ def cmd_history(a):
             if a_.empty:
                 continue
             auto = {str(int(r.lead)): {"c": r.category, "t": r.trigger if isinstance(r.trigger, str) else None,
-                                       "i": r.issued, **{c: num(getattr(r, c)) for c in cols}} for r in a_.itertuples()}
+                                       "i": r.issued, "r": r.run, **{c: num(getattr(r, c)) for c in cols}} for r in a_.itertuples()}
             pub = {}
             if pubm is not None:
                 for L in range(7):
@@ -3250,13 +3708,18 @@ def cmd_history(a):
             if obm is not None and (p, d) in obm.index:
                 r = obm.loc[(p, d)]
                 r = r.iloc[0] if isinstance(r, pd.DataFrame) else r
-                o = {k: num(r[k]) for k in ("erc", "erc_pct", "obs", "wcrit", "sig_starts", "sig_names") if k in r and not pd.isna(r[k])}
+                o = {k: num(r[k]) for k in ("erc", "erc_pct", "obs", "wcrit", "sig_starts", "sig_names", "o_gust", "o_wind", "o_minrh",
+                                            "o_tmax", "o_td", "o_precip") if k in r and not pd.isna(r[k])}
                 if "wcrit" in o:
                     o["wcrit"] = bool(o["wcrit"])
             out.append({"date": d, "auto": auto, "pub": pub, "obs": o})
         rows[p] = out
+    _issue_files(a, ob, today)
+    fire_skill = _fire_skill(cfg, ol, off, fi, today)
+    disagree = _disagreements(pr, _fire_days(fi, cfg, today))
+    calibration = _learn_chance(cfg, ol, fi, today)
     js = {"updated": datetime.now(timezone.utc).astimezone(MST).strftime("%Y-%m-%d %H:%M MST"),
-          "archive_days": D, "pairs": int(len(both)), "verified": int(both.obs.notna().sum()) if "obs" in both else 0,
+          "archive_days": D, "fire": fire_skill, "disagree": disagree, "calibration": calibration, "pairs": int(len(both)), "verified": int(both.obs.notna().sum()) if "obs" in both else 0,
           "first_published": str(off.issued.min()) if len(off) else None, "skill": skill, "psas": rows}
     json.dump(js, open(a.out, "w"), separators=(",", ":"), default=str)
     print(f"Wrote {a.out}: {js['pairs']} automated/published pairs, {js['verified']} with observed fuels")
@@ -3828,7 +4291,20 @@ def cmd_blend(a):
         dlp_psa_levels(psas[p], cfg, hist[p], days,
                        cfg["psas"].get(p, {}).get("hot_day_f") or cfg["hot_day_default_f"])
 
-    out = {p: [classify(cfg, p, psas[p], i) for i in range(7)] for p in SW_PSAS}
+    for p in SW_PSAS:
+        psas[p]["dates"] = list(days)
+    if cfg.get("category_method", "chance") == "chance":
+        learned = None
+        if os.path.exists("docs/history.json"):
+            try:
+                learned = json.load(open("docs/history.json")).get("calibration")
+            except Exception:
+                learned = None
+        prev = _previous_issuance(*_run_tag(now))
+        out = {p: smooth_week([classify_chance(cfg, p, psas[p], i, learned) for i in range(7)], cfg, prev.get(p), days)
+               for p in SW_PSAS}
+    else:
+        out = {p: [classify(cfg, p, psas[p], i) for i in range(7)] for p in SW_PSAS}
 
     # forecaster overrides win
     if os.path.exists(a.overrides) and os.path.getsize(a.overrides) > 0:
@@ -3858,7 +4334,13 @@ def cmd_blend(a):
                         "gust": gv(p, "gust", i), "wind": gv(p, "wind", i), "minrh": gv(p, "minrh", i),
                         "tmax": gv(p, "tmax", i), "qpf": gv(p, "qpf", i), "thunder": gv(p, "thunder", i),
                         "dlp": gv(p, "dlp", i), "fire_demand": gv(p, "fire_demand", i), "res_stress": gv(p, "res_stress", i),
-                        "override": bool(out[p][i].get("override"))}
+                        "override": bool(out[p][i].get("override")),
+                        "p_fire": out[p][i].get("prob"), "p_raw": out[p][i].get("prob_raw"),
+                        "smoothed": bool(out[p][i].get("smoothed")),
+                        "erc_src": gv(p, "source", i), "n_st": gv(p, "n_stations", i), "bi": gv(p, "bi", i),
+                        "hdwi": gv(p, "hdwi", i), "td": gv(p, "td", i), "qpf90": gv(p, "qpf90", i),
+                        "fm100": gv(p, "fm100", i), "fm1000": gv(p, "fm1000", i), "vpd": gv(p, "vpd", i),
+                        "factors": "|".join(f"{t}={m}" for t, m in (out[p][i].get("ev") or {}).get("factors", []))}
                        for p in SW_PSAS for i, d in enumerate(days)])
     ol["file"] = f"{issued}_{run}"
     _write_daily("outlook", ol, "file")

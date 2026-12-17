@@ -264,6 +264,7 @@ function side(p){
   const sp=(k)=>r.spread&&r.spread[k]&&r.spread[k][day]?`${r.spread[k][day][0]}–${r.spread[k][day][1]}`:"";
   let h=`<div class="eyebrow">${esc(p)}${name?" · "+esc(name):""} · ${dl(O.days[day])}</div>
    <div class="badge"><i class="sw c-${c.trigger||c.category}">${c.trigger||""}</i>${c.trigger?TRIGNAME[c.trigger]+" trigger · "+CATNAME[c.category]:CATNAME[c.category]}</div>
+   ${c.prob!=null?`<p style="margin:2px 0"><span class="chip ${c.prob>=20?"d3":c.prob>=10?"d2":c.prob>=5?"d1":"d0"}">Chance of a significant fire: ~${c.prob<1?c.prob.toFixed(1):Math.round(c.prob)}%</span>${c.smoothed?' <span class="note">adjusted so the week changes gradually</span>':""}</p>`:""}
    <ul class="why">${(c.why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
    ${(()=>{const pb=pub(p,day);if(!pb)return "";const same=pb.category===c.category&&(pb.trigger||"")===(c.trigger||"");
       return `<p class="note">Published 7-Day (issued ${esc(O.official.issued)}): <b>${esc(pubName(pb))}</b>${same?" · same as automated":" · differs from automated"}</p>`})()}

@@ -139,7 +139,9 @@ The GACC level is the highest PSA level, or one higher when 3+ PSAs are moderate
 
 - **Do the human adjustments add skill?** The published 7-Day and the automated forecast from the same morning, both scored against what the fuels did (observed PSA-average ERC through the SWCC breakpoints), days 1-3 ahead: percent right, Heidke skill score, the points the published forecast adds or loses, a 30-day running chart, and every day the forecaster changed the automated call (raised or lowered, and whether it ended up closer to what happened). Wind triggers are scored against observed critical wind and RH.
 - **By lead day and by PSA**, the same scores.
-- **How each day's forecast changed:** for each PSA, every day's automated call issued 6, 5, ... 0 days before, the published call at the same leads, and what happened. Click a day for the ERC, gusts, RH, rain and dry lightning behind each call, and a chart of the ERC forecast closing in on the observed value.
+- **Who was right when they disagreed?** Every PSA-day (day of through 2 days ahead) where the published and automated calls differed, with a verdict judged two ways: by fuels (the call closer to the observed ERC color) and by fire (Moderate/High Risk right when a significant fire or significant growth followed, Little/Low right when none did). Totals, a split by lead day, and a table you can filter to "forecaster right", "automated right", "both off", or one PSA.
+- **How each day's forecast changed:** for each PSA, every day's automated forecast issued 6, 5, ... 0 days before, the published call at the same leads, and what happened. A "Show" menu switches the grid between the call and any parameter (chance of a fire, ERC, ERC percentile, gust, wind, min RH, max temp, rain, thunder), with the observed value in the last column and a red corner on forecasts that missed by more than a set tolerance (ERC 5, percentile 15, gust 10 mph, wind 8, RH 8%, temperature 6 F, rain 0.25 in). Rows can run newest or oldest first, and every table sorts by clicking a column header.
+- **Check a forecast's inputs:** click any automated forecast in the grid (or a row in the day summary) to see what went into it: ERC and its source and station count, percentiles, gust, wind, RH, temperature, dewpoint, rain, thunder, HDWI, VPD and fuel moistures next to what was observed, with misses flagged; how the chance of a fire was built, multiplier by multiplier; and every model's raw values for that day against the observed values. The detail files (`docs/hist/`) are rebuilt each run for the last 60 days.
 
 The archive behind it (`data/verify/outlook`, `official`, `obs`, `nfdrs`, `fires`) is kept 3 years; it is small (a few MB a year). Bulky model and full-network files are kept 150-400 days. "Happened" is fuels-based (the ERC category), plus observed critical wind and significant fire starts; it does not judge High Risk triggers other than wind.
 
@@ -182,6 +184,40 @@ Nothing here is required. Edit on github.com with the pencil icon; committing st
 | `data/fuels.csv` | Override FEMS ERC or BI percentile, or the fire count, for a PSA and day. |
 | `config/stations.json` | The SIG stations per PSA (id and name), the PSA description and significant-fire acres. Change a list to change the stations; the climatology rebuilds itself. |
 | `config/thresholds.json` | Change any threshold. `erc_smoothing_days: 2` uses a 2-day moving average like SWCC's charts. |
+
+## Colors from the chance of a significant fire
+
+Each PSA-day gets an estimated chance of a significant fire (a new one, or significant growth on one), and the color follows it:
+
+| Chance | Call |
+|---|---|
+| under 1% | Little/no risk (green) |
+| 1-5% | Low risk (yellow) |
+| 5-10% | Moderate risk (brown) |
+| 10-20% | High Risk: Wind or Burn environment (orange), when the weather supports one; otherwise Moderate |
+| above 20% | High Risk: Lightning (red), when lightning is expected |
+
+**How the chance is figured.** It starts from the ERC percentile (about 1% at the 50th, 4% at the 80th, 6% at the 90th, 9.5% at the 97th), then is multiplied by the season (winter 0.35, spring 1, summer 1.25, fall 0.6), the PSA's record (SW05 and SW14N 0.8), critical wind (2.2), dry lightning (2.5 moderate or dry storms, 3.5 high), burn environment (2), BI/HDWI (1.3), growing fires in the PSA (1.5), slim resources (1.1), and rain (0.15 wetting, 0.5 light). The starting numbers come from the Dec 2026 review, so a critical wind day over fuels at the 80th percentile or higher lands at 10-20% and one below it lands at Moderate, matching what the review found. The side panel shows the chance and every multiplier.
+
+**It learns.** Each run, the History step compares the chances the forecast gave (days 1-3) with the fire days that followed and works out a correction for each season and each PSA: (observed fire days + 10) / (expected + 10), between 0.5 and 2. A few days barely move it; a season of data does. The next run applies it. The corrections are in `docs/history.json` under `calibration`.
+
+**No jumps.** Neighbouring days move at most one step (little/no → low → moderate → High Risk). When two days are further apart, the quieter day comes up a step if its chance is at least halfway to the next band; otherwise the busier day comes down a step. From day 3 on, a day also moves at most one step from the previous issuance, so the outer days don't flip from run to run. Days 1-2 are free to change. The reasons say when a day was adjusted.
+
+All of this is in `config/thresholds.json` (`category_method`, `prob_bands`, `smooth_week`, `smooth_from_previous_lead`, and any `prob_*` value to override the script's defaults). `category_method: "erc"` switches back to the older ERC-threshold rules.
+
+## Calibration from the review of issued forecasts (Dec 2026)
+
+A review of the issued 7-Day against significant fires found Moderate/High Risk issued on 21% of PSA-days (89% of them without a fire), High Risk verifying 14.9% against NIFC's roughly 20% benchmark (about 21% in summer, 10% in spring), wind triggers verifying the wind (87%) but not fires (14%) unless fuels were dry (7.5% below the 80th ERC percentile, 18.6% at or above), and lightning under-forecast (unflagged lightning days still had a fire 24% of the time). The automated rules now:
+
+| Change | Setting |
+|---|---|
+| W needs ERC at the 80th percentile or higher in spring, fall and winter (60th, i.e. low risk, in summer). On a critical wind day below that, the reasons say so. | `wind_trigger_erc_pct` |
+| Moderate needs the 95th ERC percentile in fall and the 97th in winter (90th in spring and summer). | `erc_mod_pct_season` |
+| SW05 and SW14N need the 95th for Moderate, since Moderate there was no better than any day. | `psas.SW05.erc_mod_pct`, `psas.SW14N.erc_mod_pct` |
+| BI, HDWI, fire activity and resources can only raise a day to Moderate when ERC is at the 80th percentile or higher. | `raise_to_mod_min_pct` |
+| L also goes out for moderate dry lightning potential, or storms over 15% of the PSA with little rain (wettest 10% under 0.10 in), when ERC is at the 80th percentile or higher. High dry lightning potential still sets L at low risk or above. | `lightning_dry_erc_pct`, `lightning_dry_coverage_pct` |
+
+The History & skill page's **Do fires follow the calls?** section tracks the same measures from the archive, for the published and the automated forecast: how often Moderate/High Risk is issued, the fire rate for each call against the 20% benchmark and against any day, wind trigger days split by the 80th ERC percentile, by season and by PSA. A fire day counts a new significant fire or significant growth on one (1,000+ acres or 20%+ in a day), and every day of the week is scored.
 
 ## How a PSA-day is colored
 

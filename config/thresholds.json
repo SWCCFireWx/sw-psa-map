@@ -1,5 +1,5 @@
 {
-  "_note": "Edit these to match SWCC operational thresholds. ERC and BI breakpoints (10th-97th): SWCC 8/25 set (Scott Turner) from 2026_FEMS_NFDRSy_Processing_v2, fuel model Y. peak_tmax_f / hot_day_f are null until set; the defaults below apply. erc_smoothing_days: set to 2 to match SWCC's 2-day moving average ERC charts. BI percentiles and hot-day / much-above-peak temperatures come from config/fems_climo.json, which the Climatology workflow builds automatically. Fire on the ground (NIFC WFIGS, every run): a fire is significant at its PSA's sig_acres (config/stations.json). Resource demand per PSA: low = a significant fire; moderate = one growing (fires_growth_acres or fires_growth_pct in 24 h), newly significant, or 2+ significant fires; high = 2+ growing/new, one with fires_big_personnel+ people or a Type 1/2 or complex, or fires_big_growth_acres+ growth in 24 h. Demand at fires_raise_level or higher raises the color one level for the first fires_raise_days days. Dry lightning (dlp_*): where MUCAPE >= dlp_cape, each grid point scores 0-10 from PWAT, surface dewpoint 35-50F with a 40-50F depression, 700 mb dewpoint depression, 700-500 mb lapse rate, DCAPE and storm motion; 4+ = moderate, 6+ = high. A PSA is High when dlp_area_pct of it scores high (sets the L trigger when fuels are at least low risk). Storms over dlp_storm_cov_pct with under dlp_storm_qpf_in of rain after hot/dry days raise it; dewpoints climbing through the 40s toward 50-55F (monsoon onset) raise it one level; dewpoints at or above dlp_monsoon_td_f for dlp_monsoon_days days lower it one level. verify_correct: variables whose verified model bias is removed before blending. Resources (res_*): crew availability from the SWA Type 1 IHC, SWA Type 2IA and OOA Type 1 IHC lists (SWA crews out of area leave both the count and the total; end-of-season crews are not counted): above res_high_pct High, res_mod_pct-res_high_pct Moderate, below res_mod_pct Low (slim), below res_min_pct Minimum. Team load: committed CIMTs in the Southwest 1 each, Type 3 teams res_t3_weight, SWA teams out of area res_team_ooa_weight. When crews or teams reach res_raise_level (2 = slim) and fires are going, PSA-days already at low risk go up to moderate on the first res_raise_days days. Weather and fuels stay the main driver: fires and resources together can raise at most one level, and never from little/no risk.",
+  "_note": "Edit these to match SWCC operational thresholds. ERC and BI breakpoints (10th-97th): SWCC 8/25 set (Scott Turner) from 2026_FEMS_NFDRSy_Processing_v2, fuel model Y. peak_tmax_f / hot_day_f are null until set; the defaults below apply. erc_smoothing_days: set to 2 to match SWCC's 2-day moving average ERC charts. BI percentiles and hot-day / much-above-peak temperatures come from config/fems_climo.json, which the Climatology workflow builds automatically. Fire on the ground (NIFC WFIGS, every run): a fire is significant at its PSA's sig_acres (config/stations.json). Resource demand per PSA: low = a significant fire; moderate = one growing (fires_growth_acres or fires_growth_pct in 24 h), newly significant, or 2+ significant fires; high = 2+ growing/new, one with fires_big_personnel+ people or a Type 1/2 or complex, or fires_big_growth_acres+ growth in 24 h. Demand at fires_raise_level or higher raises the color one level for the first fires_raise_days days. Dry lightning (dlp_*): where MUCAPE >= dlp_cape, each grid point scores 0-10 from PWAT, surface dewpoint 35-50F with a 40-50F depression, 700 mb dewpoint depression, 700-500 mb lapse rate, DCAPE and storm motion; 4+ = moderate, 6+ = high. A PSA is High when dlp_area_pct of it scores high (sets the L trigger when fuels are at least low risk). Storms over dlp_storm_cov_pct with under dlp_storm_qpf_in of rain after hot/dry days raise it; dewpoints climbing through the 40s toward 50-55F (monsoon onset) raise it one level; dewpoints at or above dlp_monsoon_td_f for dlp_monsoon_days days lower it one level. verify_correct: variables whose verified model bias is removed before blending. Resources (res_*): crew availability from the SWA Type 1 IHC, SWA Type 2IA and OOA Type 1 IHC lists (SWA crews out of area leave both the count and the total; end-of-season crews are not counted): above res_high_pct High, res_mod_pct-res_high_pct Moderate, below res_mod_pct Low (slim), below res_min_pct Minimum. Team load: committed CIMTs in the Southwest 1 each, Type 3 teams res_t3_weight, SWA teams out of area res_team_ooa_weight. When crews or teams reach res_raise_level (2 = slim) and fires are going, PSA-days already at low risk go up to moderate on the first res_raise_days days. Weather and fuels stay the main driver: fires and resources together can raise at most one level, and never from little/no risk. Calibration (Dec 2026 review of issued forecasts vs significant fires): Moderate needs ERC at erc_mod_pct (90th), or erc_mod_pct_season in fall/winter, or a PSA's own erc_mod_pct (SW05 and SW14N: 95th); BI/HDWI/fires/resources can only raise to Moderate at raise_to_mod_min_pct (80th) or higher; W needs ERC at wind_trigger_erc_pct for the season (80th spring/fall/winter, 60th summer); L also goes out for moderate dry lightning, or storms over lightning_dry_coverage_pct with little rain, when ERC is at lightning_dry_erc_pct (80th) or higher. Colors (category_method 'chance'): each PSA-day's chance of a significant fire (new fire or significant growth) sets the color: under prob_bands[0] (1%) little/no risk, to [1] (5%) low, to [2] (10%) moderate, [2]-[3] (10-20%) a W or B High Risk day when wind or the burn environment supports it, above [3] (20%) an L day when lightning is expected. The chance starts from the ERC percentile and is multiplied by season, wind, dry lightning, burn environment, BI/HDWI, fire activity, resources and rain (prob_* settings, defaults in the script), then by corrections learned each run from past fires. smooth_week keeps neighbouring days within one step; from lead smooth_from_previous_lead a day also stays within one step of the previous issuance. Set category_method to 'erc' for the older ERC-threshold rules.",
   "erc_low_pct": 60,
   "erc_mod_pct": 90,
   "erc_smoothing_days": 1,
@@ -242,7 +242,8 @@
         39.8
       ],
       "hot_day_f": null,
-      "peak_tmax_f": null
+      "peak_tmax_f": null,
+      "erc_mod_pct": 95
     },
     "SW06N": {
       "erc": [
@@ -582,7 +583,8 @@
         55.6
       ],
       "hot_day_f": null,
-      "peak_tmax_f": null
+      "peak_tmax_f": null,
+      "erc_mod_pct": 95
     }
   },
   "bi_percentiles": [
@@ -608,5 +610,49 @@
   "res_min_pool": 4,
   "res_team_ooa_weight": 0.25,
   "res_t3_weight": 0.5,
-  "res_max_age_days": 3
+  "res_max_age_days": 3,
+  "season_months": {
+    "winter": [
+      12,
+      1,
+      2
+    ],
+    "spring": [
+      3,
+      4,
+      5
+    ],
+    "summer": [
+      6,
+      7,
+      8
+    ],
+    "fall": [
+      9,
+      10,
+      11
+    ]
+  },
+  "erc_mod_pct_season": {
+    "fall": 95,
+    "winter": 97
+  },
+  "raise_to_mod_min_pct": 80,
+  "wind_trigger_erc_pct": {
+    "spring": 80,
+    "fall": 80,
+    "winter": 80,
+    "summer": 60
+  },
+  "lightning_dry_erc_pct": 80,
+  "lightning_dry_coverage_pct": 15,
+  "category_method": "chance",
+  "prob_bands": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "smooth_week": true,
+  "smooth_from_previous_lead": 2
 }

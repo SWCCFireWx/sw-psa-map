@@ -39,7 +39,7 @@ a{color:var(--accent)}
 .card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .card .big{font:700 2rem/1.1 var(--f-display)}
 .card .lab{font:600 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.pos{color:var(--green)}.neg{color:var(--red)}
+.pos{color:var(--green)}.neg{color:var(--red)}.who-f{color:var(--pub)}.who-a{color:var(--auto)}
 .row2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
 @media (max-width:900px){.row2{grid-template-columns:1fr}}
 svg text{fill:var(--muted);font:11px var(--f-mono)}
@@ -54,6 +54,14 @@ select{font:600 .9rem var(--f-body);padding:6px 10px;border:1px solid var(--line
 .sq.hit{box-shadow:0 0 0 2px var(--green)}
 .ev tr{cursor:pointer}.ev tr:hover td{background:var(--bg)}.ev tr.on td{background:var(--bg)}
 .ev td.sep{border-left:2px solid var(--line)}
+.ev .val{display:inline-block;min-width:34px;padding:2px 3px;border-radius:3px;font:600 .72rem var(--f-mono);position:relative;cursor:pointer}
+.ev .val.off::after{content:"";position:absolute;top:0;right:0;border-left:7px solid transparent;border-top:7px solid var(--red)}
+.ev .sq[data-l],.ev .val[data-l]{cursor:pointer}
+.ev .sq[data-l]:hover,.ev .val[data-l]:hover{outline:2px solid var(--accent)}
+table.sortable th{cursor:pointer;user-select:none}table.sortable th:hover{color:var(--ink)}
+table.sortable th[data-dir="asc"]::after{content:" ▲"}table.sortable th[data-dir="desc"]::after{content:" ▼"}
+.flag{color:var(--red);font-weight:700}.okk{color:var(--green)}
+#inputs{border-top:1px solid var(--line);padding-top:10px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;align-items:center}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 #msg{padding:12px;border:1px solid var(--orange);border-radius:6px}
@@ -86,6 +94,25 @@ select{font:600 .9rem var(--f-body);padding:6px 10px;border:1px solid var(--line
   </div>
 </section>
 
+<section class="panel" id="disSec">
+  <h2>Who was right when they disagreed?</h2>
+  <p class="note">Every PSA-day (day of, 1 and 2 days ahead) where the published 7-Day and the automated forecast differed. <b>By fuels</b>: the call closer to the color the observed ERC gave. <b>By fire</b>: a Moderate or High Risk call is right when a significant fire (or significant growth) followed, and a Little/Low call is right when none did.</p>
+  <div class="cards" id="discards"></div>
+  <div class="ctl"><span class="note">Judge</span><select id="dby"><option value="v_fuel">By fuels</option><option value="v_fire">By fire</option></select>
+    <span class="note">Show</span><select id="dshow"><option value="">All disagreements</option><option value="forecaster">Forecaster right</option><option value="automated">Automated right</option><option value="both off">Both off</option><option value="not yet">Not verified yet</option></select>
+    <span class="note">PSA</span><select id="dpsa"><option value="">All</option></select></div>
+  <div class="tw" id="distab"></div>
+</section>
+
+<section class="panel" id="fireSec">
+  <h2>Do fires follow the calls?</h2>
+  <p class="note" id="fireMeta"></p>
+  <div class="ctl"><span class="note">Show</span><select id="fsrc"><option value="pub">Published, Day 1</option><option value="auto">Automated, Day 1</option><option value="pub_d2">Published, Day 2</option><option value="auto_d2">Automated, Day 2</option></select></div>
+  <div class="cards" id="fcards"></div>
+  <div class="row2"><div><h3>Fire rate by call</h3><div class="tw" id="fkind"></div></div><div><h3>Wind trigger vs fuel dryness</h3><div class="tw" id="fwind"></div><h3 style="margin-top:10px">By season</h3><div class="tw" id="fseason"></div></div></div>
+  <h3>By PSA: Moderate/High Risk days vs any day</h3><div class="tw" id="fpsa"></div>
+</section>
+
 <section class="panel">
   <h2>By lead day</h2>
   <p class="note">Heidke skill score: 1 is perfect, 0 is no better than chance, below 0 is worse than chance. Miss is the average number of categories off. Bias above 0 means calls ran too high.</p>
@@ -99,8 +126,13 @@ select{font:600 .9rem var(--f-body);padding:6px 10px;border:1px solid var(--line
 
 <section class="panel">
   <div class="ctl"><h2 style="margin-right:auto">How each day's forecast changed</h2>
-    <label class="note" for="psa">PSA</label><select id="psa"></select></div>
-  <p class="note">Each row is one day. Left: the automated call issued 6 days before, 5 days before, … through the day itself. Middle: the published 7-Day at the same leads. Right: what happened. A dark outline marks a published call that differs from the automated one; a green ring marks the call that matched what happened. Click a row for the numbers behind each call.</p>
+    <label class="note" for="psa">PSA</label><select id="psa"></select>
+    <label class="note" for="par">Show</label><select id="par">
+      <option value="call">Call (color)</option><option value="p_fire">Chance of a fire (%)</option><option value="erc">ERC</option><option value="erc_pct">ERC percentile</option>
+      <option value="gust">Peak gust (mph)</option><option value="wind">Sustained wind (mph)</option><option value="minrh">Min RH (%)</option><option value="tmax">Max temp (°F)</option>
+      <option value="qpf">Rain (in)</option><option value="thunder">Thunder coverage (%)</option></select>
+    <label class="note" for="ord">Order</label><select id="ord"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+  <p class="note">Each row is one day. Left: the automated forecast issued 6 days before, 5 days before, … through the day itself. Middle: the published 7-Day at the same leads (calls only). Right: what happened. With "Call", a dark outline marks a published call that differs from the automated one and a green ring marks the call that matched. With a number, a red corner marks a forecast that was well off from what was observed. <b>Click any automated forecast to check its inputs</b>; click the day for the summary.</p>
   <div class="tw" id="evo"></div>
   <div id="detail"></div>
 </section>
@@ -145,6 +177,48 @@ else $("#cards").innerHTML=`<p class="note">Not enough days with both forecasts 
    ${["pub","auto"].filter(k=>W[k]).map(k=>`<tr><td>${k==="pub"?"Published":"Automated"}</td><td class="num">${W[k].issued}</td><td class="num">${W[k].hits}</td><td class="num">${W[k].observed}</td></tr>`).join("")}</tbody></table></div>`;
   $("#adj").innerHTML=h})();
 
+/* disagreements */
+(function(){const X=H.disagree||{},rows=X.rows||[];if(!rows.length){$("#disSec").querySelector("#discards").innerHTML=`<p class="note">No disagreements on record yet.</p>`;return}
+  const CN={green:"Little/no",yellow:"Low",brown:"Moderate",W:"HR Wind",L:"HR Lightning",B:"HR Burn",H:"High Risk"},ON={1:"Little/no",2:"Low",3:"Moderate"};
+  const VL={forecaster:"Forecaster right","automated":"Automated right","both right":"Both right","both off":"Both off","not yet":"Not verified yet"};
+  const VC={forecaster:"who-f","automated":"who-a","both off":"","both right":"","not yet":"note"};
+  [...new Set(rows.map(r=>r.psa))].sort().forEach(p=>$("#dpsa").insertAdjacentHTML("beforeend",`<option>${esc(p)}</option>`));
+  function draw(){const by=$("#dby").value,S=(X.summary||{})[by]||{},sh=$("#dshow").value,ps=$("#dpsa").value;
+    const dec=(S.forecaster||0)+(S.automated||0);
+    $("#discards").innerHTML=`<div class="card"><span class="lab">Forecaster right</span><span class="big num who-f">${S.forecaster||0}</span><span class="note">${dec?Math.round(100*(S.forecaster||0)/dec)+"% of decided days":""}</span></div>
+      <div class="card"><span class="lab">Automated right</span><span class="big num who-a">${S.automated||0}</span><span class="note">${dec?Math.round(100*(S.automated||0)/dec)+"% of decided days":""}</span></div>
+      <div class="card"><span class="lab">Both off / both right</span><span class="big num">${(S["both off"]||0)+(S["both right"]||0)}</span><span class="note">neither call did better</span></div>
+      <div class="card"><span class="lab">Disagreements</span><span class="big num">${(X.total||rows.length).toLocaleString()}</span><span class="note">${S["not yet"]||0} not verified yet</span></div>`;
+    const lead=[0,1,2].map(L=>{const z=(X.summary||{})[by+"_lead"+L]||{},d=(z.forecaster||0)+(z.automated||0);return `${L?L+" day"+(L>1?"s":"")+" ahead":"Day of"}: forecaster ${z.forecaster||0}, automated ${z.automated||0}${d?` (${Math.round(100*(z.forecaster||0)/d)}% forecaster)`:""}`}).join(" · ");
+    const R=rows.filter(r=>(!sh||r[by]===sh)&&(!ps||r.psa===ps)).slice(0,150);
+    $("#distab").innerHTML=`<p class="note">${lead}</p><table class="dt sortable"><thead><tr><th>Day</th><th>PSA</th><th>Ahead</th><th>Automated</th><th>Published</th><th>Change</th><th>Fuels did</th><th>Fire?</th><th>Crit. wind?</th><th>Verdict</th></tr></thead><tbody>`+
+      R.map(r=>`<tr><td>${dl(r.date)}</td><td>${esc(r.psa)}</td><td class="num">${r.lead}</td><td>${esc(CN[r.auto]||r.auto)}</td><td>${esc(CN[r.pub]||r.pub)}</td><td>${r.dir}</td><td>${r.obs?ON[r.obs]:"–"}</td><td>${r[by]==="not yet"&&by==="v_fire"?"–":r.fire?"yes":"no"}</td><td>${r.wcrit==null?"–":r.wcrit?"yes":"no"}</td><td class="${VC[r[by]]||""}"><b>${VL[r[by]]||r[by]}</b></td></tr>`).join("")+
+      `</tbody></table>${(setTimeout(()=>sortable($("#distab"))),"")}${R.length===150?'<p class="note">Showing the latest 150; filter by PSA or verdict to see more.</p>':""}`}
+  ["#dby","#dshow","#dpsa"].forEach(id=>$(id).addEventListener("change",draw));draw()})();
+
+/* fires vs calls */
+(function(){const F=H.fire||{};if(!F.auto&&!F.pub){$("#fireSec").hidden=true;return}
+  $("#fireMeta").textContent=`${F.note} Fires counted since ${F.since}. NIFC's product description puts High Risk at about a ${F.benchmark_hr}% or greater chance of a large fire; "Any day" is the base rate.`;
+  const pc=x=>x&&x.fire!=null?x.fire.toFixed(1)+"%":"–",n=x=>x?x.n.toLocaleString():"–";
+  function draw(){let k=$("#fsrc").value;if(!F[k])k=F.pub?"pub":"auto";const R=F[k],B=R.base,hr=F.benchmark_hr;
+    const hk=R.by_kind.high;
+    $("#fcards").innerHTML=`<div class="card"><span class="lab">Moderate or High Risk issued</span><span class="big num">${R.issued_mod_hr}%</span><span class="note">of PSA-days</span></div>
+     <div class="card"><span class="lab">High Risk days with a fire</span><span class="big num ${hk&&hk.fire!=null?(hk.fire>=hr?"pos":"neg"):""}">${pc(hk)}</span><span class="note">benchmark ${hr}% · ${n(hk)} days</span></div>
+     <div class="card"><span class="lab">Any day with a fire</span><span class="big num">${B.toFixed(1)}%</span><span class="note">${R.fire_days} fire days of ${R.n.toLocaleString()}</span></div>
+     <div class="card"><span class="lab">Fires on Little/Low days</span><span class="big num">${R.fires_on_quiet_days!=null?R.fires_on_quiet_days+"%":"–"}</span><span class="note">${R.modhr_below80_pct!=null?R.modhr_below80_pct+"% of Moderate/HR days were below the 80th ERC pct":""}</span></div>`;
+    const lab={green:"Little/no",yellow:"Low",brown:"Moderate",high:"High Risk (any trigger)"};
+    const row=(t,x)=>`<tr><td>${t}</td><td class="num">${n(x)}</td><td class="num ${x&&x.fire!=null?(x.fire>B*1.25?"pos":x.fire<B*0.8?"neg":""):""}">${pc(x)}</td><td class="num">${x&&x.fire!=null&&B?(x.fire/B).toFixed(1)+"×":"–"}</td></tr>`;
+    $("#fkind").innerHTML=`<table class="dt"><thead><tr><th>Call</th><th>Days</th><th>Had a fire</th><th>vs any day</th></tr></thead><tbody>`+
+      Object.entries(lab).map(([k2,t])=>row(t,R.by_kind[k2])).join("")+row("HR Wind",R.by_trigger.W)+row("HR Lightning",R.by_trigger.L)+row("HR Burn env.",R.by_trigger.B)+row("Any day",{n:R.n,fire:B})+`</tbody></table>`;
+    const r3=(t,x)=>`<tr><td>${t}</td><td class="num">${n(x)}</td><td class="num ${x&&x.fire!=null?(x.fire>=hr?"pos":"neg"):""}">${pc(x)}</td></tr>`;
+    $("#fwind").innerHTML=R.w_by_erc?`<table class="dt"><thead><tr><th>HR Wind days</th><th>Days</th><th>Had a fire</th></tr></thead><tbody>${r3("ERC below 80th pct",R.w_by_erc.below80)}${r3("ERC 80th pct or higher",R.w_by_erc["80plus"])}</tbody></table>`:"<p class='note'>–</p>";
+    $("#fseason").innerHTML=`<table class="dt"><thead><tr><th>Season</th><th>Mod/HR days</th><th>Had a fire</th><th>Any day</th></tr></thead><tbody>`+
+      ["spring","summer","fall","winter"].map(s=>{const z=R.by_season[s];return `<tr><td>${s}</td><td class="num">${n(z.modhr)}</td><td class="num">${pc(z.modhr)}</td><td class="num">${pc(z.base)}</td></tr>`}).join("")+`</tbody></table>`;
+    $("#fpsa").innerHTML=`<table class="dt"><thead><tr><th>PSA</th><th>Mod/HR days</th><th>Had a fire</th><th>Any day</th><th>Mod/HR vs any day</th></tr></thead><tbody>`+
+      Object.entries(R.by_psa).map(([p,z])=>{const r_=z.modhr.fire!=null&&z.base.fire?z.modhr.fire/z.base.fire:null;
+        return `<tr><td>${esc(p)}</td><td class="num">${n(z.modhr)}</td><td class="num">${pc(z.modhr)}</td><td class="num">${pc(z.base)}</td><td class="num ${r_!=null?(r_>=1.5?"pos":r_<1.1?"neg":""):""}">${r_!=null?r_.toFixed(1)+"×":"–"}</td></tr>`}).join("")+`</tbody></table>`}
+  $("#fsrc").addEventListener("change",draw);draw()})();
+
 /* by lead */
 (function(){const L=S.by_lead||{};const f=x=>x?`${x.exact}%`:"–",hs=x=>x&&x.hss!=null?x.hss.toFixed(2):"–";
   let h=`<table class="dt"><thead><tr class="grp"><th></th><th colspan="4">Published</th><th colspan="4">Automated</th><th>Added</th></tr><tr><th>Lead</th><th>Right</th><th>Heidke</th><th>Miss</th><th>Bias</th><th>Right</th><th>Heidke</th><th>Miss</th><th>Bias</th><th>pts</th></tr></thead><tbody>`;
@@ -160,24 +234,38 @@ else $("#cards").innerHTML=`<p class="note">Not enough days with both forecasts 
 
 /* evolution grid */
 const psas=Object.keys(H.psas||{});$("#psa").innerHTML=psas.map(p=>`<option>${esc(p)}</option>`).join("");
-const sq=(x,obs,diff)=>{if(!x)return `<span class="sq none" title="Not issued"></span>`;const hit=obs&&LV[x.c]===obs;
-  return `<span class="sq ${esc(x.c)} ${diff?"diff":""} ${hit?"hit":""}" title="${esc(CAT[x.c]||x.c)}${x.t?" + "+esc(x.t):""}">${x.t?esc(x.t):""}</span>`};
-function evo(){const p=$("#psa").value,rows=(H.psas[p]||[]).slice().reverse();
+const OBSK={erc:"erc",erc_pct:"erc_pct",gust:"o_gust",wind:"o_wind",minrh:"o_minrh",tmax:"o_tmax",qpf:"o_precip"};
+const TOL={erc:5,erc_pct:15,gust:10,wind:8,minrh:8,tmax:6,qpf:0.25,p_fire:null,thunder:null};
+const DEC={qpf:2,p_fire:1};
+const fmtv=(k,v)=>v==null?"–":(+v).toFixed(DEC[k]??0);
+const sq=(x,obs,diff,attr)=>{if(!x)return `<span class="sq none" title="Not issued"></span>`;const hit=obs&&LV[x.c]===obs;
+  return `<span class="sq ${esc(x.c)} ${diff?"diff":""} ${hit?"hit":""}" ${attr||""} title="${esc(CAT[x.c]||x.c)}${x.t?" + "+esc(x.t):""}">${x.t?esc(x.t):""}</span>`};
+function shade(k,v,lo,hi){if(v==null)return "";const t=hi>lo?(v-lo)/(hi-lo):0.5,inv=k==="minrh"||k==="qpf";const u=inv?1-t:t;
+  return `background:hsla(${Math.round(120-120*u)},65%,${55-10*u}%,.35)`}
+let ROWS=[];
+function evo(){const p=$("#psa").value,k=$("#par").value;ROWS=(H.psas[p]||[]).slice();if($("#ord").value==="new")ROWS.reverse();
+  const L=[6,5,4,3,2,1,0];let lo=Infinity,hi=-Infinity;
+  if(k!=="call")ROWS.forEach(r=>L.forEach(i=>{const v=r.auto[i]&&r.auto[i][k];if(v!=null){lo=Math.min(lo,+v);hi=Math.max(hi,+v)}}));
   let h=`<table class="dt ev"><thead><tr class="grp"><th></th><th colspan="7">Automated, days before</th><th colspan="7" class="sep">Published, days before</th><th class="sep">Happened</th></tr><tr><th>Day</th>`+
-   [6,5,4,3,2,1,0].map(i=>`<th>${i||"0"}</th>`).join("")+[6,5,4,3,2,1,0].map((i,k)=>`<th class="${k?"":"sep"}">${i||"0"}</th>`).join("")+`<th class="sep">ERC</th></tr></thead><tbody>`;
-  rows.forEach((r,ri)=>{const o=r.obs||{};
-    h+=`<tr data-i="${ri}"><td>${dl(r.date)}</td>`+[6,5,4,3,2,1,0].map(i=>`<td class="c">${sq(r.auto[i],o.obs,false)}</td>`).join("")+
-      [6,5,4,3,2,1,0].map((i,k)=>{const a=r.auto[i],b=r.pub[i];return `<td class="c ${k?"":"sep"}">${sq(b,o.obs,a&&b&&(a.c!==b.c||(a.t||"")!==(b.t||"")))}</td>`}).join("")+
-      `<td class="c sep">${o.obs?sq({c:NAME[o.obs],t:o.wcrit?"W":""},null,false):'<span class="note">–</span>'}</td></tr>`});
+   L.map(i=>`<th>${i}</th>`).join("")+L.map((i,n)=>`<th class="${n?"":"sep"}">${i}</th>`).join("")+`<th class="sep">${k==="call"?"ERC":esc($("#par").selectedOptions[0].text.replace(/ \(.*/,""))}</th></tr></thead><tbody>`;
+  ROWS.forEach((r,ri)=>{const o=r.obs||{},ov=OBSK[k]?o[OBSK[k]]:null;
+    h+=`<tr data-i="${ri}"><td>${dl(r.date)}</td>`+L.map(i=>{const a=r.auto[i];if(!a)return `<td class="c"><span class="sq none"></span></td>`;
+      if(k==="call")return `<td class="c">${sq(a,o.obs,false,`data-l="${i}"`)}</td>`;
+      const v=a[k],off=TOL[k]!=null&&ov!=null&&v!=null&&Math.abs(v-ov)>TOL[k];
+      return `<td class="c"><span class="val ${off?"off":""}" data-l="${i}" style="${shade(k,v,lo,hi)}" title="${off?"Off by "+fmtv(k,Math.abs(v-ov))+" from observed":""}">${fmtv(k,v)}</span></td>`}).join("")+
+      L.map((i,n)=>{const a=r.auto[i],b=r.pub[i];return `<td class="c ${n?"":"sep"}">${sq(b,o.obs,a&&b&&(a.c!==b.c||(a.t||"")!==(b.t||"")))}</td>`}).join("")+
+      `<td class="c sep">${k==="call"?(o.obs?sq({c:NAME[o.obs],t:o.wcrit?"W":""},null,false):'<span class="note">–</span>'):`<span class="val">${fmtv(k,ov)}</span>`}</td></tr>`});
   $("#evo").innerHTML=h+"</tbody></table>";$("#detail").innerHTML="";
-  $("#evo").querySelectorAll("tbody tr").forEach(tr=>tr.addEventListener("click",()=>{$("#evo").querySelectorAll("tr.on").forEach(x=>x.classList.remove("on"));tr.classList.add("on");detail(rows[+tr.dataset.i])}))}
+  $("#evo").querySelectorAll("tbody tr").forEach(tr=>tr.addEventListener("click",ev=>{
+    $("#evo").querySelectorAll("tr.on").forEach(x=>x.classList.remove("on"));tr.classList.add("on");
+    const r=ROWS[+tr.dataset.i],cell=ev.target.closest("[data-l]");
+    if(cell)inputs(r,+cell.dataset.l);else detail(r)}))}
 function detail(r){const o=r.obs||{};const ls=[6,5,4,3,2,1,0].filter(i=>r.auto[i]||r.pub[i]);
   const v=(x,k,d=0)=>x&&x[k]!=null?(+x[k]).toFixed(d):"–";
-  let h=`<h3 style="margin-top:10px">${dl(r.date)} in ${esc($("#psa").value)}</h3><div class="tw"><table class="dt"><thead><tr><th>Issued</th><th>Automated</th><th>Published</th><th>ERC fcst</th><th>ERC pct</th><th>Gust</th><th>Min RH</th><th>Rain</th><th>Dry ltg</th><th>Fires/res.</th></tr></thead><tbody>`+
-   ls.map(i=>{const a=r.auto[i],b=r.pub[i];return `<tr><td>${i===0?"day of":i+" day"+(i>1?"s":"")+" before"}</td><td>${a?esc(CAT[a.c]||a.c)+(a.t?" + "+esc(a.t):"")+(a.override?" (override)":""):"–"}</td><td>${b?esc(CAT[b.c]||b.c)+(b.t?" + "+esc(b.t):""):"–"}</td>
-     <td class="num">${v(a,"erc",1)}</td><td class="num">${v(a,"erc_pct")}</td><td class="num">${v(a,"gust")}</td><td class="num">${v(a,"minrh")}</td><td class="num">${v(a,"qpf",2)}</td><td class="num">${a&&a.dlp?["","low","mod","high"][a.dlp]:"–"}</td><td class="num">${a&&(a.fire_demand||a.res_stress)?`${a.fire_demand||0}/${a.res_stress||0}`:"–"}</td></tr>`}).join("")+
-   `<tr><td><b>Happened</b></td><td colspan="2" style="text-align:left">${o.obs?esc(CAT[NAME[o.obs]]):"not observed yet"}${o.wcrit?" · critical wind/RH observed":""}${o.sig_starts?` · ${o.sig_starts} significant fire start${o.sig_starts>1?"s":""} (${esc(o.sig_names)})`:""}</td><td class="num">${o.erc!=null?(+o.erc).toFixed(1):"–"}</td><td class="num">${o.erc_pct??"–"}</td><td colspan="5"></td></tr></tbody></table></div>`;
-  /* ERC forecast by lead vs observed */
+  let h=`<h3 style="margin-top:10px">${dl(r.date)} in ${esc($("#psa").value)}</h3><p class="note">Click a row's issue day to check that forecast's inputs.</p><div class="tw"><table class="dt sortable"><thead><tr><th>Issued</th><th>Automated</th><th>Published</th><th>Chance</th><th>ERC fcst</th><th>ERC pct</th><th>Gust</th><th>Min RH</th><th>Max T</th><th>Rain</th><th>Dry ltg</th></tr></thead><tbody>`+
+   ls.map(i=>{const a=r.auto[i],b=r.pub[i];return `<tr class="pick" data-l="${i}" style="cursor:pointer"><td>${i===0?"day of":i+" day"+(i>1?"s":"")+" before"}</td><td>${a?esc(CAT[a.c]||a.c)+(a.t?" + "+esc(a.t):"")+(a.override?" (override)":""):"–"}</td><td>${b?esc(CAT[b.c]||b.c)+(b.t?" + "+esc(b.t):""):"–"}</td>
+     <td class="num">${a&&a.p_fire!=null?(+a.p_fire).toFixed(1)+"%":"–"}</td><td class="num">${v(a,"erc",1)}</td><td class="num">${v(a,"erc_pct")}</td><td class="num">${v(a,"gust")}</td><td class="num">${v(a,"minrh")}</td><td class="num">${v(a,"tmax")}</td><td class="num">${v(a,"qpf",2)}</td><td class="num">${a&&a.dlp?["","low","mod","high"][a.dlp]:"–"}</td></tr>`}).join("")+
+   `</tbody><tfoot><tr><td><b>Happened</b></td><td colspan="2" style="text-align:left">${o.obs?esc(CAT[NAME[o.obs]]):"not observed yet"}${o.wcrit?" · critical wind/RH":""}${o.sig_starts?` · ${o.sig_starts} significant fire start${o.sig_starts>1?"s":""} (${esc(o.sig_names)})`:""}</td><td></td><td class="num">${o.erc!=null?(+o.erc).toFixed(1):"–"}</td><td class="num">${o.erc_pct??"–"}</td><td class="num">${v(o,"o_gust")}</td><td class="num">${v(o,"o_minrh")}</td><td class="num">${v(o,"o_tmax")}</td><td class="num">${v(o,"o_precip",2)}</td><td></td></tr></tfoot></table></div>`;
   const pts=ls.filter(i=>r.auto[i]&&r.auto[i].erc!=null).map(i=>[i,+r.auto[i].erc]);
   if(pts.length>1){const ys=pts.map(p=>p[1]).concat(o.erc!=null?[+o.erc]:[]),mn=Math.min(...ys)-3,mx=Math.max(...ys)+3,w=520,hh=160,l=40,rr=10,t=10,b=26;
     const X=i=>l+(w-l-rr)*(6-i)/6,Y=v=>t+(hh-t-b)*(1-(v-mn)/(mx-mn||1));
@@ -187,8 +275,46 @@ function detail(r){const o=r.obs||{};const ls=[6,5,4,3,2,1,0].filter(i=>r.auto[i
     if(o.erc!=null)s+=`<line x1="${l}" x2="${w-rr}" y1="${Y(+o.erc)}" y2="${Y(+o.erc)}" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="2"/><text x="${w-rr}" y="${Y(+o.erc)-5}" text-anchor="end">observed ${(+o.erc).toFixed(0)}</text>`;
     s+=`<polyline fill="none" stroke="var(--pub)" stroke-width="2.5" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>`+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="var(--pub)"/>`).join("");
     h+=`<h3 style="margin-top:8px">ERC forecast as the day got closer</h3>${s}</svg>`}
-  $("#detail").innerHTML=h}
-$("#psa").addEventListener("change",evo);evo();
+  $("#detail").innerHTML=h+`<div id="inputs"></div>`;sortable($("#detail"));
+  $("#detail").querySelectorAll("tr.pick").forEach(tr=>tr.addEventListener("click",()=>inputs(r,+tr.dataset.l)))}
+
+/* check one forecast's inputs */
+const ROWDEF=[["erc","ERC","",1,"erc"],["erc_pct","ERC percentile","",0,"erc_pct"],["bi_pct","BI percentile","",0,null],["gust","Peak gust","mph",0,"o_gust"],["wind","Sustained wind","mph",0,"o_wind"],
+  ["minrh","Min RH","%",0,"o_minrh"],["tmax","Max temp","°F",0,"o_tmax"],["td","Dewpoint","°F",0,"o_td"],["qpf","Rain","in",2,"o_precip"],["thunder","Thunder coverage","%",0,null],
+  ["hdwi","HDWI","",0,null],["vpd","VPD","kPa",2,null],["fm100","100-hr fuel moisture","%",1,null],["fm1000","1000-hr fuel moisture","%",1,null]];
+const MODF=[["st_tmax","Max temp (stations)"],["st_minrh","Min RH (stations)"],["st_gust","Gust (stations)"],["st_wind","Wind (stations)"],["st_td","Dewpoint (stations)"],["st_qpf","Rain (stations)"],
+  ["gust","Gust (PSA)"],["wind","Wind (PSA)"],["minrh","Min RH (PSA)"],["tmax","Max temp (PSA)"],["td","Dewpoint (PSA)"],["qpf","Rain (PSA)"]];
+const HC={};
+async function inputs(r,lead){const a=r.auto[lead];const box=$("#inputs")||($("#detail").insertAdjacentHTML("beforeend",'<div id="inputs"></div>'),$("#inputs"));
+  if(!a){box.innerHTML=`<p class="note">No automated forecast at that lead.</p>`;return}
+  const fk=`${a.i}_${a.r||"am"}`,p=$("#psa").value;box.innerHTML=`<p class="note">Loading the ${esc(a.i)} ${esc(a.r||"")} forecast…</p>`;
+  let F=HC[fk];if(!F){try{const q=await fetch(`hist/${fk}.json?v=${encodeURIComponent(H.updated)}`);if(!q.ok)throw 0;F=HC[fk]=await q.json()}catch(e){F=null}}
+  const c=F&&F.psas&&F.psas[p]&&F.psas[p][r.date];const o=Object.assign({},r.obs||{},c&&c.obs||{});
+  const src=c||a,v=(x,d)=>x==null?"–":(+x).toFixed(d);
+  let h=`<h3 style="margin-top:10px">Inputs: ${esc(p)} for ${dl(r.date)}, issued ${esc(a.i)} ${esc(a.r||"")} (${lead===0?"day of":lead+" day"+(lead>1?"s":"")+" ahead"})</h3>
+    <p class="note">Call: <b>${esc(CAT[a.c]||a.c)}${a.t?" + "+esc(a.t):""}</b>${src.p_fire!=null?` · chance ${(+src.p_fire).toFixed(1)}%`:""}${src.erc_src?` · fuels from ${esc(src.erc_src)}`:""}${src.n_st?` (${src.n_st} stations)`:""}${src.smoothed?" · adjusted so the week changes gradually":""}${src.override?" · forecaster override":""}. A red flag marks an input that was further off from what was observed than the tolerance shown.</p>
+    <div class="row2"><div class="tw"><table class="dt sortable"><thead><tr><th>Input</th><th>Forecast</th><th>Observed</th><th>Off by</th><th>Tolerance</th></tr></thead><tbody>`+
+    ROWDEF.filter(([k])=>src[k]!=null).map(([k,lab,u,d,okey])=>{const fv=src[k],ov=okey?o[okey]:null,diff=ov!=null&&fv!=null?fv-ov:null,tol=TOL[k],bad=tol!=null&&diff!=null&&Math.abs(diff)>tol;
+      return `<tr><td>${lab}</td><td class="num">${v(fv,d)} ${u}</td><td class="num">${ov!=null?v(ov,d)+" "+u:"–"}</td><td class="num ${bad?"flag":diff!=null?"okk":""}">${diff!=null?(diff>0?"+":"")+v(diff,d)+(bad?" ⚑":""):"–"}</td><td class="num note">${tol!=null?"±"+tol:""}</td></tr>`}).join("")+`</tbody></table></div>`;
+  const fac=(c&&c.factors)||[];
+  h+=`<div>${fac.length?`<h3>How the chance was built</h3><table class="dt"><tbody>${fac.map(([t,m],n)=>`<tr><td style="white-space:normal">${esc(t)}</td><td class="num">${n?"×"+(+m).toFixed(2):(+m).toFixed(1)+"%"}</td></tr>`).join("")}<tr><td><b>Chance</b></td><td class="num"><b>${src.p_fire!=null?(+src.p_fire).toFixed(1)+"%":"–"}</b></td></tr></tbody></table>`:`<p class="note">${F?"No chance breakdown saved for this forecast (it predates that feature).":"The detailed input file for this forecast isn't available (only the last 60 days are kept for this view)."}</p>`}</div></div>`;
+  const M=(c&&c.models)||{},ms=Object.keys(M).sort();
+  if(ms.length){const fs=MODF.filter(([k])=>ms.some(m=>M[m][k]!=null));const okey={st_tmax:"o_tmax",st_minrh:"o_minrh",st_gust:"o_gust",st_wind:"o_wind",st_td:"o_td",st_qpf:"o_precip",gust:"o_gust",wind:"o_wind",minrh:"o_minrh",tmax:"o_tmax",td:"o_td",qpf:"o_precip"};
+    h+=`<h3 style="margin-top:10px">Each model's values for this day <span class="note">(raw, before bias correction)</span></h3><div class="tw"><table class="dt sortable"><thead><tr><th>Model</th>${fs.map(([k,l])=>`<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>`+
+      ms.map(m=>`<tr><td>${esc(m)}</td>${fs.map(([k])=>{const x=M[m][k],ov=o[okey[k]],t=TOL[k.replace("st_","")],bad=t!=null&&x!=null&&ov!=null&&Math.abs(x-ov)>t;return `<td class="num ${bad?"flag":""}">${x==null?"–":(+x).toFixed(k.includes("qpf")?2:0)}</td>`}).join("")}</tr>`).join("")+
+      `</tbody><tfoot><tr><td><b>Observed</b></td>${fs.map(([k])=>`<td class="num"><b>${o[okey[k]]!=null?(+o[okey[k]]).toFixed(k.includes("qpf")?2:0):"–"}</b></td>`).join("")}</tr></tfoot></table></div>
+      <p class="note">Red values missed what was observed by more than the tolerance. Observed weather is the same statistic over every RAWS and ASOS/AWOS in the PSA (90th percentile gust/wind/max temp, 10th percentile min RH).</p>`}
+  box.innerHTML=h;sortable(box);box.scrollIntoView({behavior:"smooth",block:"nearest"})}
+
+/* click a column header to sort (numbers sort as numbers; "–" goes last) */
+function sortable(root){root.querySelectorAll("table.sortable").forEach(t=>{if(t.dataset.s)return;t.dataset.s=1;
+  const hr=t.tHead.rows[t.tHead.rows.length-1];
+  [...hr.cells].forEach((th,ci)=>th.addEventListener("click",()=>{const tb=t.tBodies[0],dir=th.dataset.dir==="asc"?"desc":"asc";
+    [...hr.cells].forEach(x=>delete x.dataset.dir);th.dataset.dir=dir;
+    const val=tr=>{const s=(tr.cells[ci]?.textContent||"").trim().replace(/[%°F⚑+×]|mph|in|kPa/g,"");const n=parseFloat(s);return isNaN(n)?(s==="–"?null:s.toLowerCase()):n};
+    [...tb.rows].sort((a,b)=>{const x=val(a),y=val(b);if(x===y)return 0;if(x==null)return 1;if(y==null)return -1;return (x<y?-1:1)*(dir==="asc"?1:-1)}).forEach(r=>tb.appendChild(r))}))})}
+["#psa","#par","#ord"].forEach(id=>$(id).addEventListener("change",evo));evo();
+["#byLead","#byPsa"].forEach(id=>{const t=$(id+" table");if(t){t.classList.add("sortable");sortable($(id))}});
 })();
 </script>
 </body>
