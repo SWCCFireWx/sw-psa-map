@@ -1,5 +1,5 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-GCN,Grand Canyon Park,SW01,2026-12-12,minrh,65.27,65 vs 29 at 8 nearby stations,False,29.4,ASOS,2026-12-16
-417101,Pinery,SW12,2026-12-12,wind,43.0,43 vs 19 at 7 nearby stations,False,19.0,RAWS,2026-12-16
-417103,The Bowl,SW12,2026-12-12,wind,0.0,0 vs 24 at 6 nearby stations,False,23.5,RAWS,2026-12-16
-417103,The Bowl,SW12,2026-12-12,gust,0.0,0 vs 40 at 7 nearby stations,False,40.0,RAWS,2026-12-16
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+GCN,Grand Canyon Park,SW01,2026-12-12,minrh,65.27,65 vs 29 at 8 nearby stations,False,29.4,ASOS,,2026-12-17
+417101,Pinery,SW12,2026-12-12,wind,43.0,43 vs 19 at 7 nearby stations,False,19.0,RAWS,,2026-12-17
+417103,The Bowl,SW12,2026-12-12,wind,0.0,0 vs 24 at 6 nearby stations,False,23.5,RAWS,,2026-12-17
+417103,The Bowl,SW12,2026-12-12,gust,0.0,0 vs 40 at 7 nearby stations,False,40.0,RAWS,,2026-12-17

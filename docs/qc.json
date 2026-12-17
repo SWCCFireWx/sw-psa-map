@@ -1,6 +1,108 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "flags": [
+  {
+   "station": "PRC",
+   "name": "Prescott/Love Fld",
+   "psa": "SW02",
+   "date": "2026-12-17",
+   "var": "tmax",
+   "value": 29.0,
+   "reason": "29 vs 54 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "INW",
+   "name": "Winslow (Aut)",
+   "psa": "SW04",
+   "date": "2026-12-17",
+   "var": "minrh",
+   "value": 77.04,
+   "reason": "77 vs 30 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "HMN",
+   "name": "Holloman Afb",
+   "psa": "SW09",
+   "date": "2026-12-17",
+   "var": "tmax",
+   "value": 32.0,
+   "reason": "32 vs 58 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "FLG",
+   "name": "Flagstaff - Pulliam",
+   "psa": "SW05",
+   "date": "2026-12-17",
+   "var": "minrh",
+   "value": 59.35,
+   "reason": "59 vs 17 at 3 nearby stations",
+   "kept": false,
+   "neighbors": 17.3,
+   "net": "ASOS"
+  },
+  {
+   "station": "CNM",
+   "name": "Carlsbad/Cavern Cty",
+   "psa": "SW14N",
+   "date": "2026-12-17",
+   "var": "tmax",
+   "value": 29.0,
+   "reason": "29 vs 59 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "CNM",
+   "name": "Carlsbad/Cavern Cty",
+   "psa": "SW14N",
+   "date": "2026-12-17",
+   "var": "minrh",
+   "value": 60.36,
+   "reason": "60 vs 19 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "ALM",
+   "name": "Alamogordo-White",
+   "psa": "SW09",
+   "date": "2026-12-17",
+   "var": "tmax",
+   "value": 33.8,
+   "reason": "34 vs 57 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "0E0",
+   "name": "Moriarty",
+   "psa": "SW11",
+   "date": "2026-12-17",
+   "var": "minrh",
+   "value": 81.43,
+   "reason": "81 vs 42 at 4 nearby stations",
+   "kept": false,
+   "neighbors": 41.6,
+   "net": "ASOS"
+  },
   {
    "station": "FHU",
    "name": "Fort Huachuca/Libby",
@@ -8,7 +110,7 @@
    "date": "2026-12-16",
    "var": "gust",
    "value": 74.8,
-   "reason": "gust spike far above the sustained wind (0 mph), like debris or a bird on the sensor",
+   "reason": "gust spike far above the sustained wind (7 mph), like debris or a bird on the sensor",
    "kept": false,
    "net": "ASOS"
   },
@@ -31,7 +133,7 @@
    "date": "2026-12-15",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -53,7 +155,7 @@
    "date": "2026-12-14",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -75,7 +177,7 @@
    "date": "2026-12-13",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -192,7 +294,7 @@
    "date": "2026-12-11",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -203,7 +305,7 @@
    "date": "2026-12-10",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -249,7 +351,7 @@
    "date": "2026-12-09",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -282,7 +384,7 @@
    "date": "2026-12-08",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -304,7 +406,7 @@
    "date": "2026-12-07",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 9 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -330,40 +432,6 @@
    "reason": "36 vs 12 at 8 nearby stations",
    "kept": false,
    "neighbors": 11.5,
-   "net": "RAWS"
-  },
-  {
-   "station": "BXK",
-   "name": "Buckeye",
-   "psa": "SW03",
-   "date": "2026-12-06",
-   "var": "gust",
-   "value": 11.51,
-   "reason": "gust below the sustained wind (13 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-06",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 10 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "21207",
-   "name": "Rincon",
-   "psa": "SW06S",
-   "date": "2026-12-06",
-   "var": "minrh",
-   "value": 96.0,
-   "reason": "96 vs 30 at 7 nearby stations",
-   "kept": false,
-   "neighbors": 30.0,
    "net": "RAWS"
   }
  ],
@@ -441,6 +509,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 32,
+ "n": 37,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

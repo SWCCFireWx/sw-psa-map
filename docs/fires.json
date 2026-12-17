@@ -1,5 +1,5 @@
 {
- "created": "2026-12-16T21:25Z",
+ "created": "2026-12-17T13:34Z",
  "min_acres": 100.0,
  "counts": {
   "SW01": 0,
@@ -23,7 +23,7 @@
    "name": "Marsh 2",
    "psa": "SW03",
    "acres": 908,
-   "contained": 55,
+   "contained": 67,
    "lat": 32.8711,
    "lon": -114.4553,
    "discovered": "2026-12-11",
@@ -34,7 +34,7 @@
    "acres_24h": 0,
    "new_sig": false,
    "growing": false,
-   "days": 5
+   "days": 6
   }
  ],
  "psa_activity": {
@@ -219,6 +219,12 @@
   },
   {
    "date": "2026-12-16",
+   "sig_fires": 1,
+   "acres": 908,
+   "personnel": 42
+  },
+  {
+   "date": "2026-12-17",
    "sig_fires": 1,
    "acres": 908,
    "personnel": 42

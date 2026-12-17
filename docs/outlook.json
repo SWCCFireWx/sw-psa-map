@@ -1,73 +1,61 @@
 {
  "run": {
-  "created": "2026-12-16T21:38Z",
+  "created": "2026-12-17T13:42Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-16T12Z"
+    "init": "2026-12-17T00Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-16T12Z"
+    "init": "2026-12-17T06Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-16T12Z"
+    "init": "2026-12-17T06Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-16T12Z"
+    "init": "2026-12-17T06Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-16T12Z"
+    "init": "2026-12-17T06Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-16T18Z"
+    "init": "2026-12-17T06Z"
    },
    {
     "model": "IFS",
-    "init": "2026-12-16T00Z"
+    "init": "2026-12-17T00Z"
    },
    {
     "model": "NBM",
-    "init": "2026-12-16T19Z"
+    "init": "2026-12-17T07Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-16T15Z"
+    "init": "2026-12-17T09Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-16T18Z"
+    "init": "2026-12-17T06Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
  },
  "days": [
-  "2026-12-16",
   "2026-12-17",
   "2026-12-18",
   "2026-12-19",
   "2026-12-20",
   "2026-12-21",
-  "2026-12-22"
+  "2026-12-22",
+  "2026-12-23"
  ],
  "outlook": {
   "SW01": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.2 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 17.4%, 1000-hr 18.8%; KBDI 1.3.",
-     "Resources: critical crew/team availability.",
-     "Fuels too moist for High Risk triggers."
-    ],
-    "erc_pct": 26
-   },
    {
     "category": "green",
     "trigger": null,
@@ -139,21 +127,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 21
-   }
-  ],
-  "SW02": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.3 (fcst) is about the 23rd percentile -> green.",
-     "Fuel moisture: 100-hr 12.2%, 1000-hr 15.5%; KBDI 7.0.",
+     "ERC 12.4 (fcst) is about the 11th percentile -> green.",
+     "Fuel moisture: 100-hr 14.4%, 1000-hr 18.1%; KBDI 1.3.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 23
-   },
+    "erc_pct": 11
+   }
+  ],
+  "SW02": [
    {
     "category": "green",
     "trigger": null,
@@ -225,22 +213,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 23
-   }
-  ],
-  "SW03": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.5 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.2%; KBDI 637.0.",
-     "Fire on the ground: low resource demand.",
+     "ERC 32.7 (fcst) is about the 20th percentile -> green.",
+     "Fuel moisture: 100-hr 10.9%, 1000-hr 14.3%; KBDI 14.3.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 16
-   },
+    "erc_pct": 20
+   }
+  ],
+  "SW03": [
    {
     "category": "green",
     "trigger": null,
@@ -274,6 +261,7 @@
     "why": [
      "ERC 43 (fcst) is about the 22nd percentile -> green.",
      "Fuel moisture: 100-hr 10.8%, 1000-hr 13.4%; KBDI 637.0.",
+     "Fire on the ground: low resource demand.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
@@ -314,21 +302,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 26
-   }
-  ],
-  "SW04": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.6 (fcst) is about the 31st percentile -> green.",
-     "Fuel moisture: 100-hr 18.2%, 1000-hr 18.7%; KBDI 0.0.",
+     "ERC 46.7 (fcst) is about the 29th percentile -> green.",
+     "Fuel moisture: 100-hr 10.3%, 1000-hr 12.5%; KBDI 637.0.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 31
-   },
+    "erc_pct": 29
+   }
+  ],
+  "SW04": [
    {
     "category": "green",
     "trigger": null,
@@ -400,21 +388,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 33
-   }
-  ],
-  "SW05": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.4 (fcst) is about the 26th percentile -> green.",
-     "Fuel moisture: 100-hr 16.5%, 1000-hr 18.6%; KBDI 2.0.",
+     "ERC 11.6 (fcst) is about the 18th percentile -> green.",
+     "Fuel moisture: 100-hr 15.5%, 1000-hr 18.4%; KBDI 0.0.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 26
-   },
+    "erc_pct": 18
+   }
+  ],
+  "SW05": [
    {
     "category": "green",
     "trigger": null,
@@ -486,21 +474,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 21
-   }
-  ],
-  "SW06N": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.9 (fcst) is about the 15th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 17.1%; KBDI 13.5.",
+     "ERC 13 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 13.9%, 1000-hr 17.8%; KBDI 1.7.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 15
-   },
+    "erc_pct": 9
+   }
+  ],
+  "SW06N": [
    {
     "category": "green",
     "trigger": null,
@@ -572,21 +560,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 10
-   }
-  ],
-  "SW06S": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.4 (fcst) is about the 22nd percentile -> green.",
-     "Fuel moisture: 100-hr 15.7%, 1000-hr 17.4%; KBDI 157.2.",
+     "ERC 22 (fcst) is about the 8th percentile -> green.",
+     "Fuel moisture: 100-hr 12.4%, 1000-hr 15.6%; KBDI 19.5.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 22
-   },
+    "erc_pct": 8
+   }
+  ],
+  "SW06S": [
    {
     "category": "green",
     "trigger": null,
@@ -658,21 +646,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 29
-   }
-  ],
-  "SW07": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 18.8 (fcst) is about the 20th percentile -> green.",
-     "Fuel moisture: 100-hr 20.6%, 1000-hr 19.1%; KBDI 20.3.",
+     "ERC 29.9 (fcst) is about the 25th percentile -> green.",
+     "Fuel moisture: 100-hr 13.2%, 1000-hr 15.8%; KBDI 164.2.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 20
-   },
+    "erc_pct": 25
+   }
+  ],
+  "SW07": [
    {
     "category": "green",
     "trigger": null,
@@ -744,21 +732,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 24
-   }
-  ],
-  "SW08": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.4 (fcst) is about the 28th percentile -> green.",
-     "Fuel moisture: 100-hr 16.1%, 1000-hr 17.3%; KBDI 2.5.",
+     "ERC 14.2 (fcst) is about the 15th percentile -> green.",
+     "Fuel moisture: 100-hr 16.5%, 1000-hr 19.1%; KBDI 20.3.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 28
-   },
+    "erc_pct": 15
+   }
+  ],
+  "SW08": [
    {
     "category": "green",
     "trigger": null,
@@ -830,21 +818,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 32
-   }
-  ],
-  "SW09": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.1 (fcst) is about the 17th percentile -> green.",
-     "Fuel moisture: 100-hr 12.7%, 1000-hr 15.5%; KBDI 151.0.",
+     "ERC 15.7 (fcst) is about the 9th percentile -> green.",
+     "Fuel moisture: 100-hr 13.4%, 1000-hr 16.9%; KBDI 4.2.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 17
-   },
+    "erc_pct": 9
+   }
+  ],
+  "SW09": [
    {
     "category": "green",
     "trigger": null,
@@ -916,21 +904,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 29
-   }
-  ],
-  "SW10": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 13.3 (fcst) is about the 16th percentile -> green.",
-     "Fuel moisture: 100-hr 18.8%, 1000-hr 18.4%; KBDI 3.5.",
+     "ERC 36 (fcst) is about the 22nd percentile -> green.",
+     "Fuel moisture: 100-hr 11.1%, 1000-hr 14.2%; KBDI 153.7.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 16
-   },
+    "erc_pct": 22
+   }
+  ],
+  "SW10": [
    {
     "category": "green",
     "trigger": null,
@@ -1002,21 +990,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 15
-   }
-  ],
-  "SW11": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.1 (fcst) is about the 25th percentile -> green.",
-     "Fuel moisture: 100-hr 13.2%, 1000-hr 15.9%; KBDI 22.5.",
+     "ERC 6.4 (fcst) is about the 7th percentile -> green.",
+     "Fuel moisture: 100-hr 21.5%, 1000-hr 20.0%; KBDI 4.0.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 25
-   },
+    "erc_pct": 7
+   }
+  ],
+  "SW11": [
    {
     "category": "green",
     "trigger": null,
@@ -1088,21 +1076,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 31
-   }
-  ],
-  "SW12": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.8 (fcst) is about the 47th percentile -> green.",
-     "Fuel moisture: 100-hr 13.1%, 1000-hr 15.0%; KBDI 14.0.",
+     "ERC 33.1 (fcst) is about the 28th percentile -> green.",
+     "Fuel moisture: 100-hr 11.7%, 1000-hr 14.8%; KBDI 22.5.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 47
-   },
+    "erc_pct": 28
+   }
+  ],
+  "SW12": [
    {
     "category": "green",
     "trigger": null,
@@ -1161,7 +1149,7 @@
      "ERC 39.1 (fcst) is about the 61st percentile -> yellow.",
      "Fuel moisture: 100-hr 11.6%, 1000-hr 14.3%; KBDI 17.3.",
      "Raised one level: critical crew/team availability with fires going.",
-     "W: wind 33.5 / gust 55.9 mph with min RH 13.1%."
+     "W: wind 33.4 / gust 50.9 mph with min RH 12.9%."
     ],
     "erc_pct": 61
    },
@@ -1176,21 +1164,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 54
-   }
-  ],
-  "SW13": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.2 (fcst) is about the 17th percentile -> green.",
-     "Fuel moisture: 100-hr 15.0%, 1000-hr 16.7%; KBDI 55.0.",
+     "ERC 21.9 (fcst) is about the 10th percentile -> green.",
+     "Fuel moisture: 100-hr 11.8%, 1000-hr 14.5%; KBDI 18.7.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 17
-   },
+    "erc_pct": 10
+   }
+  ],
+  "SW13": [
    {
     "category": "green",
     "trigger": null,
@@ -1262,21 +1250,21 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 31
-   }
-  ],
-  "SW14N": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.7 (fcst) is about the 19th percentile -> green.",
-     "Fuel moisture: 100-hr 14.6%, 1000-hr 15.7%; KBDI 41.0.",
+     "ERC 27.8 (fcst) is about the 16th percentile -> green.",
+     "Fuel moisture: 100-hr 13.1%, 1000-hr 15.5%; KBDI 59.0.",
      "Resources: critical crew/team availability.",
      "Fuels too moist for High Risk triggers."
     ],
-    "erc_pct": 19
-   },
+    "erc_pct": 16
+   }
+  ],
+  "SW14N": [
    {
     "category": "green",
     "trigger": null,
@@ -1348,21 +1336,33 @@
      "Fuels too moist for High Risk triggers."
     ],
     "erc_pct": 33
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.7 (fcst) is about the 27th percentile -> green.",
+     "Fuel moisture: 100-hr 12.0%, 1000-hr 14.6%; KBDI 45.7.",
+     "Resources: critical crew/team availability.",
+     "Fuels too moist for High Risk triggers."
+    ],
+    "erc_pct": 27
    }
   ]
  },
  "discussion": "",
  "auto_discussion": [
-  "There are a couple of periods of real concern in the week ahead. Today brings gusts of 45 to 55 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of New Mexico, west-central Arizona and southeast Arizona. Temperatures run a few degrees below normal. Tomorrow and Friday look to bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal.",
-  "Saturday and Sunday should bring breezy afternoons over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees above normal. Monday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens to mid-teens over the south-central New Mexico mountains and the northeast New Mexico plains, and a good chance of wetting rain over the Mogollon Rim. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely. Critical wind and very low humidity line up over the south-central New Mexico mountains, enough for a High Risk wind event.",
-  "Tuesday looks to bring gusts over 50 mph over much of New Mexico, west-central Arizona and southeast Arizona, afternoon humidity in the low teens to mid-teens over western Arizona, and a good chance of wetting rain over northern New Mexico and the White Mountains and Gila. Temperatures run well below normal. A cooling trend takes hold late in the period."
+  "There are a couple of periods of real concern in the week ahead. Today and tomorrow bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal. Saturday looks to bring breezy afternoons over parts of Arizona and New Mexico and afternoon humidity in the low teens over west-central Arizona and southeast Arizona. Temperatures run a few degrees above normal. Sunday should bring afternoon humidity in the low teens to mid-teens over southern Arizona and the Sangre de Cristos.",
+  "Monday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens over the south-central New Mexico mountains and the northeast New Mexico plains, and a good chance of wetting rain over northwest Arizona. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely. Critical wind and very low humidity line up over the south-central New Mexico mountains, enough for a High Risk wind event.",
+  "Tuesday looks to bring gusts over 50 mph over parts of Arizona and New Mexico, afternoon humidity in the low teens over west-central Arizona, and a good chance of wetting rain over the Rim country and White Mountains and northern New Mexico. Temperatures run well below normal. Wednesday should bring gusts of 35 to 45 mph over the eastern New Mexico plains, west-central Arizona and the south-central New Mexico mountains, afternoon humidity in the low teens to mid-teens over southern Arizona and west-central Arizona, and a few light showers over northern New Mexico, central New Mexico and the south-central New Mexico mountains. A cooling trend takes hold late in the period."
  ],
  "fires": [
   {
    "name": "Marsh 2",
    "psa": "SW03",
    "acres": 908,
-   "contained": 55,
+   "contained": 67,
    "lat": 32.8711,
    "lon": -114.4553,
    "discovered": "2026-12-11",
@@ -1373,7 +1373,7 @@
    "acres_24h": 0,
    "new_sig": false,
    "growing": false,
-   "days": 5
+   "days": 6
   }
  ],
  "psa_meta": {
@@ -1624,20 +1624,21 @@
     "sig_fires": 1,
     "acres": 908,
     "personnel": 42
+   },
+   {
+    "date": "2026-12-17",
+    "sig_fires": 1,
+    "acres": 908,
+    "personnel": 42
    }
   ],
-  "created": "2026-12-16T21:25Z"
+  "created": "2026-12-17T13:34Z"
  },
  "official": {
-  "issued": "2026-12-15",
-  "fetched": "2026-12-16 14:25 UTC-07:00",
+  "issued": "2026-12-16",
+  "fetched": "2026-12-17 06:34 UTC-07:00",
   "psas": {
    "SW01": [
-    {
-     "category": "green",
-     "trigger": null,
-     "date": "2026-12-15"
-    },
     {
      "category": "green",
      "trigger": null,
@@ -1667,17 +1668,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW02": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1704,17 +1705,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW03": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1741,17 +1742,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW04": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1778,17 +1779,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW05": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1815,17 +1816,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW06N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1852,17 +1853,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW06S": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1889,17 +1890,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW07": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1926,17 +1927,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW08": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -1963,17 +1964,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW09": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -2000,17 +2001,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW10": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -2037,17 +2038,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW11": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -2074,17 +2075,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW12": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -2111,17 +2112,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW13": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -2148,17 +2149,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ],
    "SW14N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-15"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-16"
     },
     {
@@ -2185,12 +2186,17 @@
      "category": "green",
      "trigger": null,
      "date": "2026-12-21"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-22"
     }
    ]
   }
  },
  "resources": {
-  "checked": "2026-12-16 14:25 MST",
+  "checked": "2026-12-17 06:34 MST",
   "notes": [],
   "crews": {
    "pool": 11,
@@ -2634,7 +2640,7 @@
   "word": "critical"
  },
  "verification": {
-  "updated": "2026-12-16T21:38Z",
+  "updated": "2026-12-17T13:42Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -2894,7 +2900,7 @@
       "n": 36
      },
      "SW06N": {
-      "mae": 4.07,
+      "mae": 4.08,
       "bias": 2.61,
       "n": 36
      },
@@ -2935,7 +2941,7 @@
      },
      "SW13": {
       "mae": 9.84,
-      "bias": 4.62,
+      "bias": 4.63,
       "n": 36
      },
      "SW14N": {
@@ -3034,7 +3040,7 @@
      },
      "SW02": {
       "mae": 4.16,
-      "bias": -2.87,
+      "bias": -2.88,
       "n": 36
      },
      "SW04": {
@@ -4058,7 +4064,7 @@
    }
   },
   "wind_trigger": {
-   "observed": 57,
+   "observed": 72,
    "forecast": 0,
    "hits": 0,
    "pod": 0,
@@ -4085,248 +4091,248 @@
     {
      "id": "20207",
      "name": "Tusayan",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "20212",
      "name": "Dry Park",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "20213",
      "name": "Frazier Wells",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW02": [
     {
      "id": "20115",
      "name": "Moss Basin",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "20501",
      "name": "Iron Springs",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "20509",
      "name": "Stanton",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW03": [
     {
      "id": "45801",
      "name": "Senator Wash",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW04": [
     {
      "id": "20402",
      "name": "Piney Hill",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "290101",
      "name": "Washington Pass",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "290102",
      "name": "Albino",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW05": [
     {
      "id": "20209",
      "name": "Flagstaff",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "20301",
      "name": "Heber",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "20303",
      "name": "Lakeside",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW06N": [
     {
      "id": "20601",
      "name": "Globe",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "20606",
      "name": "Tonto Basin",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW06S": [
     {
      "id": "21005",
      "name": "Columbine",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "21007",
      "name": "Muleshoe",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "21202",
      "name": "Saguaro",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "21206",
      "name": "Sasabe",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW07": [
     {
      "id": "290702",
      "name": "Jemez",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "290801",
      "name": "Tower",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "291302",
      "name": "Grants",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW08": [
     {
      "id": "20401",
      "name": "Alpine",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "292001",
      "name": "Beaverhead",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "292008",
      "name": "Slaughter",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "292009",
      "name": "Pelona",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW09": [
     {
      "id": "292103",
      "name": "Bosque",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "292702",
      "name": "Hachita Valley/Hatchett",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "292903",
      "name": "Dripping Springs",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW10": [
     {
      "id": "290210",
      "name": "Truchas",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "291202",
      "name": "Pecos",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW11": [
     {
      "id": "291501",
      "name": "Mountainair",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "292102",
      "name": "Chupadera",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW12": [
     {
      "id": "292203",
      "name": "Smokey Bear",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "293002",
      "name": "Mayhill",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "293003",
      "name": "Mescal",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW13": [
     {
      "id": "418701",
      "name": "Cedar",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "292301",
      "name": "Eight Mile",
-     "reporting": 100
+     "reporting": 96
     }
    ],
    "SW14N": [
     {
      "id": "292301",
      "name": "Eight Mile",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "293101",
      "name": "Batdraw",
-     "reporting": 100
+     "reporting": 96
     },
     {
      "id": "293104",
      "name": "Caprock",
-     "reporting": 100
+     "reporting": 96
     }
    ]
   },
   "official": {
-   "n": 1410,
+   "n": 1515,
    "agree": 100,
    "raised": 0,
-   "lowered": 1,
+   "lowered": 2,
    "verified_n": 1110,
    "pub_exact": 100,
    "auto_exact": 100,
    "wind": {
-    "observed": 57,
+    "observed": 72,
     "pub_hits": 0,
     "pub_issued": 0,
     "auto_hits": 0,
@@ -4344,86 +4350,86 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 2.32,
-      "bias": -1.08,
-      "n": 195
+      "mae": 2.29,
+      "bias": -0.93,
+      "n": 207
      },
      "2": {
-      "mae": 3.24,
-      "bias": -2.09,
-      "n": 180
+      "mae": 3.14,
+      "bias": -1.91,
+      "n": 192
      },
      "3": {
-      "mae": 3.41,
-      "bias": -2.32,
-      "n": 165
+      "mae": 3.3,
+      "bias": -2.07,
+      "n": 177
      },
      "4": {
-      "mae": 3.95,
-      "bias": -2.54,
-      "n": 150
+      "mae": 3.78,
+      "bias": -2.26,
+      "n": 162
      },
      "5": {
-      "mae": 5.64,
-      "bias": -3.75,
-      "n": 135
+      "mae": 5.41,
+      "bias": -3.22,
+      "n": 147
      },
      "6": {
-      "mae": 6.43,
-      "bias": -4.84,
-      "n": 120
+      "mae": 6.1,
+      "bias": -4.29,
+      "n": 132
      }
     },
     "models": {
      "AIFS": {
-      "mae": 4.9,
-      "bias": -4.51,
-      "n": 495
+      "mae": 4.86,
+      "bias": -4.5,
+      "n": 531
      },
      "AIGEFS": {
-      "mae": 6.39,
-      "bias": -6.16,
-      "n": 540
+      "mae": 6.4,
+      "bias": -6.19,
+      "n": 576
      },
      "AIGFS": {
-      "mae": 7.12,
-      "bias": -6.89,
-      "n": 480
+      "mae": 7.05,
+      "bias": -6.83,
+      "n": 516
      },
      "BLEND": {
-      "mae": 2.96,
-      "bias": -1.8,
-      "n": 540
+      "mae": 2.89,
+      "bias": -1.6,
+      "n": 576
      },
      "GEFS": {
-      "mae": 6.35,
-      "bias": -6.16,
-      "n": 540
+      "mae": 6.32,
+      "bias": -6.14,
+      "n": 576
      },
      "GFS": {
-      "mae": 3.05,
-      "bias": -1.99,
-      "n": 540
+      "mae": 3.0,
+      "bias": -1.93,
+      "n": 576
      },
      "HRRR": {
-      "mae": 4.57,
-      "bias": -3.04,
-      "n": 375
+      "mae": 4.48,
+      "bias": -2.73,
+      "n": 399
      },
      "IFS": {
-      "mae": 2.97,
-      "bias": -1.96,
-      "n": 540
+      "mae": 2.95,
+      "bias": -2.01,
+      "n": 576
      },
      "NBM": {
-      "mae": 5.03,
-      "bias": -4.03,
-      "n": 375
+      "mae": 4.92,
+      "bias": -3.94,
+      "n": 399
      },
      "RAP": {
-      "mae": 4.74,
-      "bias": -3.61,
-      "n": 375
+      "mae": 4.65,
+      "bias": -3.26,
+      "n": 399
      }
     }
    },
@@ -4432,76 +4438,76 @@
     "how": "p10",
     "blend": {
      "1": {
-      "mae": 4.84,
-      "bias": 1.55,
-      "n": 195
+      "mae": 4.77,
+      "bias": 1.49,
+      "n": 207
      },
      "2": {
-      "mae": 5.37,
-      "bias": 2.59,
-      "n": 180
+      "mae": 5.28,
+      "bias": 2.5,
+      "n": 192
      },
      "3": {
-      "mae": 5.4,
+      "mae": 5.38,
       "bias": 3.01,
-      "n": 165
+      "n": 177
      },
      "4": {
-      "mae": 6.23,
-      "bias": 3.62,
-      "n": 150
+      "mae": 6.15,
+      "bias": 3.63,
+      "n": 162
      },
      "5": {
-      "mae": 8.61,
+      "mae": 8.43,
       "bias": 6.24,
-      "n": 135
+      "n": 147
      },
      "6": {
-      "mae": 9.8,
-      "bias": 8.49,
-      "n": 120
+      "mae": 9.78,
+      "bias": 8.55,
+      "n": 132
      }
     },
     "models": {
      "AIFS": {
-      "mae": 7.94,
-      "bias": 6.7,
-      "n": 495
+      "mae": 7.89,
+      "bias": 6.62,
+      "n": 531
      },
      "BLEND": {
-      "mae": 5.19,
-      "bias": 2.34,
-      "n": 540
+      "mae": 5.12,
+      "bias": 2.3,
+      "n": 576
      },
      "GEFS": {
-      "mae": 7.64,
-      "bias": 6.92,
-      "n": 540
+      "mae": 7.72,
+      "bias": 7.04,
+      "n": 576
      },
      "GFS": {
-      "mae": 5.15,
-      "bias": -0.31,
-      "n": 540
+      "mae": 5.09,
+      "bias": -0.12,
+      "n": 576
      },
      "HRRR": {
-      "mae": 5.0,
-      "bias": 0.03,
-      "n": 315
+      "mae": 4.99,
+      "bias": 0.02,
+      "n": 339
      },
      "IFS": {
-      "mae": 5.69,
-      "bias": 2.37,
-      "n": 540
+      "mae": 5.55,
+      "bias": 2.31,
+      "n": 576
      },
      "NBM": {
-      "mae": 6.45,
-      "bias": 4.71,
-      "n": 315
+      "mae": 6.52,
+      "bias": 4.91,
+      "n": 339
      },
      "RAP": {
-      "mae": 5.73,
-      "bias": 1.96,
-      "n": 315
+      "mae": 5.62,
+      "bias": 1.73,
+      "n": 339
      }
     }
    },
@@ -4510,81 +4516,81 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 3.49,
-      "bias": -1.95,
-      "n": 195
+      "mae": 3.44,
+      "bias": -1.97,
+      "n": 207
      },
      "2": {
-      "mae": 3.67,
-      "bias": -2.14,
-      "n": 180
+      "mae": 3.61,
+      "bias": -2.18,
+      "n": 192
      },
      "3": {
-      "mae": 3.84,
-      "bias": -2.6,
-      "n": 165
+      "mae": 3.81,
+      "bias": -2.63,
+      "n": 177
      },
      "4": {
-      "mae": 4.39,
-      "bias": -3.32,
-      "n": 150
+      "mae": 4.49,
+      "bias": -3.46,
+      "n": 162
      },
      "5": {
-      "mae": 5.52,
-      "bias": -5.13,
-      "n": 135
+      "mae": 5.59,
+      "bias": -5.22,
+      "n": 147
      },
      "6": {
-      "mae": 5.81,
-      "bias": -5.34,
-      "n": 120
+      "mae": 6.14,
+      "bias": -5.66,
+      "n": 132
      }
     },
     "models": {
      "AIFS": {
-      "mae": 7.63,
-      "bias": -7.61,
-      "n": 495
+      "mae": 7.73,
+      "bias": -7.71,
+      "n": 531
      },
      "AIGEFS": {
-      "mae": 7.33,
-      "bias": -7.29,
-      "n": 540
+      "mae": 7.45,
+      "bias": -7.42,
+      "n": 576
      },
      "AIGFS": {
-      "mae": 4.81,
-      "bias": -3.86,
-      "n": 405
+      "mae": 4.93,
+      "bias": -4.01,
+      "n": 441
      },
      "BLEND": {
-      "mae": 3.66,
-      "bias": -2.21,
-      "n": 540
+      "mae": 3.61,
+      "bias": -2.24,
+      "n": 576
      },
      "GEFS": {
-      "mae": 6.27,
-      "bias": -5.96,
-      "n": 540
+      "mae": 6.57,
+      "bias": -6.28,
+      "n": 576
      },
      "GFS": {
-      "mae": 4.39,
-      "bias": -2.6,
-      "n": 540
+      "mae": 4.66,
+      "bias": -2.97,
+      "n": 576
      },
      "HRRR": {
-      "mae": 4.12,
-      "bias": -1.74,
-      "n": 315
+      "mae": 4.38,
+      "bias": -2.12,
+      "n": 339
      },
      "IFS": {
-      "mae": 5.82,
-      "bias": -5.68,
-      "n": 540
+      "mae": 5.89,
+      "bias": -5.76,
+      "n": 576
      },
      "NBM": {
-      "mae": 5.1,
-      "bias": -4.5,
-      "n": 315
+      "mae": 5.29,
+      "bias": -4.73,
+      "n": 339
      }
     }
    },
@@ -4593,66 +4599,66 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 4.57,
-      "bias": -1.83,
-      "n": 195
+      "mae": 4.61,
+      "bias": -1.88,
+      "n": 206
      },
      "2": {
-      "mae": 5.27,
-      "bias": -1.91,
-      "n": 180
+      "mae": 5.26,
+      "bias": -1.95,
+      "n": 191
      },
      "3": {
-      "mae": 5.4,
-      "bias": -2.9,
-      "n": 165
+      "mae": 5.66,
+      "bias": -2.33,
+      "n": 176
      },
      "4": {
-      "mae": 5.72,
-      "bias": -3.22,
-      "n": 150
+      "mae": 5.65,
+      "bias": -3.16,
+      "n": 161
      },
      "5": {
-      "mae": 7.0,
-      "bias": -4.49,
-      "n": 135
+      "mae": 7.26,
+      "bias": -4.93,
+      "n": 146
      },
      "6": {
-      "mae": 6.83,
-      "bias": -3.3,
-      "n": 120
+      "mae": 6.89,
+      "bias": -3.6,
+      "n": 131
      }
     },
     "models": {
      "BLEND": {
-      "mae": 5.05,
-      "bias": -2.18,
-      "n": 540
+      "mae": 5.15,
+      "bias": -2.04,
+      "n": 573
      },
      "GFS": {
-      "mae": 7.98,
-      "bias": -7.23,
-      "n": 540
+      "mae": 8.21,
+      "bias": -7.47,
+      "n": 573
      },
      "HRRR": {
-      "mae": 5.94,
-      "bias": -3.34,
-      "n": 315
+      "mae": 6.26,
+      "bias": -3.72,
+      "n": 337
      },
      "IFS": {
-      "mae": 4.56,
-      "bias": -2.66,
-      "n": 540
+      "mae": 4.71,
+      "bias": -2.55,
+      "n": 573
      },
      "NBM": {
-      "mae": 6.41,
-      "bias": -6.01,
-      "n": 315
+      "mae": 6.6,
+      "bias": -6.17,
+      "n": 337
      },
      "RAP": {
-      "mae": 7.04,
-      "bias": -5.2,
-      "n": 315
+      "mae": 7.29,
+      "bias": -5.48,
+      "n": 337
      }
     }
    },
@@ -4661,76 +4667,76 @@
     "how": "median",
     "blend": {
      "1": {
-      "mae": 2.4,
-      "bias": -0.41,
-      "n": 156
+      "mae": 2.38,
+      "bias": -0.27,
+      "n": 168
      },
      "2": {
-      "mae": 2.62,
-      "bias": -0.78,
-      "n": 144
+      "mae": 2.57,
+      "bias": -0.61,
+      "n": 156
      },
      "3": {
-      "mae": 3.08,
-      "bias": -1.04,
-      "n": 132
+      "mae": 3.03,
+      "bias": -0.77,
+      "n": 144
      },
      "4": {
-      "mae": 3.62,
-      "bias": -0.89,
-      "n": 120
+      "mae": 3.59,
+      "bias": -0.51,
+      "n": 132
      },
      "5": {
-      "mae": 4.15,
-      "bias": 0.27,
-      "n": 108
+      "mae": 4.36,
+      "bias": 0.87,
+      "n": 120
      },
      "6": {
-      "mae": 4.3,
-      "bias": 1.28,
-      "n": 96
+      "mae": 4.67,
+      "bias": 1.96,
+      "n": 108
      }
     },
     "models": {
      "AIFS": {
-      "mae": 3.48,
-      "bias": -2.32,
-      "n": 396
+      "mae": 3.5,
+      "bias": -2.31,
+      "n": 432
      },
      "BLEND": {
-      "mae": 2.68,
-      "bias": -0.72,
-      "n": 432
+      "mae": 2.64,
+      "bias": -0.54,
+      "n": 468
      },
      "GEFS": {
       "mae": 4.06,
-      "bias": -2.66,
-      "n": 432
+      "bias": -2.36,
+      "n": 468
      },
      "GFS": {
-      "mae": 4.81,
-      "bias": -3.76,
-      "n": 432
+      "mae": 4.72,
+      "bias": -3.49,
+      "n": 468
      },
      "HRRR": {
-      "mae": 5.04,
-      "bias": -4.37,
-      "n": 252
+      "mae": 4.96,
+      "bias": -4.19,
+      "n": 276
      },
      "IFS": {
-      "mae": 2.91,
-      "bias": -0.66,
-      "n": 432
+      "mae": 3.04,
+      "bias": -0.82,
+      "n": 468
      },
      "NBM": {
-      "mae": 2.62,
-      "bias": -0.75,
-      "n": 252
+      "mae": 2.65,
+      "bias": -0.52,
+      "n": 276
      },
      "RAP": {
-      "mae": 4.26,
-      "bias": -3.13,
-      "n": 252
+      "mae": 4.32,
+      "bias": -3.22,
+      "n": 276
      }
     }
    },
@@ -4740,90 +4746,90 @@
     "blend": {
      "1": {
       "mae": 0.01,
-      "bias": -0.01,
-      "n": 195
+      "bias": -0.0,
+      "n": 198
      },
      "2": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 180
+      "n": 183
      },
      "3": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 165
+      "n": 168
      },
      "4": {
       "mae": 0.0,
       "bias": -0.0,
-      "n": 150
+      "n": 153
      },
      "5": {
       "mae": 0.0,
       "bias": 0.0,
-      "n": 135
+      "n": 138
      },
      "6": {
       "mae": 0.0,
       "bias": -0.0,
-      "n": 120
+      "n": 123
      }
     },
     "models": {
      "AIFS": {
-      "mae": 10.66,
-      "bias": 10.66,
-      "n": 495
+      "mae": 10.47,
+      "bias": 10.47,
+      "n": 504
      },
      "AIGEFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 540
+      "n": 549
      },
      "AIGFS": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 510
+      "n": 519
      },
      "BLEND": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 540
+      "n": 549
      },
      "GEFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 540
+      "n": 549
      },
      "GFS": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 540
+      "n": 549
      },
      "HRRR": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 375
+      "n": 381
      },
      "IFS": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 540
+      "n": 549
      },
      "NBM": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 375
+      "n": 381
      },
      "RAP": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 375
+      "n": 381
      },
      "RRFS": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 540
+      "n": 549
      }
     }
    }
@@ -4832,415 +4838,415 @@
    "tmax": {
     "AIFS": {
      "SW01": 1.74,
-     "SW02": -3.46,
-     "SW03": -0.53,
-     "SW04": -3.09,
+     "SW02": -3.27,
+     "SW03": -0.49,
+     "SW04": -2.98,
      "SW05": -8.0,
-     "SW06N": -3.31,
+     "SW06N": -3.16,
      "SW06S": -5.57,
-     "SW07": -6.34,
-     "SW08": -5.35,
+     "SW07": -6.43,
+     "SW08": -5.58,
      "SW09": -2.83,
-     "SW10": -5.34,
+     "SW10": -5.56,
      "SW11": -6.31,
      "SW12": -6.62,
-     "SW13": -6.26,
-     "SW14N": -5.64
+     "SW13": -5.89,
+     "SW14N": -5.55
     },
     "AIGEFS": {
      "SW01": -0.27,
-     "SW02": -6.25,
-     "SW03": -4.73,
-     "SW04": -6.18,
+     "SW02": -6.13,
+     "SW03": -4.72,
+     "SW04": -6.09,
      "SW05": -8.0,
-     "SW06N": -6.08,
+     "SW06N": -6.01,
      "SW06S": -8.0,
      "SW07": -8.0,
-     "SW08": -6.42,
-     "SW09": -5.4,
-     "SW10": -5.32,
+     "SW08": -6.79,
+     "SW09": -5.55,
+     "SW10": -5.21,
      "SW11": -6.89,
      "SW12": -6.67,
-     "SW13": -6.7,
-     "SW14N": -6.17
+     "SW13": -6.34,
+     "SW14N": -6.19
     },
     "AIGFS": {
      "SW01": -0.65,
-     "SW02": -6.45,
-     "SW03": -5.32,
-     "SW04": -6.88,
+     "SW02": -6.37,
+     "SW03": -5.31,
+     "SW04": -6.7,
      "SW05": -8.0,
-     "SW06N": -6.45,
+     "SW06N": -6.36,
      "SW06S": -8.0,
      "SW07": -8.0,
-     "SW08": -7.61,
-     "SW09": -6.64,
-     "SW10": -6.35,
+     "SW08": -7.79,
+     "SW09": -6.71,
+     "SW10": -6.05,
      "SW11": -8.0,
      "SW12": -7.35,
-     "SW13": -7.25,
-     "SW14N": -6.87
+     "SW13": -6.69,
+     "SW14N": -6.74
     },
     "GEFS": {
      "SW01": -1.09,
-     "SW02": -7.77,
-     "SW03": -5.46,
-     "SW04": -5.6,
-     "SW05": -6.52,
-     "SW06N": -7.13,
-     "SW06S": -7.95,
-     "SW07": -6.57,
-     "SW08": -6.54,
-     "SW09": -5.89,
-     "SW10": -5.03,
+     "SW02": -7.78,
+     "SW03": -5.44,
+     "SW04": -5.49,
+     "SW05": -6.29,
+     "SW06N": -7.17,
+     "SW06S": -8.0,
+     "SW07": -6.35,
+     "SW08": -6.73,
+     "SW09": -6.02,
+     "SW10": -4.96,
      "SW11": -6.61,
      "SW12": -7.31,
-     "SW13": -6.84,
-     "SW14N": -6.11
+     "SW13": -6.29,
+     "SW14N": -6.14
     },
     "GFS": {
      "SW01": 3.87,
-     "SW02": -3.97,
-     "SW03": -2.4,
-     "SW04": -2.18,
-     "SW05": -3.21,
-     "SW06N": -3.16,
-     "SW06S": -4.4,
-     "SW07": -2.69,
-     "SW08": -2.36,
-     "SW09": -1.89,
-     "SW10": -0.28,
+     "SW02": -3.96,
+     "SW03": -2.42,
+     "SW04": -1.93,
+     "SW05": -2.94,
+     "SW06N": -3.14,
+     "SW06S": -4.48,
+     "SW07": -2.41,
+     "SW08": -2.45,
+     "SW09": -1.82,
+     "SW10": -0.09,
      "SW11": -2.99,
      "SW12": -2.28,
-     "SW13": -0.95,
-     "SW14N": -0.93
+     "SW13": -0.68,
+     "SW14N": -0.97
     },
     "HRRR": {
      "SW01": 6.61,
-     "SW02": -4.61,
-     "SW03": -3.55,
-     "SW04": -2.4,
-     "SW05": -6.76,
-     "SW06N": -3.17,
-     "SW06S": -4.25,
-     "SW07": -3.26,
-     "SW08": -3.23,
-     "SW09": -3.31,
-     "SW10": -1.95,
+     "SW02": -4.09,
+     "SW03": -3.1,
+     "SW04": -1.92,
+     "SW05": -6.36,
+     "SW06N": -2.55,
+     "SW06S": -3.84,
+     "SW07": -2.7,
+     "SW08": -3.12,
+     "SW09": -3.08,
+     "SW10": -1.14,
      "SW11": -2.99,
      "SW12": -3.95,
-     "SW13": -4.47,
-     "SW14N": -4.29
+     "SW13": -4.01,
+     "SW14N": -4.14
     },
     "IFS": {
      "SW01": 4.15,
-     "SW02": -3.55,
-     "SW03": -1.64,
-     "SW04": -1.93,
-     "SW05": -3.89,
-     "SW06N": -3.18,
-     "SW06S": -4.13,
-     "SW07": -2.79,
-     "SW08": -2.02,
-     "SW09": -1.5,
-     "SW10": -0.66,
+     "SW02": -3.4,
+     "SW03": -1.56,
+     "SW04": -1.87,
+     "SW05": -3.93,
+     "SW06N": -2.98,
+     "SW06S": -4.14,
+     "SW07": -2.85,
+     "SW08": -2.22,
+     "SW09": -1.47,
+     "SW10": -0.79,
      "SW11": -2.12,
      "SW12": -2.15,
-     "SW13": -2.16,
-     "SW14N": -1.84
+     "SW13": -2.2,
+     "SW14N": -2.12
     },
     "NBM": {
      "SW01": 5.01,
-     "SW02": -5.2,
-     "SW03": -4.41,
-     "SW04": -3.8,
-     "SW05": -6.01,
-     "SW06N": -4.23,
-     "SW06S": -5.62,
-     "SW07": -4.26,
-     "SW08": -3.63,
-     "SW09": -4.73,
-     "SW10": -3.33,
+     "SW02": -5.02,
+     "SW03": -4.33,
+     "SW04": -3.63,
+     "SW05": -5.83,
+     "SW06N": -4.01,
+     "SW06S": -5.48,
+     "SW07": -4.03,
+     "SW08": -3.72,
+     "SW09": -4.7,
+     "SW10": -2.93,
      "SW11": -4.94,
      "SW12": -4.66,
-     "SW13": -5.46,
-     "SW14N": -5.24
+     "SW13": -5.05,
+     "SW14N": -5.25
     },
     "RAP": {
      "SW01": 4.4,
-     "SW02": -5.15,
-     "SW03": -3.74,
-     "SW04": -2.61,
-     "SW05": -7.07,
-     "SW06N": -3.95,
-     "SW06S": -5.26,
-     "SW07": -3.44,
-     "SW08": -3.89,
-     "SW09": -3.82,
-     "SW10": -2.75,
+     "SW02": -4.54,
+     "SW03": -3.21,
+     "SW04": -2.15,
+     "SW05": -6.74,
+     "SW06N": -3.21,
+     "SW06S": -4.75,
+     "SW07": -2.95,
+     "SW08": -3.77,
+     "SW09": -3.52,
+     "SW10": -2.0,
      "SW11": -3.25,
      "SW12": -4.72,
-     "SW13": -4.42,
-     "SW14N": -4.51
+     "SW13": -3.83,
+     "SW14N": -4.25
     }
    },
    "minrh": {
     "AIFS": {
      "SW01": 5.43,
-     "SW02": 6.06,
-     "SW03": -4.16,
-     "SW04": 5.92,
+     "SW02": 5.44,
+     "SW03": -4.59,
+     "SW04": 6.28,
      "SW05": 10.0,
-     "SW06N": 7.37,
-     "SW06S": 5.58,
-     "SW07": 8.77,
-     "SW08": 8.67,
-     "SW09": 7.88,
-     "SW10": 9.76,
+     "SW06N": 7.07,
+     "SW06S": 5.27,
+     "SW07": 8.6,
+     "SW08": 8.46,
+     "SW09": 7.44,
+     "SW10": 10.0,
      "SW11": 10.0,
      "SW12": 7.55,
-     "SW13": 7.55,
-     "SW14N": 3.41
+     "SW13": 7.87,
+     "SW14N": 3.36
     },
     "GEFS": {
      "SW01": 4.33,
-     "SW02": 7.35,
-     "SW03": 2.73,
-     "SW04": 5.15,
-     "SW05": 5.35,
-     "SW06N": 5.37,
-     "SW06S": 7.48,
-     "SW07": 7.78,
-     "SW08": 9.87,
-     "SW09": 8.79,
+     "SW02": 7.1,
+     "SW03": 2.48,
+     "SW04": 6.21,
+     "SW05": 5.69,
+     "SW06N": 5.31,
+     "SW06S": 7.6,
+     "SW07": 7.83,
+     "SW08": 9.46,
+     "SW09": 9.05,
      "SW10": 10.0,
      "SW11": 9.69,
      "SW12": 7.96,
-     "SW13": 8.37,
-     "SW14N": 3.45
+     "SW13": 8.34,
+     "SW14N": 3.81
     },
     "GFS": {
      "SW01": -2.17,
-     "SW02": 2.49,
-     "SW03": -1.31,
-     "SW04": -0.86,
-     "SW05": -0.39,
-     "SW06N": -1.53,
-     "SW06S": 1.68,
-     "SW07": 0.43,
-     "SW08": 4.7,
-     "SW09": 0.58,
-     "SW10": -1.97,
+     "SW02": 2.13,
+     "SW03": -1.52,
+     "SW04": 0.05,
+     "SW05": -0.07,
+     "SW06N": -1.59,
+     "SW06S": 1.98,
+     "SW07": 0.66,
+     "SW08": 4.41,
+     "SW09": 1.15,
+     "SW10": -1.57,
      "SW11": 2.29,
      "SW12": 1.45,
-     "SW13": -4.19,
-     "SW14N": -5.77
+     "SW13": -3.66,
+     "SW14N": -5.11
     },
     "HRRR": {
      "SW01": -5.39,
-     "SW02": 4.9,
-     "SW03": 0.03,
-     "SW04": -2.09,
-     "SW05": 3.32,
-     "SW06N": 1.62,
-     "SW06S": -0.04,
-     "SW07": -0.43,
-     "SW08": 3.09,
-     "SW09": -0.48,
-     "SW10": -1.97,
+     "SW02": 4.18,
+     "SW03": -0.92,
+     "SW04": -1.64,
+     "SW05": 3.99,
+     "SW06N": 1.0,
+     "SW06S": -0.23,
+     "SW07": -0.46,
+     "SW08": 2.71,
+     "SW09": 0.05,
+     "SW10": -2.29,
      "SW11": -1.56,
      "SW12": 2.44,
-     "SW13": -0.51,
-     "SW14N": -2.44
+     "SW13": -0.33,
+     "SW14N": -1.62
     },
     "IFS": {
      "SW01": -1.15,
-     "SW02": 7.99,
-     "SW03": 1.21,
-     "SW04": 1.16,
-     "SW05": 1.28,
-     "SW06N": 5.67,
-     "SW06S": 8.63,
+     "SW02": 7.31,
+     "SW03": 0.56,
+     "SW04": 1.18,
+     "SW05": 1.61,
+     "SW06N": 5.19,
+     "SW06S": 8.18,
      "SW07": -0.13,
-     "SW08": 3.08,
-     "SW09": 4.62,
-     "SW10": 0.16,
+     "SW08": 2.69,
+     "SW09": 4.5,
+     "SW10": 0.59,
      "SW11": 0.78,
      "SW12": 2.09,
-     "SW13": 0.57,
-     "SW14N": -0.41
+     "SW13": 0.96,
+     "SW14N": -0.16
     },
     "NBM": {
      "SW01": 0.06,
-     "SW02": 9.45,
-     "SW03": 3.99,
-     "SW04": 1.88,
-     "SW05": 5.01,
-     "SW06N": 5.89,
-     "SW06S": 8.16,
-     "SW07": 2.38,
-     "SW08": 6.07,
-     "SW09": 6.41,
-     "SW10": 1.05,
+     "SW02": 9.07,
+     "SW03": 3.83,
+     "SW04": 2.63,
+     "SW05": 5.67,
+     "SW06N": 5.9,
+     "SW06S": 8.03,
+     "SW07": 2.59,
+     "SW08": 5.86,
+     "SW09": 6.78,
+     "SW10": 1.47,
      "SW11": 6.87,
      "SW12": 4.82,
-     "SW13": 2.72,
-     "SW14N": 5.95
+     "SW13": 3.49,
+     "SW14N": 6.31
     },
     "RAP": {
      "SW01": -1.1,
-     "SW02": 6.68,
-     "SW03": -0.78,
-     "SW04": 0.32,
-     "SW05": 3.69,
-     "SW06N": 5.56,
-     "SW06S": 2.86,
-     "SW07": 0.97,
-     "SW08": 4.93,
-     "SW09": 1.07,
-     "SW10": 1.4,
+     "SW02": 5.46,
+     "SW03": -1.65,
+     "SW04": 0.42,
+     "SW05": 4.03,
+     "SW06N": 4.61,
+     "SW06S": 2.56,
+     "SW07": 0.7,
+     "SW08": 4.31,
+     "SW09": 1.27,
+     "SW10": 1.05,
      "SW11": 0.7,
      "SW12": 6.22,
-     "SW13": -0.61,
-     "SW14N": -2.45
+     "SW13": -0.71,
+     "SW14N": -1.88
     }
    },
    "wind": {
     "AIFS": {
-     "SW01": -2.92,
+     "SW01": -2.97,
      "SW02": -10.0,
-     "SW03": -7.65,
-     "SW04": -6.82,
-     "SW05": -7.6,
-     "SW06N": -7.41,
-     "SW06S": -9.23,
-     "SW07": -2.67,
-     "SW08": -4.08,
-     "SW09": -8.35,
+     "SW03": -7.73,
+     "SW04": -7.09,
+     "SW05": -7.68,
+     "SW06N": -7.3,
+     "SW06S": -8.97,
+     "SW07": -2.8,
+     "SW08": -4.01,
+     "SW09": -8.47,
      "SW10": -10.0,
      "SW11": -7.08,
-     "SW12": -7.34,
-     "SW13": -7.49,
-     "SW14N": -8.54
+     "SW12": -7.0,
+     "SW13": -7.95,
+     "SW14N": -8.44
     },
     "AIGEFS": {
-     "SW01": -3.49,
+     "SW01": -3.54,
      "SW02": -10.0,
-     "SW03": -6.74,
-     "SW04": -7.15,
-     "SW05": -6.65,
-     "SW06N": -6.8,
-     "SW06S": -8.9,
-     "SW07": -2.4,
-     "SW08": -3.62,
-     "SW09": -8.65,
+     "SW03": -6.9,
+     "SW04": -7.33,
+     "SW05": -6.77,
+     "SW06N": -6.62,
+     "SW06S": -8.72,
+     "SW07": -2.45,
+     "SW08": -3.51,
+     "SW09": -8.73,
      "SW10": -10.0,
      "SW11": -7.94,
-     "SW12": -6.01,
-     "SW13": -8.31,
-     "SW14N": -8.53
+     "SW12": -5.7,
+     "SW13": -8.91,
+     "SW14N": -8.84
     },
     "AIGFS": {
-     "SW01": 1.02,
-     "SW02": -8.51,
-     "SW03": -4.69,
-     "SW04": -4.61,
-     "SW05": -0.9,
-     "SW06N": -4.01,
-     "SW06S": -5.98,
-     "SW07": 0.8,
-     "SW08": -0.97,
-     "SW09": -6.0,
-     "SW10": -8.41,
+     "SW01": 0.96,
+     "SW02": -9.27,
+     "SW03": -4.92,
+     "SW04": -4.56,
+     "SW05": -1.3,
+     "SW06N": -3.83,
+     "SW06S": -5.95,
+     "SW07": 0.96,
+     "SW08": -0.88,
+     "SW09": -6.18,
+     "SW10": -8.87,
      "SW11": -3.73,
-     "SW12": -1.63,
-     "SW13": -4.25,
-     "SW14N": -6.05
+     "SW12": -1.21,
+     "SW13": -4.75,
+     "SW14N": -5.89
     },
     "GEFS": {
-     "SW01": -1.56,
+     "SW01": -1.61,
      "SW02": -10.0,
-     "SW03": -6.6,
-     "SW04": -5.82,
-     "SW05": -6.24,
-     "SW06N": -5.7,
-     "SW06S": -7.15,
-     "SW07": -0.45,
-     "SW08": -3.19,
-     "SW09": -8.19,
+     "SW03": -6.9,
+     "SW04": -6.14,
+     "SW05": -6.64,
+     "SW06N": -5.75,
+     "SW06S": -7.14,
+     "SW07": -0.68,
+     "SW08": -3.4,
+     "SW09": -8.56,
      "SW10": -10.0,
      "SW11": -4.32,
-     "SW12": -4.85,
-     "SW13": -7.4,
-     "SW14N": -7.1
+     "SW12": -4.53,
+     "SW13": -8.25,
+     "SW14N": -7.52
     },
     "GFS": {
-     "SW01": 0.48,
-     "SW02": -9.09,
-     "SW03": -3.69,
-     "SW04": -2.64,
-     "SW05": -3.38,
-     "SW06N": -3.93,
-     "SW06S": -4.58,
-     "SW07": 3.45,
-     "SW08": 0.82,
-     "SW09": -4.55,
-     "SW10": -5.39,
+     "SW01": 0.43,
+     "SW02": -9.94,
+     "SW03": -4.08,
+     "SW04": -2.87,
+     "SW05": -3.85,
+     "SW06N": -4.15,
+     "SW06S": -4.69,
+     "SW07": 3.2,
+     "SW08": 0.54,
+     "SW09": -4.99,
+     "SW10": -5.77,
      "SW11": -0.31,
-     "SW12": 0.23,
-     "SW13": -3.25,
-     "SW14N": -3.18
+     "SW12": 0.55,
+     "SW13": -4.03,
+     "SW14N": -3.81
     },
     "HRRR": {
-     "SW01": 4.14,
-     "SW02": -6.49,
-     "SW03": -3.6,
-     "SW04": -3.03,
-     "SW05": 0.22,
-     "SW06N": 2.01,
-     "SW06S": -1.33,
-     "SW07": 2.16,
-     "SW08": 2.55,
-     "SW09": -3.78,
-     "SW10": -2.35,
+     "SW01": 4.09,
+     "SW02": -7.0,
+     "SW03": -3.64,
+     "SW04": -3.58,
+     "SW05": -0.04,
+     "SW06N": 2.24,
+     "SW06S": -1.18,
+     "SW07": 1.7,
+     "SW08": 2.1,
+     "SW09": -4.43,
+     "SW10": -3.01,
      "SW11": -2.87,
-     "SW12": -1.41,
-     "SW13": -5.82,
-     "SW14N": -6.5
+     "SW12": -1.05,
+     "SW13": -7.02,
+     "SW14N": -7.51
     },
     "IFS": {
-     "SW01": -1.84,
+     "SW01": -1.89,
      "SW02": -10.0,
-     "SW03": -4.76,
-     "SW04": -5.73,
-     "SW05": -5.71,
-     "SW06N": -5.05,
-     "SW06S": -6.25,
-     "SW07": -1.61,
-     "SW08": -3.07,
-     "SW09": -6.08,
-     "SW10": -9.08,
+     "SW03": -4.84,
+     "SW04": -5.89,
+     "SW05": -5.67,
+     "SW06N": -4.84,
+     "SW06S": -6.13,
+     "SW07": -1.69,
+     "SW08": -3.08,
+     "SW09": -6.01,
+     "SW10": -9.5,
      "SW11": -6.13,
-     "SW12": -3.61,
-     "SW13": -7.9,
-     "SW14N": -6.89
+     "SW12": -3.3,
+     "SW13": -8.37,
+     "SW14N": -6.73
     },
     "NBM": {
-     "SW01": -1.15,
+     "SW01": -1.2,
      "SW02": -10.0,
-     "SW03": -6.06,
-     "SW04": -5.01,
-     "SW05": -4.84,
-     "SW06N": -3.2,
-     "SW06S": -4.83,
-     "SW07": -0.05,
-     "SW08": -0.87,
-     "SW09": -5.36,
-     "SW10": -5.27,
+     "SW03": -6.22,
+     "SW04": -5.24,
+     "SW05": -5.11,
+     "SW06N": -3.22,
+     "SW06S": -4.91,
+     "SW07": -0.14,
+     "SW08": -1.14,
+     "SW09": -5.57,
+     "SW10": -5.96,
      "SW11": -4.49,
-     "SW12": -3.07,
-     "SW13": -6.5,
-     "SW14N": -6.69
+     "SW12": -2.71,
+     "SW13": -7.05,
+     "SW14N": -6.79
     }
    },
    "gust": {
@@ -5248,186 +5254,186 @@
      "SW01": -4.4,
      "SW02": -12.0,
      "SW03": -8.14,
-     "SW04": -5.31,
-     "SW05": -6.3,
-     "SW06N": -9.64,
-     "SW06S": -10.72,
-     "SW07": -0.38,
-     "SW08": -5.83,
-     "SW09": -9.17,
-     "SW10": -6.24,
+     "SW04": -5.79,
+     "SW05": -6.85,
+     "SW06N": -9.76,
+     "SW06S": -10.95,
+     "SW07": -0.49,
+     "SW08": -5.19,
+     "SW09": -9.46,
+     "SW10": -6.73,
      "SW11": -4.5,
      "SW12": -8.82,
-     "SW13": -4.46,
-     "SW14N": -7.79
+     "SW13": -4.92,
+     "SW14N": -8.04
     },
     "HRRR": {
      "SW01": 3.55,
-     "SW02": -9.38,
+     "SW02": -10.15,
      "SW03": -5.39,
-     "SW04": -3.98,
-     "SW05": 1.66,
-     "SW06N": 1.47,
+     "SW04": -4.87,
+     "SW05": 1.34,
+     "SW06N": 1.93,
      "SW06S": -3.78,
-     "SW07": -0.14,
-     "SW08": -1.41,
-     "SW09": -5.56,
-     "SW10": 1.25,
+     "SW07": -0.41,
+     "SW08": -1.03,
+     "SW09": -6.04,
+     "SW10": 0.21,
      "SW11": -5.36,
      "SW12": -7.34,
-     "SW13": -6.18,
-     "SW14N": -9.55
+     "SW13": -7.69,
+     "SW14N": -10.69
     },
     "IFS": {
      "SW01": 0.97,
-     "SW02": -11.44,
+     "SW02": -11.84,
      "SW03": -2.72,
-     "SW04": -1.99,
-     "SW05": 0.12,
-     "SW06N": -1.74,
+     "SW04": -2.5,
+     "SW05": 0.57,
+     "SW06N": -1.26,
      "SW06S": -4.05,
-     "SW07": 1.77,
-     "SW08": -0.72,
-     "SW09": -3.45,
-     "SW10": 0.66,
+     "SW07": 1.94,
+     "SW08": 0.39,
+     "SW09": -3.0,
+     "SW10": 0.04,
      "SW11": -3.07,
      "SW12": -4.18,
-     "SW13": -4.09,
-     "SW14N": -5.9
+     "SW13": -4.27,
+     "SW14N": -5.2
     },
     "NBM": {
      "SW01": -2.24,
      "SW02": -12.0,
      "SW03": -4.49,
-     "SW04": -5.78,
-     "SW05": -3.87,
-     "SW06N": -4.99,
-     "SW06S": -6.05,
-     "SW07": -1.03,
-     "SW08": -4.65,
-     "SW09": -6.58,
-     "SW10": -2.96,
+     "SW04": -6.33,
+     "SW05": -3.83,
+     "SW06N": -4.69,
+     "SW06S": -6.28,
+     "SW07": -1.22,
+     "SW08": -3.82,
+     "SW09": -6.51,
+     "SW10": -4.28,
      "SW11": -6.19,
      "SW12": -10.15,
-     "SW13": -7.78,
-     "SW14N": -10.29
+     "SW13": -8.19,
+     "SW14N": -10.38
     },
     "RAP": {
      "SW01": 2.04,
-     "SW02": -11.5,
+     "SW02": -12.0,
      "SW03": -6.94,
-     "SW04": -4.83,
-     "SW05": -0.03,
-     "SW06N": -0.68,
-     "SW06S": -5.55,
-     "SW07": -1.71,
-     "SW08": -3.12,
-     "SW09": -6.76,
-     "SW10": -1.92,
+     "SW04": -5.47,
+     "SW05": -0.33,
+     "SW06N": -0.25,
+     "SW06S": -5.41,
+     "SW07": -1.5,
+     "SW08": -2.62,
+     "SW09": -7.14,
+     "SW10": -2.7,
      "SW11": -8.08,
      "SW12": -10.56,
-     "SW13": -7.79,
-     "SW14N": -10.62
+     "SW13": -9.25,
+     "SW14N": -11.82
     }
    },
    "td": {
     "AIFS": {
-     "SW02": -2.18,
-     "SW03": -4.35,
-     "SW04": -0.67,
-     "SW05": -0.32,
-     "SW06N": -5.06,
-     "SW06S": -4.88,
-     "SW07": -2.95,
-     "SW08": -2.91,
-     "SW09": 1.48,
-     "SW10": -0.18,
-     "SW13": -0.51,
-     "SW14N": -5.31
+     "SW02": -2.38,
+     "SW03": -4.47,
+     "SW04": -0.79,
+     "SW05": -0.16,
+     "SW06N": -5.05,
+     "SW06S": -4.73,
+     "SW07": -3.1,
+     "SW08": -2.87,
+     "SW09": 1.63,
+     "SW10": -0.15,
+     "SW13": -0.26,
+     "SW14N": -5.32
     },
     "GEFS": {
-     "SW02": -3.44,
-     "SW03": -3.74,
-     "SW04": -2.14,
-     "SW05": -0.91,
+     "SW02": -3.38,
+     "SW03": -3.63,
+     "SW04": -1.57,
+     "SW05": -0.54,
      "SW06N": -8.0,
-     "SW06S": -5.41,
-     "SW07": -2.21,
-     "SW08": -1.7,
-     "SW09": 0.22,
-     "SW10": 2.46,
-     "SW13": -1.65,
-     "SW14N": -5.21
+     "SW06S": -5.13,
+     "SW07": -1.94,
+     "SW08": -1.65,
+     "SW09": 0.76,
+     "SW10": 3.18,
+     "SW13": -1.37,
+     "SW14N": -4.92
     },
     "GFS": {
-     "SW02": -3.99,
-     "SW03": -4.13,
-     "SW04": -2.86,
-     "SW05": -2.04,
+     "SW02": -4.05,
+     "SW03": -4.05,
+     "SW04": -2.18,
+     "SW05": -1.74,
      "SW06N": -8.0,
-     "SW06S": -6.21,
-     "SW07": -3.31,
-     "SW08": -2.83,
-     "SW09": -1.22,
-     "SW10": -0.79,
-     "SW13": -2.48,
-     "SW14N": -6.17
+     "SW06S": -5.83,
+     "SW07": -3.11,
+     "SW08": -2.73,
+     "SW09": -0.52,
+     "SW10": -0.43,
+     "SW13": -2.44,
+     "SW14N": -5.84
     },
     "HRRR": {
-     "SW02": -2.89,
-     "SW03": -2.84,
-     "SW04": -3.18,
-     "SW05": -0.77,
-     "SW06N": -6.98,
+     "SW02": -2.96,
+     "SW03": -3.06,
+     "SW04": -2.8,
+     "SW05": -0.29,
+     "SW06N": -7.01,
      "SW06S": -8.0,
-     "SW07": -4.83,
-     "SW08": -4.73,
-     "SW09": -3.26,
-     "SW10": -3.08,
-     "SW13": -3.93,
-     "SW14N": -6.23
+     "SW07": -4.49,
+     "SW08": -4.61,
+     "SW09": -2.55,
+     "SW10": -3.12,
+     "SW13": -3.98,
+     "SW14N": -5.65
     },
     "IFS": {
-     "SW02": 1.44,
-     "SW03": -0.05,
-     "SW04": -0.2,
-     "SW05": 0.1,
-     "SW06N": -2.12,
-     "SW06S": 0.1,
-     "SW07": -3.17,
-     "SW08": -1.91,
-     "SW09": 2.26,
-     "SW10": -1.41,
-     "SW13": -0.88,
-     "SW14N": -2.06
+     "SW02": 1.12,
+     "SW03": -0.48,
+     "SW04": -0.63,
+     "SW05": 0.07,
+     "SW06N": -2.25,
+     "SW06S": 0.16,
+     "SW07": -3.44,
+     "SW08": -2.22,
+     "SW09": 2.31,
+     "SW10": -1.46,
+     "SW13": -0.76,
+     "SW14N": -2.23
     },
     "NBM": {
-     "SW02": 0.09,
-     "SW03": 0.89,
-     "SW04": -0.78,
-     "SW05": 0.76,
-     "SW06N": -4.44,
-     "SW06S": -1.8,
-     "SW07": -2.27,
-     "SW08": -1.2,
-     "SW09": 2.11,
-     "SW10": -1.2,
-     "SW13": -0.3,
-     "SW14N": -0.85
+     "SW02": -0.01,
+     "SW03": 1.0,
+     "SW04": -0.56,
+     "SW05": 1.06,
+     "SW06N": -4.29,
+     "SW06S": -1.49,
+     "SW07": -2.03,
+     "SW08": -1.3,
+     "SW09": 2.66,
+     "SW10": -0.81,
+     "SW13": 0.14,
+     "SW14N": -0.61
     },
     "RAP": {
-     "SW02": -1.95,
-     "SW03": -3.06,
-     "SW04": -1.56,
-     "SW05": 0.31,
-     "SW06N": -4.34,
-     "SW06S": -7.58,
-     "SW07": -3.42,
-     "SW08": -3.39,
-     "SW09": -1.65,
-     "SW10": -1.33,
-     "SW13": -3.54,
-     "SW14N": -6.1
+     "SW02": -2.66,
+     "SW03": -3.56,
+     "SW04": -1.71,
+     "SW05": 0.4,
+     "SW06N": -4.41,
+     "SW06S": -7.57,
+     "SW07": -3.62,
+     "SW08": -3.43,
+     "SW09": -1.19,
+     "SW10": -1.47,
+     "SW13": -3.8,
+     "SW14N": -5.63
     }
    }
   },
@@ -5435,7 +5441,7 @@
    "stations": 212,
    "raws": 132,
    "asos": 80,
-   "days": 24
+   "days": 25
   },
   "notes": [
    "GFS has handled high temperatures best over the last 30 days and AIGFS the worst; the blend now leans on the better performers.",
@@ -5447,7 +5453,7 @@
    "IFS has handled gusts best over the last 30 days and GFS the worst; the blend now leans on the better performers.",
    "Gusts in SW02 are off the most (too low). The stations there may sit in more or less sheltered spots than the model grid; local knowledge or an added station would help.",
    "Fewer than half of the observed critical wind/RH days had a W trigger out 1-3 days ahead; the gust or RH thresholds may be too strict for station winds.",
-   "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS); day-1 PSA gusts have run 0-4 mph low and minimum RH 0-4% high against them.",
+   "PSA-wide winds, humidity and temperatures are now also scored against 212 stations (132 RAWS, 80 ASOS/AWOS); day-1 PSA gusts have run 0-4 mph low and minimum RH 0-3% high against them.",
    "The published 7-Day matched observed fuel dryness 100% of the time and the automated forecast 100% - about even.",
    "SW03 averages a single station, so one bad reading moves the whole PSA."
   ],
@@ -5582,15 +5588,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-16T19Z",
-     "NBM 2026-12-16T19Z",
-     "NBM 2026-12-16T19Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z"
+     "NBM 2026-12-17T07Z",
+     "NBM 2026-12-17T07Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z"
     ],
-    "source": "NBM 2026-12-16T19Z"
+    "source": "NBM 2026-12-17T07Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -5605,15 +5611,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-16T19Z",
-     "NBM 2026-12-16T19Z",
-     "NBM 2026-12-16T19Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z"
+     "NBM 2026-12-17T07Z",
+     "NBM 2026-12-17T07Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z"
     ],
-    "source": "NBM 2026-12-16T19Z"
+    "source": "NBM 2026-12-17T07Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -5628,15 +5634,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z"
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z"
     ],
-    "source": "GFS 2026-12-16T12Z"
+    "source": "GFS 2026-12-17T06Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -5651,23 +5657,23 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-16T19Z",
-     "NBM 2026-12-16T19Z",
-     "NBM 2026-12-16T19Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z",
-     "GFS 2026-12-16T12Z"
+     "NBM 2026-12-17T07Z",
+     "NBM 2026-12-17T07Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z",
+     "GFS 2026-12-17T06Z"
     ],
-    "source": "NBM 2026-12-16T19Z",
+    "source": "NBM 2026-12-17T07Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-16T12Z"
+    "total_source": "GFS 2026-12-17T06Z"
    }
   },
-  "source": "NBM 2026-12-16T19Z",
+  "source": "NBM 2026-12-17T07Z",
   "featured": {
    "field": "gust",
-   "day": 5,
+   "day": 4,
    "caption": "Peak gusts on the first wind trigger day"
   }
  }
