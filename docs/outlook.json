@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-17T14:36Z",
+  "created": "2026-12-17T15:50Z",
   "models": [
    {
     "model": "AIFS",
@@ -32,7 +32,7 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-17T07Z"
+    "init": "2026-12-17T13Z"
    },
    {
     "model": "RAP",
@@ -40,7 +40,7 @@
    },
    {
     "model": "RRFS",
-    "init": "2026-12-17T06Z"
+    "init": "2026-12-17T12Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -3538,16 +3538,16 @@
     "all_triggers": [],
     "why": [
      "ERC 28.7 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 40.0 mph, min RH 14.5%) x2.2; slim crews/teams with fires going x1.1.",
-     "Chance of a significant fire: about 0.5%."
+     "Then season (winter) x0.35; slim crews/teams with fires going x1.1.",
+     "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 18,
-    "prob": 0.49,
-    "prob_raw": 0.49,
+    "prob": 0.22,
+    "prob_raw": 0.22,
     "ev": {
      "erc_pct": 18,
      "season": "winter",
-     "wind": true,
+     "wind": false,
      "burn": false,
      "dlp": 0,
      "storms_dry": false,
@@ -3561,10 +3561,6 @@
       [
        "season (winter)",
        0.35
-      ],
-      [
-       "critical wind (gust 40.0 mph, min RH 14.5%)",
-       2.2
       ],
       [
        "slim crews/teams with fires going",
@@ -4371,11 +4367,11 @@
     "personnel": 42
    }
   ],
-  "created": "2026-12-17T14:29Z"
+  "created": "2026-12-17T15:42Z"
  },
  "official": {
   "issued": "2026-12-16",
-  "fetched": "2026-12-17 07:29 UTC-07:00",
+  "fetched": "2026-12-17 08:42 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -4935,7 +4931,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-17 07:29 MST",
+  "checked": "2026-12-17 08:42 MST",
   "notes": [],
   "crews": {
    "pool": 11,
@@ -5274,7 +5270,7 @@
    "t3_pool": 0,
    "stress": 0,
    "level": "none",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "stale": false,
    "rows": [
     {
@@ -5379,7 +5375,7 @@
   "word": "critical"
  },
  "verification": {
-  "updated": "2026-12-17T14:36Z",
+  "updated": "2026-12-17T15:50Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -8371,15 +8367,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-17T07Z",
-     "NBM 2026-12-17T07Z",
+     "NBM 2026-12-17T13Z",
+     "NBM 2026-12-17T13Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z"
     ],
-    "source": "NBM 2026-12-17T07Z"
+    "source": "NBM 2026-12-17T13Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -8394,15 +8390,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-17T07Z",
-     "NBM 2026-12-17T07Z",
+     "NBM 2026-12-17T13Z",
+     "NBM 2026-12-17T13Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z"
     ],
-    "source": "NBM 2026-12-17T07Z"
+    "source": "NBM 2026-12-17T13Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -8440,20 +8436,20 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-17T07Z",
-     "NBM 2026-12-17T07Z",
+     "NBM 2026-12-17T13Z",
+     "NBM 2026-12-17T13Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z",
      "GFS 2026-12-17T06Z"
     ],
-    "source": "NBM 2026-12-17T07Z",
+    "source": "NBM 2026-12-17T13Z",
     "total": "maps/qpf_total.png",
     "total_source": "GFS 2026-12-17T06Z"
    }
   },
-  "source": "NBM 2026-12-17T07Z",
+  "source": "NBM 2026-12-17T13Z",
   "featured": {
    "field": "outlook",
    "day": 4,

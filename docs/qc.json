@@ -58,8 +58,8 @@
    "psa": "SW14N",
    "date": "2026-12-17",
    "var": "tmax",
-   "value": 29.0,
-   "reason": "29 vs 59 over its own last 7 days (no close neighbors to check)",
+   "value": 31.0,
+   "reason": "31 vs 59 over its own last 7 days (no close neighbors to check)",
    "kept": false,
    "neighbors": null,
    "nb": 0,
@@ -89,18 +89,6 @@
    "kept": false,
    "neighbors": null,
    "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "0E0",
-   "name": "Moriarty",
-   "psa": "SW11",
-   "date": "2026-12-17",
-   "var": "minrh",
-   "value": 80.66,
-   "reason": "81 vs 42 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 41.6,
    "net": "ASOS"
   },
   {
@@ -509,6 +497,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 37,
+ "n": 36,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

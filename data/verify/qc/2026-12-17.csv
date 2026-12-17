@@ -1,9 +1,8 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
 ALM,Alamogordo-White,SW09,2026-12-17,tmax,33.8,34 vs 57 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-17
-CNM,Carlsbad/Cavern Cty,SW14N,2026-12-17,tmax,29.0,29 vs 59 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-17
+CNM,Carlsbad/Cavern Cty,SW14N,2026-12-17,tmax,31.0,31 vs 59 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-17
 HMN,Holloman Afb,SW09,2026-12-17,tmax,32.0,32 vs 58 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-17
 PRC,Prescott/Love Fld,SW02,2026-12-17,tmax,29.0,29 vs 54 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-17
-0E0,Moriarty,SW11,2026-12-17,minrh,80.66,81 vs 42 at 4 nearby stations,False,41.6,ASOS,,2026-12-17
 CNM,Carlsbad/Cavern Cty,SW14N,2026-12-17,minrh,60.36,60 vs 19 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-17
 FLG,Flagstaff - Pulliam,SW05,2026-12-17,minrh,59.35,59 vs 17 at 3 nearby stations,False,17.3,ASOS,,2026-12-17
 INW,Winslow (Aut),SW04,2026-12-17,minrh,77.04,77 vs 30 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-17
