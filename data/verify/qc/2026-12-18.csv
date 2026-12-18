@@ -1,0 +1,9 @@
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+GCN,Grand Canyon Park,SW01,2026-12-18,tmax,19.0,19 vs 45 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-18
+HMN,Holloman Afb,SW09,2026-12-18,tmax,26.4,26 vs 55 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-18
+P33,Wilcox,SW06S,2026-12-18,tmax,35.6,36 vs 59 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-18
+PRC,Prescott/Love Fld,SW02,2026-12-18,tmax,30.0,30 vs 54 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-18
+SAD,Safford Municipal,SW06S,2026-12-18,tmax,33.0,33 vs 58 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-18
+0E0,Moriarty,SW11,2026-12-18,minrh,64.97,65 vs 27 at 4 nearby stations,False,27.4,ASOS,,2026-12-18
+GCN,Grand Canyon Park,SW01,2026-12-18,minrh,73.6,74 vs 30 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-18
+IFP,Bull Head City,SW02,2026-12-18,wind,34.52,35 vs 11 at 2 nearby stations,False,10.9,ASOS,,2026-12-18

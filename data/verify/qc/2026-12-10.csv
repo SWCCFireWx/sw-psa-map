@@ -1,3 +1,3 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-417103,The Bowl,SW12,2026-12-10,wind,0.0,same reading (0) 9 days in a row - sensor may be stuck,False,,RAWS,,2026-12-17
-291408,Sandia Lab,SW11,2026-12-10,precip,4.0,"4.00"" with every nearby station dry",False,0.0,RAWS,,2026-12-17
+417103,The Bowl,SW12,2026-12-10,wind,0.0,same reading (0) 8 days in a row - sensor may be stuck,False,,RAWS,,2026-12-18
+291408,Sandia Lab,SW11,2026-12-10,precip,4.0,"4.00"" with every nearby station dry",False,0.0,RAWS,,2026-12-18

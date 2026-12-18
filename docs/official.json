@@ -1,16 +1,11 @@
 {
- "issued": "2026-12-16",
- "fetched": "2026-12-17 11:05 UTC-07:00",
+ "issued": "2026-12-17",
+ "fetched": "2026-12-18 06:07 UTC-07:00",
  "psas": {
   "SW01": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -37,17 +32,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW02": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -74,17 +65,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW03": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -111,17 +98,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW04": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -148,17 +131,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW05": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -185,17 +164,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW06N": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -222,17 +197,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW06S": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -259,17 +230,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW07": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -296,17 +263,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW08": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -333,17 +296,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW09": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -370,17 +329,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW10": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -407,17 +362,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW11": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -444,17 +395,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW12": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -481,17 +428,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW13": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -518,17 +461,13 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ],
   "SW14N": [
    {
     "category": "green",
     "trigger": null,
-    "date": "2026-12-16"
-   },
-   {
-    "category": "green",
-    "trigger": null,
     "date": "2026-12-17"
    },
    {
@@ -555,7 +494,8 @@
     "category": "green",
     "trigger": null,
     "date": "2026-12-22"
-   }
+   },
+   null
   ]
  }
 }
