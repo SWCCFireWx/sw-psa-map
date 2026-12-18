@@ -2,42 +2,27 @@
  "checked": "2026-12-18",
  "flags": [
   {
-   "station": "SAD",
-   "name": "Safford Municipal",
-   "psa": "SW06S",
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
    "date": "2026-12-18",
    "var": "tmax",
-   "value": 33.0,
-   "reason": "33 vs 58 over its own last 7 days (no close neighbors to check)",
+   "value": 51.8,
+   "reason": "52 vs 32 at 2 nearby stations",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
+   "neighbors": 31.7,
    "net": "ASOS"
   },
   {
-   "station": "PRC",
-   "name": "Prescott/Love Fld",
-   "psa": "SW02",
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
    "date": "2026-12-18",
-   "var": "tmax",
-   "value": 30.0,
-   "reason": "30 vs 54 over its own last 7 days (no close neighbors to check)",
+   "var": "minrh",
+   "value": 9.57,
+   "reason": "10 vs 43 at 2 nearby stations",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-18",
-   "var": "tmax",
-   "value": 35.6,
-   "reason": "36 vs 59 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
+   "neighbors": 43.3,
    "net": "ASOS"
   },
   {
@@ -50,57 +35,6 @@
    "reason": "35 vs 11 at 2 nearby stations",
    "kept": false,
    "neighbors": 10.9,
-   "net": "ASOS"
-  },
-  {
-   "station": "HMN",
-   "name": "Holloman Afb",
-   "psa": "SW09",
-   "date": "2026-12-18",
-   "var": "tmax",
-   "value": 26.4,
-   "reason": "26 vs 55 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-18",
-   "var": "tmax",
-   "value": 19.0,
-   "reason": "19 vs 45 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-18",
-   "var": "minrh",
-   "value": 73.6,
-   "reason": "74 vs 30 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "0E0",
-   "name": "Moriarty",
-   "psa": "SW11",
-   "date": "2026-12-18",
-   "var": "minrh",
-   "value": 64.97,
-   "reason": "65 vs 27 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 27.4,
    "net": "ASOS"
   },
   {
@@ -520,6 +454,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 38,
+ "n": 33,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
