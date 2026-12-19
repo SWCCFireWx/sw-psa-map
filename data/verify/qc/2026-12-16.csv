@@ -1,2 +1,2 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-FHU,Fort Huachuca/Libby,SW06S,2026-12-16,gust,74.8,"gust spike far above the sustained wind (7 mph), like debris or a bird on the sensor",False,,ASOS,2026-12-18
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+FHU,Fort Huachuca/Libby,SW06S,2026-12-16,gust,74.8,"gust spike far above the sustained wind (7 mph), like debris or a bird on the sensor",False,,ASOS,,2026-12-19

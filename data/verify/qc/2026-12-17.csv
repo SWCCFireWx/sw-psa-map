@@ -1,5 +1,5 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-JTC,Springerville,SW08,2026-12-17,gust,11.51,gust below the sustained wind (14 mph),False,,ASOS,2026-12-18
-P08,Coolidge,SW06N,2026-12-17,gust,13.81,gust below the sustained wind (17 mph),False,,ASOS,2026-12-18
-FHU,Fort Huachuca/Libby,SW06S,2026-12-17,wind,41.43,41 vs 13 at 3 nearby stations,False,12.7,ASOS,2026-12-18
-FHU,Fort Huachuca/Libby,SW06S,2026-12-17,gust,74.8,75 vs 15 at 2 nearby stations,False,15.0,ASOS,2026-12-18
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+JTC,Springerville,SW08,2026-12-17,gust,11.51,gust below the sustained wind (14 mph),False,,ASOS,,2026-12-19
+P08,Coolidge,SW06N,2026-12-17,gust,13.81,gust below the sustained wind (17 mph),False,,ASOS,,2026-12-19
+FHU,Fort Huachuca/Libby,SW06S,2026-12-17,wind,41.43,41 vs 13 at 3 nearby stations,False,12.7,ASOS,,2026-12-19
+FHU,Fort Huachuca/Libby,SW06S,2026-12-17,gust,74.8,75 vs 15 at 2 nearby stations,False,15.0,ASOS,,2026-12-19

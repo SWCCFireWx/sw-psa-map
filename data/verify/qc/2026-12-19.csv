@@ -1,0 +1,5 @@
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+HMN,Holloman Afb,SW09,2026-12-19,tmax,28.6,29 vs 55 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19
+P33,Wilcox,SW06S,2026-12-19,tmax,33.8,34 vs 59 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19
+GCN,Grand Canyon Park,SW01,2026-12-19,minrh,77.42,77 vs 28 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19
+P33,Wilcox,SW06S,2026-12-19,minrh,59.5,60 vs 19 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19

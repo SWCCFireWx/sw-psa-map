@@ -1,40 +1,67 @@
 {
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "flags": [
   {
-   "station": "JTC",
-   "name": "Springerville",
-   "psa": "SW08",
-   "date": "2026-12-18",
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2026-12-19",
    "var": "tmax",
-   "value": 51.8,
-   "reason": "52 vs 32 at 2 nearby stations",
+   "value": 33.8,
+   "reason": "34 vs 59 over its own last 7 days (no close neighbors to check)",
    "kept": false,
-   "neighbors": 31.7,
+   "neighbors": null,
+   "nb": 0,
    "net": "ASOS"
   },
   {
-   "station": "JTC",
-   "name": "Springerville",
-   "psa": "SW08",
-   "date": "2026-12-18",
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2026-12-19",
    "var": "minrh",
-   "value": 9.57,
-   "reason": "10 vs 43 at 2 nearby stations",
+   "value": 59.5,
+   "reason": "60 vs 19 over its own last 7 days (no close neighbors to check)",
    "kept": false,
-   "neighbors": 43.3,
+   "neighbors": null,
+   "nb": 0,
    "net": "ASOS"
   },
   {
-   "station": "IFP",
-   "name": "Bull Head City",
-   "psa": "SW02",
-   "date": "2026-12-18",
-   "var": "wind",
-   "value": 34.52,
-   "reason": "35 vs 11 at 2 nearby stations",
+   "station": "HMN",
+   "name": "Holloman Afb",
+   "psa": "SW09",
+   "date": "2026-12-19",
+   "var": "tmax",
+   "value": 28.6,
+   "reason": "29 vs 55 over its own last 7 days (no close neighbors to check)",
    "kept": false,
-   "neighbors": 10.9,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "GCN",
+   "name": "Grand Canyon Park",
+   "psa": "SW01",
+   "date": "2026-12-19",
+   "var": "minrh",
+   "value": 77.42,
+   "reason": "77 vs 28 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "0E0",
+   "name": "Moriarty",
+   "psa": "SW11",
+   "date": "2026-12-18",
+   "var": "gust",
+   "value": 10.36,
+   "reason": "gust below the sustained wind (15 mph)",
+   "kept": false,
    "net": "ASOS"
   },
   {
@@ -113,7 +140,7 @@
    "date": "2026-12-15",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -135,7 +162,7 @@
    "date": "2026-12-14",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -157,7 +184,7 @@
    "date": "2026-12-13",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -274,7 +301,7 @@
    "date": "2026-12-11",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -285,7 +312,7 @@
    "date": "2026-12-10",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -331,51 +358,7 @@
    "date": "2026-12-09",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-12-08",
-   "var": "wind",
-   "value": 86.31,
-   "reason": "outside the possible range (0 to 70)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "psa": "SW06S",
-   "date": "2026-12-08",
-   "var": "gust",
-   "value": 16.11,
-   "reason": "gust below the sustained wind (86 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-08",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-12-08",
-   "var": "gust",
-   "value": 166.0,
-   "reason": "outside the possible range (0 to 100)",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   }
@@ -454,6 +437,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 33,
+ "n": 31,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

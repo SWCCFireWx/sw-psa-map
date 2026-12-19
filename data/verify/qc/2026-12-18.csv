@@ -1,4 +1,2 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-JTC,Springerville,SW08,2026-12-18,tmax,51.8,52 vs 32 at 2 nearby stations,False,31.7,ASOS,2026-12-18
-JTC,Springerville,SW08,2026-12-18,minrh,9.57,10 vs 43 at 2 nearby stations,False,43.3,ASOS,2026-12-18
-IFP,Bull Head City,SW02,2026-12-18,wind,34.52,35 vs 11 at 2 nearby stations,False,10.9,ASOS,2026-12-18
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+0E0,Moriarty,SW11,2026-12-18,gust,10.36,gust below the sustained wind (15 mph),False,,ASOS,,2026-12-19
