@@ -1,6 +1,6 @@
 {
  "run": {
-  "created": "2026-12-19T12:43Z",
+  "created": "2026-12-19T17:29Z",
   "models": [
    {
     "model": "AIFS",
@@ -8,7 +8,7 @@
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-19T00Z"
+    "init": "2026-12-19T06Z"
    },
    {
     "model": "AIGFS",
@@ -20,11 +20,11 @@
    },
    {
     "model": "GFS",
-    "init": "2026-12-19T06Z"
+    "init": "2026-12-19T12Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-19T06Z"
+    "init": "2026-12-19T12Z"
    },
    {
     "model": "IFS",
@@ -32,15 +32,15 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-19T07Z"
+    "init": "2026-12-19T13Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-19T09Z"
+    "init": "2026-12-19T15Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-19T06Z"
+    "init": "2026-12-19T12Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -1349,10 +1349,9 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "An active, windy pattern looks to set up over the next week. Today brings breezy afternoons over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over southern Arizona, southern New Mexico and west-central Arizona. Temperatures run a few degrees above normal. Tomorrow looks to bring gusts of 30 to 40 mph over west-central Arizona and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run well above normal.",
-  "Monday should bring gusts of 50 to 60 mph across the Southwest, afternoon humidity in the single digits to mid-teens over much of New Mexico, and a good chance of wetting rain over the Mogollon Rim. Temperatures run a few degrees above normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely.",
-  "Tuesday brings gusts over 50 mph across the Southwest, afternoon humidity in the low teens to mid-teens over southern Arizona and west-central Arizona, and a good chance of wetting rain over the northwest New Mexico mountains and the White Mountains and Gila. Temperatures run well below normal. Wednesday and Thursday look to bring gusts of 35 to 45 mph over parts of Arizona and New Mexico, afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico, and a good chance of wetting rain over the Sangre de Cristos.",
-  "Friday should bring gusts of 35 to 45 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees below normal. A cooling trend takes hold late in the period."
+  "An active, windy pattern looks to set up over the next week. Today brings breezy afternoons over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over southern New Mexico, west-central Arizona and southeast Arizona. Temperatures run a few degrees above normal. Tomorrow looks to bring gusts of 30 to 40 mph over west-central Arizona and afternoon humidity in the single digits to low teens over parts of Arizona and New Mexico. Temperatures run well above normal.",
+  "Monday should bring gusts of 50 to 60 mph across the Southwest, afternoon humidity in the single digits to mid-teens over much of New Mexico, and a few light showers over northern Arizona and central Arizona. Temperatures run near normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely. Tuesday brings gusts over 50 mph across the Southwest, afternoon humidity in the mid-teens over west-central Arizona, and a good chance of wetting rain over the White Mountains and Gila. Temperatures run well below normal.",
+  "Wednesday and Thursday look to bring gusts of 35 to 45 mph over parts of Arizona and New Mexico and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Friday should bring gusts of 35 to 45 mph over northern New Mexico, central New Mexico and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Temperatures run a few degrees below normal. A cooling trend takes hold late in the period."
  ],
  "fires": [
   {
@@ -1641,11 +1640,11 @@
     "personnel": 15
    }
   ],
-  "created": "2026-12-19T12:37Z"
+  "created": "2026-12-19T17:18Z"
  },
  "official": {
   "issued": "2026-12-18",
-  "fetched": "2026-12-19 05:37 UTC-07:00",
+  "fetched": "2026-12-19 10:19 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -2145,7 +2144,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-19 05:37 MST",
+  "checked": "2026-12-19 10:18 MST",
   "notes": [],
   "crews": {
    "pool": 11,
@@ -2589,7 +2588,7 @@
   "word": "critical"
  },
  "verification": {
-  "updated": "2026-12-19T12:43Z",
+  "updated": "2026-12-19T17:29Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -2989,7 +2988,7 @@
      },
      "SW02": {
       "mae": 4.16,
-      "bias": -2.88,
+      "bias": -2.87,
       "n": 36
      },
      "SW04": {
@@ -5581,15 +5580,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-19T07Z",
-     "NBM 2026-12-19T07Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z"
+     "NBM 2026-12-19T13Z",
+     "NBM 2026-12-19T13Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z"
     ],
-    "source": "NBM 2026-12-19T07Z"
+    "source": "NBM 2026-12-19T13Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -5604,15 +5603,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-19T07Z",
-     "NBM 2026-12-19T07Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z"
+     "NBM 2026-12-19T13Z",
+     "NBM 2026-12-19T13Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z"
     ],
-    "source": "NBM 2026-12-19T07Z"
+    "source": "NBM 2026-12-19T13Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -5627,15 +5626,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z"
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z"
     ],
-    "source": "GFS 2026-12-19T06Z"
+    "source": "GFS 2026-12-19T12Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -5650,23 +5649,23 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-19T07Z",
-     "NBM 2026-12-19T07Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z",
-     "GFS 2026-12-19T06Z"
+     "NBM 2026-12-19T13Z",
+     "NBM 2026-12-19T13Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z",
+     "GFS 2026-12-19T12Z"
     ],
-    "source": "NBM 2026-12-19T07Z",
+    "source": "NBM 2026-12-19T13Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-19T06Z"
+    "total_source": "GFS 2026-12-19T12Z"
    }
   },
-  "source": "NBM 2026-12-19T07Z",
+  "source": "NBM 2026-12-19T13Z",
   "featured": {
    "field": "rh",
-   "day": 0,
+   "day": 1,
    "caption": "Minimum RH on the driest day"
   }
  }

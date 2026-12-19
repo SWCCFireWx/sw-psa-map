@@ -2,55 +2,26 @@
  "checked": "2026-12-19",
  "flags": [
   {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
+   "station": "SRR",
+   "name": "Ruidoso Regional",
+   "psa": "SW12",
    "date": "2026-12-19",
    "var": "tmax",
-   "value": 33.8,
-   "reason": "34 vs 59 over its own last 7 days (no close neighbors to check)",
+   "value": 55.4,
+   "reason": "55 vs 32 at 2 nearby stations",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
+   "neighbors": 31.8,
    "net": "ASOS"
   },
   {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
+   "station": "4MR",
+   "name": "Melrose Gunary Ran",
+   "psa": "SW13",
    "date": "2026-12-19",
-   "var": "minrh",
-   "value": 59.5,
-   "reason": "60 vs 19 over its own last 7 days (no close neighbors to check)",
+   "var": "gust",
+   "value": 20.71,
+   "reason": "gust below the sustained wind (23 mph)",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "HMN",
-   "name": "Holloman Afb",
-   "psa": "SW09",
-   "date": "2026-12-19",
-   "var": "tmax",
-   "value": 28.6,
-   "reason": "29 vs 55 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-19",
-   "var": "minrh",
-   "value": 77.42,
-   "reason": "77 vs 28 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
    "net": "ASOS"
   },
   {
@@ -437,6 +408,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 31,
+ "n": 29,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

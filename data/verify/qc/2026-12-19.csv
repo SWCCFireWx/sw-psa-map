@@ -1,5 +1,3 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-HMN,Holloman Afb,SW09,2026-12-19,tmax,28.6,29 vs 55 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19
-P33,Wilcox,SW06S,2026-12-19,tmax,33.8,34 vs 59 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19
-GCN,Grand Canyon Park,SW01,2026-12-19,minrh,77.42,77 vs 28 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19
-P33,Wilcox,SW06S,2026-12-19,minrh,59.5,60 vs 19 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-19
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+4MR,Melrose Gunary Ran,SW13,2026-12-19,gust,20.71,gust below the sustained wind (23 mph),False,,ASOS,2026-12-19
+SRR,Ruidoso Regional,SW12,2026-12-19,tmax,55.4,55 vs 32 at 2 nearby stations,False,31.8,ASOS,2026-12-19
