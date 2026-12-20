@@ -1,6 +1,8 @@
 {
- "checked": "2026-12-19 10:18 MST",
- "notes": [],
+ "checked": "2026-12-20 05:43 MST",
+ "notes": [
+  "The crews spreadsheet was last updated 2026-12-16; it is not used until it is updated."
+ ],
  "crews": {
   "pool": 11,
   "available": 0,
@@ -8,7 +10,7 @@
   "out_of_area": 0,
   "pct": 0,
   "availability": "minimum",
-  "stress": 3,
+  "stress": 0,
   "by_kind": {
    "SWA Type 1 IHC": {
     "total": 20,
@@ -28,7 +30,7 @@
    }
   },
   "updated": "2026-12-16",
-  "stale": false,
+  "stale": true,
   "rows": [
    {
     "name": "Aravaipa",
@@ -439,6 +441,6 @@
    }
   ]
  },
- "stress": 3,
- "word": "critical"
+ "stress": 0,
+ "word": "none"
 }

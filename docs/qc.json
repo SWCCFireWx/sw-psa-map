@@ -1,16 +1,120 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "flags": [
   {
-   "station": "SRR",
-   "name": "Ruidoso Regional",
-   "psa": "SW12",
-   "date": "2026-12-19",
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2026-12-20",
    "var": "tmax",
-   "value": 55.4,
-   "reason": "55 vs 32 at 2 nearby stations",
+   "value": 32.0,
+   "reason": "32 vs 59 over its own last 7 days (no close neighbors to check)",
    "kept": false,
-   "neighbors": 31.8,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2026-12-20",
+   "var": "minrh",
+   "value": 74.42,
+   "reason": "74 vs 19 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "JTC",
+   "name": "Springerville",
+   "psa": "SW08",
+   "date": "2026-12-20",
+   "var": "minrh",
+   "value": 31.62,
+   "reason": "32 vs 63 at 2 nearby stations",
+   "kept": false,
+   "neighbors": 62.8,
+   "net": "ASOS"
+  },
+  {
+   "station": "HMN",
+   "name": "Holloman Afb",
+   "psa": "SW09",
+   "date": "2026-12-20",
+   "var": "tmax",
+   "value": 32.5,
+   "reason": "32 vs 55 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "HMN",
+   "name": "Holloman Afb",
+   "psa": "SW09",
+   "date": "2026-12-20",
+   "var": "minrh",
+   "value": 57.08,
+   "reason": "57 vs 14 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "GCN",
+   "name": "Grand Canyon Park",
+   "psa": "SW01",
+   "date": "2026-12-20",
+   "var": "tmax",
+   "value": 23.0,
+   "reason": "23 vs 49 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "GCN",
+   "name": "Grand Canyon Park",
+   "psa": "SW01",
+   "date": "2026-12-20",
+   "var": "minrh",
+   "value": 80.75,
+   "reason": "81 vs 21 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "FMN",
+   "name": "Farmington Regional",
+   "psa": "SW04",
+   "date": "2026-12-20",
+   "var": "minrh",
+   "value": 65.14,
+   "reason": "65 vs 22 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "ALM",
+   "name": "Alamogordo-White",
+   "psa": "SW09",
+   "date": "2026-12-20",
+   "var": "minrh",
+   "value": 55.11,
+   "reason": "55 vs 15 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
    "net": "ASOS"
   },
   {
@@ -23,6 +127,57 @@
    "reason": "gust below the sustained wind (23 mph)",
    "kept": false,
    "net": "ASOS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-19",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "292008",
+   "name": "Slaughter",
+   "psa": "SW08",
+   "date": "2026-12-18",
+   "var": "erc",
+   "value": 34.63,
+   "reason": "jumped +29 in a day while nearby stations changed +10",
+   "kept": false
+  },
+  {
+   "station": "291302",
+   "name": "Grants",
+   "psa": "SW07",
+   "date": "2026-12-18",
+   "var": "erc",
+   "value": 32.55,
+   "reason": "jumped +27 in a day while nearby stations changed +0",
+   "kept": false
+  },
+  {
+   "station": "21005",
+   "name": "Columbine",
+   "psa": "SW06S",
+   "date": "2026-12-18",
+   "var": "erc",
+   "value": 30.47,
+   "reason": "jumped +26 in a day while nearby stations changed +1",
+   "kept": false
+  },
+  {
+   "station": "20401",
+   "name": "Alpine",
+   "psa": "SW08",
+   "date": "2026-12-18",
+   "var": "erc",
+   "value": 34.86,
+   "reason": "jumped +10 in a day while nearby stations changed +29",
+   "kept": false
   },
   {
    "station": "0E0",
@@ -66,7 +221,7 @@
    "value": 41.43,
    "reason": "41 vs 13 at 3 nearby stations",
    "kept": false,
-   "neighbors": 12.7,
+   "neighbors": 13.0,
    "net": "ASOS"
   },
   {
@@ -298,40 +453,6 @@
    "kept": false,
    "neighbors": 0.0,
    "net": "RAWS"
-  },
-  {
-   "station": "LSB",
-   "name": "Lordsburg",
-   "psa": "SW09",
-   "date": "2026-12-09",
-   "var": "gust",
-   "value": 9.21,
-   "reason": "gust below the sustained wind (14 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "FMN",
-   "name": "Farmington Regional",
-   "psa": "SW04",
-   "date": "2026-12-09",
-   "var": "wind",
-   "value": 32.0,
-   "reason": "32 vs 6 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 6.0,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-09",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
   }
  ],
  "repeat": [
@@ -339,8 +460,8 @@
    "station": "417103",
    "name": "The Bowl",
    "var": "wind",
-   "days": 14,
-   "last": "2026-12-15",
+   "days": 15,
+   "last": "2026-12-19",
    "psa": "SW12"
   },
   {
@@ -400,6 +521,14 @@
    "psa": "SW11"
   },
   {
+   "station": "FMN",
+   "name": "Farmington Regional",
+   "var": "minrh",
+   "days": 3,
+   "last": "2026-12-20",
+   "psa": "SW04"
+  },
+  {
    "station": "RYN",
    "name": "Tucson/Ryan Fld",
    "var": "wind",
@@ -408,6 +537,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 29,
+ "n": 39,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

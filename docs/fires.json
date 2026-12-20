@@ -1,5 +1,5 @@
 {
- "created": "2026-12-19T17:18Z",
+ "created": "2026-12-20T12:43Z",
  "min_acres": 100.0,
  "counts": {
   "SW01": 0,
@@ -34,7 +34,7 @@
    "acres_24h": 0,
    "new_sig": false,
    "growing": false,
-   "days": 8
+   "days": 9
   }
  ],
  "psa_activity": {
@@ -237,6 +237,12 @@
   },
   {
    "date": "2026-12-19",
+   "sig_fires": 1,
+   "acres": 908,
+   "personnel": 15
+  },
+  {
+   "date": "2026-12-20",
    "sig_fires": 1,
    "acres": 908,
    "personnel": 15
