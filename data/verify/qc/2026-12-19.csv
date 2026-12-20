@@ -1,3 +1,3 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-4MR,Melrose Gunary Ran,SW13,2026-12-19,gust,20.71,gust below the sustained wind (23 mph),False,,ASOS,,2026-12-20
-417103,The Bowl,SW12,2026-12-19,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,,2026-12-20
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+4MR,Melrose Gunary Ran,SW13,2026-12-19,gust,20.71,gust below the sustained wind (23 mph),False,,ASOS,2026-12-20
+417103,The Bowl,SW12,2026-12-19,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-20

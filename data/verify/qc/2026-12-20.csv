@@ -1,10 +1,2 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-GCN,Grand Canyon Park,SW01,2026-12-20,tmax,23.0,23 vs 49 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
-HMN,Holloman Afb,SW09,2026-12-20,tmax,32.5,32 vs 55 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
-P33,Wilcox,SW06S,2026-12-20,tmax,32.0,32 vs 59 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
-ALM,Alamogordo-White,SW09,2026-12-20,minrh,55.11,55 vs 15 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
-FMN,Farmington Regional,SW04,2026-12-20,minrh,65.14,65 vs 22 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
-GCN,Grand Canyon Park,SW01,2026-12-20,minrh,80.75,81 vs 21 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
-HMN,Holloman Afb,SW09,2026-12-20,minrh,57.08,57 vs 14 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
-JTC,Springerville,SW08,2026-12-20,minrh,31.62,32 vs 63 at 2 nearby stations,False,62.8,ASOS,,2026-12-20
-P33,Wilcox,SW06S,2026-12-20,minrh,74.42,74 vs 19 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-20
+station,name,psa,date,var,value,reason,kept,neighbors,net,checked
+SRR,Ruidoso Regional,SW12,2026-12-20,tmax,57.0,57 vs 36 at 2 nearby stations,False,35.9,ASOS,2026-12-20

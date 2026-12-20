@@ -2,119 +2,15 @@
  "checked": "2026-12-20",
  "flags": [
   {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
+   "station": "SRR",
+   "name": "Ruidoso Regional",
+   "psa": "SW12",
    "date": "2026-12-20",
    "var": "tmax",
-   "value": 32.0,
-   "reason": "32 vs 59 over its own last 7 days (no close neighbors to check)",
+   "value": 57.0,
+   "reason": "57 vs 36 at 2 nearby stations",
    "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-20",
-   "var": "minrh",
-   "value": 74.42,
-   "reason": "74 vs 19 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "JTC",
-   "name": "Springerville",
-   "psa": "SW08",
-   "date": "2026-12-20",
-   "var": "minrh",
-   "value": 31.62,
-   "reason": "32 vs 63 at 2 nearby stations",
-   "kept": false,
-   "neighbors": 62.8,
-   "net": "ASOS"
-  },
-  {
-   "station": "HMN",
-   "name": "Holloman Afb",
-   "psa": "SW09",
-   "date": "2026-12-20",
-   "var": "tmax",
-   "value": 32.5,
-   "reason": "32 vs 55 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "HMN",
-   "name": "Holloman Afb",
-   "psa": "SW09",
-   "date": "2026-12-20",
-   "var": "minrh",
-   "value": 57.08,
-   "reason": "57 vs 14 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-20",
-   "var": "tmax",
-   "value": 23.0,
-   "reason": "23 vs 49 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-20",
-   "var": "minrh",
-   "value": 80.75,
-   "reason": "81 vs 21 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "FMN",
-   "name": "Farmington Regional",
-   "psa": "SW04",
-   "date": "2026-12-20",
-   "var": "minrh",
-   "value": 65.14,
-   "reason": "65 vs 22 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "ALM",
-   "name": "Alamogordo-White",
-   "psa": "SW09",
-   "date": "2026-12-20",
-   "var": "minrh",
-   "value": 55.11,
-   "reason": "55 vs 15 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
+   "neighbors": 35.9,
    "net": "ASOS"
   },
   {
@@ -521,14 +417,6 @@
    "psa": "SW11"
   },
   {
-   "station": "FMN",
-   "name": "Farmington Regional",
-   "var": "minrh",
-   "days": 3,
-   "last": "2026-12-20",
-   "psa": "SW04"
-  },
-  {
    "station": "RYN",
    "name": "Tucson/Ryan Fld",
    "var": "wind",
@@ -537,6 +425,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 39,
+ "n": 31,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
