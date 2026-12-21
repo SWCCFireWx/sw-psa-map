@@ -1,28 +1,27 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "flags": [
   {
-   "station": "SRR",
-   "name": "Ruidoso Regional",
+   "station": "417103",
+   "name": "The Bowl",
    "psa": "SW12",
    "date": "2026-12-20",
-   "var": "tmax",
-   "value": 57.0,
-   "reason": "57 vs 36 at 2 nearby stations",
+   "var": "wind",
+   "value": 0.0,
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
-   "neighbors": 35.9,
-   "net": "ASOS"
+   "net": "RAWS"
   },
   {
-   "station": "4MR",
-   "name": "Melrose Gunary Ran",
-   "psa": "SW13",
-   "date": "2026-12-19",
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-20",
    "var": "gust",
-   "value": 20.71,
-   "reason": "gust below the sustained wind (23 mph)",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
    "kept": false,
-   "net": "ASOS"
+   "net": "RAWS"
   },
   {
    "station": "417103",
@@ -36,124 +35,15 @@
    "net": "RAWS"
   },
   {
-   "station": "292008",
-   "name": "Slaughter",
-   "psa": "SW08",
-   "date": "2026-12-18",
-   "var": "erc",
-   "value": 34.63,
-   "reason": "jumped +29 in a day while nearby stations changed +10",
-   "kept": false
-  },
-  {
-   "station": "291302",
-   "name": "Grants",
-   "psa": "SW07",
-   "date": "2026-12-18",
-   "var": "erc",
-   "value": 32.55,
-   "reason": "jumped +27 in a day while nearby stations changed +0",
-   "kept": false
-  },
-  {
-   "station": "21005",
-   "name": "Columbine",
-   "psa": "SW06S",
-   "date": "2026-12-18",
-   "var": "erc",
-   "value": 30.47,
-   "reason": "jumped +26 in a day while nearby stations changed +1",
-   "kept": false
-  },
-  {
-   "station": "20401",
-   "name": "Alpine",
-   "psa": "SW08",
-   "date": "2026-12-18",
-   "var": "erc",
-   "value": 34.86,
-   "reason": "jumped +10 in a day while nearby stations changed +29",
-   "kept": false
-  },
-  {
-   "station": "0E0",
-   "name": "Moriarty",
-   "psa": "SW11",
-   "date": "2026-12-18",
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-19",
    "var": "gust",
-   "value": 10.36,
-   "reason": "gust below the sustained wind (15 mph)",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
    "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "P08",
-   "name": "Coolidge",
-   "psa": "SW06N",
-   "date": "2026-12-17",
-   "var": "gust",
-   "value": 13.81,
-   "reason": "gust below the sustained wind (17 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "JTC",
-   "name": "Springerville",
-   "psa": "SW08",
-   "date": "2026-12-17",
-   "var": "gust",
-   "value": 11.51,
-   "reason": "gust below the sustained wind (14 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "FHU",
-   "name": "Fort Huachuca/Libby",
-   "psa": "SW06S",
-   "date": "2026-12-17",
-   "var": "wind",
-   "value": 41.43,
-   "reason": "41 vs 13 at 3 nearby stations",
-   "kept": false,
-   "neighbors": 13.0,
-   "net": "ASOS"
-  },
-  {
-   "station": "FHU",
-   "name": "Fort Huachuca/Libby",
-   "psa": "SW06S",
-   "date": "2026-12-17",
-   "var": "gust",
-   "value": 74.8,
-   "reason": "75 vs 15 at 2 nearby stations",
-   "kept": false,
-   "neighbors": 15.0,
-   "net": "ASOS"
-  },
-  {
-   "station": "FHU",
-   "name": "Fort Huachuca/Libby",
-   "psa": "SW06S",
-   "date": "2026-12-16",
-   "var": "gust",
-   "value": 74.8,
-   "reason": "gust spike far above the sustained wind (7 mph), like debris or a bird on the sensor",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "AXX",
-   "name": "Angel Fire",
-   "psa": "SW10",
-   "date": "2026-12-15",
-   "var": "wind",
-   "value": 29.92,
-   "reason": "30 vs 8 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 7.5,
-   "net": "ASOS"
+   "net": "RAWS"
   },
   {
    "station": "417103",
@@ -167,15 +57,15 @@
    "net": "RAWS"
   },
   {
-   "station": "AVQ",
-   "name": "Tucson - Marana",
-   "psa": "SW06S",
-   "date": "2026-12-14",
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-15",
    "var": "gust",
-   "value": 11.51,
-   "reason": "gust below the sustained wind (15 mph)",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
    "kept": false,
-   "net": "ASOS"
+   "net": "RAWS"
   },
   {
    "station": "417103",
@@ -185,6 +75,17 @@
    "var": "wind",
    "value": 0.0,
    "reason": "same reading (0) 7 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-14",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -195,7 +96,7 @@
    "date": "2026-12-14",
    "var": "wind",
    "value": 37.0,
-   "reason": "37 vs 14 at 8 nearby stations",
+   "reason": "37 vs 14 at 6 nearby stations",
    "kept": false,
    "neighbors": 14.0
   },
@@ -207,6 +108,17 @@
    "var": "wind",
    "value": 0.0,
    "reason": "same reading (0) 7 days in a row - sensor may be stuck",
+   "kept": false,
+   "net": "RAWS"
+  },
+  {
+   "station": "417103",
+   "name": "The Bowl",
+   "psa": "SW12",
+   "date": "2026-12-13",
+   "var": "gust",
+   "value": 0.0,
+   "reason": "same reading (0) 6 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -228,7 +140,7 @@
    "date": "2026-12-13",
    "var": "wind",
    "value": 39.0,
-   "reason": "39 vs 16 at 7 nearby stations",
+   "reason": "39 vs 16 at 5 nearby stations",
    "kept": false,
    "neighbors": 16.0
   },
@@ -239,9 +151,9 @@
    "date": "2026-12-13",
    "var": "wind",
    "value": 60.0,
-   "reason": "60 vs 17 at 8 nearby stations",
+   "reason": "60 vs 16 at 6 nearby stations",
    "kept": false,
-   "neighbors": 16.5,
+   "neighbors": 15.5,
    "net": "RAWS"
   },
   {
@@ -251,22 +163,10 @@
    "date": "2026-12-13",
    "var": "gust",
    "value": 82.0,
-   "reason": "82 vs 28 at 8 nearby stations",
+   "reason": "82 vs 28 at 6 nearby stations",
    "kept": false,
    "neighbors": 28.5,
    "net": "RAWS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-12",
-   "var": "minrh",
-   "value": 65.27,
-   "reason": "65 vs 29 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 29.4,
-   "net": "ASOS"
   },
   {
    "station": "417103",
@@ -287,67 +187,32 @@
    "date": "2026-12-12",
    "var": "gust",
    "value": 0.0,
-   "reason": "0 vs 40 at 7 nearby stations",
+   "reason": "0 vs 39 at 6 nearby stations",
    "kept": false,
-   "neighbors": 40.0,
+   "neighbors": 39.0,
    "net": "RAWS"
   },
   {
-   "station": "417101",
-   "name": "Pinery",
+   "station": "417103",
+   "name": "The Bowl",
    "psa": "SW12",
-   "date": "2026-12-12",
+   "date": "2026-12-11",
    "var": "wind",
-   "value": 43.0,
-   "reason": "43 vs 19 at 7 nearby stations",
+   "value": 0.0,
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
-   "neighbors": 19.0,
    "net": "RAWS"
   },
   {
-   "station": "RTN",
-   "name": "Raton/Crews Fld",
+   "station": "291002",
+   "name": "Bartley",
    "psa": "SW10",
    "date": "2026-12-11",
    "var": "gust",
-   "value": 71.0,
-   "reason": "71 vs 33 at 8 nearby stations",
+   "value": 52.0,
+   "reason": "52 vs 15 at 4 nearby stations",
    "kept": false,
-   "neighbors": 33.1,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-11",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-10",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-12-10",
-   "var": "precip",
-   "value": 4.0,
-   "reason": "4.00\" with every nearby station dry",
-   "kept": false,
-   "neighbors": 0.0,
+   "neighbors": 15.0,
    "net": "RAWS"
   }
  ],
@@ -355,17 +220,17 @@
   {
    "station": "417103",
    "name": "The Bowl",
-   "var": "wind",
-   "days": 15,
-   "last": "2026-12-19",
+   "var": "gust",
+   "days": 16,
+   "last": "2026-12-20",
    "psa": "SW12"
   },
   {
    "station": "417103",
    "name": "The Bowl",
-   "var": "gust",
-   "days": 11,
-   "last": "2026-12-12",
+   "var": "wind",
+   "days": 16,
+   "last": "2026-12-20",
    "psa": "SW12"
   },
   {
@@ -425,6 +290,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 31,
+ "n": 19,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
