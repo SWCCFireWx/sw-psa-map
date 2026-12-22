@@ -1,4 +1,15 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-417103,The Bowl,SW12,2026-12-15,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,,2026-12-22
-AXX,Angel Fire,SW10,2026-12-15,wind,29.92,30 vs 8 at 8 nearby stations,False,7.5,ASOS,,2026-12-22
-417103,The Bowl,SW12,2026-12-15,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,,2026-12-22
+20115,Moss Basin,SW02,2026-12-15,erc,1.66,jumped -31 in a day while nearby stations changed +0,False,,,,2026-12-22
+20209,Flagstaff,SW05,2026-12-15,erc,0.41,jumped -25 in a day while nearby stations changed +0,False,,,,2026-12-22
+20606,Tonto Basin,SW06N,2026-12-15,erc,2.64,jumped -25 in a day while nearby stations changed +0,False,,,,2026-12-22
+21206,Sasabe,SW06S,2026-12-15,erc,3.24,jumped -26 in a day while nearby stations changed +0,False,,,,2026-12-22
+291302,Grants,SW07,2026-12-15,erc,0.0,jumped -32 in a day while nearby stations changed +0,False,,,,2026-12-22
+291501,Mountainair,SW11,2026-12-15,erc,0.0,jumped -24 in a day while nearby stations changed +0,False,,,,2026-12-22
+292702,Hachita Valley/Hatchett,SW09,2026-12-15,erc,0.87,jumped -31 in a day while nearby stations changed +0,False,,,,2026-12-22
+292903,Dripping Springs,SW09,2026-12-15,erc,0.43,jumped -36 in a day while nearby stations changed +0,False,,,,2026-12-22
+293101,Batdraw,SW14N,2026-12-15,erc,2.09,jumped -32 in a day while nearby stations changed +0,False,,,,2026-12-22
+418701,Cedar,SW13,2026-12-15,erc,0.94,jumped -26 in a day while nearby stations changed +0,False,,,,2026-12-22
+45801,Senator Wash,SW03,2026-12-15,erc,5.7,jumped -33 in a day while nearby stations changed +0,False,,,,2026-12-22
+293101,Batdraw,SW14N,2026-12-15,bi,9.38,jumped -32 in a day while nearby stations changed +0,False,,,,2026-12-22
+417103,The Bowl,SW12,2026-12-15,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,RAWS,,2026-12-22
+417103,The Bowl,SW12,2026-12-15,gust,0.0,same reading (0) 9 days in a row - sensor may be stuck,False,,RAWS,,2026-12-22
