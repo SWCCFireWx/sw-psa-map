@@ -1,6 +1,2 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-20401,Alpine,SW08,2026-12-18,erc,34.86,jumped +10 in a day while nearby stations changed +29,False,,,2026-12-20
-21005,Columbine,SW06S,2026-12-18,erc,30.47,jumped +26 in a day while nearby stations changed +1,False,,,2026-12-20
-291302,Grants,SW07,2026-12-18,erc,32.55,jumped +27 in a day while nearby stations changed +0,False,,,2026-12-20
-292008,Slaughter,SW08,2026-12-18,erc,34.63,jumped +29 in a day while nearby stations changed +10,False,,,2026-12-20
-0E0,Moriarty,SW11,2026-12-18,gust,10.36,gust below the sustained wind (15 mph),False,,ASOS,2026-12-20
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+0E0,Moriarty,SW11,2026-12-18,gust,10.36,gust below the sustained wind (15 mph),False,,ASOS,,2026-12-22

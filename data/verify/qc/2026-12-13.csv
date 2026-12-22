@@ -1,7 +1,7 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-20509,Stanton,SW02,2026-12-13,wind,39.0,39 vs 16 at 5 nearby stations,False,16.0,,2026-12-21
-291408,Sandia Lab,SW11,2026-12-13,gust,111.0,outside the possible range (0 to 100),False,,RAWS,2026-12-21
-20508,Humbug Creek,SW02,2026-12-13,wind,60.0,60 vs 16 at 6 nearby stations,False,15.5,RAWS,2026-12-21
-417103,The Bowl,SW12,2026-12-13,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,2026-12-21
-20508,Humbug Creek,SW02,2026-12-13,gust,82.0,82 vs 28 at 6 nearby stations,False,28.5,RAWS,2026-12-21
-417103,The Bowl,SW12,2026-12-13,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,2026-12-21
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+20509,Stanton,SW02,2026-12-13,wind,39.0,39 vs 16 at 7 nearby stations,False,16.0,,,2026-12-22
+291408,Sandia Lab,SW11,2026-12-13,gust,111.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-22
+20508,Humbug Creek,SW02,2026-12-13,wind,60.0,60 vs 17 at 8 nearby stations,False,16.5,RAWS,,2026-12-22
+417103,The Bowl,SW12,2026-12-13,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,RAWS,,2026-12-22
+20508,Humbug Creek,SW02,2026-12-13,gust,82.0,82 vs 28 at 8 nearby stations,False,28.5,RAWS,,2026-12-22
+417103,The Bowl,SW12,2026-12-13,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,,2026-12-22
