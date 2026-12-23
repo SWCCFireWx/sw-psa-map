@@ -1,16 +1,9 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-ALM,Alamogordo-White,SW09,2026-12-23,tmax,33.8,34 vs 59 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-CNM,Carlsbad/Cavern Cty,SW14N,2026-12-23,tmax,36.0,36 vs 65 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-FMN,Farmington Regional,SW04,2026-12-23,tmax,20.0,20 vs 45 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-GCN,Grand Canyon Park,SW01,2026-12-23,tmax,18.0,18 vs 54 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-HMN,Holloman Afb,SW09,2026-12-23,tmax,33.6,34 vs 60 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-LAM,Los Alamos,SW07,2026-12-23,tmax,19.2,19 vs 46 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-P33,Wilcox,SW06S,2026-12-23,tmax,33.8,34 vs 63 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-PAN,Payson,SW06N,2026-12-23,tmax,24.8,25 vs 55 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-PRC,Prescott/Love Fld,SW02,2026-12-23,tmax,24.0,24 vs 58 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-SAD,Safford Municipal,SW06S,2026-12-23,tmax,38.0,38 vs 63 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-SAF,Santa Fe Co. Muni,SW10,2026-12-23,tmax,14.0,14 vs 47 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-SRR,Ruidoso Regional,SW12,2026-12-23,tmax,19.6,20 vs 52 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-CMR,Williams,SW05,2026-12-23,minrh,71.69,72 vs 42 at 5 nearby stations,False,41.6,ASOS,,2026-12-23
-CNM,Carlsbad/Cavern Cty,SW14N,2026-12-23,minrh,72.41,72 vs 17 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-SAF,Santa Fe Co. Muni,SW10,2026-12-23,minrh,72.28,72 vs 20 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+CNM,Carlsbad/Cavern Cty,SW14N,2026-12-23,tmax,38.0,38 vs 65 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+GCN,Grand Canyon Park,SW01,2026-12-23,tmax,22.0,22 vs 54 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+LAM,Los Alamos,SW07,2026-12-23,tmax,20.3,20 vs 46 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+P33,Wilcox,SW06S,2026-12-23,tmax,37.4,37 vs 63 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+PAN,Payson,SW06N,2026-12-23,tmax,32.0,32 vs 55 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+PRC,Prescott/Love Fld,SW02,2026-12-23,tmax,30.0,30 vs 58 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+SAF,Santa Fe Co. Muni,SW10,2026-12-23,tmax,19.0,19 vs 47 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+SAF,Santa Fe Co. Muni,SW10,2026-12-23,minrh,64.48,64 vs 20 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23

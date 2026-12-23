@@ -1,26 +1,26 @@
 {
  "run": {
-  "created": "2026-12-23T14:13Z",
+  "created": "2026-12-23T19:29Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-23T00Z"
+    "init": "2026-12-23T12Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-23T06Z"
+    "init": "2026-12-23T12Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-23T06Z"
+    "init": "2026-12-23T12Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-23T06Z"
+    "init": "2026-12-23T12Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-23T06Z"
+    "init": "2026-12-23T12Z"
    },
    {
     "model": "HRRR",
@@ -32,15 +32,15 @@
    },
    {
     "model": "NBM",
-    "init": "2026-12-23T07Z"
+    "init": "2026-12-23T13Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-23T09Z"
+    "init": "2026-12-23T15Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-23T06Z"
+    "init": "2026-12-23T12Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -295,7 +295,7 @@
     "all_triggers": [],
     "why": [
      "ERC 22 (fcst) is about the 8th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 41.9 mph, min RH 6.6%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 41.9 mph, min RH 7.0%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 8,
@@ -320,7 +320,7 @@
        0.35
       ],
       [
-       "critical wind (gust 41.9 mph, min RH 6.6%)",
+       "critical wind (gust 41.9 mph, min RH 7.0%)",
        2.2
       ]
      ]
@@ -464,11 +464,11 @@
     "all_triggers": [],
     "why": [
      "ERC 30.1 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 32.3 mph, min RH 12.1%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 32.3 mph, min RH 10.3%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 16,
-    "prob": 0.43,
+    "prob": 0.42,
     "prob_raw": 0.43,
     "ev": {
      "erc_pct": 16,
@@ -489,7 +489,7 @@
        0.35
       ],
       [
-       "critical wind (gust 32.3 mph, min RH 12.1%)",
+       "critical wind (gust 32.3 mph, min RH 10.3%)",
        2.2
       ]
      ]
@@ -536,7 +536,7 @@
     "all_triggers": [],
     "why": [
      "ERC 31.5 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 32.4 mph, min RH 11.7%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 33.6 mph, min RH 11.6%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 9,
@@ -561,7 +561,7 @@
        0.35
       ],
       [
-       "critical wind (gust 32.4 mph, min RH 11.7%)",
+       "critical wind (gust 33.6 mph, min RH 11.6%)",
        2.2
       ]
      ]
@@ -1080,7 +1080,7 @@
     "all_triggers": [],
     "why": [
      "ERC 8.1 (fcst) is about the 6th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 32.8 mph, min RH 10.8%) x2.2.",
+     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 32.8 mph, min RH 11.1%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 6,
@@ -1109,7 +1109,7 @@
        0.8
       ],
       [
-       "critical wind (gust 32.8 mph, min RH 10.8%)",
+       "critical wind (gust 32.8 mph, min RH 11.1%)",
        2.2
       ]
      ]
@@ -1275,7 +1275,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 8,
-    "prob": 0.17,
+    "prob": 0.16,
     "prob_raw": 0.17,
     "ev": {
      "erc_pct": 8,
@@ -1504,7 +1504,7 @@
     "all_triggers": [],
     "why": [
      "ERC 18.9 (fcst) is about the 8th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 34.1 mph, min RH 10.6%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 34.1 mph, min RH 11.6%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 8,
@@ -1529,7 +1529,7 @@
        0.35
       ],
       [
-       "critical wind (gust 34.1 mph, min RH 10.6%)",
+       "critical wind (gust 34.1 mph, min RH 11.6%)",
        2.2
       ]
      ]
@@ -1673,7 +1673,7 @@
     "all_triggers": [],
     "why": [
      "ERC 28.7 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 38.4 mph, min RH 8.3%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 38.4 mph, min RH 7.5%) x2.2.",
      "Chance of a significant fire: about 0.5%."
     ],
     "erc_pct": 22,
@@ -1698,7 +1698,7 @@
        0.35
       ],
       [
-       "critical wind (gust 38.4 mph, min RH 8.3%)",
+       "critical wind (gust 38.4 mph, min RH 7.5%)",
        2.2
       ]
      ]
@@ -1782,7 +1782,7 @@
      "Chance of a significant fire: about 0.1%."
     ],
     "erc_pct": 2,
-    "prob": 0.15,
+    "prob": 0.14,
     "prob_raw": 0.15,
     "ev": {
      "erc_pct": 2,
@@ -2211,7 +2211,7 @@
     "all_triggers": [],
     "why": [
      "ERC 12.6 (fcst) is about the 4th percentile: about 0.4% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 34.5 mph, min RH 11.6%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 33.7 mph, min RH 11.4%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 4,
@@ -2236,7 +2236,7 @@
        0.35
       ],
       [
-       "critical wind (gust 34.5 mph, min RH 11.6%)",
+       "critical wind (gust 33.7 mph, min RH 11.4%)",
        2.2
       ]
      ]
@@ -2252,7 +2252,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 5,
-    "prob": 0.16,
+    "prob": 0.15,
     "prob_raw": 0.16,
     "ev": {
      "erc_pct": 5,
@@ -2285,7 +2285,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 5,
-    "prob": 0.16,
+    "prob": 0.15,
     "prob_raw": 0.16,
     "ev": {
      "erc_pct": 5,
@@ -2384,16 +2384,16 @@
     "all_triggers": [],
     "why": [
      "ERC 21.7 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Then season (winter) x0.35; critical wind (gust 35.2 mph, min RH 13.7%) x2.2.",
+     "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 7,
-    "prob": 0.16,
-    "prob_raw": 0.16,
+    "prob": 0.36,
+    "prob_raw": 0.36,
     "ev": {
      "erc_pct": 7,
      "season": "winter",
-     "wind": false,
+     "wind": true,
      "burn": false,
      "dlp": 0,
      "storms_dry": false,
@@ -2407,6 +2407,10 @@
       [
        "season (winter)",
        0.35
+      ],
+      [
+       "critical wind (gust 35.2 mph, min RH 13.7%)",
+       2.2
       ]
      ]
     }
@@ -2551,40 +2555,7 @@
     "all_triggers": [],
     "why": [
      "ERC 0 (fcst) is about the 0th percentile: about 0.4% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.1%."
-    ],
-    "erc_pct": 0,
-    "prob": 0.14,
-    "prob_raw": 0.14,
-    "ev": {
-     "erc_pct": 0,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 0th pct)",
-       0.4
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 0 (fcst) is about the 0th percentile: about 0.4% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 28.1 mph, min RH 12.3%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 34.1 mph, min RH 14.9%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 0,
@@ -2609,7 +2580,44 @@
        0.35
       ],
       [
-       "critical wind (gust 28.1 mph, min RH 12.3%)",
+       "critical wind (gust 34.1 mph, min RH 14.9%)",
+       2.2
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 0 (fcst) is about the 0th percentile: about 0.4% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 28.1 mph, min RH 13.8%) x2.2.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 0,
+    "prob": 0.3,
+    "prob_raw": 0.31,
+    "ev": {
+     "erc_pct": 0,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 0th pct)",
+       0.4
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 28.1 mph, min RH 13.8%)",
        2.2
       ]
      ]
@@ -2693,7 +2701,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 5,
-    "prob": 0.16,
+    "prob": 0.15,
     "prob_raw": 0.16,
     "ev": {
      "erc_pct": 5,
@@ -2755,7 +2763,7 @@
     "all_triggers": [],
     "why": [
      "ERC 17.6 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 34.2 mph, min RH 13.6%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 34.5 mph, min RH 14.3%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 7,
@@ -2780,7 +2788,7 @@
        0.35
       ],
       [
-       "critical wind (gust 34.2 mph, min RH 13.6%)",
+       "critical wind (gust 34.5 mph, min RH 14.3%)",
        2.2
       ]
      ]
@@ -2829,7 +2837,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 8,
-    "prob": 0.17,
+    "prob": 0.16,
     "prob_raw": 0.17,
     "ev": {
      "erc_pct": 8,
@@ -2862,7 +2870,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 8,
-    "prob": 0.17,
+    "prob": 0.16,
     "prob_raw": 0.17,
     "ev": {
      "erc_pct": 8,
@@ -2895,7 +2903,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 8,
-    "prob": 0.17,
+    "prob": 0.16,
     "prob_raw": 0.17,
     "ev": {
      "erc_pct": 8,
@@ -2959,11 +2967,11 @@
     "all_triggers": [],
     "why": [
      "ERC 6.2 (fcst) is about the 3rd percentile: about 0.4% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 41.5 mph, min RH 9.9%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 41.5 mph, min RH 10.9%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 3,
-    "prob": 0.33,
+    "prob": 0.32,
     "prob_raw": 0.33,
     "ev": {
      "erc_pct": 3,
@@ -2984,7 +2992,7 @@
        0.35
       ],
       [
-       "critical wind (gust 41.5 mph, min RH 9.9%)",
+       "critical wind (gust 41.5 mph, min RH 10.9%)",
        2.2
       ]
      ]
@@ -2996,11 +3004,11 @@
     "all_triggers": [],
     "why": [
      "ERC 6.2 (fcst) is about the 3rd percentile: about 0.4% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 37.5 mph, min RH 9.3%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 38.8 mph, min RH 10.0%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 3,
-    "prob": 0.33,
+    "prob": 0.32,
     "prob_raw": 0.33,
     "ev": {
      "erc_pct": 3,
@@ -3021,7 +3029,7 @@
        0.35
       ],
       [
-       "critical wind (gust 37.5 mph, min RH 9.3%)",
+       "critical wind (gust 38.8 mph, min RH 10.0%)",
        2.2
       ]
      ]
@@ -3037,7 +3045,7 @@
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 3,
-    "prob": 0.33,
+    "prob": 0.32,
     "prob_raw": 0.33,
     "ev": {
      "erc_pct": 3,
@@ -3103,11 +3111,11 @@
     "all_triggers": [],
     "why": [
      "ERC 7.5 (fcst) is about the 3rd percentile: about 0.4% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 41.1 mph, min RH 12.9%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 41.1 mph, min RH 10.8%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 3,
-    "prob": 0.33,
+    "prob": 0.32,
     "prob_raw": 0.33,
     "ev": {
      "erc_pct": 3,
@@ -3128,7 +3136,7 @@
        0.35
       ],
       [
-       "critical wind (gust 41.1 mph, min RH 12.9%)",
+       "critical wind (gust 41.1 mph, min RH 10.8%)",
        2.2
       ]
      ]
@@ -3144,7 +3152,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 5,
-    "prob": 0.16,
+    "prob": 0.15,
     "prob_raw": 0.16,
     "ev": {
      "erc_pct": 5,
@@ -3241,7 +3249,7 @@
     "all_triggers": [],
     "why": [
      "ERC 18 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 36.9 mph, min RH 13.4%) x2.2.",
+     "Then season (winter) x0.35; critical wind (gust 37.8 mph, min RH 13.5%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 7,
@@ -3266,7 +3274,7 @@
        0.35
       ],
       [
-       "critical wind (gust 36.9 mph, min RH 13.4%)",
+       "critical wind (gust 37.8 mph, min RH 13.5%)",
        2.2
       ]
      ]
@@ -3315,7 +3323,7 @@
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 8,
-    "prob": 0.17,
+    "prob": 0.16,
     "prob_raw": 0.17,
     "ev": {
      "erc_pct": 8,
@@ -3449,7 +3457,7 @@
     "all_triggers": [],
     "why": [
      "ERC 23.5 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 32.5 mph, min RH 10.5%) x2.2.",
+     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 31.6 mph, min RH 10.9%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 9,
@@ -3478,7 +3486,7 @@
        0.8
       ],
       [
-       "critical wind (gust 32.5 mph, min RH 10.5%)",
+       "critical wind (gust 31.6 mph, min RH 10.9%)",
        2.2
       ]
      ]
@@ -3490,7 +3498,7 @@
     "all_triggers": [],
     "why": [
      "ERC 25.8 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 30.9 mph, min RH 10.8%) x2.2.",
+     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 35.7 mph, min RH 10.8%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 10,
@@ -3519,7 +3527,7 @@
        0.8
       ],
       [
-       "critical wind (gust 30.9 mph, min RH 10.8%)",
+       "critical wind (gust 35.7 mph, min RH 10.8%)",
        2.2
       ]
      ]
@@ -3677,8 +3685,8 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "An active, windy pattern looks to set up over the next week. Today and tomorrow bring gusts of 35 to 45 mph over parts of Arizona and New Mexico and afternoon humidity in the single digits to mid-teens over much of Arizona, southern New Mexico and the White Mountains and Gila. Temperatures run well below normal. Friday and Saturday look to bring gusts of 40 to 50 mph over northern New Mexico and southern New Mexico and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal.",
-  "Sunday should bring gusts of 30 to 40 mph over the northeast New Mexico plains and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Monday brings gusts of 35 to 45 mph over southern New Mexico and southeast Arizona and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico. Tuesday looks to bring gusts of 30 to 40 mph over west-central Arizona. Temperatures trend warmer late in the period."
+  "An active, windy pattern looks to set up over the next week. Afternoon humidity stays low much of the week, mostly in the single digits to mid-teens across the Southwest. Today and tomorrow bring gusts of 35 to 45 mph over parts of Arizona and New Mexico. Temperatures run well below normal. Friday and Saturday look to bring gusts of 40 to 50 mph over northern New Mexico and southern New Mexico. Temperatures run near normal. Sunday should bring gusts of 30 to 40 mph over the northeast New Mexico plains. Monday brings gusts of 35 to 45 mph over southern New Mexico and southeast Arizona.",
+  "Tuesday looks to bring gusts of 30 to 40 mph over west-central Arizona. Temperatures trend warmer late in the period."
  ],
  "fires": [
   {
@@ -3991,11 +3999,11 @@
     "personnel": 15
    }
   ],
-  "created": "2026-12-23T14:07Z"
+  "created": "2026-12-23T19:20Z"
  },
  "official": {
   "issued": "2026-12-22",
-  "fetched": "2026-12-23 07:07 UTC-07:00",
+  "fetched": "2026-12-23 12:20 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -4008,11 +4016,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW02": [
     {
@@ -4025,11 +4053,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW03": [
     {
@@ -4042,11 +4090,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW04": [
     {
@@ -4059,11 +4127,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW05": [
     {
@@ -4076,11 +4164,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW06N": [
     {
@@ -4093,11 +4201,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW06S": [
     {
@@ -4110,11 +4238,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW07": [
     {
@@ -4127,11 +4275,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW08": [
     {
@@ -4144,11 +4312,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW09": [
     {
@@ -4161,11 +4349,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW10": [
     {
@@ -4178,11 +4386,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW11": [
     {
@@ -4195,11 +4423,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW12": [
     {
@@ -4212,11 +4460,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW13": [
     {
@@ -4229,11 +4497,31 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ],
    "SW14N": [
     {
@@ -4246,16 +4534,36 @@
      "trigger": null,
      "date": "2026-12-23"
     },
-    null,
-    null,
-    null,
-    null,
-    null
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-24"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-25"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-26"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-27"
+    },
+    {
+     "category": "green",
+     "trigger": null,
+     "date": "2026-12-28"
+    }
    ]
   }
  },
  "resources": {
-  "checked": "2026-12-23 07:07 MST",
+  "checked": "2026-12-23 12:20 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-12-16; it is not used until it is updated.",
    "The teams spreadsheet was last updated 2026-12-17; it is not used until it is updated."
@@ -4702,7 +5010,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-23T14:13Z",
+  "updated": "2026-12-23T19:29Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -6386,7 +6694,7 @@
    ]
   },
   "official": {
-   "n": 1650,
+   "n": 1725,
    "agree": 100,
    "raised": 0,
    "lowered": 5,
@@ -7705,15 +8013,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-23T07Z",
-     "NBM 2026-12-23T07Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z"
+     "NBM 2026-12-23T13Z",
+     "NBM 2026-12-23T13Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z"
     ],
-    "source": "NBM 2026-12-23T07Z"
+    "source": "NBM 2026-12-23T13Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -7728,15 +8036,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-23T07Z",
-     "NBM 2026-12-23T07Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z"
+     "NBM 2026-12-23T13Z",
+     "NBM 2026-12-23T13Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z"
     ],
-    "source": "NBM 2026-12-23T07Z"
+    "source": "NBM 2026-12-23T13Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -7751,15 +8059,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z"
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z"
     ],
-    "source": "GFS 2026-12-23T06Z"
+    "source": "GFS 2026-12-23T12Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -7774,20 +8082,20 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-23T07Z",
-     "NBM 2026-12-23T07Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z",
-     "GFS 2026-12-23T06Z"
+     "NBM 2026-12-23T13Z",
+     "NBM 2026-12-23T13Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z",
+     "GFS 2026-12-23T12Z"
     ],
-    "source": "NBM 2026-12-23T07Z",
+    "source": "NBM 2026-12-23T13Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-23T06Z"
+    "total_source": "GFS 2026-12-23T12Z"
    }
   },
-  "source": "NBM 2026-12-23T07Z",
+  "source": "NBM 2026-12-23T13Z",
   "featured": {
    "field": "rh",
    "day": 1,
