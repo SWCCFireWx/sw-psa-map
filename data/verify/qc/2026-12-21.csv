@@ -1,3 +1,3 @@
 station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-417103,The Bowl,SW12,2026-12-21,wind,0.0,0 vs 23 at 7 nearby stations,False,23.0,RAWS,,2026-12-22
-INW,Winslow (Aut),SW04,2026-12-21,wind,42.58,43 vs 15 at 8 nearby stations,False,15.0,ASOS,,2026-12-22
+417103,The Bowl,SW12,2026-12-21,wind,0.0,0 vs 23 at 7 nearby stations,False,23.0,RAWS,,2026-12-23
+INW,Winslow (Aut),SW04,2026-12-21,wind,42.58,43 vs 15 at 8 nearby stations,False,15.0,ASOS,,2026-12-23
