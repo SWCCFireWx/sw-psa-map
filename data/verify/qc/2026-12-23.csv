@@ -1,9 +1,6 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-CNM,Carlsbad/Cavern Cty,SW14N,2026-12-23,tmax,38.0,38 vs 65 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-GCN,Grand Canyon Park,SW01,2026-12-23,tmax,22.0,22 vs 54 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-LAM,Los Alamos,SW07,2026-12-23,tmax,20.3,20 vs 46 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-P33,Wilcox,SW06S,2026-12-23,tmax,37.4,37 vs 63 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-PAN,Payson,SW06N,2026-12-23,tmax,32.0,32 vs 55 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-PRC,Prescott/Love Fld,SW02,2026-12-23,tmax,30.0,30 vs 58 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-SAF,Santa Fe Co. Muni,SW10,2026-12-23,tmax,19.0,19 vs 47 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
-SAF,Santa Fe Co. Muni,SW10,2026-12-23,minrh,64.48,64 vs 20 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2026-12-23
+station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
+418701,Cedar,SW13,2026-12-23,tmax,32.0,32 vs 56 over its own last 7 days (no close neighbors to check),False,,0.0,,2026-12-24
+291301,Brushy Mountain,SW07,2026-12-23,minrh,74.0,74 vs 44 at 8 nearby stations,False,43.5,,RAWS,2026-12-24
+293004,Cosmic,SW12,2026-12-23,minrh,81.0,81 vs 32 at 8 nearby stations,False,32.0,,RAWS,2026-12-24
+417103,The Bowl,SW12,2026-12-23,minrh,10.0,10 vs 42 at 8 nearby stations,False,42.5,,RAWS,2026-12-24
+417103,The Bowl,SW12,2026-12-23,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-24

@@ -1,9 +1,9 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-21005,Columbine,SW06S,2026-12-22,minrh,90.0,90 vs 32 at 7 nearby stations,False,32.0,,,2026-12-23
-291408,Sandia Lab,SW11,2026-12-22,gust,90.0,"gust spike far above the sustained wind (14 mph), like debris or a bird on the sensor",False,,RAWS,,2026-12-23
-417103,The Bowl,SW12,2026-12-22,gust,148.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-23
-21207,Rincon,SW06S,2026-12-22,minrh,75.0,75 vs 25 at 7 nearby stations,False,25.0,RAWS,,2026-12-23
-21208,Scout Camp,SW06S,2026-12-22,minrh,53.0,53 vs 20 at 6 nearby stations,False,19.8,RAWS,,2026-12-23
-21302,Hopkins,SW06S,2026-12-22,minrh,66.0,66 vs 32 at 8 nearby stations,False,32.1,RAWS,,2026-12-23
-293004,Cosmic,SW12,2026-12-22,minrh,78.0,78 vs 40 at 8 nearby stations,False,39.5,RAWS,,2026-12-23
-417103,The Bowl,SW12,2026-12-22,wind,0.0,0 vs 28 at 7 nearby stations,False,28.0,RAWS,,2026-12-23
+station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
+21005,Columbine,SW06S,2026-12-22,minrh,90.0,90 vs 32 at 7 nearby stations,False,32.0,,,2026-12-24
+291408,Sandia Lab,SW11,2026-12-22,gust,90.0,"gust spike far above the sustained wind (14 mph), like debris or a bird on the sensor",False,,,RAWS,2026-12-24
+417103,The Bowl,SW12,2026-12-22,gust,148.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-24
+21207,Rincon,SW06S,2026-12-22,minrh,75.0,75 vs 25 at 7 nearby stations,False,25.0,,RAWS,2026-12-24
+21208,Scout Camp,SW06S,2026-12-22,minrh,53.0,53 vs 20 at 6 nearby stations,False,19.8,,RAWS,2026-12-24
+21302,Hopkins,SW06S,2026-12-22,minrh,66.0,66 vs 32 at 8 nearby stations,False,32.1,,RAWS,2026-12-24
+293004,Cosmic,SW12,2026-12-22,minrh,78.0,78 vs 40 at 8 nearby stations,False,39.5,,RAWS,2026-12-24
+417103,The Bowl,SW12,2026-12-22,wind,0.0,0 vs 28 at 7 nearby stations,False,28.0,,RAWS,2026-12-24

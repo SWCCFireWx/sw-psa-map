@@ -1,6 +1,6 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
-HII,Lake Havasu City,SW02,2026-12-20,gust,11.51,gust below the sustained wind (15 mph),False,,ASOS,,2026-12-23
-SOW,Show Low Municipal,SW05,2026-12-20,gust,16.11,gust below the sustained wind (17 mph),False,,ASOS,,2026-12-23
-ATS,Artesia,SW14N,2026-12-20,gust,14.0,gust below the sustained wind (15 mph),False,,ASOS,,2026-12-23
-417103,The Bowl,SW12,2026-12-20,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,RAWS,,2026-12-23
-417103,The Bowl,SW12,2026-12-20,gust,0.0,same reading (0) 8 days in a row - sensor may be stuck,False,,RAWS,,2026-12-23
+station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
+HII,Lake Havasu City,SW02,2026-12-20,gust,11.51,gust below the sustained wind (15 mph),False,,,ASOS,2026-12-24
+SOW,Show Low Municipal,SW05,2026-12-20,gust,16.11,gust below the sustained wind (17 mph),False,,,ASOS,2026-12-24
+ATS,Artesia,SW14N,2026-12-20,gust,14.0,gust below the sustained wind (15 mph),False,,,ASOS,2026-12-24
+417103,The Bowl,SW12,2026-12-20,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-24
+417103,The Bowl,SW12,2026-12-20,gust,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,,RAWS,2026-12-24
