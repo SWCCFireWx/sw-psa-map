@@ -1,7 +1,7 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-291408,Sandia Lab,SW11,2026-12-18,gust,158.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-24
-0E0,Moriarty,SW11,2026-12-18,gust,10.36,gust below the sustained wind (15 mph),False,,,ASOS,2026-12-24
-293101,Batdraw,SW14N,2026-12-18,wind,37.0,37 vs 14 at 7 nearby stations,False,14.0,,RAWS,2026-12-24
-417103,The Bowl,SW12,2026-12-18,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-24
-IFP,Bull Head City,SW02,2026-12-18,wind,34.52,35 vs 12 at 8 nearby stations,False,12.5,,ASOS,2026-12-24
-417103,The Bowl,SW12,2026-12-18,gust,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,,RAWS,2026-12-24
+291408,Sandia Lab,SW11,2026-12-18,gust,158.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-25
+0E0,Moriarty,SW11,2026-12-18,gust,10.36,gust below the sustained wind (15 mph),False,,,ASOS,2026-12-25
+293101,Batdraw,SW14N,2026-12-18,wind,37.0,37 vs 14 at 7 nearby stations,False,14.0,,RAWS,2026-12-25
+417103,The Bowl,SW12,2026-12-18,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-25
+IFP,Bull Head City,SW02,2026-12-18,wind,34.52,35 vs 12 at 8 nearby stations,False,12.5,,ASOS,2026-12-25
+417103,The Bowl,SW12,2026-12-18,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,,RAWS,2026-12-25

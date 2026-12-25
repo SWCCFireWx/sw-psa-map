@@ -1,9 +1,4 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-21005,Columbine,SW06S,2026-12-24,tmax,33.0,33 vs 56 over its own last 7 days (no close neighbors to check),False,,0.0,,2026-12-24
-293101,Batdraw,SW14N,2026-12-24,erc,0.0,jumped -38 in a day while nearby stations changed +0,False,,,,2026-12-24
-293104,Caprock,SW14N,2026-12-24,erc,29.9,jumped -5 in a day while nearby stations changed -22,False,,,,2026-12-24
-ATS,Artesia,SW14N,2026-12-24,gust,12.66,gust below the sustained wind (16 mph),False,,,ASOS,2026-12-24
-LAM,Los Alamos,SW07,2026-12-24,tmax,17.0,17 vs 46 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-24
-P33,Wilcox,SW06S,2026-12-24,tmax,37.4,37 vs 63 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-24
-SAD,Safford Municipal,SW06S,2026-12-24,tmax,39.0,39 vs 63 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-24
-SAF,Santa Fe Co. Muni,SW10,2026-12-24,tmax,20.0,20 vs 47 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-24
+293101,Batdraw,SW14N,2026-12-24,erc,0.87,jumped -37 in a day while nearby stations changed +0,False,,,,2026-12-25
+293104,Caprock,SW14N,2026-12-24,erc,38.19,jumped +3 in a day while nearby stations changed -17,False,,,,2026-12-25
+417103,The Bowl,SW12,2026-12-24,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-25
