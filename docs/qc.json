@@ -2,95 +2,6 @@
  "checked": "2026-12-26",
  "flags": [
   {
-   "station": "SAD",
-   "name": "Safford Municipal",
-   "psa": "SW06S",
-   "date": "2026-12-26",
-   "var": "tmax",
-   "value": 27.0,
-   "reason": "27 vs 56 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "PRC",
-   "name": "Prescott/Love Fld",
-   "psa": "SW02",
-   "date": "2026-12-26",
-   "var": "tmax",
-   "value": 28.0,
-   "reason": "28 vs 55 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-26",
-   "var": "tmax",
-   "value": 26.6,
-   "reason": "27 vs 57 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-26",
-   "var": "minrh",
-   "value": 79.76,
-   "reason": "80 vs 18 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-26",
-   "var": "tmax",
-   "value": 18.0,
-   "reason": "18 vs 46 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-26",
-   "var": "minrh",
-   "value": 70.27,
-   "reason": "70 vs 23 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "ALM",
-   "name": "Alamogordo-White",
-   "psa": "SW09",
-   "date": "2026-12-26",
-   "var": "gust",
-   "value": 14.96,
-   "reason": "gust below the sustained wind (16 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
    "station": "IFP",
    "name": "Bull Head City",
    "psa": "SW02",
@@ -648,6 +559,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 48,
+ "n": 41,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
