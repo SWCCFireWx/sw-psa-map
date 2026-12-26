@@ -1,58 +1,58 @@
 {
  "run": {
-  "created": "2026-12-25T19:10Z",
+  "created": "2026-12-26T13:39Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-25T12Z"
+    "init": "2026-12-26T00Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-25T12Z"
+    "init": "2026-12-26T06Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-25T12Z"
+    "init": "2026-12-26T06Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-25T12Z"
+    "init": "2026-12-26T06Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-25T12Z"
+    "init": "2026-12-26T06Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-25T12Z"
+    "init": "2026-12-26T06Z"
    },
    {
     "model": "IFS",
-    "init": "2026-12-25T00Z"
+    "init": "2026-12-26T00Z"
    },
    {
     "model": "NBM",
-    "init": "2026-12-25T13Z"
+    "init": "2026-12-26T07Z"
    },
    {
     "model": "RAP",
-    "init": "2026-12-25T15Z"
+    "init": "2026-12-26T09Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-25T12Z"
+    "init": "2026-12-26T06Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
  },
  "days": [
-  "2026-12-25",
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
  "outlook": {
   "SW01": [
@@ -61,7 +61,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.9 (fcst) is about the 45th percentile: about 1.0% on fuels alone.",
+     "ERC 31.8 (fcst) is about the 45th percentile: about 1.0% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
@@ -94,7 +94,40 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.2 (fcst) is about the 46th percentile: about 1.0% on fuels alone.",
+     "ERC 32.3 (fcst) is about the 46th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 46,
+    "prob": 0.34,
+    "prob_raw": 0.36,
+    "ev": {
+     "erc_pct": 46,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 46th pct)",
+       1.02
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.6 (fcst) is about the 46th percentile: about 1.0% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
@@ -160,15 +193,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 27.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "ERC 29.6 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36,
-    "prob": 0.28,
-    "prob_raw": 0.29,
+    "erc_pct": 40,
+    "prob": 0.3,
+    "prob_raw": 0.32,
     "ev": {
-     "erc_pct": 36,
+     "erc_pct": 40,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -178,8 +211,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 36th pct)",
-       0.82
+       "fuels (ERC 40th pct)",
+       0.9
       ],
       [
        "season (winter)",
@@ -193,15 +226,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.9 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
+     "ERC 24.6 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; light rain (0.1\") x0.5.",
+     "Chance of a significant fire: about 0.1%."
     ],
-    "erc_pct": 35,
-    "prob": 0.27,
-    "prob_raw": 0.28,
+    "erc_pct": 30,
+    "prob": 0.12,
+    "prob_raw": 0.12,
     "ev": {
-     "erc_pct": 35,
+     "erc_pct": 30,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -211,12 +244,16 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 35th pct)",
-       0.8
+       "fuels (ERC 30th pct)",
+       0.7
       ],
       [
        "season (winter)",
        0.35
+      ],
+      [
+       "light rain (0.1\")",
+       0.5
       ]
      ]
     }
@@ -226,15 +263,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.9 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "ERC 20.8 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; wetting rain (0.82\" today, 0.1\" yesterday) x0.15.",
+     "Chance of a significant fire: about 0.0%."
     ],
-    "erc_pct": 29,
-    "prob": 0.23,
-    "prob_raw": 0.24,
+    "erc_pct": 24,
+    "prob": 0.03,
+    "prob_raw": 0.03,
     "ev": {
-     "erc_pct": 29,
+     "erc_pct": 24,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -244,45 +281,16 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 29th pct)",
-       0.69
+       "fuels (ERC 24th pct)",
+       0.64
       ],
       [
        "season (winter)",
        0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23.8 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 29,
-    "prob": 0.23,
-    "prob_raw": 0.24,
-    "ev": {
-     "erc_pct": 29,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 29th pct)",
-       0.69
       ],
       [
-       "season (winter)",
-       0.35
+       "wetting rain (0.82\" today, 0.1\" yesterday)",
+       0.15
       ]
      ]
     }
@@ -294,15 +302,48 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 41.1 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 31.9 mph, min RH 10.6%) x2.2.",
-     "Chance of a significant fire: about 0.6%."
+     "ERC 41.4 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 37,
-    "prob": 0.62,
-    "prob_raw": 0.65,
+    "erc_pct": 38,
+    "prob": 0.29,
+    "prob_raw": 0.3,
     "ev": {
-     "erc_pct": 37,
+     "erc_pct": 38,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 38th pct)",
+       0.86
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 42.3 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 28.3 mph, min RH 8.0%) x2.2.",
+     "Chance of a significant fire: about 0.7%."
+    ],
+    "erc_pct": 40,
+    "prob": 0.67,
+    "prob_raw": 0.69,
+    "ev": {
+     "erc_pct": 40,
      "season": "winter",
      "wind": true,
      "burn": false,
@@ -312,15 +353,15 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 37th pct)",
-       0.84
+       "fuels (ERC 40th pct)",
+       0.9
       ],
       [
        "season (winter)",
        0.35
       ],
       [
-       "critical wind (gust 31.9 mph, min RH 10.6%)",
+       "critical wind (gust 28.3 mph, min RH 8.0%)",
        2.2
       ]
      ]
@@ -331,17 +372,17 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 41.8 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
+     "ERC 43.3 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 37.1 mph, min RH 7.5%) x2.2.",
+     "Chance of a significant fire: about 0.7%."
     ],
-    "erc_pct": 39,
-    "prob": 0.3,
-    "prob_raw": 0.31,
+    "erc_pct": 42,
+    "prob": 0.7,
+    "prob_raw": 0.72,
     "ev": {
-     "erc_pct": 39,
+     "erc_pct": 42,
      "season": "winter",
-     "wind": false,
+     "wind": true,
      "burn": false,
      "dlp": 0,
      "storms_dry": false,
@@ -349,12 +390,16 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 39th pct)",
-       0.88
+       "fuels (ERC 42th pct)",
+       0.94
       ],
       [
        "season (winter)",
        0.35
+      ],
+      [
+       "critical wind (gust 37.1 mph, min RH 7.5%)",
+       2.2
       ]
      ]
     }
@@ -397,85 +442,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 44 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 36.3 mph, min RH 7.8%) x2.2.",
-     "Chance of a significant fire: about 0.7%."
-    ],
-    "erc_pct": 43,
-    "prob": 0.71,
-    "prob_raw": 0.74,
-    "ev": {
-     "erc_pct": 43,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 43th pct)",
-       0.96
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "critical wind (gust 36.3 mph, min RH 7.8%)",
-       2.2
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 43.6 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
+     "ERC 40.5 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 43,
-    "prob": 0.32,
-    "prob_raw": 0.34,
-    "ev": {
-     "erc_pct": 43,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 43th pct)",
-       0.96
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 41 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 37,
+    "erc_pct": 36,
     "prob": 0.28,
     "prob_raw": 0.29,
     "ev": {
-     "erc_pct": 37,
+     "erc_pct": 36,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -485,8 +460,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 37th pct)",
-       0.84
+       "fuels (ERC 36th pct)",
+       0.82
       ],
       [
        "season (winter)",
@@ -500,16 +475,16 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 39.6 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
+     "ERC 37.5 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%.",
+     "Chance of a significant fire: about 0.2%.",
      "Monsoon moisture arriving (dewpoints climbing)."
     ],
-    "erc_pct": 34,
-    "prob": 0.26,
-    "prob_raw": 0.27,
+    "erc_pct": 29,
+    "prob": 0.23,
+    "prob_raw": 0.24,
     "ev": {
-     "erc_pct": 34,
+     "erc_pct": 29,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -519,12 +494,50 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 34th pct)",
-       0.78
+       "fuels (ERC 29th pct)",
+       0.69
       ],
       [
        "season (winter)",
        0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.2 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; wetting rain (1.08\" today, 0.09\" yesterday) x0.15.",
+     "Chance of a significant fire: about 0.0%.",
+     "Monsoon moisture arriving (dewpoints climbing)."
+    ],
+    "erc_pct": 23,
+    "prob": 0.03,
+    "prob_raw": 0.03,
+    "ev": {
+     "erc_pct": 23,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 23th pct)",
+       0.63
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "wetting rain (1.08\" today, 0.09\" yesterday)",
+       0.15
       ]
      ]
     }
@@ -536,7 +549,40 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 45.1 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
+     "ERC 44.9 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 26,
+    "prob": 0.22,
+    "prob_raw": 0.23,
+    "ev": {
+     "erc_pct": 26,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 26th pct)",
+       0.66
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 45.3 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.2%."
     ],
@@ -602,119 +648,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 46.4 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
+     "ERC 45.2 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 28,
-    "prob": 0.23,
-    "prob_raw": 0.24,
-    "ev": {
-     "erc_pct": 28,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 28th pct)",
-       0.68
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 47.1 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 32.0 mph, min RH 10.7%) x2.2.",
-     "Chance of a significant fire: about 0.5%."
-    ],
-    "erc_pct": 30,
-    "prob": 0.52,
-    "prob_raw": 0.54,
-    "ev": {
-     "erc_pct": 30,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 30th pct)",
-       0.7
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "critical wind (gust 32.0 mph, min RH 10.7%)",
-       2.2
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 45.6 (fcst) is about the 27th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 27,
-    "prob": 0.23,
-    "prob_raw": 0.23,
-    "ev": {
-     "erc_pct": 27,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 27th pct)",
-       0.67
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 44.7 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%.",
-     "Monsoon moisture arriving (dewpoints climbing)."
-    ],
-    "erc_pct": 25,
+    "erc_pct": 26,
     "prob": 0.22,
     "prob_raw": 0.23,
     "ev": {
-     "erc_pct": 25,
+     "erc_pct": 26,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -724,8 +666,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 25th pct)",
-       0.65
+       "fuels (ERC 26th pct)",
+       0.66
       ],
       [
        "season (winter)",
@@ -739,16 +681,16 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 41.5 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "ERC 43.4 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.2%.",
      "Monsoon moisture arriving (dewpoints climbing)."
     ],
-    "erc_pct": 20,
-    "prob": 0.2,
-    "prob_raw": 0.21,
+    "erc_pct": 23,
+    "prob": 0.21,
+    "prob_raw": 0.22,
     "ev": {
-     "erc_pct": 20,
+     "erc_pct": 23,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -758,12 +700,84 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 20th pct)",
-       0.6
+       "fuels (ERC 23th pct)",
+       0.63
       ],
       [
        "season (winter)",
        0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 40.3 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.2%.",
+     "Monsoon moisture arriving (dewpoints climbing)."
+    ],
+    "erc_pct": 18,
+    "prob": 0.2,
+    "prob_raw": 0.2,
+    "ev": {
+     "erc_pct": 18,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 18th pct)",
+       0.58
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.8 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; wetting rain (0.28\" today, 0\" yesterday) x0.15.",
+     "Chance of a significant fire: about 0.0%.",
+     "Monsoon moisture arriving (dewpoints climbing)."
+    ],
+    "erc_pct": 10,
+    "prob": 0.03,
+    "prob_raw": 0.03,
+    "ev": {
+     "erc_pct": 10,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 10th pct)",
+       0.5
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "wetting rain (0.28\" today, 0\" yesterday)",
+       0.15
       ]
      ]
     }
@@ -775,7 +789,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.3 (fcst) is about the 50th percentile: about 1.1% on fuels alone.",
+     "ERC 33.4 (fcst) is about the 50th percentile: about 1.1% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.4%."
     ],
@@ -808,7 +822,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.8 (fcst) is about the 51st percentile: about 1.2% on fuels alone.",
+     "ERC 33.9 (fcst) is about the 51st percentile: about 1.2% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.4%."
     ],
@@ -841,15 +855,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.4 (fcst) is about the 52nd percentile: about 1.2% on fuels alone.",
+     "ERC 34.7 (fcst) is about the 53rd percentile: about 1.3% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.4%."
     ],
-    "erc_pct": 52,
-    "prob": 0.42,
-    "prob_raw": 0.43,
+    "erc_pct": 53,
+    "prob": 0.44,
+    "prob_raw": 0.46,
     "ev": {
-     "erc_pct": 52,
+     "erc_pct": 53,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -859,8 +873,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 52th pct)",
-       1.24
+       "fuels (ERC 53th pct)",
+       1.31
       ],
       [
        "season (winter)",
@@ -874,15 +888,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.5 (fcst) is about the 54th percentile: about 1.4% on fuels alone.",
+     "ERC 34.7 (fcst) is about the 53rd percentile: about 1.3% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.5%."
+     "Chance of a significant fire: about 0.4%."
     ],
-    "erc_pct": 54,
-    "prob": 0.47,
-    "prob_raw": 0.48,
+    "erc_pct": 53,
+    "prob": 0.44,
+    "prob_raw": 0.46,
     "ev": {
-     "erc_pct": 54,
+     "erc_pct": 53,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -892,8 +906,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 54th pct)",
-       1.38
+       "fuels (ERC 53th pct)",
+       1.31
       ],
       [
        "season (winter)",
@@ -907,15 +921,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.3 (fcst) is about the 54th percentile: about 1.4% on fuels alone.",
+     "ERC 33.7 (fcst) is about the 51st percentile: about 1.2% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.5%."
+     "Chance of a significant fire: about 0.4%."
     ],
-    "erc_pct": 54,
-    "prob": 0.47,
-    "prob_raw": 0.48,
+    "erc_pct": 51,
+    "prob": 0.39,
+    "prob_raw": 0.41,
     "ev": {
-     "erc_pct": 54,
+     "erc_pct": 51,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -925,8 +939,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 54th pct)",
-       1.38
+       "fuels (ERC 51th pct)",
+       1.17
       ],
       [
        "season (winter)",
@@ -940,7 +954,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.3 (fcst) is about the 48th percentile: about 1.1% on fuels alone.",
+     "ERC 32.4 (fcst) is about the 48th percentile: about 1.1% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.4%."
     ],
@@ -973,7 +987,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.6 (fcst) is about the 49th percentile: about 1.1% on fuels alone.",
+     "ERC 32.9 (fcst) is about the 49th percentile: about 1.1% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.4%."
     ],
@@ -1008,204 +1022,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 20.9 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 33.5 mph, min RH 14.3%) x2.2.",
-     "Chance of a significant fire: about 0.4%."
-    ],
-    "erc_pct": 21,
-    "prob": 0.36,
-    "prob_raw": 0.38,
-    "ev": {
-     "erc_pct": 21,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 21th pct)",
-       0.61
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "this PSA's record",
-       0.8
-      ],
-      [
-       "critical wind (gust 33.5 mph, min RH 14.3%)",
-       2.2
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.2 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
+     "ERC 24.2 (fcst) is about the 27th percentile: about 0.7% on fuels alone.",
      "Then season (winter) x0.35; this PSA's record x0.8.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 23,
-    "prob": 0.17,
-    "prob_raw": 0.18,
-    "ev": {
-     "erc_pct": 23,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 23th pct)",
-       0.63
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "this PSA's record",
-       0.8
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.7 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 24,
-    "prob": 0.17,
-    "prob_raw": 0.18,
-    "ev": {
-     "erc_pct": 24,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 24th pct)",
-       0.64
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "this PSA's record",
-       0.8
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 23 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 25,
+    "erc_pct": 27,
     "prob": 0.18,
-    "prob_raw": 0.18,
-    "ev": {
-     "erc_pct": 25,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 25th pct)",
-       0.65
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "this PSA's record",
-       0.8
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 22.6 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 24,
-    "prob": 0.17,
-    "prob_raw": 0.18,
-    "ev": {
-     "erc_pct": 24,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 24th pct)",
-       0.64
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "this PSA's record",
-       0.8
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 25.2 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 29,
-    "prob": 0.19,
     "prob_raw": 0.19,
     "ev": {
-     "erc_pct": 29,
+     "erc_pct": 27,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1215,8 +1040,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 29th pct)",
-       0.69
+       "fuels (ERC 27th pct)",
+       0.67
       ],
       [
        "season (winter)",
@@ -1234,7 +1059,155 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.9 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
+     "ERC 26.6 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 32,
+    "prob": 0.2,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 26.5 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 32,
+    "prob": 0.2,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 26.5 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 32,
+    "prob": 0.2,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 26.3 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 32,
+    "prob": 0.2,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 32,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 32th pct)",
+       0.74
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 25.8 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
      "Then season (winter) x0.35; this PSA's record x0.8.",
      "Chance of a significant fire: about 0.2%."
     ],
@@ -1265,23 +1238,21 @@
       ]
      ]
     }
-   }
-  ],
-  "SW06N": [
+   },
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.4 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "ERC 23.8 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; wetting rain (0.32\" today, 0\" yesterday) x0.15.",
+     "Chance of a significant fire: about 0.0%."
     ],
-    "erc_pct": 14,
-    "prob": 0.18,
-    "prob_raw": 0.19,
+    "erc_pct": 26,
+    "prob": 0.03,
+    "prob_raw": 0.03,
     "ev": {
-     "erc_pct": 14,
+     "erc_pct": 26,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1291,8 +1262,51 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 14th pct)",
-       0.54
+       "fuels (ERC 26th pct)",
+       0.66
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ],
+      [
+       "wetting rain (0.32\" today, 0\" yesterday)",
+       0.15
+      ]
+     ]
+    }
+   }
+  ],
+  "SW06N": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 30.2 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 15,
+    "prob": 0.19,
+    "prob_raw": 0.19,
+    "ev": {
+     "erc_pct": 15,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 15th pct)",
+       0.55
       ],
       [
        "season (winter)",
@@ -1306,15 +1320,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30.8 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
+     "ERC 31.2 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 16,
+    "erc_pct": 17,
     "prob": 0.19,
     "prob_raw": 0.2,
     "ev": {
-     "erc_pct": 16,
+     "erc_pct": 17,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1324,8 +1338,107 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 16th pct)",
-       0.56
+       "fuels (ERC 17th pct)",
+       0.57
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.7 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 19,
+    "prob": 0.2,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 19,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 19th pct)",
+       0.59
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.2 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 20,
+    "prob": 0.2,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 20,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 20th pct)",
+       0.6
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.8 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 19,
+    "prob": 0.2,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 19,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 19th pct)",
+       0.59
       ],
       [
        "season (winter)",
@@ -1372,15 +1485,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.9 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "ERC 29.2 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; light rain (0.23\") x0.5.",
+     "Chance of a significant fire: about 0.1%."
     ],
-    "erc_pct": 21,
-    "prob": 0.21,
-    "prob_raw": 0.21,
+    "erc_pct": 14,
+    "prob": 0.09,
+    "prob_raw": 0.09,
     "ev": {
-     "erc_pct": 21,
+     "erc_pct": 14,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1390,111 +1503,16 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 21th pct)",
-       0.61
+       "fuels (ERC 14th pct)",
+       0.54
       ],
       [
        "season (winter)",
        0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.9 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 21,
-    "prob": 0.21,
-    "prob_raw": 0.21,
-    "ev": {
-     "erc_pct": 21,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 21th pct)",
-       0.61
       ],
       [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.4 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 20,
-    "prob": 0.2,
-    "prob_raw": 0.21,
-    "ev": {
-     "erc_pct": 20,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 20th pct)",
-       0.6
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.4 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 20,
-    "prob": 0.2,
-    "prob_raw": 0.21,
-    "ev": {
-     "erc_pct": 20,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 20th pct)",
-       0.6
-      ],
-      [
-       "season (winter)",
-       0.35
+       "light rain (0.23\")",
+       0.5
       ]
      ]
     }
@@ -1506,15 +1524,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.3 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "ERC 38 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 42,
-    "prob": 0.32,
-    "prob_raw": 0.33,
+    "erc_pct": 44,
+    "prob": 0.33,
+    "prob_raw": 0.34,
     "ev": {
-     "erc_pct": 42,
+     "erc_pct": 44,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1524,8 +1542,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 42th pct)",
-       0.94
+       "fuels (ERC 44th pct)",
+       0.98
       ],
       [
        "season (winter)",
@@ -1539,7 +1557,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.4 (fcst) is about the 45th percentile: about 1.0% on fuels alone.",
+     "ERC 38.5 (fcst) is about the 45th percentile: about 1.0% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
@@ -1573,16 +1591,16 @@
     "all_triggers": [],
     "why": [
      "ERC 39.2 (fcst) is about the 46th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
+     "Then season (winter) x0.35; critical wind (gust 38.7 mph, min RH 7.8%) x2.2.",
+     "Chance of a significant fire: about 0.8%."
     ],
     "erc_pct": 46,
-    "prob": 0.34,
-    "prob_raw": 0.36,
+    "prob": 0.76,
+    "prob_raw": 0.79,
     "ev": {
      "erc_pct": 46,
      "season": "winter",
-     "wind": false,
+     "wind": true,
      "burn": false,
      "dlp": 0,
      "storms_dry": false,
@@ -1596,109 +1614,10 @@
       [
        "season (winter)",
        0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 40.3 (fcst) is about the 49th percentile: about 1.1% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 43.0 mph, min RH 5.5%) x2.2.",
-     "Chance of a significant fire: about 0.8%."
-    ],
-    "erc_pct": 49,
-    "prob": 0.8,
-    "prob_raw": 0.83,
-    "ev": {
-     "erc_pct": 49,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 49th pct)",
-       1.08
       ],
       [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "critical wind (gust 43.0 mph, min RH 5.5%)",
+       "critical wind (gust 38.7 mph, min RH 7.8%)",
        2.2
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 40.1 (fcst) is about the 48th percentile: about 1.1% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.4%."
-    ],
-    "erc_pct": 48,
-    "prob": 0.36,
-    "prob_raw": 0.37,
-    "ev": {
-     "erc_pct": 48,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 48th pct)",
-       1.06
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 39.4 (fcst) is about the 47th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.4%."
-    ],
-    "erc_pct": 47,
-    "prob": 0.35,
-    "prob_raw": 0.36,
-    "ev": {
-     "erc_pct": 47,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 47th pct)",
-       1.04
-      ],
-      [
-       "season (winter)",
-       0.35
       ]
      ]
     }
@@ -1735,6 +1654,105 @@
       ]
      ]
     }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 38.8 (fcst) is about the 45th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 45,
+    "prob": 0.34,
+    "prob_raw": 0.35,
+    "ev": {
+     "erc_pct": 45,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 45th pct)",
+       1.0
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 38.3 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 44,
+    "prob": 0.33,
+    "prob_raw": 0.34,
+    "ev": {
+     "erc_pct": 44,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 44th pct)",
+       0.98
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 37.4 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 42,
+    "prob": 0.32,
+    "prob_raw": 0.33,
+    "ev": {
+     "erc_pct": 42,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 42th pct)",
+       0.94
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
    }
   ],
   "SW07": [
@@ -1743,15 +1761,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 19.4 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "ERC 27.4 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 21,
-    "prob": 0.21,
-    "prob_raw": 0.21,
+    "erc_pct": 33,
+    "prob": 0.26,
+    "prob_raw": 0.27,
     "ev": {
-     "erc_pct": 21,
+     "erc_pct": 33,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1761,8 +1779,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 21th pct)",
-       0.61
+       "fuels (ERC 33th pct)",
+       0.76
       ],
       [
        "season (winter)",
@@ -1776,15 +1794,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 25.5 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
+     "ERC 29.3 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 29,
-    "prob": 0.23,
-    "prob_raw": 0.24,
+    "erc_pct": 37,
+    "prob": 0.28,
+    "prob_raw": 0.29,
     "ev": {
-     "erc_pct": 29,
+     "erc_pct": 37,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1794,8 +1812,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 29th pct)",
-       0.69
+       "fuels (ERC 37th pct)",
+       0.84
       ],
       [
        "season (winter)",
@@ -1809,15 +1827,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23.7 (fcst) is about the 27th percentile: about 0.7% on fuels alone.",
+     "ERC 29.8 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 27,
-    "prob": 0.23,
-    "prob_raw": 0.23,
+    "erc_pct": 38,
+    "prob": 0.29,
+    "prob_raw": 0.3,
     "ev": {
-     "erc_pct": 27,
+     "erc_pct": 38,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1827,8 +1845,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 27th pct)",
-       0.67
+       "fuels (ERC 38th pct)",
+       0.86
       ],
       [
        "season (winter)",
@@ -1842,15 +1860,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 18.9 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "ERC 29.3 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 20,
-    "prob": 0.2,
-    "prob_raw": 0.21,
+    "erc_pct": 37,
+    "prob": 0.28,
+    "prob_raw": 0.29,
     "ev": {
-     "erc_pct": 20,
+     "erc_pct": 37,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1860,8 +1878,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 20th pct)",
-       0.6
+       "fuels (ERC 37th pct)",
+       0.84
       ],
       [
        "season (winter)",
@@ -1875,15 +1893,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 17.9 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
+     "ERC 28.1 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 19,
-    "prob": 0.2,
-    "prob_raw": 0.21,
+    "erc_pct": 35,
+    "prob": 0.27,
+    "prob_raw": 0.28,
     "ev": {
-     "erc_pct": 19,
+     "erc_pct": 35,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1893,8 +1911,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 19th pct)",
-       0.59
+       "fuels (ERC 35th pct)",
+       0.8
       ],
       [
        "season (winter)",
@@ -1908,15 +1926,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.4 (fcst) is about the 24th percentile: about 0.6% on fuels alone.",
+     "ERC 28.4 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 24,
-    "prob": 0.22,
-    "prob_raw": 0.22,
+    "erc_pct": 35,
+    "prob": 0.27,
+    "prob_raw": 0.28,
     "ev": {
-     "erc_pct": 24,
+     "erc_pct": 35,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1926,8 +1944,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 24th pct)",
-       0.64
+       "fuels (ERC 35th pct)",
+       0.8
       ],
       [
        "season (winter)",
@@ -1941,15 +1959,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.1 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
+     "ERC 29 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 23,
-    "prob": 0.21,
-    "prob_raw": 0.22,
+    "erc_pct": 37,
+    "prob": 0.28,
+    "prob_raw": 0.29,
     "ev": {
-     "erc_pct": 23,
+     "erc_pct": 37,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1959,8 +1977,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 23th pct)",
-       0.63
+       "fuels (ERC 37th pct)",
+       0.84
       ],
       [
        "season (winter)",
@@ -1976,15 +1994,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "ERC 32.2 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36,
-    "prob": 0.28,
-    "prob_raw": 0.29,
+    "erc_pct": 40,
+    "prob": 0.3,
+    "prob_raw": 0.32,
     "ev": {
-     "erc_pct": 36,
+     "erc_pct": 40,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -1994,8 +2012,140 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 36th pct)",
-       0.82
+       "fuels (ERC 40th pct)",
+       0.9
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.9 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 42,
+    "prob": 0.32,
+    "prob_raw": 0.33,
+    "ev": {
+     "erc_pct": 42,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 42th pct)",
+       0.94
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.7 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 44,
+    "prob": 0.33,
+    "prob_raw": 0.34,
+    "ev": {
+     "erc_pct": 44,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 44th pct)",
+       0.98
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.2 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 43,
+    "prob": 0.32,
+    "prob_raw": 0.34,
+    "ev": {
+     "erc_pct": 43,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 43th pct)",
+       0.96
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 42,
+    "prob": 0.32,
+    "prob_raw": 0.33,
+    "ev": {
+     "erc_pct": 42,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 42th pct)",
+       0.94
       ],
       [
        "season (winter)",
@@ -2042,15 +2192,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.4 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
+     "ERC 33.1 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 38,
-    "prob": 0.29,
-    "prob_raw": 0.3,
+    "erc_pct": 43,
+    "prob": 0.32,
+    "prob_raw": 0.34,
     "ev": {
-     "erc_pct": 38,
+     "erc_pct": 43,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2060,140 +2210,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 38th pct)",
-       0.86
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 28.3 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 30,
-    "prob": 0.24,
-    "prob_raw": 0.24,
-    "ev": {
-     "erc_pct": 30,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 30th pct)",
-       0.7
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 30.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 36,
-    "prob": 0.28,
-    "prob_raw": 0.29,
-    "ev": {
-     "erc_pct": 36,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 36th pct)",
-       0.82
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 37,
-    "prob": 0.28,
-    "prob_raw": 0.29,
-    "ev": {
-     "erc_pct": 37,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 37th pct)",
-       0.84
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31.4 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 38,
-    "prob": 0.29,
-    "prob_raw": 0.3,
-    "ev": {
-     "erc_pct": 38,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 38th pct)",
-       0.86
+       "fuels (ERC 43th pct)",
+       0.96
       ],
       [
        "season (winter)",
@@ -2210,6 +2228,43 @@
     "all_triggers": [],
     "why": [
      "ERC 39.7 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 31.1 mph, min RH 11.6%) x2.2.",
+     "Chance of a significant fire: about 0.6%."
+    ],
+    "erc_pct": 34,
+    "prob": 0.58,
+    "prob_raw": 0.6,
+    "ev": {
+     "erc_pct": 34,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 34th pct)",
+       0.78
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 31.1 mph, min RH 11.6%)",
+       2.2
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 39.9 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
@@ -2242,17 +2297,17 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 40.3 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
+     "ERC 40.1 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 31.2 mph, min RH 14.1%) x2.2.",
+     "Chance of a significant fire: about 0.6%."
     ],
     "erc_pct": 35,
-    "prob": 0.27,
-    "prob_raw": 0.28,
+    "prob": 0.59,
+    "prob_raw": 0.62,
     "ev": {
      "erc_pct": 35,
      "season": "winter",
-     "wind": false,
+     "wind": true,
      "burn": false,
      "dlp": 0,
      "storms_dry": false,
@@ -2266,6 +2321,10 @@
       [
        "season (winter)",
        0.35
+      ],
+      [
+       "critical wind (gust 31.2 mph, min RH 14.1%)",
+       2.2
       ]
      ]
     }
@@ -2275,7 +2334,106 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 40.7 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
+     "ERC 40.5 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 36,
+    "prob": 0.28,
+    "prob_raw": 0.29,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 40.5 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 36,
+    "prob": 0.28,
+    "prob_raw": 0.29,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 40.5 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 36,
+    "prob": 0.28,
+    "prob_raw": 0.29,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 40.9 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
@@ -2295,138 +2453,6 @@
       [
        "fuels (ERC 37th pct)",
        0.84
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 41.2 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 38,
-    "prob": 0.29,
-    "prob_raw": 0.3,
-    "ev": {
-     "erc_pct": 38,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 38th pct)",
-       0.86
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 41.4 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 39,
-    "prob": 0.3,
-    "prob_raw": 0.31,
-    "ev": {
-     "erc_pct": 39,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 39th pct)",
-       0.88
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 41 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 38,
-    "prob": 0.29,
-    "prob_raw": 0.3,
-    "ev": {
-     "erc_pct": 38,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 38th pct)",
-       0.86
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 41.1 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 38,
-    "prob": 0.29,
-    "prob_raw": 0.3,
-    "ev": {
-     "erc_pct": 38,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 38th pct)",
-       0.86
       ],
       [
        "season (winter)",
@@ -2442,48 +2468,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 10.8 (fcst) is about the 12th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 12,
-    "prob": 0.18,
-    "prob_raw": 0.18,
-    "ev": {
-     "erc_pct": 12,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 12th pct)",
-       0.52
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 14.2 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 36.6 mph, min RH 11.3%) x2.2.",
+     "ERC 14.6 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 36.5 mph, min RH 11.1%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
-    "erc_pct": 18,
-    "prob": 0.43,
+    "erc_pct": 19,
+    "prob": 0.44,
     "prob_raw": 0.45,
     "ev": {
-     "erc_pct": 18,
+     "erc_pct": 19,
      "season": "winter",
      "wind": true,
      "burn": false,
@@ -2493,15 +2486,15 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 18th pct)",
-       0.58
+       "fuels (ERC 19th pct)",
+       0.59
       ],
       [
        "season (winter)",
        0.35
       ],
       [
-       "critical wind (gust 36.6 mph, min RH 11.3%)",
+       "critical wind (gust 36.5 mph, min RH 11.1%)",
        2.2
       ]
      ]
@@ -2512,15 +2505,85 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 12.2 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 35.6 mph, min RH 7.4%) x2.2.",
+     "ERC 15.9 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 35.3 mph, min RH 8.9%) x2.2.",
+     "Chance of a significant fire: about 0.5%."
+    ],
+    "erc_pct": 21,
+    "prob": 0.45,
+    "prob_raw": 0.47,
+    "ev": {
+     "erc_pct": 21,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 21th pct)",
+       0.61
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 35.3 mph, min RH 8.9%)",
+       2.2
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 21,
+    "prob": 0.21,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 21,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 21th pct)",
+       0.61
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 15.3 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 32.5 mph, min RH 14.4%) x2.2.",
      "Chance of a significant fire: about 0.4%."
     ],
-    "erc_pct": 15,
-    "prob": 0.41,
-    "prob_raw": 0.42,
+    "erc_pct": 20,
+    "prob": 0.45,
+    "prob_raw": 0.46,
     "ev": {
-     "erc_pct": 15,
+     "erc_pct": 20,
      "season": "winter",
      "wind": true,
      "burn": false,
@@ -2530,15 +2593,15 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 15th pct)",
-       0.55
+       "fuels (ERC 20th pct)",
+       0.6
       ],
       [
        "season (winter)",
        0.35
       ],
       [
-       "critical wind (gust 35.6 mph, min RH 7.4%)",
+       "critical wind (gust 32.5 mph, min RH 14.4%)",
        2.2
       ]
      ]
@@ -2549,15 +2612,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 8.2 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
+     "ERC 15.1 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 9,
-    "prob": 0.17,
-    "prob_raw": 0.17,
+    "erc_pct": 20,
+    "prob": 0.2,
+    "prob_raw": 0.21,
     "ev": {
-     "erc_pct": 9,
+     "erc_pct": 20,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2567,8 +2630,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 9th pct)",
-       0.49
+       "fuels (ERC 20th pct)",
+       0.6
       ],
       [
        "season (winter)",
@@ -2582,15 +2645,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 7.5 (fcst) is about the 8th percentile: about 0.5% on fuels alone.",
+     "ERC 15.3 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 8,
-    "prob": 0.16,
-    "prob_raw": 0.17,
+    "erc_pct": 20,
+    "prob": 0.2,
+    "prob_raw": 0.21,
     "ev": {
-     "erc_pct": 8,
+     "erc_pct": 20,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2600,8 +2663,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 8th pct)",
-       0.48
+       "fuels (ERC 20th pct)",
+       0.6
       ],
       [
        "season (winter)",
@@ -2615,15 +2678,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 13 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
+     "ERC 15.7 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 16,
-    "prob": 0.19,
-    "prob_raw": 0.2,
+    "erc_pct": 21,
+    "prob": 0.21,
+    "prob_raw": 0.21,
     "ev": {
-     "erc_pct": 16,
+     "erc_pct": 21,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2633,41 +2696,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 16th pct)",
-       0.56
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 13.8 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 17,
-    "prob": 0.19,
-    "prob_raw": 0.2,
-    "ev": {
-     "erc_pct": 17,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 17th pct)",
-       0.57
+       "fuels (ERC 21th pct)",
+       0.61
       ],
       [
        "season (winter)",
@@ -2683,15 +2713,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
+     "ERC 36.2 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 37,
-    "prob": 0.28,
-    "prob_raw": 0.29,
+    "erc_pct": 38,
+    "prob": 0.29,
+    "prob_raw": 0.3,
     "ev": {
-     "erc_pct": 37,
+     "erc_pct": 38,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2701,8 +2731,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 37th pct)",
-       0.84
+       "fuels (ERC 38th pct)",
+       0.86
       ],
       [
        "season (winter)",
@@ -2716,17 +2746,17 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 36.8 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
+     "ERC 36.9 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 34.0 mph, min RH 14.3%) x2.2.",
+     "Chance of a significant fire: about 0.7%."
     ],
     "erc_pct": 40,
-    "prob": 0.3,
-    "prob_raw": 0.32,
+    "prob": 0.67,
+    "prob_raw": 0.69,
     "ev": {
      "erc_pct": 40,
      "season": "winter",
-     "wind": false,
+     "wind": true,
      "burn": false,
      "dlp": 0,
      "storms_dry": false,
@@ -2740,6 +2770,10 @@
       [
        "season (winter)",
        0.35
+      ],
+      [
+       "critical wind (gust 34.0 mph, min RH 14.3%)",
+       2.2
       ]
      ]
     }
@@ -2749,15 +2783,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.5 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "ERC 37.2 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 42,
-    "prob": 0.32,
-    "prob_raw": 0.33,
+    "erc_pct": 41,
+    "prob": 0.31,
+    "prob_raw": 0.32,
     "ev": {
-     "erc_pct": 42,
+     "erc_pct": 41,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2767,8 +2801,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 42th pct)",
-       0.94
+       "fuels (ERC 41th pct)",
+       0.92
       ],
       [
        "season (winter)",
@@ -2782,15 +2816,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.2 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
+     "ERC 37.2 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 44,
-    "prob": 0.33,
-    "prob_raw": 0.34,
+    "erc_pct": 41,
+    "prob": 0.31,
+    "prob_raw": 0.32,
     "ev": {
-     "erc_pct": 44,
+     "erc_pct": 41,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2800,8 +2834,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 44th pct)",
-       0.98
+       "fuels (ERC 41th pct)",
+       0.92
       ],
       [
        "season (winter)",
@@ -2815,15 +2849,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 38.2 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
+     "ERC 37.2 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 44,
-    "prob": 0.33,
-    "prob_raw": 0.34,
+    "erc_pct": 41,
+    "prob": 0.31,
+    "prob_raw": 0.32,
     "ev": {
-     "erc_pct": 44,
+     "erc_pct": 41,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2833,8 +2867,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 44th pct)",
-       0.98
+       "fuels (ERC 41th pct)",
+       0.92
       ],
       [
        "season (winter)",
@@ -2848,15 +2882,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.8 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
+     "ERC 37.2 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 43,
-    "prob": 0.32,
-    "prob_raw": 0.34,
+    "erc_pct": 41,
+    "prob": 0.31,
+    "prob_raw": 0.32,
     "ev": {
-     "erc_pct": 43,
+     "erc_pct": 41,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -2866,8 +2900,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 43th pct)",
-       0.96
+       "fuels (ERC 41th pct)",
+       0.92
       ],
       [
        "season (winter)",
@@ -2916,52 +2950,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 23 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 42.9 mph, min RH 11.0%) x2.2.",
-     "Chance of a significant fire: about 0.4%."
-    ],
-    "erc_pct": 10,
-    "prob": 0.37,
-    "prob_raw": 0.39,
-    "ev": {
-     "erc_pct": 10,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 10th pct)",
-       0.5
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "critical wind (gust 42.9 mph, min RH 11.0%)",
-       2.2
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 29.5 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 41.7 mph, min RH 9.4%) x2.2.",
+     "ERC 30.9 (fcst) is about the 32nd percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 42.6 mph, min RH 8.7%) x2.2.",
      "Chance of a significant fire: about 0.5%."
     ],
-    "erc_pct": 28,
-    "prob": 0.5,
-    "prob_raw": 0.52,
+    "erc_pct": 32,
+    "prob": 0.55,
+    "prob_raw": 0.57,
     "ev": {
-     "erc_pct": 28,
+     "erc_pct": 32,
      "season": "winter",
      "wind": true,
      "burn": false,
@@ -2971,15 +2968,15 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 28th pct)",
-       0.68
+       "fuels (ERC 32th pct)",
+       0.74
       ],
       [
        "season (winter)",
        0.35
       ],
       [
-       "critical wind (gust 41.7 mph, min RH 9.4%)",
+       "critical wind (gust 42.6 mph, min RH 8.7%)",
        2.2
       ]
      ]
@@ -2990,114 +2987,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 29.1 (fcst) is about the 27th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 27,
-    "prob": 0.23,
-    "prob_raw": 0.23,
-    "ev": {
-     "erc_pct": 27,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 27th pct)",
-       0.67
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 30.1 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 30,
-    "prob": 0.24,
-    "prob_raw": 0.24,
-    "ev": {
-     "erc_pct": 30,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 30th pct)",
-       0.7
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 30.6 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 31,
-    "prob": 0.24,
-    "prob_raw": 0.25,
-    "ev": {
-     "erc_pct": 31,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 31th pct)",
-       0.72
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31.2 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
+     "ERC 32.7 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 34,
-    "prob": 0.26,
-    "prob_raw": 0.27,
+    "erc_pct": 39,
+    "prob": 0.3,
+    "prob_raw": 0.31,
     "ev": {
-     "erc_pct": 34,
+     "erc_pct": 39,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3107,8 +3005,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 34th pct)",
-       0.78
+       "fuels (ERC 39th pct)",
+       0.88
       ],
       [
        "season (winter)",
@@ -3122,15 +3020,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 31.9 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "ERC 32.6 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36,
-    "prob": 0.28,
-    "prob_raw": 0.29,
+    "erc_pct": 39,
+    "prob": 0.3,
+    "prob_raw": 0.31,
     "ev": {
-     "erc_pct": 36,
+     "erc_pct": 39,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3140,8 +3038,140 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 36th pct)",
-       0.82
+       "fuels (ERC 39th pct)",
+       0.88
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 32.8 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 39,
+    "prob": 0.3,
+    "prob_raw": 0.31,
+    "ev": {
+     "erc_pct": 39,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 39th pct)",
+       0.88
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.2 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 41,
+    "prob": 0.31,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 41,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 41th pct)",
+       0.92
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.5 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 42,
+    "prob": 0.32,
+    "prob_raw": 0.33,
+    "ev": {
+     "erc_pct": 42,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 42th pct)",
+       0.94
+      ],
+      [
+       "season (winter)",
+       0.35
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.8 (fcst) is about the 47th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35.",
+     "Chance of a significant fire: about 0.4%."
+    ],
+    "erc_pct": 47,
+    "prob": 0.35,
+    "prob_raw": 0.36,
+    "ev": {
+     "erc_pct": 47,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 47th pct)",
+       1.04
       ],
       [
        "season (winter)",
@@ -3157,7 +3187,81 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.4 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
+     "ERC 34.5 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 38.0 mph, min RH 13.7%) x2.2.",
+     "Chance of a significant fire: about 0.6%."
+    ],
+    "erc_pct": 37,
+    "prob": 0.62,
+    "prob_raw": 0.65,
+    "ev": {
+     "erc_pct": 37,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 37th pct)",
+       0.84
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 38.0 mph, min RH 13.7%)",
+       2.2
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.6 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; critical wind (gust 39.2 mph, min RH 14.6%) x2.2.",
+     "Chance of a significant fire: about 0.6%."
+    ],
+    "erc_pct": 34,
+    "prob": 0.58,
+    "prob_raw": 0.6,
+    "ev": {
+     "erc_pct": 34,
+     "season": "winter",
+     "wind": true,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 34th pct)",
+       0.78
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "critical wind (gust 39.2 mph, min RH 14.6%)",
+       2.2
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.5 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
@@ -3190,52 +3294,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.5 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 37.4 mph, min RH 14.6%) x2.2.",
-     "Chance of a significant fire: about 0.6%."
-    ],
-    "erc_pct": 37,
-    "prob": 0.62,
-    "prob_raw": 0.65,
-    "ev": {
-     "erc_pct": 37,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 37th pct)",
-       0.84
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "critical wind (gust 37.4 mph, min RH 14.6%)",
-       2.2
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 34.2 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "ERC 33.7 (fcst) is about the 34th percentile: about 0.8% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36,
-    "prob": 0.28,
-    "prob_raw": 0.29,
+    "erc_pct": 34,
+    "prob": 0.26,
+    "prob_raw": 0.27,
     "ev": {
-     "erc_pct": 36,
+     "erc_pct": 34,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3245,41 +3312,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 36th pct)",
-       0.82
-      ],
-      [
-       "season (winter)",
-       0.35
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 34.5 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 37,
-    "prob": 0.28,
-    "prob_raw": 0.29,
-    "ev": {
-     "erc_pct": 37,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 37th pct)",
-       0.84
+       "fuels (ERC 34th pct)",
+       0.78
       ],
       [
        "season (winter)",
@@ -3326,7 +3360,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
+     "ERC 35.2 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
      "Then season (winter) x0.35.",
      "Chance of a significant fire: about 0.3%."
     ],
@@ -3394,49 +3428,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 26.9 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 42.9 mph, min RH 13.6%) x2.2.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 10,
-    "prob": 0.3,
-    "prob_raw": 0.31,
-    "ev": {
-     "erc_pct": 10,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 10th pct)",
-       0.5
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "this PSA's record",
-       0.8
-      ],
-      [
-       "critical wind (gust 42.9 mph, min RH 13.6%)",
-       2.2
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 29 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 45.0 mph, min RH 13.0%) x2.2.",
+     "ERC 29.1 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8; critical wind (gust 45.4 mph, min RH 10.9%) x2.2.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 14,
@@ -3465,7 +3458,7 @@
        0.8
       ],
       [
-       "critical wind (gust 45.0 mph, min RH 13.0%)",
+       "critical wind (gust 45.4 mph, min RH 10.9%)",
        2.2
       ]
      ]
@@ -3476,7 +3469,44 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 28.9 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
+     "ERC 28.6 (fcst) is about the 13th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8.",
+     "Chance of a significant fire: about 0.1%."
+    ],
+    "erc_pct": 13,
+    "prob": 0.14,
+    "prob_raw": 0.15,
+    "ev": {
+     "erc_pct": 13,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 13th pct)",
+       0.53
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 29.1 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
      "Then season (winter) x0.35; this PSA's record x0.8.",
      "Chance of a significant fire: about 0.1%."
     ],
@@ -3513,15 +3543,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
+     "ERC 29.8 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35; this PSA's record x0.8.",
-     "Chance of a significant fire: about 0.2%."
+     "Chance of a significant fire: about 0.1%."
     ],
-    "erc_pct": 16,
+    "erc_pct": 15,
     "prob": 0.15,
-    "prob_raw": 0.16,
+    "prob_raw": 0.15,
     "ev": {
-     "erc_pct": 16,
+     "erc_pct": 15,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3531,8 +3561,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 16th pct)",
-       0.56
+       "fuels (ERC 15th pct)",
+       0.55
       ],
       [
        "season (winter)",
@@ -3550,44 +3580,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 30.5 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 17,
-    "prob": 0.15,
-    "prob_raw": 0.16,
-    "ev": {
-     "erc_pct": 17,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 17th pct)",
-       0.57
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "this PSA's record",
-       0.8
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31.8 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
+     "ERC 31.5 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35; this PSA's record x0.8.",
      "Chance of a significant fire: about 0.2%."
     ],
@@ -3624,7 +3617,7 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 32.8 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "ERC 32.9 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
      "Then season (winter) x0.35; this PSA's record x0.8.",
      "Chance of a significant fire: about 0.2%."
     ],
@@ -3655,13 +3648,51 @@
       ]
      ]
     }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; this PSA's record x0.8.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 25,
+    "prob": 0.18,
+    "prob_raw": 0.18,
+    "ev": {
+     "erc_pct": 25,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 25th pct)",
+       0.65
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "this PSA's record",
+       0.8
+      ]
+     ]
+    }
    }
   ]
  },
  "discussion": "",
  "auto_discussion": [
-  "An active, windy pattern looks to set up over the next week. Today and tomorrow bring gusts of 40 to 50 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens across the Southwest. Temperatures run near normal. Sunday and Monday look to bring gusts of 35 to 45 mph over northern New Mexico, west-central Arizona and southeast Arizona and afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico.",
-  "Tuesday should bring gusts of 35 to 45 mph over northern New Mexico, west-central Arizona and the Mogollon Rim and afternoon humidity in the low teens over southeast Arizona. Wednesday and Thursday bring gusts of 40 to 50 mph over parts of Arizona and New Mexico. Moisture starts working in over western Arizona, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely."
+  "An active, windy pattern looks to set up over the next week. Today brings gusts of 40 to 50 mph over the eastern New Mexico plains, the Sangre de Cristos and the south-central New Mexico mountains and afternoon humidity in the single digits to mid-teens over much of Arizona and much of New Mexico. Temperatures run near normal. Tomorrow and Monday look to bring gusts of 35 to 45 mph over northern New Mexico, west-central Arizona and southeast Arizona and afternoon humidity in the single digits to mid-teens across the Southwest.",
+  "Tuesday should bring breezy afternoons across the Southwest and afternoon humidity in the low teens to mid-teens over southeast Arizona and the Sangre de Cristos. Wednesday brings gusts of 35 to 45 mph over west-central Arizona. Temperatures run a few degrees above normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely. Thursday looks to bring gusts of 35 to 45 mph over northern New Mexico and west-central Arizona and a good chance of wetting rain over northwest Arizona. Moisture starts working in over western Arizona, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely.",
+  "Friday should bring gusts over 50 mph over much of Arizona and the White Mountains and Gila and a good chance of wetting rain over much of Arizona. Moisture starts working in over western Arizona, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely."
  ],
  "fires": [
   {
@@ -3679,7 +3710,7 @@
    "acres_24h": 0,
    "new_sig": false,
    "growing": false,
-   "days": 14
+   "days": 15
   }
  ],
  "psa_meta": {
@@ -3896,12 +3927,6 @@
   },
   "trend": [
    {
-    "date": "2026-12-12",
-    "sig_fires": 1,
-    "acres": 900,
-    "personnel": 40
-   },
-   {
     "date": "2026-12-13",
     "sig_fires": 1,
     "acres": 908,
@@ -3978,20 +4003,21 @@
     "sig_fires": 1,
     "acres": 908,
     "personnel": 15
+   },
+   {
+    "date": "2026-12-26",
+    "sig_fires": 1,
+    "acres": 908,
+    "personnel": 15
    }
   ],
-  "created": "2026-12-25T19:03Z"
+  "created": "2026-12-26T13:31Z"
  },
  "official": {
-  "issued": "2026-12-24",
-  "fetched": "2026-12-25 12:03 UTC-07:00",
+  "issued": "2026-12-25",
+  "fetched": "2026-12-26 06:31 UTC-07:00",
   "psas": {
    "SW01": [
-    {
-     "category": "green",
-     "trigger": null,
-     "date": "2026-12-24"
-    },
     {
      "category": "green",
      "trigger": null,
@@ -4017,17 +4043,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW02": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4050,17 +4072,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW03": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4083,17 +4101,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW04": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4116,17 +4130,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW05": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4149,17 +4159,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW06N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4182,17 +4188,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW06S": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4215,17 +4217,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW07": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4248,17 +4246,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW08": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4281,17 +4275,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW09": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4314,17 +4304,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW10": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4347,17 +4333,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW11": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4380,17 +4362,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW12": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4413,17 +4391,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW13": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4446,17 +4420,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ],
    "SW14N": [
     {
      "category": "green",
      "trigger": null,
-     "date": "2026-12-24"
-    },
-    {
-     "category": "green",
-     "trigger": null,
      "date": "2026-12-25"
     },
     {
@@ -4479,12 +4449,13 @@
      "trigger": null,
      "date": "2026-12-29"
     },
+    null,
     null
    ]
   }
  },
  "resources": {
-  "checked": "2026-12-25 12:03 MST",
+  "checked": "2026-12-26 06:31 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-12-16; it is not used until it is updated.",
    "The teams spreadsheet was last updated 2026-12-17; it is not used until it is updated."
@@ -4931,7 +4902,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-25T19:10Z",
+  "updated": "2026-12-26T13:39Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -4939,157 +4910,157 @@
     "blend": {
      "1": {
       "mae": 2.2,
-      "bias": -1.06,
-      "n": 307
+      "bias": -1.03,
+      "n": 321
      },
      "2": {
-      "mae": 2.9,
-      "bias": -2.1,
-      "n": 293
+      "mae": 2.89,
+      "bias": -2.06,
+      "n": 307
      },
      "3": {
-      "mae": 3.18,
-      "bias": -2.22,
-      "n": 279
+      "mae": 3.15,
+      "bias": -2.14,
+      "n": 293
      },
      "4": {
-      "mae": 3.66,
-      "bias": -2.44,
-      "n": 265
+      "mae": 3.62,
+      "bias": -2.37,
+      "n": 279
      },
      "5": {
-      "mae": 4.65,
-      "bias": -3.24,
-      "n": 251
+      "mae": 4.58,
+      "bias": -3.17,
+      "n": 265
      },
      "6": {
       "mae": 5.44,
-      "bias": -4.25,
-      "n": 237
+      "bias": -4.32,
+      "n": 251
      }
     },
     "models": {
      "AIFS": {
-      "mae": 6.27,
-      "bias": -6.18,
-      "n": 837
+      "mae": 6.35,
+      "bias": -6.27,
+      "n": 879
      },
      "AIGEFS": {
-      "mae": 6.49,
-      "bias": -6.35,
-      "n": 879
+      "mae": 6.56,
+      "bias": -6.43,
+      "n": 921
      },
      "AIGFS": {
-      "mae": 7.83,
-      "bias": -7.79,
-      "n": 823
+      "mae": 7.87,
+      "bias": -7.83,
+      "n": 865
      },
      "BLEND": {
-      "mae": 2.74,
-      "bias": -1.78,
-      "n": 879
+      "mae": 2.73,
+      "bias": -1.72,
+      "n": 921
      },
      "GEFS": {
-      "mae": 5.88,
-      "bias": -5.57,
-      "n": 879
+      "mae": 5.92,
+      "bias": -5.62,
+      "n": 921
      },
      "GFS": {
-      "mae": 3.58,
-      "bias": -3.01,
-      "n": 879
+      "mae": 3.61,
+      "bias": -3.04,
+      "n": 921
      },
      "HRRR": {
-      "mae": 6.79,
-      "bias": -6.46,
-      "n": 600
+      "mae": 7.07,
+      "bias": -6.73,
+      "n": 628
      },
      "IFS": {
-      "mae": 3.66,
-      "bias": -3.25,
-      "n": 879
+      "mae": 3.64,
+      "bias": -3.24,
+      "n": 921
      },
      "NBM": {
-      "mae": 7.39,
-      "bias": -7.11,
-      "n": 600
+      "mae": 7.68,
+      "bias": -7.38,
+      "n": 628
      },
      "RAP": {
-      "mae": 5.64,
-      "bias": -5.15,
-      "n": 600
+      "mae": 5.97,
+      "bias": -5.47,
+      "n": 628
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 3.41,
-      "bias": -2.78,
-      "n": 63
+      "mae": 3.28,
+      "bias": -2.68,
+      "n": 66
      },
      "SW02": {
-      "mae": 2.02,
-      "bias": -1.21,
-      "n": 63
+      "mae": 2.07,
+      "bias": -1.3,
+      "n": 66
      },
      "SW04": {
-      "mae": 2.46,
+      "mae": 2.42,
       "bias": -1.41,
-      "n": 63
+      "n": 66
      },
      "SW05": {
-      "mae": 2.65,
-      "bias": -1.73,
-      "n": 63
+      "mae": 2.58,
+      "bias": -1.61,
+      "n": 66
      },
      "SW06N": {
-      "mae": 2.21,
-      "bias": -1.24,
-      "n": 63
+      "mae": 2.25,
+      "bias": -1.05,
+      "n": 66
      },
      "SW06S": {
-      "mae": 2.78,
-      "bias": -1.84,
-      "n": 63
+      "mae": 2.86,
+      "bias": -1.96,
+      "n": 66
      },
      "SW07": {
-      "mae": 2.44,
-      "bias": -1.98,
-      "n": 63
+      "mae": 2.37,
+      "bias": -1.93,
+      "n": 66
      },
      "SW08": {
-      "mae": 2.67,
-      "bias": -1.47,
-      "n": 63
+      "mae": 2.66,
+      "bias": -1.29,
+      "n": 66
      },
      "SW09": {
-      "mae": 2.08,
-      "bias": -1.39,
-      "n": 63
+      "mae": 2.03,
+      "bias": -1.37,
+      "n": 66
      },
      "SW10": {
-      "mae": 3.23,
-      "bias": -2.29,
-      "n": 63
+      "mae": 3.26,
+      "bias": -2.36,
+      "n": 66
      },
      "SW11": {
-      "mae": 2.52,
-      "bias": -1.94,
-      "n": 63
+      "mae": 2.42,
+      "bias": -1.86,
+      "n": 66
      },
      "SW12": {
-      "mae": 2.91,
-      "bias": -2.7,
-      "n": 63
+      "mae": 2.87,
+      "bias": -2.67,
+      "n": 66
      },
      "SW13": {
-      "mae": 4.22,
-      "bias": -1.29,
-      "n": 60
+      "mae": 4.31,
+      "bias": -0.95,
+      "n": 63
      },
      "SW14N": {
-      "mae": 2.9,
-      "bias": -1.56,
-      "n": 63
+      "mae": 2.95,
+      "bias": -1.68,
+      "n": 66
      }
     }
    },
@@ -5097,148 +5068,148 @@
     "unit": "%",
     "blend": {
      "1": {
-      "mae": 4.82,
-      "bias": 1.93,
-      "n": 308
+      "mae": 4.74,
+      "bias": 1.86,
+      "n": 322
      },
      "2": {
-      "mae": 5.32,
-      "bias": 3.05,
-      "n": 294
+      "mae": 5.2,
+      "bias": 2.96,
+      "n": 308
      },
      "3": {
-      "mae": 6.38,
-      "bias": 3.27,
-      "n": 280
+      "mae": 6.27,
+      "bias": 3.25,
+      "n": 294
      },
      "4": {
-      "mae": 6.81,
-      "bias": 3.78,
-      "n": 266
+      "mae": 6.71,
+      "bias": 3.74,
+      "n": 280
      },
      "5": {
-      "mae": 8.08,
-      "bias": 5.8,
-      "n": 252
+      "mae": 7.9,
+      "bias": 5.62,
+      "n": 266
      },
      "6": {
-      "mae": 9.13,
-      "bias": 7.81,
-      "n": 238
+      "mae": 8.93,
+      "bias": 7.53,
+      "n": 252
      }
     },
     "models": {
      "AIFS": {
-      "mae": 8.52,
-      "bias": 7.87,
-      "n": 840
+      "mae": 8.68,
+      "bias": 8.04,
+      "n": 882
      },
      "BLEND": {
-      "mae": 5.48,
-      "bias": 2.73,
-      "n": 882
+      "mae": 5.38,
+      "bias": 2.67,
+      "n": 924
      },
      "GEFS": {
-      "mae": 7.78,
-      "bias": 6.26,
-      "n": 882
+      "mae": 7.83,
+      "bias": 6.35,
+      "n": 924
      },
      "GFS": {
-      "mae": 6.77,
-      "bias": 2.49,
-      "n": 882
+      "mae": 6.78,
+      "bias": 2.65,
+      "n": 924
      },
      "HRRR": {
-      "mae": 6.55,
-      "bias": 3.48,
-      "n": 448
+      "mae": 6.44,
+      "bias": 3.37,
+      "n": 462
      },
      "IFS": {
-      "mae": 6.68,
-      "bias": 3.15,
-      "n": 882
+      "mae": 6.55,
+      "bias": 3.14,
+      "n": 924
      },
      "NBM": {
-      "mae": 6.92,
-      "bias": 5.29,
-      "n": 434
+      "mae": 6.85,
+      "bias": 5.27,
+      "n": 448
      },
      "RAP": {
-      "mae": 8.64,
-      "bias": 6.78,
-      "n": 518
+      "mae": 8.53,
+      "bias": 6.64,
+      "n": 532
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 7.73,
-      "bias": 5.29,
-      "n": 63
+      "mae": 7.43,
+      "bias": 5.02,
+      "n": 66
      },
      "SW02": {
-      "mae": 4.42,
-      "bias": 2.72,
-      "n": 63
+      "mae": 4.26,
+      "bias": 2.58,
+      "n": 66
      },
      "SW04": {
-      "mae": 8.12,
-      "bias": 3.89,
-      "n": 63
+      "mae": 7.98,
+      "bias": 3.95,
+      "n": 66
      },
      "SW05": {
-      "mae": 5.32,
-      "bias": 2.33,
-      "n": 63
+      "mae": 5.23,
+      "bias": 2.38,
+      "n": 66
      },
      "SW06N": {
-      "mae": 3.78,
-      "bias": 2.0,
-      "n": 63
+      "mae": 3.68,
+      "bias": 1.99,
+      "n": 66
      },
      "SW06S": {
-      "mae": 4.73,
-      "bias": 2.86,
-      "n": 63
+      "mae": 4.59,
+      "bias": 2.78,
+      "n": 66
      },
      "SW07": {
-      "mae": 5.76,
-      "bias": 2.4,
-      "n": 63
+      "mae": 5.67,
+      "bias": 2.46,
+      "n": 66
      },
      "SW08": {
-      "mae": 3.72,
+      "mae": 3.6,
       "bias": 1.12,
-      "n": 63
+      "n": 66
      },
      "SW09": {
-      "mae": 3.05,
-      "bias": 0.9,
-      "n": 63
+      "mae": 3.01,
+      "bias": 0.76,
+      "n": 66
      },
      "SW10": {
-      "mae": 7.73,
-      "bias": 5.42,
-      "n": 63
+      "mae": 7.69,
+      "bias": 5.48,
+      "n": 66
      },
      "SW11": {
-      "mae": 4.85,
-      "bias": 2.87,
-      "n": 63
+      "mae": 4.77,
+      "bias": 2.88,
+      "n": 66
      },
      "SW12": {
-      "mae": 4.42,
-      "bias": 1.94,
-      "n": 63
+      "mae": 4.34,
+      "bias": 1.97,
+      "n": 66
      },
      "SW13": {
-      "mae": 7.52,
-      "bias": 2.63,
-      "n": 63
+      "mae": 7.57,
+      "bias": 2.12,
+      "n": 66
      },
      "SW14N": {
-      "mae": 5.61,
-      "bias": 1.8,
-      "n": 63
+      "mae": 5.52,
+      "bias": 1.88,
+      "n": 66
      }
     }
    },
@@ -5246,153 +5217,153 @@
     "unit": "mph",
     "blend": {
      "1": {
-      "mae": 2.44,
-      "bias": -0.2,
-      "n": 308
+      "mae": 2.4,
+      "bias": -0.17,
+      "n": 322
      },
      "2": {
-      "mae": 2.62,
-      "bias": -0.19,
-      "n": 294
+      "mae": 2.58,
+      "bias": -0.14,
+      "n": 308
      },
      "3": {
-      "mae": 2.72,
-      "bias": -0.21,
-      "n": 280
+      "mae": 2.67,
+      "bias": -0.18,
+      "n": 294
      },
      "4": {
-      "mae": 2.95,
-      "bias": -0.58,
-      "n": 266
+      "mae": 2.88,
+      "bias": -0.51,
+      "n": 280
      },
      "5": {
-      "mae": 3.26,
-      "bias": -1.2,
-      "n": 252
+      "mae": 3.19,
+      "bias": -1.09,
+      "n": 266
      },
      "6": {
-      "mae": 3.31,
-      "bias": -1.52,
-      "n": 238
+      "mae": 3.22,
+      "bias": -1.48,
+      "n": 252
      }
     },
     "models": {
      "AIFS": {
-      "mae": 3.85,
-      "bias": -3.07,
-      "n": 840
+      "mae": 3.81,
+      "bias": -3.04,
+      "n": 882
      },
      "AIGEFS": {
-      "mae": 3.43,
-      "bias": -2.06,
-      "n": 882
+      "mae": 3.39,
+      "bias": -2.05,
+      "n": 924
      },
      "AIGFS": {
-      "mae": 3.45,
-      "bias": -0.11,
-      "n": 714
+      "mae": 3.43,
+      "bias": -0.06,
+      "n": 756
      },
      "BLEND": {
-      "mae": 2.59,
-      "bias": -0.2,
-      "n": 882
+      "mae": 2.54,
+      "bias": -0.16,
+      "n": 924
      },
      "GEFS": {
-      "mae": 3.66,
-      "bias": -0.65,
-      "n": 882
+      "mae": 3.61,
+      "bias": -0.62,
+      "n": 924
      },
      "GFS": {
-      "mae": 4.05,
-      "bias": 0.9,
-      "n": 882
+      "mae": 4.03,
+      "bias": 0.97,
+      "n": 924
      },
      "HRRR": {
-      "mae": 4.39,
-      "bias": 1.74,
-      "n": 448
+      "mae": 4.38,
+      "bias": 1.78,
+      "n": 462
      },
      "IFS": {
-      "mae": 3.49,
-      "bias": -2.15,
-      "n": 882
+      "mae": 3.47,
+      "bias": -2.12,
+      "n": 924
      },
      "NBM": {
-      "mae": 3.29,
-      "bias": -2.17,
-      "n": 434
+      "mae": 3.27,
+      "bias": -2.16,
+      "n": 448
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 3.05,
-      "bias": -0.04,
-      "n": 63
+      "mae": 2.97,
+      "bias": 0.02,
+      "n": 66
      },
      "SW02": {
-      "mae": 4.2,
-      "bias": -1.01,
-      "n": 63
+      "mae": 4.11,
+      "bias": -0.87,
+      "n": 66
      },
      "SW04": {
-      "mae": 3.37,
-      "bias": 0.17,
-      "n": 63
+      "mae": 3.24,
+      "bias": 0.15,
+      "n": 66
      },
      "SW05": {
-      "mae": 2.81,
-      "bias": 0.57,
-      "n": 63
+      "mae": 2.79,
+      "bias": 0.65,
+      "n": 66
      },
      "SW06N": {
-      "mae": 2.8,
-      "bias": -0.26,
-      "n": 63
+      "mae": 2.72,
+      "bias": -0.29,
+      "n": 66
      },
      "SW06S": {
-      "mae": 1.35,
-      "bias": -0.51,
-      "n": 63
+      "mae": 1.38,
+      "bias": -0.58,
+      "n": 66
      },
      "SW07": {
-      "mae": 2.12,
-      "bias": 0.89,
-      "n": 63
+      "mae": 2.06,
+      "bias": 0.82,
+      "n": 66
      },
      "SW08": {
-      "mae": 2.02,
-      "bias": 0.36,
-      "n": 63
+      "mae": 1.98,
+      "bias": 0.29,
+      "n": 66
      },
      "SW09": {
       "mae": 2.06,
-      "bias": -0.73,
-      "n": 63
+      "bias": -0.61,
+      "n": 66
      },
      "SW10": {
-      "mae": 1.97,
-      "bias": 0.84,
-      "n": 63
+      "mae": 1.93,
+      "bias": 0.85,
+      "n": 66
      },
      "SW11": {
-      "mae": 1.98,
-      "bias": -0.45,
-      "n": 63
+      "mae": 1.93,
+      "bias": -0.47,
+      "n": 66
      },
      "SW12": {
-      "mae": 2.46,
-      "bias": 0.61,
-      "n": 63
+      "mae": 2.38,
+      "bias": 0.55,
+      "n": 66
      },
      "SW13": {
-      "mae": 2.71,
-      "bias": -1.21,
-      "n": 63
+      "mae": 2.64,
+      "bias": -1.1,
+      "n": 66
      },
      "SW14N": {
-      "mae": 3.33,
-      "bias": -2.01,
-      "n": 63
+      "mae": 3.42,
+      "bias": -1.68,
+      "n": 66
      }
     }
    },
@@ -5400,138 +5371,138 @@
     "unit": "mph",
     "blend": {
      "1": {
-      "mae": 3.67,
-      "bias": -0.78,
-      "n": 308
+      "mae": 3.63,
+      "bias": -0.63,
+      "n": 322
      },
      "2": {
-      "mae": 4.25,
-      "bias": -1.19,
-      "n": 294
+      "mae": 4.19,
+      "bias": -1.07,
+      "n": 308
      },
      "3": {
-      "mae": 4.63,
-      "bias": -0.88,
-      "n": 280
+      "mae": 4.55,
+      "bias": -0.76,
+      "n": 294
      },
      "4": {
-      "mae": 4.76,
-      "bias": -1.57,
-      "n": 266
+      "mae": 4.64,
+      "bias": -1.45,
+      "n": 280
      },
      "5": {
-      "mae": 5.66,
-      "bias": -2.08,
-      "n": 252
+      "mae": 5.64,
+      "bias": -1.75,
+      "n": 266
      },
      "6": {
-      "mae": 5.9,
-      "bias": -0.53,
-      "n": 238
+      "mae": 5.72,
+      "bias": -0.39,
+      "n": 252
      }
     },
     "models": {
      "BLEND": {
-      "mae": 4.17,
-      "bias": -0.95,
-      "n": 882
+      "mae": 4.11,
+      "bias": -0.82,
+      "n": 924
      },
      "GFS": {
-      "mae": 7.01,
-      "bias": -5.38,
-      "n": 882
+      "mae": 6.95,
+      "bias": -5.13,
+      "n": 924
      },
      "HRRR": {
-      "mae": 5.6,
-      "bias": -1.95,
-      "n": 448
+      "mae": 5.57,
+      "bias": -1.85,
+      "n": 462
      },
      "IFS": {
-      "mae": 4.76,
-      "bias": 0.02,
-      "n": 882
+      "mae": 4.75,
+      "bias": 0.11,
+      "n": 924
      },
      "NBM": {
-      "mae": 5.11,
-      "bias": -3.96,
-      "n": 434
+      "mae": 5.07,
+      "bias": -3.91,
+      "n": 448
      },
      "RAP": {
-      "mae": 5.62,
-      "bias": -2.6,
-      "n": 518
+      "mae": 5.59,
+      "bias": -2.53,
+      "n": 532
      }
     },
     "psa_bias": {
      "SW01": {
-      "mae": 4.94,
-      "bias": -0.5,
-      "n": 63
+      "mae": 4.95,
+      "bias": -0.24,
+      "n": 66
      },
      "SW02": {
-      "mae": 7.11,
-      "bias": -2.69,
-      "n": 63
+      "mae": 6.98,
+      "bias": -2.38,
+      "n": 66
      },
      "SW04": {
-      "mae": 4.58,
-      "bias": -0.68,
-      "n": 63
+      "mae": 4.48,
+      "bias": -0.54,
+      "n": 66
      },
      "SW05": {
-      "mae": 2.93,
-      "bias": 0.24,
-      "n": 63
+      "mae": 3.03,
+      "bias": 0.47,
+      "n": 66
      },
      "SW06N": {
-      "mae": 4.91,
-      "bias": 0.2,
-      "n": 63
+      "mae": 4.77,
+      "bias": 0.11,
+      "n": 66
      },
      "SW06S": {
-      "mae": 3.54,
-      "bias": -1.93,
-      "n": 63
+      "mae": 3.44,
+      "bias": -1.9,
+      "n": 66
      },
      "SW07": {
-      "mae": 3.16,
-      "bias": -0.51,
-      "n": 63
+      "mae": 3.1,
+      "bias": -0.41,
+      "n": 66
      },
      "SW08": {
-      "mae": 3.28,
-      "bias": -0.78,
-      "n": 63
+      "mae": 3.2,
+      "bias": -0.68,
+      "n": 66
      },
      "SW09": {
       "mae": 3.74,
-      "bias": -1.39,
-      "n": 63
+      "bias": -1.15,
+      "n": 66
      },
      "SW10": {
-      "mae": 3.59,
-      "bias": -0.44,
-      "n": 63
+      "mae": 3.62,
+      "bias": -0.23,
+      "n": 66
      },
      "SW11": {
-      "mae": 3.4,
-      "bias": -1.45,
-      "n": 63
+      "mae": 3.35,
+      "bias": -1.28,
+      "n": 66
      },
      "SW12": {
-      "mae": 4.31,
-      "bias": 0.34,
-      "n": 63
+      "mae": 4.2,
+      "bias": 0.27,
+      "n": 66
      },
      "SW13": {
-      "mae": 3.9,
-      "bias": -1.91,
-      "n": 63
+      "mae": 3.85,
+      "bias": -1.7,
+      "n": 66
      },
      "SW14N": {
-      "mae": 4.97,
+      "mae": 4.82,
       "bias": -1.79,
-      "n": 63
+      "n": 66
      }
     }
    },
@@ -5541,679 +5512,679 @@
      "1": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 330
+      "n": 345
      },
      "2": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 315
+      "n": 330
      },
      "3": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 300
+      "n": 315
      },
      "4": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 285
+      "n": 300
      },
      "5": {
       "mae": 0.01,
-      "bias": 0.01,
-      "n": 270
+      "bias": 0.0,
+      "n": 285
      },
      "6": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 255
+      "n": 270
      }
     },
     "models": {
      "AIFS": {
-      "mae": 17.05,
-      "bias": 16.93,
-      "n": 900
+      "mae": 16.24,
+      "bias": 16.12,
+      "n": 945
      },
      "AIGEFS": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 945
+      "n": 990
      },
      "AIGFS": {
       "mae": 0.03,
       "bias": 0.01,
-      "n": 915
+      "n": 960
      },
      "BLEND": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 945
+      "n": 990
      },
      "GEFS": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 945
+      "n": 990
      },
      "GFS": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 945
+      "n": 990
      },
      "HRRR": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 645
+      "n": 675
      },
      "IFS": {
       "mae": 0.02,
       "bias": 0.0,
-      "n": 945
+      "n": 990
      },
      "NBM": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 645
+      "n": 675
      },
      "RAP": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 645
+      "n": 675
      },
      "RRFS": {
       "mae": 0.02,
       "bias": -0.02,
-      "n": 945
+      "n": 990
      }
     },
     "psa_bias": {
      "SW01": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 63
+      "n": 66
      },
      "SW02": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 63
+      "n": 66
      },
      "SW03": {
       "mae": 0.0,
       "bias": 0.0,
-      "n": 63
+      "n": 66
      },
      "SW04": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 63
+      "n": 66
      },
      "SW05": {
       "mae": 0.03,
       "bias": -0.02,
-      "n": 63
+      "n": 66
      },
      "SW06N": {
       "mae": 0.02,
       "bias": -0.0,
-      "n": 63
+      "n": 66
      },
      "SW06S": {
       "mae": 0.02,
       "bias": -0.01,
-      "n": 63
+      "n": 66
      },
      "SW07": {
       "mae": 0.02,
-      "bias": -0.0,
-      "n": 63
+      "bias": -0.01,
+      "n": 66
      },
      "SW08": {
       "mae": 0.01,
       "bias": 0.01,
-      "n": 63
+      "n": 66
      },
      "SW09": {
       "mae": 0.0,
       "bias": -0.0,
-      "n": 63
+      "n": 66
      },
      "SW10": {
       "mae": 0.05,
-      "bias": 0.01,
-      "n": 63
+      "bias": 0.0,
+      "n": 66
      },
      "SW11": {
       "mae": 0.01,
       "bias": 0.01,
-      "n": 63
+      "n": 66
      },
      "SW12": {
       "mae": 0.02,
-      "bias": -0.02,
-      "n": 63
+      "bias": -0.01,
+      "n": 66
      },
      "SW13": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 63
+      "n": 66
      },
      "SW14N": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 63
+      "n": 66
      }
     }
    }
   },
   "weights": {
    "tmax": {
-    "AIFS": 0.719,
-    "AIGEFS": 0.671,
-    "AIGFS": 0.461,
-    "GEFS": 0.817,
-    "GFS": 2.205,
-    "HRRR": 0.613,
-    "IFS": 2.109,
-    "NBM": 0.517,
-    "RAP": 0.888
+    "AIFS": 0.72,
+    "AIGEFS": 0.675,
+    "AIGFS": 0.469,
+    "GEFS": 0.829,
+    "GFS": 2.228,
+    "HRRR": 0.581,
+    "IFS": 2.192,
+    "NBM": 0.492,
+    "RAP": 0.815
    },
    "minrh": {
-    "AIFS": 0.73,
-    "GEFS": 0.875,
-    "GFS": 1.156,
-    "HRRR": 1.235,
-    "IFS": 1.187,
-    "NBM": 1.106,
-    "RAP": 0.71
+    "AIFS": 0.694,
+    "GEFS": 0.853,
+    "GFS": 1.138,
+    "HRRR": 1.261,
+    "IFS": 1.219,
+    "NBM": 1.115,
+    "RAP": 0.719
    },
    "wind": {
-    "AIFS": 0.902,
-    "AIGEFS": 1.136,
-    "AIGFS": 1.123,
-    "GEFS": 0.998,
-    "GFS": 0.815,
-    "HRRR": 0.694,
-    "IFS": 1.097,
-    "NBM": 1.235
+    "AIFS": 0.907,
+    "AIGEFS": 1.145,
+    "AIGFS": 1.119,
+    "GEFS": 1.01,
+    "GFS": 0.81,
+    "HRRR": 0.686,
+    "IFS": 1.093,
+    "NBM": 1.231
    },
    "gust": {
-    "GFS": 0.612,
-    "HRRR": 0.959,
-    "IFS": 1.327,
-    "NBM": 1.151,
+    "GFS": 0.616,
+    "HRRR": 0.958,
+    "IFS": 1.318,
+    "NBM": 1.157,
     "RAP": 0.952
    }
   },
   "bias": {
    "tmax": {
     "AIFS": {
-     "SW01": -5.06,
-     "SW02": -3.21,
-     "SW04": -4.71,
-     "SW05": -7.24,
-     "SW06N": -6.12,
-     "SW06S": -3.69,
-     "SW07": -7.72,
-     "SW08": -6.96,
-     "SW09": -4.03,
-     "SW10": -7.61,
-     "SW11": -7.53,
+     "SW01": -5.08,
+     "SW02": -3.36,
+     "SW04": -4.88,
+     "SW05": -7.2,
+     "SW06N": -5.94,
+     "SW06S": -3.93,
+     "SW07": -7.97,
+     "SW08": -7.02,
+     "SW09": -4.12,
+     "SW10": -7.88,
+     "SW11": -7.59,
      "SW12": -8.0,
-     "SW13": -8.0,
-     "SW14N": -6.54
+     "SW13": -7.92,
+     "SW14N": -6.8
     },
     "AIGEFS": {
-     "SW01": -5.65,
-     "SW02": -4.06,
-     "SW04": -5.05,
-     "SW05": -6.58,
-     "SW06N": -6.57,
-     "SW06S": -6.46,
-     "SW07": -7.18,
-     "SW08": -6.22,
-     "SW09": -6.3,
-     "SW10": -6.1,
-     "SW11": -7.48,
+     "SW01": -5.64,
+     "SW02": -4.21,
+     "SW04": -5.24,
+     "SW05": -6.47,
+     "SW06N": -6.47,
+     "SW06S": -6.78,
+     "SW07": -7.41,
+     "SW08": -6.21,
+     "SW09": -6.43,
+     "SW10": -6.28,
+     "SW11": -7.54,
      "SW12": -8.0,
-     "SW13": -7.32,
-     "SW14N": -5.61
+     "SW13": -7.0,
+     "SW14N": -5.82
     },
     "AIGFS": {
      "SW01": -8.0,
-     "SW02": -5.92,
-     "SW04": -5.74,
-     "SW05": -7.92,
-     "SW06N": -7.94,
+     "SW02": -6.0,
+     "SW04": -5.8,
+     "SW05": -7.69,
+     "SW06N": -7.8,
      "SW06S": -8.0,
-     "SW07": -7.48,
-     "SW08": -7.51,
-     "SW09": -7.48,
-     "SW10": -7.88,
+     "SW07": -7.63,
+     "SW08": -7.4,
+     "SW09": -7.67,
+     "SW10": -8.0,
      "SW11": -8.0,
      "SW12": -8.0,
-     "SW13": -8.0,
-     "SW14N": -6.92
+     "SW13": -7.72,
+     "SW14N": -7.19
     },
     "GEFS": {
-     "SW01": -4.38,
-     "SW02": -3.1,
-     "SW04": -4.01,
-     "SW05": -3.36,
-     "SW06N": -7.06,
-     "SW06S": -5.94,
-     "SW07": -5.21,
-     "SW08": -5.66,
-     "SW09": -7.78,
-     "SW10": -4.42,
-     "SW11": -7.51,
-     "SW12": -7.04,
-     "SW13": -6.98,
-     "SW14N": -5.64
+     "SW01": -4.31,
+     "SW02": -3.27,
+     "SW04": -4.1,
+     "SW05": -3.32,
+     "SW06N": -6.9,
+     "SW06S": -6.23,
+     "SW07": -5.2,
+     "SW08": -5.6,
+     "SW09": -7.81,
+     "SW10": -4.67,
+     "SW11": -7.54,
+     "SW12": -7.15,
+     "SW13": -6.74,
+     "SW14N": -5.91
     },
     "GFS": {
-     "SW01": -2.66,
-     "SW02": -1.9,
-     "SW04": -0.6,
-     "SW05": -1.73,
-     "SW06N": -4.42,
-     "SW06S": -3.73,
-     "SW07": -2.23,
-     "SW08": -2.32,
-     "SW09": -2.63,
-     "SW10": -3.79,
-     "SW11": -3.6,
-     "SW12": -7.69,
-     "SW13": -2.64,
-     "SW14N": -2.16
+     "SW01": -2.68,
+     "SW02": -2.1,
+     "SW04": -0.67,
+     "SW05": -1.76,
+     "SW06N": -4.3,
+     "SW06S": -3.93,
+     "SW07": -2.29,
+     "SW08": -2.21,
+     "SW09": -2.65,
+     "SW10": -3.96,
+     "SW11": -3.59,
+     "SW12": -7.77,
+     "SW13": -2.3,
+     "SW14N": -2.3
     },
     "HRRR": {
-     "SW01": -6.56,
-     "SW02": -7.47,
-     "SW04": -4.39,
-     "SW05": -6.66,
-     "SW06N": -5.06,
+     "SW01": -6.74,
+     "SW02": -7.63,
+     "SW04": -4.72,
+     "SW05": -6.89,
+     "SW06N": -5.11,
      "SW06S": -8.0,
-     "SW07": -7.12,
-     "SW08": -6.69,
-     "SW09": -6.19,
-     "SW10": -5.44,
-     "SW11": -5.36,
-     "SW12": -7.57,
-     "SW13": -6.92,
-     "SW14N": -6.74
+     "SW07": -7.48,
+     "SW08": -6.88,
+     "SW09": -6.52,
+     "SW10": -5.8,
+     "SW11": -5.67,
+     "SW12": -7.89,
+     "SW13": -6.93,
+     "SW14N": -7.24
     },
     "IFS": {
-     "SW01": -2.85,
-     "SW02": -3.23,
-     "SW04": -0.78,
-     "SW05": -2.54,
-     "SW06N": -5.51,
-     "SW06S": -3.21,
+     "SW01": -2.84,
+     "SW02": -3.26,
+     "SW04": -0.75,
+     "SW05": -2.47,
+     "SW06N": -5.3,
+     "SW06S": -3.32,
      "SW07": -3.79,
-     "SW08": -2.41,
-     "SW09": -2.56,
-     "SW10": -1.8,
-     "SW11": -3.87,
+     "SW08": -2.28,
+     "SW09": -2.61,
+     "SW10": -1.96,
+     "SW11": -3.83,
      "SW12": -6.27,
-     "SW13": -4.1,
-     "SW14N": -2.58
+     "SW13": -3.93,
+     "SW14N": -2.77
     },
     "NBM": {
-     "SW01": -7.32,
-     "SW02": -5.88,
-     "SW04": -6.18,
-     "SW05": -7.72,
-     "SW06N": -5.41,
+     "SW01": -7.45,
+     "SW02": -6.12,
+     "SW04": -6.46,
+     "SW05": -7.95,
+     "SW06N": -5.43,
      "SW06S": -8.0,
-     "SW07": -6.49,
-     "SW08": -6.8,
-     "SW09": -6.4,
-     "SW10": -7.39,
-     "SW11": -7.38,
+     "SW07": -6.84,
+     "SW08": -7.04,
+     "SW09": -6.69,
+     "SW10": -7.81,
+     "SW11": -7.6,
      "SW12": -8.0,
-     "SW13": -7.86,
-     "SW14N": -7.5
+     "SW13": -7.88,
+     "SW14N": -8.0
     },
     "RAP": {
-     "SW01": -4.87,
-     "SW02": -4.67,
-     "SW04": -1.64,
-     "SW05": -6.24,
-     "SW06N": -6.45,
-     "SW06S": -5.13,
-     "SW07": -4.5,
-     "SW08": -5.45,
-     "SW09": -5.36,
-     "SW10": -2.86,
-     "SW11": -5.03,
+     "SW01": -5.05,
+     "SW02": -4.89,
+     "SW04": -2.02,
+     "SW05": -6.53,
+     "SW06N": -6.42,
+     "SW06S": -5.61,
+     "SW07": -4.9,
+     "SW08": -5.72,
+     "SW09": -5.68,
+     "SW10": -3.32,
+     "SW11": -5.34,
      "SW12": -8.0,
-     "SW13": -5.98,
-     "SW14N": -5.24
+     "SW13": -6.13,
+     "SW14N": -5.83
     }
    },
    "minrh": {
     "AIFS": {
-     "SW01": 8.61,
-     "SW02": 7.44,
-     "SW04": 8.35,
-     "SW05": 8.19,
-     "SW06N": 8.13,
-     "SW06S": 4.25,
-     "SW07": 7.62,
-     "SW08": 7.84,
-     "SW09": 5.57,
+     "SW01": 8.56,
+     "SW02": 7.39,
+     "SW04": 9.09,
+     "SW05": 8.29,
+     "SW06N": 8.14,
+     "SW06S": 4.32,
+     "SW07": 8.2,
+     "SW08": 8.03,
+     "SW09": 5.69,
      "SW10": 10.0,
      "SW11": 10.0,
-     "SW12": 6.85,
-     "SW13": 7.6,
-     "SW14N": 6.23
+     "SW12": 7.04,
+     "SW13": 7.11,
+     "SW14N": 6.41
     },
     "GEFS": {
-     "SW01": 7.85,
-     "SW02": 5.97,
-     "SW04": 4.15,
-     "SW05": 4.1,
-     "SW06N": 3.95,
-     "SW06S": 6.23,
-     "SW07": 6.24,
-     "SW08": 6.85,
-     "SW09": 6.69,
+     "SW01": 7.75,
+     "SW02": 5.99,
+     "SW04": 4.47,
+     "SW05": 4.25,
+     "SW06N": 3.98,
+     "SW06S": 6.34,
+     "SW07": 6.32,
+     "SW08": 7.07,
+     "SW09": 6.58,
      "SW10": 10.0,
-     "SW11": 9.19,
-     "SW12": 8.71,
-     "SW13": 2.62,
-     "SW14N": 3.09
+     "SW11": 9.37,
+     "SW12": 8.87,
+     "SW13": 2.29,
+     "SW14N": 3.27
     },
     "GFS": {
-     "SW01": 5.0,
-     "SW02": 3.46,
-     "SW04": 0.05,
-     "SW05": -0.17,
-     "SW06N": 1.28,
-     "SW06S": 3.21,
-     "SW07": 0.1,
-     "SW08": 4.08,
-     "SW09": 1.04,
-     "SW10": 8.5,
-     "SW11": 4.79,
-     "SW12": 7.26,
-     "SW13": -2.14,
-     "SW14N": -1.55
+     "SW01": 5.1,
+     "SW02": 3.55,
+     "SW04": 0.29,
+     "SW05": 0.14,
+     "SW06N": 1.36,
+     "SW06S": 3.33,
+     "SW07": 0.32,
+     "SW08": 4.11,
+     "SW09": 1.13,
+     "SW10": 8.93,
+     "SW11": 5.01,
+     "SW12": 7.52,
+     "SW13": -2.39,
+     "SW14N": -1.33
     },
     "HRRR": {
-     "SW01": 4.77,
-     "SW02": 9.95,
-     "SW04": -1.2,
-     "SW05": 7.27,
-     "SW06N": 3.45,
-     "SW06S": 2.81,
-     "SW07": 1.99,
-     "SW08": 3.49,
-     "SW09": 0.59,
-     "SW10": 2.33,
-     "SW11": 2.83,
-     "SW12": 6.03,
-     "SW13": 1.78,
-     "SW14N": 2.62
+     "SW01": 4.66,
+     "SW02": 9.87,
+     "SW04": -1.17,
+     "SW05": 7.16,
+     "SW06N": 3.32,
+     "SW06S": 2.78,
+     "SW07": 1.92,
+     "SW08": 3.29,
+     "SW09": 0.51,
+     "SW10": 2.23,
+     "SW11": 2.84,
+     "SW12": 5.83,
+     "SW13": 1.33,
+     "SW14N": 2.63
     },
     "IFS": {
-     "SW01": 1.75,
-     "SW02": 7.49,
-     "SW04": -3.29,
-     "SW05": 0.29,
-     "SW06N": 9.36,
-     "SW06S": 7.86,
-     "SW07": -0.48,
-     "SW08": -0.59,
-     "SW09": 2.28,
-     "SW10": 3.18,
-     "SW11": 4.3,
-     "SW12": 2.94,
-     "SW13": 3.68,
-     "SW14N": 5.37
+     "SW01": 1.74,
+     "SW02": 7.14,
+     "SW04": -3.15,
+     "SW05": 0.3,
+     "SW06N": 9.58,
+     "SW06S": 7.7,
+     "SW07": -0.44,
+     "SW08": -0.61,
+     "SW09": 2.13,
+     "SW10": 3.2,
+     "SW11": 4.31,
+     "SW12": 3.0,
+     "SW13": 3.47,
+     "SW14N": 5.58
     },
     "NBM": {
-     "SW01": 4.86,
-     "SW02": 7.31,
-     "SW04": 3.18,
-     "SW05": 4.71,
-     "SW06N": 4.18,
-     "SW06S": 3.87,
-     "SW07": 3.19,
-     "SW08": 3.88,
-     "SW09": 3.99,
-     "SW10": 6.03,
-     "SW11": 7.84,
+     "SW01": 4.78,
+     "SW02": 7.22,
+     "SW04": 3.27,
+     "SW05": 4.79,
+     "SW06N": 4.22,
+     "SW06S": 3.85,
+     "SW07": 3.21,
+     "SW08": 3.96,
+     "SW09": 3.9,
+     "SW10": 5.98,
+     "SW11": 7.83,
      "SW12": 6.62,
-     "SW13": 7.97,
-     "SW14N": 6.46
+     "SW13": 7.62,
+     "SW14N": 6.49
     },
     "RAP": {
-     "SW01": 8.68,
+     "SW01": 8.46,
      "SW02": 10.0,
-     "SW04": 0.63,
-     "SW05": 9.48,
+     "SW04": 0.59,
+     "SW05": 9.54,
      "SW06N": 10.0,
-     "SW06S": 6.89,
-     "SW07": 4.32,
-     "SW08": 5.61,
-     "SW09": 2.37,
-     "SW10": 5.39,
-     "SW11": 5.6,
+     "SW06S": 6.83,
+     "SW07": 4.25,
+     "SW08": 5.49,
+     "SW09": 2.22,
+     "SW10": 5.23,
+     "SW11": 5.5,
      "SW12": 10.0,
-     "SW13": 6.14,
-     "SW14N": 4.52
+     "SW13": 5.6,
+     "SW14N": 4.45
     }
    },
    "wind": {
     "AIFS": {
-     "SW01": -2.05,
-     "SW02": -8.08,
-     "SW04": 0.01,
-     "SW05": 1.2,
-     "SW06N": -4.69,
-     "SW06S": -3.62,
-     "SW07": 0.67,
-     "SW08": -1.06,
-     "SW09": -5.31,
-     "SW10": -0.41,
-     "SW11": -4.52,
-     "SW12": -3.32,
-     "SW13": -4.43,
-     "SW14N": -7.37
+     "SW01": -2.02,
+     "SW02": -7.96,
+     "SW04": -0.02,
+     "SW05": 1.38,
+     "SW06N": -4.71,
+     "SW06S": -3.66,
+     "SW07": 0.59,
+     "SW08": -1.09,
+     "SW09": -5.16,
+     "SW10": -0.47,
+     "SW11": -4.57,
+     "SW12": -3.39,
+     "SW13": -4.35,
+     "SW14N": -7.14
     },
     "AIGEFS": {
-     "SW01": 0.17,
-     "SW02": -6.75,
-     "SW04": 0.95,
-     "SW05": 2.08,
-     "SW06N": -3.48,
-     "SW06S": -1.92,
-     "SW07": 1.29,
-     "SW08": -0.52,
-     "SW09": -4.2,
+     "SW01": 0.15,
+     "SW02": -6.72,
+     "SW04": 0.89,
+     "SW05": 2.16,
+     "SW06N": -3.52,
+     "SW06S": -2.0,
+     "SW07": 1.21,
+     "SW08": -0.58,
+     "SW09": -4.15,
      "SW10": 0.76,
-     "SW11": -3.88,
-     "SW12": -2.81,
-     "SW13": -3.85,
-     "SW14N": -6.72
+     "SW11": -3.94,
+     "SW12": -2.86,
+     "SW13": -3.7,
+     "SW14N": -6.44
     },
     "AIGFS": {
-     "SW01": 1.99,
-     "SW02": -5.2,
+     "SW01": 2.15,
+     "SW02": -5.06,
      "SW04": 2.13,
-     "SW05": 4.28,
-     "SW06N": -1.64,
-     "SW06S": -0.59,
-     "SW07": 2.45,
-     "SW08": 1.64,
-     "SW09": -3.34,
-     "SW10": 4.38,
-     "SW11": -0.94,
-     "SW12": 0.03,
-     "SW13": -2.19,
-     "SW14N": -4.57
+     "SW05": 4.56,
+     "SW06N": -1.76,
+     "SW06S": -0.71,
+     "SW07": 2.36,
+     "SW08": 1.56,
+     "SW09": -3.29,
+     "SW10": 4.54,
+     "SW11": -0.98,
+     "SW12": -0.01,
+     "SW13": -2.11,
+     "SW14N": -4.24
     },
     "GEFS": {
-     "SW01": 1.14,
-     "SW02": -5.84,
-     "SW04": 1.99,
-     "SW05": 3.02,
-     "SW06N": -2.9,
-     "SW06S": -0.76,
-     "SW07": 2.48,
-     "SW08": 1.98,
-     "SW09": -3.82,
-     "SW10": 3.0,
-     "SW11": -1.34,
-     "SW12": 0.66,
-     "SW13": -3.19,
-     "SW14N": -5.53
+     "SW01": 1.21,
+     "SW02": -5.77,
+     "SW04": 2.01,
+     "SW05": 3.16,
+     "SW06N": -2.92,
+     "SW06S": -0.86,
+     "SW07": 2.47,
+     "SW08": 1.9,
+     "SW09": -3.68,
+     "SW10": 3.03,
+     "SW11": -1.49,
+     "SW12": 0.64,
+     "SW13": -3.13,
+     "SW14N": -5.29
     },
     "GFS": {
-     "SW01": 2.79,
-     "SW02": -5.03,
-     "SW04": 3.98,
-     "SW05": 5.12,
-     "SW06N": -2.27,
-     "SW06S": -0.44,
-     "SW07": 3.82,
-     "SW08": 3.12,
-     "SW09": -2.02,
-     "SW10": 4.61,
-     "SW11": 1.0,
-     "SW12": 1.8,
-     "SW13": -0.82,
-     "SW14N": -3.08
+     "SW01": 3.03,
+     "SW02": -4.89,
+     "SW04": 3.95,
+     "SW05": 5.34,
+     "SW06N": -2.32,
+     "SW06S": -0.56,
+     "SW07": 3.8,
+     "SW08": 3.16,
+     "SW09": -1.93,
+     "SW10": 4.69,
+     "SW11": 0.99,
+     "SW12": 1.75,
+     "SW13": -0.71,
+     "SW14N": -2.75
     },
     "HRRR": {
-     "SW01": 6.46,
-     "SW02": -1.38,
-     "SW04": 5.42,
-     "SW05": 6.72,
-     "SW06N": -0.19,
-     "SW06S": 2.87,
-     "SW07": 5.35,
-     "SW08": 4.44,
-     "SW09": -1.41,
-     "SW10": 5.21,
-     "SW11": -0.18,
-     "SW12": -0.08,
-     "SW13": -2.77,
-     "SW14N": -6.05
+     "SW01": 6.53,
+     "SW02": -1.35,
+     "SW04": 5.43,
+     "SW05": 6.76,
+     "SW06N": -0.2,
+     "SW06S": 2.76,
+     "SW07": 5.34,
+     "SW08": 4.49,
+     "SW09": -1.32,
+     "SW10": 5.23,
+     "SW11": -0.1,
+     "SW12": 0.06,
+     "SW13": -2.72,
+     "SW14N": -5.98
     },
     "IFS": {
-     "SW01": -0.85,
-     "SW02": -7.76,
-     "SW04": 0.48,
-     "SW05": 2.5,
-     "SW06N": -3.88,
-     "SW06S": -2.78,
+     "SW01": -0.74,
+     "SW02": -7.58,
+     "SW04": 0.49,
+     "SW05": 2.6,
+     "SW06N": -3.95,
+     "SW06S": -2.85,
      "SW07": 1.96,
-     "SW08": -0.61,
-     "SW09": -4.13,
+     "SW08": -0.64,
+     "SW09": -4.0,
      "SW10": 1.24,
-     "SW11": -2.44,
-     "SW12": -3.86,
-     "SW13": -3.42,
-     "SW14N": -6.5
+     "SW11": -2.41,
+     "SW12": -3.98,
+     "SW13": -3.38,
+     "SW14N": -6.43
     },
     "NBM": {
-     "SW01": -0.37,
-     "SW02": -6.04,
-     "SW04": 1.57,
-     "SW05": 1.89,
-     "SW06N": -3.13,
-     "SW06S": -2.48,
-     "SW07": 0.88,
-     "SW08": -1.53,
-     "SW09": -3.75,
+     "SW01": -0.32,
+     "SW02": -5.95,
+     "SW04": 1.54,
+     "SW05": 1.97,
+     "SW06N": -3.17,
+     "SW06S": -2.53,
+     "SW07": 0.85,
+     "SW08": -1.54,
+     "SW09": -3.68,
      "SW10": -1.86,
-     "SW11": -4.01,
-     "SW12": -2.43,
+     "SW11": -4.0,
+     "SW12": -2.5,
      "SW13": -2.72,
-     "SW14N": -6.36
+     "SW14N": -6.27
     }
    },
    "gust": {
     "GFS": {
-     "SW01": -2.63,
+     "SW01": -2.07,
      "SW02": -12.0,
-     "SW04": -2.62,
-     "SW05": -0.82,
+     "SW04": -2.4,
+     "SW05": -0.29,
      "SW06N": -7.46,
-     "SW06S": -7.26,
-     "SW07": -2.12,
-     "SW08": -3.43,
-     "SW09": -10.23,
-     "SW10": -0.38,
-     "SW11": -5.64,
-     "SW12": -3.14,
-     "SW13": -6.01,
-     "SW14N": -9.02
+     "SW06S": -7.36,
+     "SW07": -1.89,
+     "SW08": -3.14,
+     "SW09": -10.02,
+     "SW10": 0.05,
+     "SW11": -5.51,
+     "SW12": -3.03,
+     "SW13": -5.69,
+     "SW14N": -8.63
     },
     "HRRR": {
-     "SW01": 5.32,
-     "SW02": -7.02,
-     "SW04": 1.64,
-     "SW05": 4.28,
-     "SW06N": -2.8,
-     "SW06S": 0.08,
-     "SW07": 1.49,
-     "SW08": 0.44,
-     "SW09": -6.44,
-     "SW10": 2.03,
-     "SW11": -5.39,
-     "SW12": -5.04,
-     "SW13": -5.96,
-     "SW14N": -9.96
+     "SW01": 5.48,
+     "SW02": -6.98,
+     "SW04": 1.67,
+     "SW05": 4.42,
+     "SW06N": -2.77,
+     "SW06S": 0.04,
+     "SW07": 1.58,
+     "SW08": 0.58,
+     "SW09": -6.29,
+     "SW10": 2.15,
+     "SW11": -5.22,
+     "SW12": -4.81,
+     "SW13": -5.8,
+     "SW14N": -10.01
     },
     "IFS": {
-     "SW01": 2.95,
-     "SW02": -7.63,
-     "SW04": 2.58,
-     "SW05": 6.36,
-     "SW06N": 0.75,
-     "SW06S": 0.3,
-     "SW07": 5.03,
-     "SW08": 1.54,
-     "SW09": -2.13,
-     "SW10": 4.44,
-     "SW11": -2.3,
-     "SW12": -1.04,
-     "SW13": -3.31,
-     "SW14N": -7.19
+     "SW01": 3.24,
+     "SW02": -7.35,
+     "SW04": 2.68,
+     "SW05": 6.6,
+     "SW06N": 0.62,
+     "SW06S": 0.28,
+     "SW07": 5.09,
+     "SW08": 1.57,
+     "SW09": -1.96,
+     "SW10": 4.62,
+     "SW11": -2.18,
+     "SW12": -1.17,
+     "SW13": -3.21,
+     "SW14N": -7.31
     },
     "NBM": {
-     "SW01": -2.24,
-     "SW02": -9.76,
-     "SW04": -0.36,
-     "SW05": 1.46,
-     "SW06N": -3.06,
-     "SW06S": -2.18,
+     "SW01": -2.11,
+     "SW02": -9.62,
+     "SW04": -0.34,
+     "SW05": 1.65,
+     "SW06N": -3.09,
+     "SW06S": -2.24,
      "SW07": 0.73,
-     "SW08": -4.1,
-     "SW09": -6.16,
-     "SW10": -2.49,
-     "SW11": -6.55,
-     "SW12": -4.36,
-     "SW13": -6.25,
-     "SW14N": -10.19
+     "SW08": -4.02,
+     "SW09": -6.03,
+     "SW10": -2.39,
+     "SW11": -6.52,
+     "SW12": -4.4,
+     "SW13": -6.15,
+     "SW14N": -10.18
     },
     "RAP": {
-     "SW01": 3.15,
-     "SW02": -8.03,
-     "SW04": -0.52,
-     "SW05": 4.21,
+     "SW01": 3.3,
+     "SW02": -7.97,
+     "SW04": -0.48,
+     "SW05": 4.37,
      "SW06N": -1.15,
-     "SW06S": -0.5,
-     "SW07": 0.65,
-     "SW08": -0.96,
-     "SW09": -6.54,
-     "SW10": 0.25,
-     "SW11": -5.51,
-     "SW12": -4.64,
-     "SW13": -5.92,
+     "SW06S": -0.62,
+     "SW07": 0.72,
+     "SW08": -0.89,
+     "SW09": -6.41,
+     "SW10": 0.38,
+     "SW11": -5.44,
+     "SW12": -4.57,
+     "SW13": -5.78,
      "SW14N": -10.94
     }
    }
@@ -6221,24 +6192,24 @@
   "nfdrs": {
    "erc": {
     "0": {
-     "mae": 3.97,
-     "bias": -1.69,
-     "n": 210
+     "mae": 3.81,
+     "bias": -1.66,
+     "n": 225
     },
     "1": {
-     "mae": 4.2,
-     "bias": -2.04,
-     "n": 270
+     "mae": 4.07,
+     "bias": -1.99,
+     "n": 285
     },
     "2": {
-     "mae": 3.78,
-     "bias": -1.82,
-     "n": 255
+     "mae": 4.48,
+     "bias": -2.63,
+     "n": 270
     },
     "3": {
-     "mae": 3.75,
-     "bias": -2.34,
-     "n": 240
+     "mae": 4.07,
+     "bias": -2.65,
+     "n": 255
     },
     "4": {
      "mae": 3.83,
@@ -6340,7 +6311,7 @@
    }
   },
   "categories": {
-   "n": 1485,
+   "n": 1530,
    "exact": 100,
    "within_one": 100,
    "too_low": 0,
@@ -6355,7 +6326,7 @@
    }
   },
   "wind_trigger": {
-   "observed": 117,
+   "observed": 123,
    "forecast": 0,
    "hits": 0,
    "pod": 0,
@@ -6615,11 +6586,11 @@
    ]
   },
   "official": {
-   "n": 1920,
+   "n": 1995,
    "agree": 100,
    "raised": 0,
    "lowered": 5,
-   "verified_n": 1710,
+   "verified_n": 1770,
    "pub_exact": 100,
    "auto_exact": 100,
    "changes": {
@@ -6633,7 +6604,7 @@
     "lowered_n": 5
    },
    "wind": {
-    "observed": 83,
+    "observed": 89,
     "pub_hits": 0,
     "pub_issued": 0,
     "auto_hits": 0,
@@ -6651,86 +6622,86 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 2.17,
-      "bias": -0.69,
-      "n": 329
+      "mae": 2.13,
+      "bias": -0.66,
+      "n": 344
      },
      "2": {
-      "mae": 2.82,
-      "bias": -1.79,
-      "n": 314
+      "mae": 2.75,
+      "bias": -1.75,
+      "n": 329
      },
      "3": {
-      "mae": 2.91,
-      "bias": -1.77,
-      "n": 299
+      "mae": 2.83,
+      "bias": -1.72,
+      "n": 314
      },
      "4": {
-      "mae": 3.33,
-      "bias": -1.96,
-      "n": 284
+      "mae": 3.26,
+      "bias": -1.92,
+      "n": 299
      },
      "5": {
-      "mae": 4.31,
-      "bias": -2.85,
-      "n": 269
+      "mae": 4.18,
+      "bias": -2.77,
+      "n": 284
      },
      "6": {
-      "mae": 5.05,
-      "bias": -3.88,
-      "n": 254
+      "mae": 5.06,
+      "bias": -3.95,
+      "n": 269
      }
     },
     "models": {
      "AIFS": {
-      "mae": 5.24,
-      "bias": -4.92,
-      "n": 897
+      "mae": 5.28,
+      "bias": -4.98,
+      "n": 942
      },
      "AIGEFS": {
-      "mae": 6.73,
-      "bias": -6.58,
-      "n": 942
+      "mae": 6.81,
+      "bias": -6.67,
+      "n": 987
      },
      "AIGFS": {
-      "mae": 7.12,
-      "bias": -6.96,
-      "n": 882
+      "mae": 7.16,
+      "bias": -7.0,
+      "n": 927
      },
      "BLEND": {
-      "mae": 2.62,
-      "bias": -1.4,
-      "n": 942
+      "mae": 2.56,
+      "bias": -1.36,
+      "n": 987
      },
      "GEFS": {
-      "mae": 6.97,
-      "bias": -6.82,
-      "n": 942
+      "mae": 7.0,
+      "bias": -6.86,
+      "n": 987
      },
      "GFS": {
-      "mae": 3.43,
-      "bias": -2.53,
-      "n": 942
+      "mae": 3.42,
+      "bias": -2.54,
+      "n": 987
      },
      "HRRR": {
-      "mae": 6.09,
-      "bias": -4.59,
-      "n": 643
+      "mae": 6.37,
+      "bias": -4.88,
+      "n": 673
      },
      "IFS": {
-      "mae": 3.02,
-      "bias": -2.13,
-      "n": 942
+      "mae": 2.99,
+      "bias": -2.11,
+      "n": 987
      },
      "NBM": {
-      "mae": 7.14,
-      "bias": -6.3,
-      "n": 643
+      "mae": 7.42,
+      "bias": -6.58,
+      "n": 673
      },
      "RAP": {
-      "mae": 5.39,
-      "bias": -4.23,
-      "n": 643
+      "mae": 5.73,
+      "bias": -4.56,
+      "n": 673
      }
     }
    },
@@ -6739,76 +6710,76 @@
     "how": "p10",
     "blend": {
      "1": {
-      "mae": 4.33,
-      "bias": 1.02,
-      "n": 329
+      "mae": 4.22,
+      "bias": 0.96,
+      "n": 344
      },
      "2": {
-      "mae": 4.7,
-      "bias": 2.13,
-      "n": 314
+      "mae": 4.58,
+      "bias": 2.01,
+      "n": 329
      },
      "3": {
-      "mae": 5.24,
-      "bias": 2.43,
-      "n": 299
+      "mae": 5.09,
+      "bias": 2.36,
+      "n": 314
      },
      "4": {
-      "mae": 6.07,
-      "bias": 2.87,
-      "n": 284
+      "mae": 5.9,
+      "bias": 2.8,
+      "n": 299
      },
      "5": {
-      "mae": 7.38,
-      "bias": 4.65,
-      "n": 269
+      "mae": 7.13,
+      "bias": 4.44,
+      "n": 284
      },
      "6": {
-      "mae": 8.37,
-      "bias": 6.41,
-      "n": 254
+      "mae": 8.04,
+      "bias": 6.11,
+      "n": 269
      }
     },
     "models": {
      "AIFS": {
-      "mae": 7.59,
-      "bias": 6.49,
-      "n": 897
+      "mae": 7.6,
+      "bias": 6.54,
+      "n": 942
      },
      "BLEND": {
-      "mae": 4.74,
-      "bias": 1.84,
-      "n": 942
+      "mae": 4.62,
+      "bias": 1.76,
+      "n": 987
      },
      "GEFS": {
-      "mae": 8.07,
-      "bias": 7.29,
-      "n": 942
+      "mae": 8.06,
+      "bias": 7.31,
+      "n": 987
      },
      "GFS": {
-      "mae": 5.42,
-      "bias": 1.37,
-      "n": 942
+      "mae": 5.36,
+      "bias": 1.46,
+      "n": 987
      },
      "HRRR": {
-      "mae": 4.72,
-      "bias": 0.21,
-      "n": 478
+      "mae": 4.63,
+      "bias": 0.16,
+      "n": 493
      },
      "IFS": {
-      "mae": 4.93,
-      "bias": 1.61,
-      "n": 942
+      "mae": 4.82,
+      "bias": 1.57,
+      "n": 987
      },
      "NBM": {
-      "mae": 6.31,
-      "bias": 4.72,
-      "n": 463
+      "mae": 6.26,
+      "bias": 4.7,
+      "n": 478
      },
      "RAP": {
-      "mae": 5.88,
-      "bias": 2.83,
-      "n": 553
+      "mae": 5.77,
+      "bias": 2.73,
+      "n": 568
      }
     }
    },
@@ -6817,81 +6788,81 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 3.17,
-      "bias": -0.75,
-      "n": 329
+      "mae": 3.13,
+      "bias": -0.72,
+      "n": 344
      },
      "2": {
-      "mae": 3.33,
-      "bias": -0.88,
-      "n": 314
+      "mae": 3.3,
+      "bias": -0.83,
+      "n": 329
      },
      "3": {
-      "mae": 3.47,
-      "bias": -0.94,
-      "n": 299
+      "mae": 3.42,
+      "bias": -0.9,
+      "n": 314
      },
      "4": {
-      "mae": 3.87,
-      "bias": -1.19,
-      "n": 284
+      "mae": 3.81,
+      "bias": -1.2,
+      "n": 299
      },
      "5": {
-      "mae": 4.17,
-      "bias": -2.17,
-      "n": 269
+      "mae": 4.08,
+      "bias": -2.03,
+      "n": 284
      },
      "6": {
-      "mae": 4.2,
-      "bias": -2.57,
-      "n": 254
+      "mae": 4.1,
+      "bias": -2.51,
+      "n": 269
      }
     },
     "models": {
      "AIFS": {
-      "mae": 7.38,
-      "bias": -7.26,
-      "n": 897
+      "mae": 7.35,
+      "bias": -7.24,
+      "n": 942
      },
      "AIGEFS": {
       "mae": 6.92,
-      "bias": -6.79,
-      "n": 942
+      "bias": -6.8,
+      "n": 987
      },
      "AIGFS": {
-      "mae": 4.75,
-      "bias": -3.19,
-      "n": 762
+      "mae": 4.71,
+      "bias": -3.17,
+      "n": 807
      },
      "BLEND": {
-      "mae": 3.32,
-      "bias": -0.86,
-      "n": 942
+      "mae": 3.28,
+      "bias": -0.81,
+      "n": 987
      },
      "GEFS": {
-      "mae": 6.01,
-      "bias": -5.21,
-      "n": 942
+      "mae": 5.97,
+      "bias": -5.2,
+      "n": 987
      },
      "GFS": {
-      "mae": 4.64,
-      "bias": -2.17,
-      "n": 942
+      "mae": 4.6,
+      "bias": -2.12,
+      "n": 987
      },
      "HRRR": {
-      "mae": 4.13,
-      "bias": -1.64,
-      "n": 478
+      "mae": 4.09,
+      "bias": -1.62,
+      "n": 493
      },
      "IFS": {
       "mae": 5.62,
-      "bias": -5.32,
-      "n": 942
+      "bias": -5.35,
+      "n": 987
      },
      "NBM": {
-      "mae": 5.05,
-      "bias": -4.0,
-      "n": 463
+      "mae": 5.04,
+      "bias": -4.02,
+      "n": 478
      }
     }
    },
@@ -6900,66 +6871,66 @@
     "how": "p90",
     "blend": {
      "1": {
-      "mae": 4.32,
-      "bias": -0.91,
-      "n": 329
+      "mae": 4.31,
+      "bias": -0.77,
+      "n": 344
      },
      "2": {
-      "mae": 4.76,
-      "bias": -1.05,
-      "n": 314
+      "mae": 4.72,
+      "bias": -0.99,
+      "n": 329
      },
      "3": {
-      "mae": 5.14,
-      "bias": -0.82,
-      "n": 299
+      "mae": 5.05,
+      "bias": -0.73,
+      "n": 314
      },
      "4": {
-      "mae": 5.07,
-      "bias": -1.08,
-      "n": 284
+      "mae": 5.0,
+      "bias": -1.04,
+      "n": 299
      },
      "5": {
-      "mae": 6.18,
-      "bias": -2.22,
-      "n": 269
+      "mae": 6.1,
+      "bias": -1.98,
+      "n": 284
      },
      "6": {
-      "mae": 6.47,
-      "bias": -0.55,
-      "n": 254
+      "mae": 6.3,
+      "bias": -0.44,
+      "n": 269
      }
     },
     "models": {
      "BLEND": {
-      "mae": 4.73,
-      "bias": -0.93,
-      "n": 942
+      "mae": 4.68,
+      "bias": -0.83,
+      "n": 987
      },
      "GFS": {
-      "mae": 7.97,
-      "bias": -6.64,
-      "n": 942
+      "mae": 7.89,
+      "bias": -6.34,
+      "n": 987
      },
      "HRRR": {
-      "mae": 6.04,
-      "bias": -3.5,
-      "n": 478
+      "mae": 5.96,
+      "bias": -3.39,
+      "n": 493
      },
      "IFS": {
-      "mae": 4.55,
-      "bias": -2.26,
-      "n": 942
+      "mae": 4.5,
+      "bias": -2.21,
+      "n": 987
      },
      "NBM": {
-      "mae": 6.42,
-      "bias": -5.71,
-      "n": 463
+      "mae": 6.37,
+      "bias": -5.66,
+      "n": 478
      },
      "RAP": {
-      "mae": 6.93,
-      "bias": -5.12,
-      "n": 553
+      "mae": 6.86,
+      "bias": -5.07,
+      "n": 568
      }
     }
    },
@@ -6969,75 +6940,75 @@
     "blend": {
      "1": {
       "mae": 2.55,
-      "bias": -0.23,
-      "n": 252
+      "bias": -0.14,
+      "n": 264
      },
      "2": {
-      "mae": 2.73,
-      "bias": -0.19,
-      "n": 240
+      "mae": 2.7,
+      "bias": -0.13,
+      "n": 252
      },
      "3": {
-      "mae": 3.29,
-      "bias": -0.31,
-      "n": 228
+      "mae": 3.23,
+      "bias": -0.22,
+      "n": 240
      },
      "4": {
-      "mae": 3.65,
-      "bias": -0.25,
-      "n": 216
+      "mae": 3.59,
+      "bias": -0.13,
+      "n": 228
      },
      "5": {
-      "mae": 4.27,
+      "mae": 4.13,
       "bias": 0.68,
-      "n": 204
+      "n": 216
      },
      "6": {
-      "mae": 4.5,
-      "bias": 1.7,
-      "n": 192
+      "mae": 4.34,
+      "bias": 1.63,
+      "n": 204
      }
     },
     "models": {
      "AIFS": {
-      "mae": 3.6,
-      "bias": -2.11,
-      "n": 684
+      "mae": 3.59,
+      "bias": -2.01,
+      "n": 720
      },
      "BLEND": {
-      "mae": 2.84,
-      "bias": -0.24,
-      "n": 720
+      "mae": 2.82,
+      "bias": -0.16,
+      "n": 756
      },
      "GEFS": {
-      "mae": 4.19,
-      "bias": -1.9,
-      "n": 720
+      "mae": 4.14,
+      "bias": -1.81,
+      "n": 756
      },
      "GFS": {
-      "mae": 4.59,
-      "bias": -2.79,
-      "n": 720
+      "mae": 4.53,
+      "bias": -2.7,
+      "n": 756
      },
      "HRRR": {
-      "mae": 5.46,
-      "bias": -4.66,
-      "n": 360
+      "mae": 5.44,
+      "bias": -4.67,
+      "n": 372
      },
      "IFS": {
-      "mae": 3.39,
-      "bias": -1.73,
-      "n": 720
+      "mae": 3.38,
+      "bias": -1.75,
+      "n": 756
      },
      "NBM": {
-      "mae": 2.9,
-      "bias": -0.44,
-      "n": 348
+      "mae": 2.89,
+      "bias": -0.35,
+      "n": 360
      },
      "RAP": {
-      "mae": 4.71,
-      "bias": -3.57,
-      "n": 420
+      "mae": 4.73,
+      "bias": -3.59,
+      "n": 432
      }
     }
    },
@@ -7048,89 +7019,89 @@
      "1": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 329
+      "n": 344
      },
      "2": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 314
+      "n": 329
      },
      "3": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 299
+      "n": 314
      },
      "4": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 284
+      "n": 299
      },
      "5": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 269
+      "n": 284
      },
      "6": {
       "mae": 0.0,
       "bias": 0.0,
-      "n": 254
+      "n": 269
      }
     },
     "models": {
      "AIFS": {
-      "mae": 14.25,
-      "bias": 14.25,
-      "n": 897
+      "mae": 13.57,
+      "bias": 13.57,
+      "n": 942
      },
      "AIGEFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 942
+      "n": 987
      },
      "AIGFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 912
+      "n": 957
      },
      "BLEND": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 942
+      "n": 987
      },
      "GEFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 942
+      "n": 987
      },
      "GFS": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 942
+      "n": 987
      },
      "HRRR": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 643
+      "n": 673
      },
      "IFS": {
       "mae": 0.01,
       "bias": 0.0,
-      "n": 942
+      "n": 987
      },
      "NBM": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 643
+      "n": 673
      },
      "RAP": {
       "mae": 0.01,
       "bias": -0.0,
-      "n": 643
+      "n": 673
      },
      "RRFS": {
       "mae": 0.01,
       "bias": -0.01,
-      "n": 942
+      "n": 987
      }
     }
    }
@@ -7138,603 +7109,603 @@
   "bias_area": {
    "tmax": {
     "AIFS": {
-     "SW01": 0.23,
-     "SW02": -3.05,
-     "SW03": -1.05,
-     "SW04": -4.44,
+     "SW01": 0.19,
+     "SW02": -2.93,
+     "SW03": -1.04,
+     "SW04": -4.36,
      "SW05": -8.0,
      "SW06N": -2.85,
-     "SW06S": -5.02,
-     "SW07": -6.94,
-     "SW08": -5.98,
-     "SW09": -2.89,
-     "SW10": -5.86,
-     "SW11": -7.03,
-     "SW12": -6.63,
-     "SW13": -6.76,
-     "SW14N": -6.17
+     "SW06S": -5.12,
+     "SW07": -6.97,
+     "SW08": -6.13,
+     "SW09": -2.86,
+     "SW10": -6.08,
+     "SW11": -7.13,
+     "SW12": -6.66,
+     "SW13": -6.92,
+     "SW14N": -6.39
     },
     "AIGEFS": {
-     "SW01": -2.27,
-     "SW02": -6.4,
-     "SW03": -5.24,
-     "SW04": -6.62,
+     "SW01": -2.36,
+     "SW02": -6.39,
+     "SW03": -5.28,
+     "SW04": -6.64,
      "SW05": -8.0,
-     "SW06N": -6.53,
+     "SW06N": -6.67,
      "SW06S": -8.0,
      "SW07": -8.0,
-     "SW08": -7.28,
-     "SW09": -5.73,
-     "SW10": -5.17,
-     "SW11": -7.48,
-     "SW12": -6.62,
-     "SW13": -6.6,
-     "SW14N": -6.26
+     "SW08": -7.48,
+     "SW09": -5.66,
+     "SW10": -5.27,
+     "SW11": -7.6,
+     "SW12": -6.53,
+     "SW13": -6.72,
+     "SW14N": -6.47
     },
     "AIGFS": {
-     "SW01": -2.48,
-     "SW02": -6.61,
-     "SW03": -5.67,
-     "SW04": -7.26,
+     "SW01": -2.51,
+     "SW02": -6.57,
+     "SW03": -5.7,
+     "SW04": -7.18,
      "SW05": -8.0,
-     "SW06N": -6.53,
+     "SW06N": -6.64,
      "SW06S": -8.0,
      "SW07": -8.0,
      "SW08": -8.0,
-     "SW09": -6.5,
-     "SW10": -5.59,
+     "SW09": -6.52,
+     "SW10": -5.63,
      "SW11": -8.0,
-     "SW12": -7.0,
-     "SW13": -6.61,
-     "SW14N": -6.93
+     "SW12": -6.98,
+     "SW13": -6.72,
+     "SW14N": -7.19
     },
     "GEFS": {
-     "SW01": -3.08,
+     "SW01": -3.11,
      "SW02": -8.0,
-     "SW03": -5.87,
-     "SW04": -6.67,
-     "SW05": -7.27,
-     "SW06N": -7.65,
+     "SW03": -5.89,
+     "SW04": -6.74,
+     "SW05": -7.28,
+     "SW06N": -7.76,
      "SW06S": -8.0,
      "SW07": -6.93,
-     "SW08": -7.51,
-     "SW09": -6.6,
-     "SW10": -5.3,
-     "SW11": -7.28,
-     "SW12": -7.39,
-     "SW13": -7.11,
-     "SW14N": -6.93
+     "SW08": -7.59,
+     "SW09": -6.52,
+     "SW10": -5.44,
+     "SW11": -7.29,
+     "SW12": -7.22,
+     "SW13": -7.12,
+     "SW14N": -7.13
     },
     "GFS": {
-     "SW01": 1.89,
-     "SW02": -4.24,
-     "SW03": -2.85,
-     "SW04": -2.81,
-     "SW05": -3.86,
-     "SW06N": -3.48,
-     "SW06S": -4.79,
-     "SW07": -2.73,
-     "SW08": -3.23,
-     "SW09": -2.13,
-     "SW10": -0.68,
-     "SW11": -3.22,
-     "SW12": -2.67,
-     "SW13": -1.48,
-     "SW14N": -1.66
+     "SW01": 1.87,
+     "SW02": -4.22,
+     "SW03": -2.9,
+     "SW04": -2.76,
+     "SW05": -3.87,
+     "SW06N": -3.59,
+     "SW06S": -4.9,
+     "SW07": -2.7,
+     "SW08": -3.3,
+     "SW09": -1.95,
+     "SW10": -0.7,
+     "SW11": -3.18,
+     "SW12": -2.6,
+     "SW13": -1.5,
+     "SW14N": -1.69
     },
     "HRRR": {
-     "SW01": 3.45,
-     "SW02": -5.29,
-     "SW03": -4.71,
-     "SW04": -4.33,
+     "SW01": 3.3,
+     "SW02": -5.4,
+     "SW03": -4.94,
+     "SW04": -4.65,
      "SW05": -8.0,
-     "SW06N": -3.94,
-     "SW06S": -5.36,
-     "SW07": -4.82,
-     "SW08": -5.11,
-     "SW09": -4.8,
-     "SW10": -2.82,
-     "SW11": -4.58,
-     "SW12": -5.38,
-     "SW13": -6.37,
-     "SW14N": -6.53
+     "SW06N": -4.2,
+     "SW06S": -5.81,
+     "SW07": -5.15,
+     "SW08": -5.45,
+     "SW09": -5.05,
+     "SW10": -3.13,
+     "SW11": -4.86,
+     "SW12": -5.65,
+     "SW13": -6.75,
+     "SW14N": -7.06
     },
     "IFS": {
-     "SW01": 2.51,
-     "SW02": -2.76,
-     "SW03": -1.33,
+     "SW01": 2.57,
+     "SW02": -2.62,
+     "SW03": -1.26,
      "SW04": -2.66,
-     "SW05": -4.53,
-     "SW06N": -2.25,
+     "SW05": -4.42,
+     "SW06N": -2.24,
      "SW06S": -3.41,
-     "SW07": -2.9,
-     "SW08": -2.47,
-     "SW09": -1.29,
-     "SW10": -1.08,
-     "SW11": -2.62,
-     "SW12": -2.39,
+     "SW07": -2.89,
+     "SW08": -2.54,
+     "SW09": -1.23,
+     "SW10": -1.18,
+     "SW11": -2.57,
+     "SW12": -2.34,
      "SW13": -2.61,
-     "SW14N": -2.2
+     "SW14N": -2.31
     },
     "NBM": {
-     "SW01": 1.47,
-     "SW02": -6.59,
-     "SW03": -6.47,
-     "SW04": -6.34,
+     "SW01": 1.32,
+     "SW02": -6.68,
+     "SW03": -6.71,
+     "SW04": -6.63,
      "SW05": -8.0,
-     "SW06N": -5.91,
-     "SW06S": -7.66,
-     "SW07": -6.29,
-     "SW08": -6.18,
-     "SW09": -6.76,
-     "SW10": -5.34,
-     "SW11": -6.92,
-     "SW12": -6.87,
+     "SW06N": -6.17,
+     "SW06S": -8.0,
+     "SW07": -6.56,
+     "SW08": -6.52,
+     "SW09": -6.94,
+     "SW10": -5.72,
+     "SW11": -7.16,
+     "SW12": -7.15,
      "SW13": -8.0,
      "SW14N": -8.0
     },
     "RAP": {
-     "SW01": 1.75,
-     "SW02": -4.95,
-     "SW03": -3.96,
-     "SW04": -3.81,
+     "SW01": 1.59,
+     "SW02": -5.03,
+     "SW03": -4.23,
+     "SW04": -4.15,
      "SW05": -8.0,
-     "SW06N": -3.64,
-     "SW06S": -5.19,
-     "SW07": -4.37,
-     "SW08": -5.0,
-     "SW09": -4.36,
-     "SW10": -2.77,
-     "SW11": -3.95,
-     "SW12": -4.96,
-     "SW13": -4.8,
-     "SW14N": -5.14
+     "SW06N": -3.9,
+     "SW06S": -5.64,
+     "SW07": -4.73,
+     "SW08": -5.36,
+     "SW09": -4.62,
+     "SW10": -3.19,
+     "SW11": -4.27,
+     "SW12": -5.32,
+     "SW13": -5.35,
+     "SW14N": -5.74
     }
    },
    "minrh": {
     "AIFS": {
-     "SW01": 7.31,
-     "SW02": 4.22,
-     "SW03": -3.76,
-     "SW04": 7.27,
+     "SW01": 7.21,
+     "SW02": 4.03,
+     "SW03": -3.72,
+     "SW04": 7.22,
      "SW05": 10.0,
-     "SW06N": 5.23,
-     "SW06S": 5.07,
-     "SW07": 8.62,
-     "SW08": 7.17,
+     "SW06N": 5.17,
+     "SW06S": 4.97,
+     "SW07": 8.72,
+     "SW08": 7.3,
      "SW09": 5.88,
      "SW10": 10.0,
-     "SW11": 9.44,
-     "SW12": 7.61,
-     "SW13": 7.46,
-     "SW14N": 4.06
+     "SW11": 9.69,
+     "SW12": 7.67,
+     "SW13": 7.7,
+     "SW14N": 4.04
     },
     "GEFS": {
-     "SW01": 7.2,
-     "SW02": 7.59,
-     "SW03": 3.06,
-     "SW04": 6.56,
-     "SW05": 6.79,
-     "SW06N": 5.72,
-     "SW06S": 8.77,
-     "SW07": 7.38,
-     "SW08": 8.93,
-     "SW09": 8.54,
+     "SW01": 7.11,
+     "SW02": 7.52,
+     "SW03": 2.93,
+     "SW04": 6.72,
+     "SW05": 6.74,
+     "SW06N": 5.68,
+     "SW06S": 8.72,
+     "SW07": 7.41,
+     "SW08": 9.08,
+     "SW09": 8.25,
      "SW10": 10.0,
-     "SW11": 8.66,
-     "SW12": 8.11,
-     "SW13": 6.03,
-     "SW14N": 4.08
+     "SW11": 8.77,
+     "SW12": 8.12,
+     "SW13": 6.0,
+     "SW14N": 4.15
     },
     "GFS": {
-     "SW01": 1.49,
+     "SW01": 1.54,
      "SW02": 3.08,
-     "SW03": -0.93,
-     "SW04": 1.06,
-     "SW05": 1.4,
-     "SW06N": -0.34,
-     "SW06S": 3.82,
-     "SW07": 1.98,
-     "SW08": 5.03,
-     "SW09": 1.77,
-     "SW10": 2.44,
-     "SW11": 3.05,
-     "SW12": 3.06,
-     "SW13": -3.13,
-     "SW14N": -3.52
+     "SW03": -1.03,
+     "SW04": 1.23,
+     "SW05": 1.48,
+     "SW06N": -0.31,
+     "SW06S": 3.84,
+     "SW07": 2.0,
+     "SW08": 5.13,
+     "SW09": 1.69,
+     "SW10": 2.89,
+     "SW11": 3.23,
+     "SW12": 3.09,
+     "SW13": -2.86,
+     "SW14N": -3.28
     },
     "HRRR": {
-     "SW01": -2.74,
-     "SW02": 3.98,
-     "SW03": -1.71,
-     "SW04": -1.28,
-     "SW05": 3.64,
-     "SW06N": -0.0,
-     "SW06S": 0.56,
-     "SW07": -0.14,
-     "SW08": 2.47,
-     "SW09": -0.04,
-     "SW10": -0.18,
-     "SW11": -1.69,
-     "SW12": 2.27,
-     "SW13": -0.72,
-     "SW14N": -1.31
+     "SW01": -2.75,
+     "SW02": 3.89,
+     "SW03": -1.76,
+     "SW04": -1.29,
+     "SW05": 3.55,
+     "SW06N": -0.06,
+     "SW06S": 0.58,
+     "SW07": -0.27,
+     "SW08": 2.39,
+     "SW09": -0.17,
+     "SW10": -0.28,
+     "SW11": -1.62,
+     "SW12": 2.18,
+     "SW13": -0.71,
+     "SW14N": -1.32
     },
     "IFS": {
-     "SW01": 0.78,
-     "SW02": 4.99,
-     "SW03": -1.22,
-     "SW04": 0.85,
-     "SW05": 1.33,
-     "SW06N": 2.76,
-     "SW06S": 6.33,
+     "SW01": 0.7,
+     "SW02": 4.68,
+     "SW03": -1.38,
+     "SW04": 0.91,
+     "SW05": 1.35,
+     "SW06N": 2.67,
+     "SW06S": 6.22,
      "SW07": 0.88,
-     "SW08": 2.02,
-     "SW09": 2.26,
-     "SW10": 1.67,
-     "SW11": 0.58,
-     "SW12": 1.96,
-     "SW13": -0.31,
-     "SW14N": -0.81
+     "SW08": 2.03,
+     "SW09": 1.97,
+     "SW10": 1.76,
+     "SW11": 0.65,
+     "SW12": 2.0,
+     "SW13": -0.21,
+     "SW14N": -0.72
     },
     "NBM": {
-     "SW01": 1.93,
-     "SW02": 8.29,
-     "SW03": 3.4,
-     "SW04": 2.52,
-     "SW05": 5.48,
-     "SW06N": 5.28,
-     "SW06S": 8.09,
-     "SW07": 2.79,
-     "SW08": 5.22,
-     "SW09": 5.62,
-     "SW10": 2.87,
-     "SW11": 5.73,
-     "SW12": 5.03,
-     "SW13": 2.36,
-     "SW14N": 5.97
+     "SW01": 1.96,
+     "SW02": 8.14,
+     "SW03": 3.33,
+     "SW04": 2.57,
+     "SW05": 5.55,
+     "SW06N": 5.3,
+     "SW06S": 8.06,
+     "SW07": 2.85,
+     "SW08": 5.28,
+     "SW09": 5.39,
+     "SW10": 2.89,
+     "SW11": 5.78,
+     "SW12": 4.99,
+     "SW13": 2.38,
+     "SW14N": 5.91
     },
     "RAP": {
-     "SW01": 2.84,
-     "SW02": 5.66,
-     "SW03": -1.63,
-     "SW04": 1.82,
-     "SW05": 4.92,
-     "SW06N": 3.44,
-     "SW06S": 4.21,
-     "SW07": 2.85,
-     "SW08": 5.29,
-     "SW09": 1.86,
-     "SW10": 4.16,
-     "SW11": 0.67,
-     "SW12": 5.92,
+     "SW01": 2.69,
+     "SW02": 5.53,
+     "SW03": -1.69,
+     "SW04": 1.75,
+     "SW05": 4.84,
+     "SW06N": 3.3,
+     "SW06S": 4.13,
+     "SW07": 2.7,
+     "SW08": 5.16,
+     "SW09": 1.69,
+     "SW10": 4.01,
+     "SW11": 0.68,
+     "SW12": 5.77,
      "SW13": -0.14,
-     "SW14N": 0.35
+     "SW14N": 0.3
     }
    },
    "wind": {
     "AIFS": {
-     "SW01": -2.86,
+     "SW01": -2.97,
      "SW02": -10.0,
-     "SW03": -7.28,
-     "SW04": -5.87,
-     "SW05": -6.58,
-     "SW06N": -6.99,
+     "SW03": -7.49,
+     "SW04": -5.72,
+     "SW05": -6.53,
+     "SW06N": -6.95,
      "SW06S": -9.1,
-     "SW07": -2.79,
-     "SW08": -4.46,
-     "SW09": -8.63,
+     "SW07": -2.95,
+     "SW08": -4.41,
+     "SW09": -8.54,
      "SW10": -10.0,
-     "SW11": -6.43,
-     "SW12": -6.66,
-     "SW13": -7.56,
-     "SW14N": -8.59
+     "SW11": -6.46,
+     "SW12": -6.71,
+     "SW13": -7.5,
+     "SW14N": -8.39
     },
     "AIGEFS": {
-     "SW01": -3.35,
+     "SW01": -3.53,
      "SW02": -10.0,
-     "SW03": -6.38,
-     "SW04": -5.75,
-     "SW05": -5.97,
+     "SW03": -6.61,
+     "SW04": -5.78,
+     "SW05": -6.09,
      "SW06N": -6.37,
-     "SW06S": -8.61,
-     "SW07": -2.05,
-     "SW08": -3.49,
-     "SW09": -8.69,
+     "SW06S": -8.64,
+     "SW07": -2.27,
+     "SW08": -3.57,
+     "SW09": -8.63,
      "SW10": -10.0,
-     "SW11": -7.34,
-     "SW12": -5.18,
-     "SW13": -7.78,
-     "SW14N": -8.38
+     "SW11": -7.28,
+     "SW12": -5.17,
+     "SW13": -7.66,
+     "SW14N": -8.1
     },
     "AIGFS": {
-     "SW01": 0.58,
-     "SW02": -8.55,
-     "SW03": -3.91,
-     "SW04": -2.51,
-     "SW05": -0.95,
-     "SW06N": -3.59,
-     "SW06S": -5.63,
-     "SW07": 1.52,
-     "SW08": -0.72,
-     "SW09": -6.26,
-     "SW10": -6.82,
-     "SW11": -2.71,
-     "SW12": 0.21,
-     "SW13": -3.54,
-     "SW14N": -5.02
+     "SW01": 0.55,
+     "SW02": -8.25,
+     "SW03": -4.24,
+     "SW04": -2.6,
+     "SW05": -0.77,
+     "SW06N": -3.69,
+     "SW06S": -5.75,
+     "SW07": 1.17,
+     "SW08": -0.85,
+     "SW09": -6.18,
+     "SW10": -6.67,
+     "SW11": -2.61,
+     "SW12": 0.41,
+     "SW13": -3.36,
+     "SW14N": -4.66
     },
     "GEFS": {
-     "SW01": -1.45,
+     "SW01": -1.56,
      "SW02": -10.0,
-     "SW03": -6.43,
-     "SW04": -3.88,
-     "SW05": -5.24,
-     "SW06N": -5.22,
-     "SW06S": -7.02,
-     "SW07": 0.26,
-     "SW08": -2.58,
-     "SW09": -7.92,
-     "SW10": -8.58,
-     "SW11": -2.93,
-     "SW12": -3.17,
-     "SW13": -7.03,
-     "SW14N": -6.48
+     "SW03": -6.68,
+     "SW04": -3.95,
+     "SW05": -5.29,
+     "SW06N": -5.19,
+     "SW06S": -7.07,
+     "SW07": 0.06,
+     "SW08": -2.7,
+     "SW09": -7.82,
+     "SW10": -8.41,
+     "SW11": -2.72,
+     "SW12": -3.15,
+     "SW13": -6.89,
+     "SW14N": -6.21
     },
     "GFS": {
-     "SW01": 0.72,
-     "SW02": -8.66,
-     "SW03": -3.45,
-     "SW04": -0.97,
-     "SW05": -2.68,
-     "SW06N": -3.51,
-     "SW06S": -4.73,
-     "SW07": 3.83,
-     "SW08": 0.89,
-     "SW09": -4.69,
-     "SW10": -4.71,
-     "SW11": 0.37,
-     "SW12": 1.12,
-     "SW13": -2.96,
-     "SW14N": -3.13
+     "SW01": 0.78,
+     "SW02": -8.37,
+     "SW03": -3.79,
+     "SW04": -1.02,
+     "SW05": -2.62,
+     "SW06N": -3.53,
+     "SW06S": -4.84,
+     "SW07": 3.69,
+     "SW08": 0.85,
+     "SW09": -4.65,
+     "SW10": -4.3,
+     "SW11": 0.32,
+     "SW12": 1.18,
+     "SW13": -2.8,
+     "SW14N": -2.7
     },
     "HRRR": {
-     "SW01": 3.58,
-     "SW02": -6.25,
-     "SW03": -3.16,
-     "SW04": -1.9,
-     "SW05": 0.48,
-     "SW06N": 2.46,
-     "SW06S": -1.0,
-     "SW07": 2.07,
-     "SW08": 2.07,
-     "SW09": -4.32,
-     "SW10": -1.71,
-     "SW11": -2.7,
-     "SW12": -0.94,
-     "SW13": -6.83,
-     "SW14N": -6.79
+     "SW01": 3.53,
+     "SW02": -6.05,
+     "SW03": -3.31,
+     "SW04": -1.87,
+     "SW05": 0.4,
+     "SW06N": 2.45,
+     "SW06S": -1.05,
+     "SW07": 1.99,
+     "SW08": 2.06,
+     "SW09": -4.26,
+     "SW10": -1.55,
+     "SW11": -2.64,
+     "SW12": -0.84,
+     "SW13": -6.84,
+     "SW14N": -6.64
     },
     "IFS": {
-     "SW01": -1.82,
+     "SW01": -1.88,
      "SW02": -10.0,
-     "SW03": -4.58,
-     "SW04": -4.31,
-     "SW05": -4.89,
-     "SW06N": -4.73,
-     "SW06S": -6.07,
-     "SW07": -1.64,
-     "SW08": -3.23,
-     "SW09": -5.96,
-     "SW10": -8.55,
-     "SW11": -6.05,
+     "SW03": -4.84,
+     "SW04": -4.4,
+     "SW05": -4.92,
+     "SW06N": -4.74,
+     "SW06S": -6.16,
+     "SW07": -1.89,
+     "SW08": -3.27,
+     "SW09": -5.92,
+     "SW10": -8.47,
+     "SW11": -6.04,
      "SW12": -2.87,
-     "SW13": -7.83,
-     "SW14N": -6.29
+     "SW13": -7.86,
+     "SW14N": -6.23
     },
     "NBM": {
-     "SW01": -1.0,
-     "SW02": -9.56,
-     "SW03": -5.58,
-     "SW04": -3.13,
-     "SW05": -4.07,
-     "SW06N": -2.79,
-     "SW06S": -4.57,
-     "SW07": 0.21,
-     "SW08": -0.74,
+     "SW01": -1.07,
+     "SW02": -9.43,
+     "SW03": -5.74,
+     "SW04": -3.21,
+     "SW05": -4.06,
+     "SW06N": -2.83,
+     "SW06S": -4.63,
+     "SW07": 0.06,
+     "SW08": -0.8,
      "SW09": -5.55,
-     "SW10": -4.2,
-     "SW11": -4.34,
-     "SW12": -2.21,
-     "SW13": -6.38,
-     "SW14N": -6.24
+     "SW10": -4.1,
+     "SW11": -4.35,
+     "SW12": -2.23,
+     "SW13": -6.36,
+     "SW14N": -6.15
     }
    },
    "gust": {
     "GFS": {
-     "SW01": -4.36,
+     "SW01": -3.96,
      "SW02": -12.0,
-     "SW03": -8.18,
-     "SW04": -4.21,
-     "SW05": -6.57,
-     "SW06N": -8.63,
-     "SW06S": -11.15,
-     "SW07": 0.39,
-     "SW08": -5.83,
-     "SW09": -9.48,
-     "SW10": -5.46,
-     "SW11": -3.25,
-     "SW12": -7.06,
-     "SW13": -2.63,
-     "SW14N": -6.93
+     "SW03": -8.6,
+     "SW04": -3.99,
+     "SW05": -5.83,
+     "SW06N": -8.49,
+     "SW06S": -11.19,
+     "SW07": 0.57,
+     "SW08": -5.73,
+     "SW09": -9.25,
+     "SW10": -4.88,
+     "SW11": -3.11,
+     "SW12": -6.63,
+     "SW13": -2.24,
+     "SW14N": -6.06
     },
     "HRRR": {
-     "SW01": 2.2,
-     "SW02": -9.62,
-     "SW03": -4.53,
-     "SW04": -3.72,
-     "SW05": 0.98,
-     "SW06N": 2.41,
-     "SW06S": -3.58,
-     "SW07": 0.1,
+     "SW01": 2.27,
+     "SW02": -9.33,
+     "SW03": -4.74,
+     "SW04": -3.63,
+     "SW05": 1.19,
+     "SW06N": 2.43,
+     "SW06S": -3.65,
+     "SW07": 0.12,
      "SW08": -1.96,
-     "SW09": -6.24,
-     "SW10": 0.46,
-     "SW11": -5.06,
-     "SW12": -7.19,
-     "SW13": -7.17,
-     "SW14N": -9.76
+     "SW09": -6.08,
+     "SW10": 0.62,
+     "SW11": -4.94,
+     "SW12": -6.91,
+     "SW13": -7.15,
+     "SW14N": -9.4
     },
     "IFS": {
-     "SW01": 0.59,
-     "SW02": -10.57,
-     "SW03": -2.34,
-     "SW04": -1.58,
-     "SW05": -0.13,
-     "SW06N": -0.76,
-     "SW06S": -3.84,
-     "SW07": 2.13,
-     "SW08": -0.74,
-     "SW09": -3.2,
-     "SW10": 0.38,
-     "SW11": -3.48,
-     "SW12": -2.83,
-     "SW13": -3.07,
-     "SW14N": -4.51
+     "SW01": 0.73,
+     "SW02": -10.06,
+     "SW03": -2.71,
+     "SW04": -1.67,
+     "SW05": 0.13,
+     "SW06N": -0.68,
+     "SW06S": -3.92,
+     "SW07": 1.92,
+     "SW08": -0.89,
+     "SW09": -3.05,
+     "SW10": 0.5,
+     "SW11": -3.42,
+     "SW12": -2.71,
+     "SW13": -3.1,
+     "SW14N": -4.31
     },
     "NBM": {
-     "SW01": -2.42,
+     "SW01": -2.35,
      "SW02": -12.0,
-     "SW03": -3.99,
-     "SW04": -4.89,
-     "SW05": -3.66,
-     "SW06N": -3.92,
-     "SW06S": -5.99,
-     "SW07": -0.89,
-     "SW08": -4.41,
-     "SW09": -6.89,
-     "SW10": -3.32,
+     "SW03": -4.28,
+     "SW04": -4.92,
+     "SW05": -3.36,
+     "SW06N": -3.88,
+     "SW06S": -6.05,
+     "SW07": -0.99,
+     "SW08": -4.48,
+     "SW09": -6.78,
+     "SW10": -3.19,
      "SW11": -6.22,
-     "SW12": -9.41,
-     "SW13": -6.93,
-     "SW14N": -10.1
+     "SW12": -9.3,
+     "SW13": -6.97,
+     "SW14N": -9.82
     },
     "RAP": {
-     "SW01": 0.37,
-     "SW02": -11.47,
-     "SW03": -5.89,
-     "SW04": -4.43,
-     "SW05": -0.71,
-     "SW06N": 0.23,
-     "SW06S": -4.97,
-     "SW07": -1.12,
-     "SW08": -3.39,
-     "SW09": -6.77,
-     "SW10": -2.3,
-     "SW11": -7.9,
-     "SW12": -10.2,
-     "SW13": -7.72,
-     "SW14N": -10.72
+     "SW01": 0.45,
+     "SW02": -11.18,
+     "SW03": -6.05,
+     "SW04": -4.35,
+     "SW05": -0.57,
+     "SW06N": 0.28,
+     "SW06S": -4.99,
+     "SW07": -1.15,
+     "SW08": -3.46,
+     "SW09": -6.68,
+     "SW10": -2.19,
+     "SW11": -7.86,
+     "SW12": -10.05,
+     "SW13": -7.85,
+     "SW14N": -10.5
     }
    },
    "td": {
     "AIFS": {
-     "SW02": -2.59,
-     "SW03": -4.07,
-     "SW04": -0.24,
-     "SW05": 0.24,
-     "SW06N": -4.86,
-     "SW06S": -5.06,
-     "SW07": -1.9,
-     "SW08": -2.38,
-     "SW09": 0.95,
-     "SW10": 0.84,
-     "SW13": -1.05,
-     "SW14N": -5.14
+     "SW02": -2.81,
+     "SW03": -3.89,
+     "SW04": -0.1,
+     "SW05": 0.31,
+     "SW06N": -4.74,
+     "SW06S": -5.13,
+     "SW07": -1.7,
+     "SW08": -2.44,
+     "SW09": 1.05,
+     "SW10": 1.06,
+     "SW13": -0.8,
+     "SW14N": -4.87
     },
     "GEFS": {
-     "SW02": -2.87,
-     "SW03": -3.16,
-     "SW04": -1.31,
-     "SW05": 0.15,
-     "SW06N": -6.97,
-     "SW06S": -4.07,
-     "SW07": -1.26,
-     "SW08": -0.68,
-     "SW09": 0.99,
-     "SW10": 3.98,
-     "SW13": -2.31,
-     "SW14N": -5.28
+     "SW02": -3.03,
+     "SW03": -3.24,
+     "SW04": -1.17,
+     "SW05": 0.23,
+     "SW06N": -6.84,
+     "SW06S": -4.02,
+     "SW07": -1.09,
+     "SW08": -0.55,
+     "SW09": 1.05,
+     "SW10": 4.2,
+     "SW13": -2.17,
+     "SW14N": -5.02
     },
     "GFS": {
-     "SW02": -3.44,
-     "SW03": -3.53,
-     "SW04": -1.94,
-     "SW05": -0.99,
-     "SW06N": -7.88,
-     "SW06S": -4.73,
-     "SW07": -2.12,
-     "SW08": -1.52,
-     "SW09": -0.1,
-     "SW10": 1.26,
-     "SW13": -2.62,
-     "SW14N": -5.84
+     "SW02": -3.59,
+     "SW03": -3.65,
+     "SW04": -1.81,
+     "SW05": -0.96,
+     "SW06N": -7.8,
+     "SW06S": -4.72,
+     "SW07": -1.99,
+     "SW08": -1.46,
+     "SW09": 0.02,
+     "SW10": 1.54,
+     "SW13": -2.4,
+     "SW14N": -5.56
     },
     "HRRR": {
-     "SW02": -3.55,
-     "SW03": -3.93,
-     "SW04": -3.45,
-     "SW05": -0.72,
-     "SW06N": -7.9,
+     "SW02": -3.58,
+     "SW03": -3.87,
+     "SW04": -3.46,
+     "SW05": -0.71,
+     "SW06N": -7.83,
      "SW06S": -8.0,
      "SW07": -4.35,
-     "SW08": -5.0,
-     "SW09": -3.12,
-     "SW10": -3.36,
-     "SW13": -4.55,
-     "SW14N": -6.28
+     "SW08": -5.14,
+     "SW09": -3.17,
+     "SW10": -3.44,
+     "SW13": -4.57,
+     "SW14N": -6.21
     },
     "IFS": {
-     "SW02": -0.2,
-     "SW03": -2.33,
-     "SW04": -1.35,
-     "SW05": -0.67,
-     "SW06N": -2.65,
-     "SW06S": -1.74,
+     "SW02": -0.62,
+     "SW03": -2.35,
+     "SW04": -1.4,
+     "SW05": -0.73,
+     "SW06N": -2.44,
+     "SW06S": -1.64,
      "SW07": -2.75,
-     "SW08": -2.65,
-     "SW09": -0.01,
-     "SW10": -1.03,
-     "SW13": -1.89,
-     "SW14N": -3.55
+     "SW08": -2.81,
+     "SW09": -0.15,
+     "SW10": -0.99,
+     "SW13": -1.79,
+     "SW14N": -3.31
     },
     "NBM": {
-     "SW02": -0.12,
-     "SW03": 1.32,
-     "SW04": -0.6,
-     "SW05": 1.16,
-     "SW06N": -3.83,
-     "SW06S": -1.62,
-     "SW07": -1.16,
-     "SW08": -1.19,
-     "SW09": 2.17,
-     "SW10": 0.07,
-     "SW13": -0.4,
-     "SW14N": -1.08
+     "SW02": -0.21,
+     "SW03": 1.43,
+     "SW04": -0.48,
+     "SW05": 1.23,
+     "SW06N": -3.63,
+     "SW06S": -1.52,
+     "SW07": -1.05,
+     "SW08": -1.14,
+     "SW09": 2.15,
+     "SW10": 0.18,
+     "SW13": -0.26,
+     "SW14N": -0.93
     },
     "RAP": {
-     "SW02": -2.85,
-     "SW03": -4.83,
-     "SW04": -2.13,
-     "SW05": 0.09,
-     "SW06N": -5.12,
-     "SW06S": -7.47,
-     "SW07": -3.17,
-     "SW08": -3.88,
-     "SW09": -2.03,
-     "SW10": -1.64,
+     "SW02": -2.9,
+     "SW03": -4.8,
+     "SW04": -2.19,
+     "SW05": 0.2,
+     "SW06N": -5.08,
+     "SW06S": -7.55,
+     "SW07": -3.21,
+     "SW08": -3.99,
+     "SW09": -2.15,
+     "SW10": -1.72,
      "SW13": -4.25,
-     "SW14N": -5.51
+     "SW14N": -5.49
     }
    }
   },
@@ -7746,7 +7717,7 @@
   },
   "notes": [
    "GFS has handled high temperatures best over the last 30 days and AIGFS the worst; the blend now leans on the better performers.",
-   "HRRR has handled minimum humidity best over the last 30 days and RAP the worst; the blend now leans on the better performers.",
+   "HRRR has handled minimum humidity best over the last 30 days and AIFS the worst; the blend now leans on the better performers.",
    "Blended minimum humidity at the stations have run 1-4 % too high for days 1-3; each model's bias is now removed before blending.",
    "Minimum humidity in SW10 are off the most (too high). The stations there may sit in more or less sheltered spots than the model grid; local knowledge or an added station would help.",
    "NBM has handled sustained winds best over the last 30 days and HRRR the worst; the blend now leans on the better performers.",
@@ -7933,15 +7904,15 @@
      "maps/rh_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-25T13Z",
-     "NBM 2026-12-25T13Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z"
+     "NBM 2026-12-26T07Z",
+     "NBM 2026-12-26T07Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z"
     ],
-    "source": "NBM 2026-12-25T13Z"
+    "source": "NBM 2026-12-26T07Z"
    },
    "gust": {
     "label": "Peak wind gust",
@@ -7956,15 +7927,15 @@
      "maps/gust_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-25T13Z",
-     "NBM 2026-12-25T13Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z"
+     "NBM 2026-12-26T07Z",
+     "NBM 2026-12-26T07Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z"
     ],
-    "source": "NBM 2026-12-25T13Z"
+    "source": "NBM 2026-12-26T07Z"
    },
    "dlp": {
     "label": "Dry lightning potential",
@@ -7979,15 +7950,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z"
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z"
     ],
-    "source": "GFS 2026-12-25T12Z"
+    "source": "GFS 2026-12-26T06Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -8002,20 +7973,20 @@
      "maps/qpf_d7.png"
     ],
     "sources": [
-     "NBM 2026-12-25T13Z",
-     "NBM 2026-12-25T13Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z",
-     "GFS 2026-12-25T12Z"
+     "NBM 2026-12-26T07Z",
+     "NBM 2026-12-26T07Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z",
+     "GFS 2026-12-26T06Z"
     ],
-    "source": "NBM 2026-12-25T13Z",
+    "source": "NBM 2026-12-26T07Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-25T12Z"
+    "total_source": "GFS 2026-12-26T06Z"
    }
   },
-  "source": "NBM 2026-12-25T13Z",
+  "source": "NBM 2026-12-26T07Z",
   "featured": {
    "field": "rh",
    "day": 0,

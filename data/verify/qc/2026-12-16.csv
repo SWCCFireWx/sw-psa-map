@@ -1,6 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-FHU,Fort Huachuca/Libby,SW06S,2026-12-16,gust,74.8,"gust spike far above the sustained wind (7 mph), like debris or a bird on the sensor",False,,,ASOS,2026-12-25
-417103,The Bowl,SW12,2026-12-16,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-25
-FMN,Farmington Regional,SW04,2026-12-16,wind,33.0,33 vs 10 at 8 nearby stations,False,10.0,,ASOS,2026-12-25
-IFP,Bull Head City,SW02,2026-12-16,wind,35.67,36 vs 12 at 8 nearby stations,False,11.5,,ASOS,2026-12-25
-417103,The Bowl,SW12,2026-12-16,gust,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,,RAWS,2026-12-25
+FHU,Fort Huachuca/Libby,SW06S,2026-12-16,gust,74.8,"gust spike far above the sustained wind (7 mph), like debris or a bird on the sensor",False,,,ASOS,2026-12-26
+417103,The Bowl,SW12,2026-12-16,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-26
+FMN,Farmington Regional,SW04,2026-12-16,wind,33.0,33 vs 10 at 8 nearby stations,False,10.0,,ASOS,2026-12-26
+IFP,Bull Head City,SW02,2026-12-16,wind,35.67,36 vs 12 at 8 nearby stations,False,11.5,,ASOS,2026-12-26

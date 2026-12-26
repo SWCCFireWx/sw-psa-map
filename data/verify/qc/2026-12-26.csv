@@ -1,0 +1,8 @@
+station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
+ALM,Alamogordo-White,SW09,2026-12-26,gust,14.96,gust below the sustained wind (16 mph),False,,,ASOS,2026-12-26
+GCN,Grand Canyon Park,SW01,2026-12-26,tmax,18.0,18 vs 46 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-26
+P33,Wilcox,SW06S,2026-12-26,tmax,26.6,27 vs 57 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-26
+PRC,Prescott/Love Fld,SW02,2026-12-26,tmax,28.0,28 vs 55 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-26
+SAD,Safford Municipal,SW06S,2026-12-26,tmax,27.0,27 vs 56 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-26
+GCN,Grand Canyon Park,SW01,2026-12-26,minrh,70.27,70 vs 23 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-26
+P33,Wilcox,SW06S,2026-12-26,minrh,79.76,80 vs 18 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-26

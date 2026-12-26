@@ -1,4 +1,4 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-293101,Batdraw,SW14N,2026-12-24,erc,0.87,jumped -37 in a day while nearby stations changed +0,False,,,,2026-12-25
-293104,Caprock,SW14N,2026-12-24,erc,38.19,jumped +3 in a day while nearby stations changed -17,False,,,,2026-12-25
-417103,The Bowl,SW12,2026-12-24,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-25
+293101,Batdraw,SW14N,2026-12-24,erc,0.87,jumped -37 in a day while nearby stations changed +0,False,,,,2026-12-26
+293104,Caprock,SW14N,2026-12-24,erc,38.19,jumped +3 in a day while nearby stations changed -17,False,,,,2026-12-26
+417103,The Bowl,SW12,2026-12-24,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-26

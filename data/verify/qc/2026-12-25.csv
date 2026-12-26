@@ -1,3 +1,3 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-ATS,Artesia,SW14N,2026-12-25,gust,14.96,gust below the sustained wind (16 mph),False,,,ASOS,2026-12-25
-SJN,St. Johns Air Park,SW08,2026-12-25,tmax,26.0,26 vs 45 at 4 nearby stations,False,45.1,,ASOS,2026-12-25
+IFP,Bull Head City,SW02,2026-12-25,gust,16.11,gust below the sustained wind (20 mph),False,,,ASOS,2026-12-26
+417103,The Bowl,SW12,2026-12-25,wind,0.0,same reading (0) 10 days in a row - sensor may be stuck,False,,,RAWS,2026-12-26
