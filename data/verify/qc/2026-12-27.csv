@@ -1,0 +1,10 @@
+station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
+CNM,Carlsbad/Cavern Cty,SW14N,2026-12-27,tmax,31.0,31 vs 66 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-27
+GCN,Grand Canyon Park,SW01,2026-12-27,tmax,18.0,18 vs 44 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-27
+HMN,Holloman Afb,SW09,2026-12-27,tmax,27.5,28 vs 52 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-27
+JTC,Springerville,SW08,2026-12-27,tmax,42.8,43 vs 23 at 2 nearby stations,False,23.0,,ASOS,2026-12-27
+PRC,Prescott/Love Fld,SW02,2026-12-27,tmax,27.0,27 vs 55 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-27
+GCN,Grand Canyon Park,SW01,2026-12-27,minrh,79.92,80 vs 23 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-27
+JTC,Springerville,SW08,2026-12-27,minrh,9.46,9 vs 53 at 2 nearby stations,False,52.6,,ASOS,2026-12-27
+SOW,Show Low Municipal,SW05,2026-12-27,minrh,31.62,32 vs 76 at 2 nearby stations,False,76.2,,ASOS,2026-12-27
+TYL,Taylor,SW05,2026-12-27,minrh,78.82,79 vs 21 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-27
