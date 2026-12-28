@@ -1,4 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-SEZ,Sedona,SW05,2026-12-27,gust,11.51,gust below the sustained wind (15 mph),False,,,ASOS,2026-12-27
-SOW,Show Low Municipal,SW05,2026-12-27,gust,17.26,gust below the sustained wind (20 mph),False,,,ASOS,2026-12-27
-SJN,St. Johns Air Park,SW08,2026-12-27,minrh,53.43,53 vs 20 at 4 nearby stations,False,20.1,,ASOS,2026-12-27
+291408,Sandia Lab,SW11,2026-12-27,gust,143.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-28
+0E0,Moriarty,SW11,2026-12-27,gust,9.21,gust below the sustained wind (14 mph),False,,,ASOS,2026-12-28
+20508,Humbug Creek,SW02,2026-12-27,wind,51.0,51 vs 12 at 8 nearby stations,False,12.3,,RAWS,2026-12-28
+20508,Humbug Creek,SW02,2026-12-27,gust,73.0,73 vs 24 at 8 nearby stations,False,23.5,,RAWS,2026-12-28
