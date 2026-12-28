@@ -2,29 +2,6 @@
  "checked": "2026-12-28",
  "flags": [
   {
-   "station": "SVC",
-   "name": "Silver City/Grant",
-   "psa": "SW08",
-   "date": "2026-12-28",
-   "var": "gust",
-   "value": 10.36,
-   "reason": "gust below the sustained wind (15 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "JTC",
-   "name": "Springerville",
-   "psa": "SW08",
-   "date": "2026-12-28",
-   "var": "minrh",
-   "value": 21.1,
-   "reason": "21 vs 56 at 2 nearby stations",
-   "kept": false,
-   "neighbors": 55.9,
-   "net": "ASOS"
-  },
-  {
    "station": "ATS",
    "name": "Artesia",
    "psa": "SW14N",
@@ -575,6 +552,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 41,
+ "n": 39,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

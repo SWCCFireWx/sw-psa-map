@@ -1,4 +1,2 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
 ATS,Artesia,SW14N,2026-12-28,gust,16.11,gust below the sustained wind (21 mph),False,,,ASOS,2026-12-28
-SVC,Silver City/Grant,SW08,2026-12-28,gust,10.36,gust below the sustained wind (15 mph),False,,,ASOS,2026-12-28
-JTC,Springerville,SW08,2026-12-28,minrh,21.1,21 vs 56 at 2 nearby stations,False,55.9,,ASOS,2026-12-28
