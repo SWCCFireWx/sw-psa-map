@@ -1,6 +1,55 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "flags": [
+  {
+   "station": "CNM",
+   "name": "Carlsbad/Cavern Cty",
+   "psa": "SW14N",
+   "date": "2026-12-29",
+   "var": "tmax",
+   "value": 34.0,
+   "reason": "34 vs 58 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "CNM",
+   "name": "Carlsbad/Cavern Cty",
+   "psa": "SW14N",
+   "date": "2026-12-29",
+   "var": "minrh",
+   "value": 63.16,
+   "reason": "63 vs 19 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "CMR",
+   "name": "Williams",
+   "psa": "SW05",
+   "date": "2026-12-29",
+   "var": "gust",
+   "value": 12.66,
+   "reason": "gust below the sustained wind (15 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
+  {
+   "station": "0E0",
+   "name": "Moriarty",
+   "psa": "SW11",
+   "date": "2026-12-29",
+   "var": "minrh",
+   "value": 75.69,
+   "reason": "76 vs 43 at 4 nearby stations",
+   "kept": false,
+   "neighbors": 43.1,
+   "net": "ASOS"
+  },
   {
    "station": "ATS",
    "name": "Artesia",
@@ -11,6 +60,41 @@
    "reason": "gust below the sustained wind (21 mph)",
    "kept": false,
    "net": "ASOS"
+  },
+  {
+   "station": "293101",
+   "name": "Batdraw",
+   "psa": "SW14N",
+   "date": "2026-12-28",
+   "var": "wind",
+   "value": 44.0,
+   "reason": "44 vs 17 at 7 nearby stations",
+   "kept": false,
+   "neighbors": 17.0
+  },
+  {
+   "station": "20508",
+   "name": "Humbug Creek",
+   "psa": "SW02",
+   "date": "2026-12-28",
+   "var": "wind",
+   "value": 45.0,
+   "reason": "45 vs 15 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 15.1,
+   "net": "RAWS"
+  },
+  {
+   "station": "20508",
+   "name": "Humbug Creek",
+   "psa": "SW02",
+   "date": "2026-12-28",
+   "var": "gust",
+   "value": 63.0,
+   "reason": "63 vs 26 at 8 nearby stations",
+   "kept": false,
+   "neighbors": 25.5,
+   "net": "RAWS"
   },
   {
    "station": "291408",
@@ -78,7 +162,7 @@
    "value": 54.0,
    "reason": "54 vs 28 at 7 nearby stations",
    "kept": false,
-   "neighbors": 27.6,
+   "neighbors": 28.0,
    "net": "RAWS"
   },
   {
@@ -99,9 +183,21 @@
    "date": "2026-12-25",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
+  },
+  {
+   "station": "418701",
+   "name": "Cedar",
+   "psa": "SW13",
+   "date": "2026-12-24",
+   "var": "tmax",
+   "value": 40.0,
+   "reason": "40 vs 65 over its own last 5 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0
   },
   {
    "station": "417103",
@@ -110,7 +206,7 @@
    "date": "2026-12-24",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -135,13 +231,26 @@
    "kept": false
   },
   {
+   "station": "PAN",
+   "name": "Payson",
+   "psa": "SW06N",
+   "date": "2026-12-23",
+   "var": "td",
+   "value": -2.2,
+   "reason": "-2 vs 28 over its own last 3 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
    "station": "418701",
    "name": "Cedar",
    "psa": "SW13",
    "date": "2026-12-23",
    "var": "tmax",
    "value": 32.0,
-   "reason": "32 vs 65 over its own last 5 days (no close neighbors to check)",
+   "reason": "32 vs 70 over its own last 4 days (no close neighbors to check)",
    "kept": false,
    "neighbors": null,
    "nb": 0
@@ -165,7 +274,7 @@
    "date": "2026-12-23",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -204,6 +313,18 @@
    "kept": false,
    "neighbors": 11.0,
    "net": "ASOS"
+  },
+  {
+   "station": "418701",
+   "name": "Cedar",
+   "psa": "SW13",
+   "date": "2026-12-22",
+   "var": "tmax",
+   "value": 51.0,
+   "reason": "51 vs 74 over its own last 3 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0
   },
   {
    "station": "417103",
@@ -362,7 +483,7 @@
    "date": "2026-12-20",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
   },
@@ -384,66 +505,9 @@
    "date": "2026-12-19",
    "var": "wind",
    "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
+   "reason": "same reading (0) 7 days in a row - sensor may be stuck",
    "kept": false,
    "net": "RAWS"
-  },
-  {
-   "station": "IFP",
-   "name": "Bull Head City",
-   "psa": "SW02",
-   "date": "2026-12-18",
-   "var": "wind",
-   "value": 34.52,
-   "reason": "35 vs 12 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 12.5,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-18",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "same reading (0) 8 days in a row - sensor may be stuck",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "293101",
-   "name": "Batdraw",
-   "psa": "SW14N",
-   "date": "2026-12-18",
-   "var": "wind",
-   "value": 37.0,
-   "reason": "37 vs 14 at 7 nearby stations",
-   "kept": false,
-   "neighbors": 14.0,
-   "net": "RAWS"
-  },
-  {
-   "station": "291408",
-   "name": "Sandia Lab",
-   "psa": "SW11",
-   "date": "2026-12-18",
-   "var": "gust",
-   "value": 158.0,
-   "reason": "outside the possible range (0 to 100)",
-   "kept": false,
-   "net": "RAWS"
-  },
-  {
-   "station": "0E0",
-   "name": "Moriarty",
-   "psa": "SW11",
-   "date": "2026-12-18",
-   "var": "gust",
-   "value": 10.36,
-   "reason": "gust below the sustained wind (15 mph)",
-   "kept": false,
-   "net": "ASOS"
   }
  ],
  "repeat": [
@@ -459,7 +523,7 @@
    "station": "417103",
    "name": "The Bowl",
    "var": "gust",
-   "days": 12,
+   "days": 11,
    "last": "2026-12-22",
    "psa": "SW12"
   },
@@ -478,6 +542,22 @@
    "days": 7,
    "last": "2026-12-22",
    "psa": "SW06S"
+  },
+  {
+   "station": "20508",
+   "name": "Humbug Creek",
+   "var": "gust",
+   "days": 4,
+   "last": "2026-12-28",
+   "psa": "SW02"
+  },
+  {
+   "station": "20508",
+   "name": "Humbug Creek",
+   "var": "wind",
+   "days": 4,
+   "last": "2026-12-28",
+   "psa": "SW02"
   },
   {
    "station": "21005",
@@ -504,28 +584,20 @@
    "psa": "SW12"
   },
   {
-   "station": "20508",
-   "name": "Humbug Creek",
-   "var": "gust",
-   "days": 3,
-   "last": "2026-12-27",
-   "psa": "SW02"
-  },
-  {
-   "station": "20508",
-   "name": "Humbug Creek",
-   "var": "wind",
-   "days": 3,
-   "last": "2026-12-27",
-   "psa": "SW02"
-  },
-  {
    "station": "21302",
    "name": "Hopkins",
    "var": "minrh",
    "days": 3,
    "last": "2026-12-22",
    "psa": "SW06S"
+  },
+  {
+   "station": "418701",
+   "name": "Cedar",
+   "var": "tmax",
+   "days": 3,
+   "last": "2026-12-24",
+   "psa": "SW13"
   },
   {
    "station": "FMN",
@@ -552,6 +624,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 39,
+ "n": 44,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
