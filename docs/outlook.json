@@ -1,30 +1,30 @@
 {
  "run": {
-  "created": "2026-12-29T15:27Z",
+  "created": "2026-12-29T20:35Z",
   "models": [
    {
     "model": "AIFS",
-    "init": "2026-12-29T00Z"
+    "init": "2026-12-29T12Z"
    },
    {
     "model": "AIGEFS",
-    "init": "2026-12-29T06Z"
+    "init": "2026-12-29T12Z"
    },
    {
     "model": "AIGFS",
-    "init": "2026-12-29T06Z"
+    "init": "2026-12-29T12Z"
    },
    {
     "model": "GEFS",
-    "init": "2026-12-29T06Z"
+    "init": "2026-12-29T12Z"
    },
    {
     "model": "GFS",
-    "init": "2026-12-29T06Z"
+    "init": "2026-12-29T12Z"
    },
    {
     "model": "HRRR",
-    "init": "2026-12-29T12Z"
+    "init": "2026-12-29T18Z"
    },
    {
     "model": "IFS",
@@ -36,11 +36,11 @@
    },
    {
     "model": "RAP",
-    "init": "2026-12-29T09Z"
+    "init": "2026-12-29T15Z"
    },
    {
     "model": "RRFS",
-    "init": "2026-12-29T06Z"
+    "init": "2026-12-29T12Z"
    }
   ],
   "method": "Skill-weighted median of available models per PSA-day, after removing each model's recent bias at the SIG stations; spread = model min/max."
@@ -62,7 +62,7 @@
     "all_triggers": [],
     "why": [
      "ERC 33.1 (fcst) is about the 47th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 47,
@@ -88,7 +88,7 @@
       ],
       [
        "correction learned from past fires",
-       0.92
+       0.903
       ]
      ]
     }
@@ -99,7 +99,7 @@
     "all_triggers": [],
     "why": [
      "ERC 28 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 37,
@@ -125,7 +125,7 @@
       ],
       [
        "correction learned from past fires",
-       0.92
+       0.903
       ]
      ]
     }
@@ -136,7 +136,7 @@
     "all_triggers": [],
     "why": [
      "ERC 28 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 37,
@@ -162,7 +162,7 @@
       ],
       [
        "correction learned from past fires",
-       0.92
+       0.903
       ]
      ]
     }
@@ -173,7 +173,7 @@
     "all_triggers": [],
     "why": [
      "ERC 29 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 39,
@@ -199,7 +199,7 @@
       ],
       [
        "correction learned from past fires",
-       0.92
+       0.903
       ]
      ]
     }
@@ -210,7 +210,7 @@
     "all_triggers": [],
     "why": [
      "ERC 19.6 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.67\" today, 0.09\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0.62\" today, 0.04\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 22,
@@ -235,12 +235,12 @@
        0.35
       ],
       [
-       "wetting rain (0.67\" today, 0.09\" yesterday)",
+       "wetting rain (0.62\" today, 0.04\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.92
+       0.903
       ]
      ]
     }
@@ -251,7 +251,7 @@
     "all_triggers": [],
     "why": [
      "ERC 15.4 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0\" today, 0.67\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0\" today, 0.62\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 15,
@@ -276,12 +276,12 @@
        0.35
       ],
       [
-       "wetting rain (0\" today, 0.67\" yesterday)",
+       "wetting rain (0\" today, 0.62\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.92
+       0.903
       ]
      ]
     }
@@ -292,7 +292,7 @@
     "all_triggers": [],
     "why": [
      "ERC 14.3 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 14,
@@ -318,7 +318,7 @@
       ],
       [
        "correction learned from past fires",
-       0.92
+       0.903
       ]
      ]
     }
@@ -331,7 +331,7 @@
     "all_triggers": [],
     "why": [
      "ERC 43.5 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 42,
@@ -357,7 +357,7 @@
       ],
       [
        "correction learned from past fires",
-       0.916
+       0.897
       ]
      ]
     }
@@ -368,7 +368,7 @@
     "all_triggers": [],
     "why": [
      "ERC 37.5 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 29,
@@ -394,7 +394,7 @@
       ],
       [
        "correction learned from past fires",
-       0.916
+       0.897
       ]
      ]
     }
@@ -405,11 +405,11 @@
     "all_triggers": [],
     "why": [
      "ERC 35.5 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 25,
-    "prob": 0.21,
+    "prob": 0.2,
     "prob_raw": 0.23,
     "ev": {
      "erc_pct": 25,
@@ -431,7 +431,7 @@
       ],
       [
        "correction learned from past fires",
-       0.916
+       0.897
       ]
      ]
     }
@@ -442,7 +442,7 @@
     "all_triggers": [],
     "why": [
      "ERC 33.8 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.47\" today, 0\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0.45\" today, 0\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 22,
@@ -467,12 +467,12 @@
        0.35
       ],
       [
-       "wetting rain (0.47\" today, 0\" yesterday)",
+       "wetting rain (0.45\" today, 0\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.916
+       0.897
       ]
      ]
     }
@@ -483,7 +483,7 @@
     "all_triggers": [],
     "why": [
      "ERC 23 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.71\" today, 0.47\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0.73\" today, 0.45\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 9,
@@ -508,12 +508,12 @@
        0.35
       ],
       [
-       "wetting rain (0.71\" today, 0.47\" yesterday)",
+       "wetting rain (0.73\" today, 0.45\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.916
+       0.897
       ]
      ]
     }
@@ -524,7 +524,7 @@
     "all_triggers": [],
     "why": [
      "ERC 25.7 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0\" today, 0.71\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0\" today, 0.73\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 10,
@@ -549,12 +549,12 @@
        0.35
       ],
       [
-       "wetting rain (0\" today, 0.71\" yesterday)",
+       "wetting rain (0\" today, 0.73\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.916
+       0.897
       ]
      ]
     }
@@ -565,7 +565,7 @@
     "all_triggers": [],
     "why": [
      "ERC 24.9 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 10,
@@ -591,7 +591,7 @@
       ],
       [
        "correction learned from past fires",
-       0.916
+       0.897
       ]
      ]
     }
@@ -604,7 +604,7 @@
     "all_triggers": [],
     "why": [
      "ERC 44.3 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 25,
@@ -630,7 +630,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.903
       ]
      ]
     }
@@ -641,7 +641,7 @@
     "all_triggers": [],
     "why": [
      "ERC 37.7 (fcst) is about the 14th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 14,
@@ -667,7 +667,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.903
       ]
      ]
     }
@@ -678,7 +678,7 @@
     "all_triggers": [],
     "why": [
      "ERC 33.8 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%.",
      "Monsoon moisture arriving (dewpoints climbing)."
     ],
@@ -705,7 +705,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.903
       ]
      ]
     }
@@ -716,7 +716,7 @@
     "all_triggers": [],
     "why": [
      "ERC 25.7 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.32\" today, 0\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0.27\" today, 0\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%.",
      "Monsoon moisture arriving (dewpoints climbing)."
     ],
@@ -742,12 +742,12 @@
        0.35
       ],
       [
-       "wetting rain (0.32\" today, 0\" yesterday)",
+       "wetting rain (0.27\" today, 0\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.903
       ]
      ]
     }
@@ -758,7 +758,7 @@
     "all_triggers": [],
     "why": [
      "ERC 24.9 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.3\" today, 0.32\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0.3\" today, 0.27\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 7,
@@ -783,12 +783,12 @@
        0.35
       ],
       [
-       "wetting rain (0.3\" today, 0.32\" yesterday)",
+       "wetting rain (0.3\" today, 0.27\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.903
       ]
      ]
     }
@@ -799,7 +799,7 @@
     "all_triggers": [],
     "why": [
      "ERC 24.2 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0\" today, 0.3\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0\" today, 0.3\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 7,
@@ -829,7 +829,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.903
       ]
      ]
     }
@@ -840,8 +840,8 @@
     "all_triggers": [],
     "why": [
      "ERC 25.3 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.1%."
     ],
     "erc_pct": 7,
     "prob": 0.15,
@@ -866,7 +866,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.903
       ]
      ]
     }
@@ -879,7 +879,7 @@
     "all_triggers": [],
     "why": [
      "ERC 35.5 (fcst) is about the 54th percentile: about 1.4% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 54,
@@ -905,7 +905,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.901
       ]
      ]
     }
@@ -916,8 +916,8 @@
     "all_triggers": [],
     "why": [
      "ERC 33.2 (fcst) is about the 50th percentile: about 1.1% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.4%."
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 50,
     "prob": 0.35,
@@ -942,7 +942,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.901
       ]
      ]
     }
@@ -953,11 +953,11 @@
     "all_triggers": [],
     "why": [
      "ERC 32.3 (fcst) is about the 48th percentile: about 1.1% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 48,
-    "prob": 0.34,
+    "prob": 0.33,
     "prob_raw": 0.37,
     "ev": {
      "erc_pct": 48,
@@ -979,7 +979,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.901
       ]
      ]
     }
@@ -990,11 +990,11 @@
     "all_triggers": [],
     "why": [
      "ERC 34.1 (fcst) is about the 51st percentile: about 1.2% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.4%."
     ],
     "erc_pct": 51,
-    "prob": 0.38,
+    "prob": 0.37,
     "prob_raw": 0.41,
     "ev": {
      "erc_pct": 51,
@@ -1016,7 +1016,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.901
       ]
      ]
     }
@@ -1027,7 +1027,7 @@
     "all_triggers": [],
     "why": [
      "ERC 32.7 (fcst) is about the 49th percentile: about 1.1% on fuels alone.",
-     "Then season (winter) x0.35; light rain (0.2\") x0.5; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; light rain (0.18\") x0.5; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 49,
@@ -1052,12 +1052,12 @@
        0.35
       ],
       [
-       "light rain (0.2\")",
+       "light rain (0.18\")",
        0.5
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.901
       ]
      ]
     }
@@ -1068,11 +1068,11 @@
     "all_triggers": [],
     "why": [
      "ERC 18.8 (fcst) is about the 27th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 27,
-    "prob": 0.22,
+    "prob": 0.21,
     "prob_raw": 0.23,
     "ev": {
      "erc_pct": 27,
@@ -1094,7 +1094,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.901
       ]
      ]
     }
@@ -1105,11 +1105,11 @@
     "all_triggers": [],
     "why": [
      "ERC 19.5 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 28,
-    "prob": 0.22,
+    "prob": 0.21,
     "prob_raw": 0.24,
     "ev": {
      "erc_pct": 28,
@@ -1131,7 +1131,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.901
       ]
      ]
     }
@@ -1144,7 +1144,7 @@
     "all_triggers": [],
     "why": [
      "ERC 27.9 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.91.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 36,
@@ -1174,7 +1174,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.906
       ]
      ]
     }
@@ -1185,7 +1185,7 @@
     "all_triggers": [],
     "why": [
      "ERC 25.6 (fcst) is about the 30th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.91.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 30,
@@ -1215,7 +1215,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.906
       ]
      ]
     }
@@ -1226,11 +1226,11 @@
     "all_triggers": [],
     "why": [
      "ERC 26.2 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.91.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 31,
-    "prob": 0.19,
+    "prob": 0.18,
     "prob_raw": 0.2,
     "ev": {
      "erc_pct": 31,
@@ -1256,7 +1256,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.906
       ]
      ]
     }
@@ -1267,7 +1267,7 @@
     "all_triggers": [],
     "why": [
      "ERC 27.9 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.91.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 36,
@@ -1297,7 +1297,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.906
       ]
      ]
     }
@@ -1308,7 +1308,7 @@
     "all_triggers": [],
     "why": [
      "ERC 18.4 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; wetting rain (0.97\" today, 0.06\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; wetting rain (1.08\" today, 0.02\" yesterday) x0.15; correction learned from past fires x0.91.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 17,
@@ -1337,12 +1337,12 @@
        0.8
       ],
       [
-       "wetting rain (0.97\" today, 0.06\" yesterday)",
+       "wetting rain (1.08\" today, 0.02\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.906
       ]
      ]
     }
@@ -1353,7 +1353,7 @@
     "all_triggers": [],
     "why": [
      "ERC 13.5 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; wetting rain (0\" today, 0.97\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; wetting rain (0.01\" today, 1.08\" yesterday) x0.15; correction learned from past fires x0.91.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 10,
@@ -1382,12 +1382,12 @@
        0.8
       ],
       [
-       "wetting rain (0\" today, 0.97\" yesterday)",
+       "wetting rain (0.01\" today, 1.08\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.906
       ]
      ]
     }
@@ -1398,11 +1398,11 @@
     "all_triggers": [],
     "why": [
      "ERC 12.4 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.91.",
      "Chance of a significant fire: about 0.1%."
     ],
     "erc_pct": 9,
-    "prob": 0.13,
+    "prob": 0.12,
     "prob_raw": 0.14,
     "ev": {
      "erc_pct": 9,
@@ -1428,7 +1428,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.906
       ]
      ]
     }
@@ -1441,7 +1441,7 @@
     "all_triggers": [],
     "why": [
      "ERC 33.7 (fcst) is about the 20th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 20,
@@ -1467,7 +1467,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -1478,7 +1478,7 @@
     "all_triggers": [],
     "why": [
      "ERC 31.1 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 17,
@@ -1504,7 +1504,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -1515,7 +1515,7 @@
     "all_triggers": [],
     "why": [
      "ERC 30.4 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 16,
@@ -1541,7 +1541,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -1552,11 +1552,11 @@
     "all_triggers": [],
     "why": [
      "ERC 31.7 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 18,
-    "prob": 0.19,
+    "prob": 0.18,
     "prob_raw": 0.2,
     "ev": {
      "erc_pct": 18,
@@ -1578,7 +1578,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -1589,7 +1589,7 @@
     "all_triggers": [],
     "why": [
      "ERC 17.7 (fcst) is about the 7th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (1.06\" today, 0.03\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (1.28\" today, 0\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 7,
@@ -1614,12 +1614,12 @@
        0.35
       ],
       [
-       "wetting rain (1.06\" today, 0.03\" yesterday)",
+       "wetting rain (1.28\" today, 0\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -1630,7 +1630,7 @@
     "all_triggers": [],
     "why": [
      "ERC 23.8 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0\" today, 1.06\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0\" today, 1.28\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 9,
@@ -1655,12 +1655,12 @@
        0.35
       ],
       [
-       "wetting rain (0\" today, 1.06\" yesterday)",
+       "wetting rain (0\" today, 1.28\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -1671,7 +1671,7 @@
     "all_triggers": [],
     "why": [
      "ERC 24.3 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 9,
@@ -1697,7 +1697,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -1710,7 +1710,7 @@
     "all_triggers": [],
     "why": [
      "ERC 39.7 (fcst) is about the 47th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 47,
@@ -1736,7 +1736,7 @@
       ],
       [
        "correction learned from past fires",
-       0.919
+       0.9
       ]
      ]
     }
@@ -1747,11 +1747,11 @@
     "all_triggers": [],
     "why": [
      "ERC 36.2 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 40,
-    "prob": 0.29,
+    "prob": 0.28,
     "prob_raw": 0.32,
     "ev": {
      "erc_pct": 40,
@@ -1773,7 +1773,7 @@
       ],
       [
        "correction learned from past fires",
-       0.919
+       0.9
       ]
      ]
     }
@@ -1784,11 +1784,11 @@
     "all_triggers": [],
     "why": [
      "ERC 36.6 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 41,
-    "prob": 0.3,
+    "prob": 0.29,
     "prob_raw": 0.32,
     "ev": {
      "erc_pct": 41,
@@ -1810,7 +1810,7 @@
       ],
       [
        "correction learned from past fires",
-       0.919
+       0.9
       ]
      ]
     }
@@ -1821,11 +1821,11 @@
     "all_triggers": [],
     "why": [
      "ERC 37.8 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 42.2 mph, min RH 4.9%) x2.2; BI ~91.0th pct / HDWI 176.7 x1.3; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; critical wind (gust 42.2 mph, min RH 5.0%) x2.2; BI ~91.0th pct / HDWI 166.7 x1.3; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.9%."
     ],
     "erc_pct": 43,
-    "prob": 0.88,
+    "prob": 0.87,
     "prob_raw": 0.96,
     "ev": {
      "erc_pct": 43,
@@ -1846,16 +1846,16 @@
        0.35
       ],
       [
-       "critical wind (gust 42.2 mph, min RH 4.9%)",
+       "critical wind (gust 42.2 mph, min RH 5.0%)",
        2.2
       ],
       [
-       "BI ~91.0th pct / HDWI 176.7",
+       "BI ~91.0th pct / HDWI 166.7",
        1.3
       ],
       [
        "correction learned from past fires",
-       0.919
+       0.9
       ]
      ]
     }
@@ -1866,7 +1866,7 @@
     "all_triggers": [],
     "why": [
      "ERC 29.8 (fcst) is about the 25th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.72\" today, 0\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0.65\" today, 0\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 25,
@@ -1891,12 +1891,12 @@
        0.35
       ],
       [
-       "wetting rain (0.72\" today, 0\" yesterday)",
+       "wetting rain (0.65\" today, 0\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.919
+       0.9
       ]
      ]
     }
@@ -1907,7 +1907,7 @@
     "all_triggers": [],
     "why": [
      "ERC 27.9 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0\" today, 0.72\" yesterday) x0.15; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; wetting rain (0\" today, 0.65\" yesterday) x0.15; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.0%."
     ],
     "erc_pct": 21,
@@ -1932,12 +1932,12 @@
        0.35
       ],
       [
-       "wetting rain (0\" today, 0.72\" yesterday)",
+       "wetting rain (0\" today, 0.65\" yesterday)",
        0.15
       ],
       [
        "correction learned from past fires",
-       0.919
+       0.9
       ]
      ]
     }
@@ -1948,7 +1948,7 @@
     "all_triggers": [],
     "why": [
      "ERC 29 (fcst) is about the 23rd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 23,
@@ -1974,7 +1974,7 @@
       ],
       [
        "correction learned from past fires",
-       0.919
+       0.9
       ]
      ]
     }
@@ -1987,7 +1987,7 @@
     "all_triggers": [],
     "why": [
      "ERC 30.3 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 39,
@@ -2013,7 +2013,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -2024,7 +2024,7 @@
     "all_triggers": [],
     "why": [
      "ERC 29.4 (fcst) is about the 37th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 37,
@@ -2050,7 +2050,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -2061,7 +2061,7 @@
     "all_triggers": [],
     "why": [
      "ERC 28.9 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 36,
@@ -2087,7 +2087,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -2098,7 +2098,7 @@
     "all_triggers": [],
     "why": [
      "ERC 28.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 36,
@@ -2124,7 +2124,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -2135,7 +2135,7 @@
     "all_triggers": [],
     "why": [
      "ERC 27.4 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; light rain (0.17\") x0.5; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; light rain (0.16\") x0.5; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.1%."
     ],
     "erc_pct": 33,
@@ -2160,12 +2160,12 @@
        0.35
       ],
       [
-       "light rain (0.17\")",
+       "light rain (0.16\")",
        0.5
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -2176,7 +2176,7 @@
     "all_triggers": [],
     "why": [
      "ERC 15.4 (fcst) is about the 16th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 16,
@@ -2202,7 +2202,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -2213,11 +2213,11 @@
     "all_triggers": [],
     "why": [
      "ERC 16.8 (fcst) is about the 18th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 18,
-    "prob": 0.19,
+    "prob": 0.18,
     "prob_raw": 0.2,
     "ev": {
      "erc_pct": 18,
@@ -2239,7 +2239,7 @@
       ],
       [
        "correction learned from past fires",
-       0.922
+       0.905
       ]
      ]
     }
@@ -2252,806 +2252,7 @@
     "all_triggers": [],
     "why": [
      "ERC 33.6 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 44,
-    "prob": 0.32,
-    "prob_raw": 0.34,
-    "ev": {
-     "erc_pct": 44,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 44th pct)",
-       0.98
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.921
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 32.9 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 42,
-    "prob": 0.3,
-    "prob_raw": 0.33,
-    "ev": {
-     "erc_pct": 42,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 42th pct)",
-       0.94
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.921
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 32.7 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 42,
-    "prob": 0.3,
-    "prob_raw": 0.33,
-    "ev": {
-     "erc_pct": 42,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 42th pct)",
-       0.94
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.921
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.6 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; critical wind (gust 32.2 mph, min RH 13.8%) x2.2; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.7%."
-    ],
-    "erc_pct": 44,
-    "prob": 0.69,
-    "prob_raw": 0.75,
-    "ev": {
-     "erc_pct": 44,
-     "season": "winter",
-     "wind": true,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 44th pct)",
-       0.98
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "critical wind (gust 32.2 mph, min RH 13.8%)",
-       2.2
-      ],
-      [
-       "correction learned from past fires",
-       0.921
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 31.8 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.41\" today, 0\" yesterday) x0.15; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.0%."
-    ],
-    "erc_pct": 39,
-    "prob": 0.04,
-    "prob_raw": 0.05,
-    "ev": {
-     "erc_pct": 39,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 39th pct)",
-       0.88
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "wetting rain (0.41\" today, 0\" yesterday)",
-       0.15
-      ],
-      [
-       "correction learned from past fires",
-       0.921
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 17.3 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; wetting rain (0.01\" today, 0.41\" yesterday) x0.15; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.0%."
-    ],
-    "erc_pct": 10,
-    "prob": 0.02,
-    "prob_raw": 0.03,
-    "ev": {
-     "erc_pct": 10,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 10th pct)",
-       0.5
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "wetting rain (0.01\" today, 0.41\" yesterday)",
-       0.15
-      ],
-      [
-       "correction learned from past fires",
-       0.921
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 16 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 9,
-    "prob": 0.16,
-    "prob_raw": 0.17,
-    "ev": {
-     "erc_pct": 9,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 9th pct)",
-       0.49
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.921
-      ]
-     ]
-    }
-   }
-  ],
-  "SW09": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 41.2 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 38,
-    "prob": 0.28,
-    "prob_raw": 0.3,
-    "ev": {
-     "erc_pct": 38,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 38th pct)",
-       0.86
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 40 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 35,
-    "prob": 0.26,
-    "prob_raw": 0.28,
-    "ev": {
-     "erc_pct": 35,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 35th pct)",
-       0.8
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 39.6 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 33,
-    "prob": 0.24,
-    "prob_raw": 0.27,
-    "ev": {
-     "erc_pct": 33,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 33th pct)",
-       0.76
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 41 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 38,
-    "prob": 0.28,
-    "prob_raw": 0.3,
-    "ev": {
-     "erc_pct": 38,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 38th pct)",
-       0.86
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 38.9 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 31,
-    "prob": 0.23,
-    "prob_raw": 0.25,
-    "ev": {
-     "erc_pct": 31,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 31th pct)",
-       0.72
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 37.1 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 26,
-    "prob": 0.21,
-    "prob_raw": 0.23,
-    "ev": {
-     "erc_pct": 26,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 26th pct)",
-       0.66
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 38.1 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 29,
-    "prob": 0.22,
-    "prob_raw": 0.24,
-    "ev": {
-     "erc_pct": 29,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 29th pct)",
-       0.69
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   }
-  ],
-  "SW10": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 16.8 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 22,
-    "prob": 0.2,
-    "prob_raw": 0.22,
-    "ev": {
-     "erc_pct": 22,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 22th pct)",
-       0.62
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 16.5 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 22,
-    "prob": 0.2,
-    "prob_raw": 0.22,
-    "ev": {
-     "erc_pct": 22,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 22th pct)",
-       0.62
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 16.4 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 21,
-    "prob": 0.2,
-    "prob_raw": 0.21,
-    "ev": {
-     "erc_pct": 21,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 21th pct)",
-       0.61
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 16.5 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 22,
-    "prob": 0.2,
-    "prob_raw": 0.22,
-    "ev": {
-     "erc_pct": 22,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 22th pct)",
-       0.62
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 15.8 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; light rain (0.1\") x0.5; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.1%."
-    ],
-    "erc_pct": 21,
-    "prob": 0.1,
-    "prob_raw": 0.11,
-    "ev": {
-     "erc_pct": 21,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 21th pct)",
-       0.61
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "light rain (0.1\")",
-       0.5
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 8.9 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 9,
-    "prob": 0.16,
-    "prob_raw": 0.17,
-    "ev": {
-     "erc_pct": 9,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 9th pct)",
-       0.49
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 12.6 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
-    ],
-    "erc_pct": 15,
-    "prob": 0.18,
-    "prob_raw": 0.19,
-    "ev": {
-     "erc_pct": 15,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 15th pct)",
-       0.55
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.92
-      ]
-     ]
-    }
-   }
-  ],
-  "SW11": [
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 38.2 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 44,
@@ -3077,7 +2278,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.904
       ]
      ]
     }
@@ -3087,82 +2288,8 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 37.2 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 41,
-    "prob": 0.3,
-    "prob_raw": 0.32,
-    "ev": {
-     "erc_pct": 41,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 41th pct)",
-       0.92
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.918
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 36.7 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 39,
-    "prob": 0.28,
-    "prob_raw": 0.31,
-    "ev": {
-     "erc_pct": 39,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 39th pct)",
-       0.88
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.918
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 37.5 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "ERC 32.9 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 42,
@@ -3188,7 +2315,7 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.904
       ]
      ]
     }
@@ -3198,15 +2325,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; light rain (0.12\") x0.5; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.1%."
+     "ERC 32.7 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 36,
-    "prob": 0.13,
-    "prob_raw": 0.14,
+    "erc_pct": 42,
+    "prob": 0.3,
+    "prob_raw": 0.33,
     "ev": {
-     "erc_pct": 36,
+     "erc_pct": 42,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3216,20 +2343,16 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 36th pct)",
-       0.82
+       "fuels (ERC 42th pct)",
+       0.94
       ],
       [
        "season (winter)",
        0.35
       ],
       [
-       "light rain (0.12\")",
-       0.5
-      ],
-      [
        "correction learned from past fires",
-       0.918
+       0.904
       ]
      ]
     }
@@ -3239,13 +2362,319 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 34.1 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "ERC 33.6 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 44,
+    "prob": 0.31,
+    "prob_raw": 0.34,
+    "ev": {
+     "erc_pct": 44,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 44th pct)",
+       0.98
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 31.8 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; wetting rain (0.39\" today, 0\" yesterday) x0.15; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.0%."
+    ],
+    "erc_pct": 39,
+    "prob": 0.04,
+    "prob_raw": 0.05,
+    "ev": {
+     "erc_pct": 39,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 39th pct)",
+       0.88
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "wetting rain (0.39\" today, 0\" yesterday)",
+       0.15
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 17.3 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; wetting rain (0.01\" today, 0.39\" yesterday) x0.15; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.0%."
+    ],
+    "erc_pct": 10,
+    "prob": 0.02,
+    "prob_raw": 0.03,
+    "ev": {
+     "erc_pct": 10,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 10th pct)",
+       0.5
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "wetting rain (0.01\" today, 0.39\" yesterday)",
+       0.15
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
+    "erc_pct": 9,
+    "prob": 0.16,
+    "prob_raw": 0.17,
+    "ev": {
+     "erc_pct": 9,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 9th pct)",
+       0.49
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   }
+  ],
+  "SW09": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 41.2 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 38,
+    "prob": 0.27,
+    "prob_raw": 0.3,
+    "ev": {
+     "erc_pct": 38,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 38th pct)",
+       0.86
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.902
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 40 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 35,
+    "prob": 0.25,
+    "prob_raw": 0.28,
+    "ev": {
+     "erc_pct": 35,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 35th pct)",
+       0.8
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.902
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 39.6 (fcst) is about the 33rd percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 33,
+    "prob": 0.24,
+    "prob_raw": 0.27,
+    "ev": {
+     "erc_pct": 33,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 33th pct)",
+       0.76
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.902
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 41 (fcst) is about the 38th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 38,
+    "prob": 0.27,
+    "prob_raw": 0.3,
+    "ev": {
+     "erc_pct": 38,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 38th pct)",
+       0.86
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.902
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 38.9 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; light rain (0.11\") x0.5; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.1%."
+    ],
     "erc_pct": 31,
-    "prob": 0.23,
-    "prob_raw": 0.25,
+    "prob": 0.11,
+    "prob_raw": 0.13,
     "ev": {
      "erc_pct": 31,
      "season": "winter",
@@ -3265,8 +2694,12 @@
        0.35
       ],
       [
+       "light rain (0.11\")",
+       0.5
+      ],
+      [
        "correction learned from past fires",
-       0.918
+       0.902
       ]
      ]
     }
@@ -3276,15 +2709,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.7 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
+     "ERC 37.1 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 36,
-    "prob": 0.26,
-    "prob_raw": 0.29,
+    "erc_pct": 26,
+    "prob": 0.21,
+    "prob_raw": 0.23,
     "ev": {
-     "erc_pct": 36,
+     "erc_pct": 26,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3294,8 +2727,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 36th pct)",
-       0.82
+       "fuels (ERC 26th pct)",
+       0.66
       ],
       [
        "season (winter)",
@@ -3303,175 +2736,64 @@
       ],
       [
        "correction learned from past fires",
-       0.918
+       0.902
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 38.1 (fcst) is about the 29th percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 29,
+    "prob": 0.22,
+    "prob_raw": 0.24,
+    "ev": {
+     "erc_pct": 29,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 29th pct)",
+       0.69
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.902
       ]
      ]
     }
    }
   ],
-  "SW12": [
+  "SW10": [
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33.1 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 40,
-    "prob": 0.29,
-    "prob_raw": 0.32,
-    "ev": {
-     "erc_pct": 40,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 40th pct)",
-       0.9
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.917
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 40,
-    "prob": 0.29,
-    "prob_raw": 0.32,
-    "ev": {
-     "erc_pct": 40,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 40th pct)",
-       0.9
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.917
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.1 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 40,
-    "prob": 0.29,
-    "prob_raw": 0.32,
-    "ev": {
-     "erc_pct": 40,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 40th pct)",
-       0.9
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.917
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 34.7 (fcst) is about the 46th percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 46,
-    "prob": 0.33,
-    "prob_raw": 0.36,
-    "ev": {
-     "erc_pct": 46,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 46th pct)",
-       1.02
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.917
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 33.8 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
-     "Then season (winter) x0.35; light rain (0.11\") x0.5; correction learned from past fires x0.92.",
+     "ERC 16.8 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 43,
-    "prob": 0.15,
-    "prob_raw": 0.17,
+    "erc_pct": 22,
+    "prob": 0.2,
+    "prob_raw": 0.22,
     "ev": {
-     "erc_pct": 43,
+     "erc_pct": 22,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3481,8 +2803,156 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 43th pct)",
-       0.96
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16.5 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 22,
+    "prob": 0.2,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16.4 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 21,
+    "prob": 0.19,
+    "prob_raw": 0.21,
+    "ev": {
+     "erc_pct": 21,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 21th pct)",
+       0.61
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 16.5 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 22,
+    "prob": 0.2,
+    "prob_raw": 0.22,
+    "ev": {
+     "erc_pct": 22,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 22th pct)",
+       0.62
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.904
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 15.8 (fcst) is about the 21st percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; light rain (0.11\") x0.5; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.1%."
+    ],
+    "erc_pct": 21,
+    "prob": 0.1,
+    "prob_raw": 0.11,
+    "ev": {
+     "erc_pct": 21,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 21th pct)",
+       0.61
       ],
       [
        "season (winter)",
@@ -3494,7 +2964,7 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.904
       ]
      ]
     }
@@ -3504,15 +2974,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 21.7 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "ERC 8.9 (fcst) is about the 9th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 10,
+    "erc_pct": 9,
     "prob": 0.16,
     "prob_raw": 0.17,
     "ev": {
-     "erc_pct": 10,
+     "erc_pct": 9,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3522,8 +2992,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 10th pct)",
-       0.5
+       "fuels (ERC 9th pct)",
+       0.49
       ],
       [
        "season (winter)",
@@ -3531,7 +3001,7 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.904
       ]
      ]
     }
@@ -3541,15 +3011,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 22.3 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "ERC 12.6 (fcst) is about the 15th percentile: about 0.6% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
-    "erc_pct": 10,
-    "prob": 0.16,
-    "prob_raw": 0.17,
+    "erc_pct": 15,
+    "prob": 0.17,
+    "prob_raw": 0.19,
     "ev": {
-     "erc_pct": 10,
+     "erc_pct": 15,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3559,8 +3029,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 10th pct)",
-       0.5
+       "fuels (ERC 15th pct)",
+       0.55
       ],
       [
        "season (winter)",
@@ -3568,20 +3038,94 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.904
       ]
      ]
     }
    }
   ],
-  "SW13": [
+  "SW11": [
    {
     "category": "green",
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "ERC 38.2 (fcst) is about the 44th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 44,
+    "prob": 0.31,
+    "prob_raw": 0.34,
+    "ev": {
+     "erc_pct": 44,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 44th pct)",
+       0.98
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 37.2 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 41,
+    "prob": 0.29,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 41,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 41th pct)",
+       0.92
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 36.7 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 39,
@@ -3607,7 +3151,7 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.901
       ]
      ]
     }
@@ -3617,89 +3161,15 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 35.4 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "ERC 37.5 (fcst) is about the 42nd percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
-    "erc_pct": 40,
-    "prob": 0.29,
-    "prob_raw": 0.32,
-    "ev": {
-     "erc_pct": 40,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 40th pct)",
-       0.9
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.917
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 35.5 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 40,
-    "prob": 0.29,
-    "prob_raw": 0.32,
-    "ev": {
-     "erc_pct": 40,
-     "season": "winter",
-     "wind": false,
-     "burn": false,
-     "dlp": 0,
-     "storms_dry": false,
-     "thunder": false,
-     "lightning": false,
-     "factors": [
-      [
-       "fuels (ERC 40th pct)",
-       0.9
-      ],
-      [
-       "season (winter)",
-       0.35
-      ],
-      [
-       "correction learned from past fires",
-       0.917
-      ]
-     ]
-    }
-   },
-   {
-    "category": "green",
-    "trigger": null,
-    "all_triggers": [],
-    "why": [
-     "ERC 35.7 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.3%."
-    ],
-    "erc_pct": 41,
+    "erc_pct": 42,
     "prob": 0.3,
-    "prob_raw": 0.32,
+    "prob_raw": 0.33,
     "ev": {
-     "erc_pct": 41,
+     "erc_pct": 42,
      "season": "winter",
      "wind": false,
      "burn": false,
@@ -3709,8 +3179,8 @@
      "lightning": false,
      "factors": [
       [
-       "fuels (ERC 41th pct)",
-       0.92
+       "fuels (ERC 42th pct)",
+       0.94
       ],
       [
        "season (winter)",
@@ -3718,7 +3188,7 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.901
       ]
      ]
     }
@@ -3728,8 +3198,49 @@
     "trigger": null,
     "all_triggers": [],
     "why": [
-     "ERC 33 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "ERC 35.6 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; light rain (0.11\") x0.5; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.1%."
+    ],
+    "erc_pct": 36,
+    "prob": 0.13,
+    "prob_raw": 0.14,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "light rain (0.11\")",
+       0.5
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.1 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 31,
@@ -3755,7 +3266,496 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35.7 (fcst) is about the 36th percentile: about 0.8% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 36,
+    "prob": 0.26,
+    "prob_raw": 0.29,
+    "ev": {
+     "erc_pct": 36,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 36th pct)",
+       0.82
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   }
+  ],
+  "SW12": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.1 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 40,
+    "prob": 0.28,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 40,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 40th pct)",
+       0.9
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 40,
+    "prob": 0.28,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 40,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 40th pct)",
+       0.9
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.1 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 40,
+    "prob": 0.28,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 40,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 40th pct)",
+       0.9
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 34.7 (fcst) is about the 46th percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 46,
+    "prob": 0.32,
+    "prob_raw": 0.36,
+    "ev": {
+     "erc_pct": 46,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 46th pct)",
+       1.02
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33.8 (fcst) is about the 43rd percentile: about 1.0% on fuels alone.",
+     "Then season (winter) x0.35; light rain (0.13\") x0.5; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 43,
+    "prob": 0.15,
+    "prob_raw": 0.17,
+    "ev": {
+     "erc_pct": 43,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 43th pct)",
+       0.96
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "light rain (0.13\")",
+       0.5
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 21.7 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 10,
+    "prob": 0.16,
+    "prob_raw": 0.17,
+    "ev": {
+     "erc_pct": 10,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 10th pct)",
+       0.5
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 22.3 (fcst) is about the 10th percentile: about 0.5% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 10,
+    "prob": 0.16,
+    "prob_raw": 0.17,
+    "ev": {
+     "erc_pct": 10,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 10th pct)",
+       0.5
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   }
+  ],
+  "SW13": [
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35 (fcst) is about the 39th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 39,
+    "prob": 0.28,
+    "prob_raw": 0.31,
+    "ev": {
+     "erc_pct": 39,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 39th pct)",
+       0.88
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35.4 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 40,
+    "prob": 0.28,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 40,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 40th pct)",
+       0.9
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35.5 (fcst) is about the 40th percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 40,
+    "prob": 0.28,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 40,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 40th pct)",
+       0.9
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 35.7 (fcst) is about the 41st percentile: about 0.9% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.3%."
+    ],
+    "erc_pct": 41,
+    "prob": 0.29,
+    "prob_raw": 0.32,
+    "ev": {
+     "erc_pct": 41,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 41th pct)",
+       0.92
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
+      ]
+     ]
+    }
+   },
+   {
+    "category": "green",
+    "trigger": null,
+    "all_triggers": [],
+    "why": [
+     "ERC 33 (fcst) is about the 31st percentile: about 0.7% on fuels alone.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.2%."
+    ],
+    "erc_pct": 31,
+    "prob": 0.23,
+    "prob_raw": 0.25,
+    "ev": {
+     "erc_pct": 31,
+     "season": "winter",
+     "wind": false,
+     "burn": false,
+     "dlp": 0,
+     "storms_dry": false,
+     "thunder": false,
+     "lightning": false,
+     "factors": [
+      [
+       "fuels (ERC 31th pct)",
+       0.72
+      ],
+      [
+       "season (winter)",
+       0.35
+      ],
+      [
+       "correction learned from past fires",
+       0.901
       ]
      ]
     }
@@ -3766,11 +3766,11 @@
     "all_triggers": [],
     "why": [
      "ERC 33.9 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 35,
-    "prob": 0.26,
+    "prob": 0.25,
     "prob_raw": 0.28,
     "ev": {
      "erc_pct": 35,
@@ -3792,7 +3792,7 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.901
       ]
      ]
     }
@@ -3803,11 +3803,11 @@
     "all_triggers": [],
     "why": [
      "ERC 34.1 (fcst) is about the 35th percentile: about 0.8% on fuels alone.",
-     "Then season (winter) x0.35; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.3%."
     ],
     "erc_pct": 35,
-    "prob": 0.26,
+    "prob": 0.25,
     "prob_raw": 0.28,
     "ev": {
      "erc_pct": 35,
@@ -3829,7 +3829,7 @@
       ],
       [
        "correction learned from past fires",
-       0.917
+       0.901
       ]
      ]
     }
@@ -3842,11 +3842,11 @@
     "all_triggers": [],
     "why": [
      "ERC 30.7 (fcst) is about the 17th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.1%."
     ],
     "erc_pct": 17,
-    "prob": 0.15,
+    "prob": 0.14,
     "prob_raw": 0.16,
     "ev": {
      "erc_pct": 17,
@@ -3872,7 +3872,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.905
       ]
      ]
     }
@@ -3883,8 +3883,8 @@
     "all_triggers": [],
     "why": [
      "ERC 31.7 (fcst) is about the 19th percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
-     "Chance of a significant fire: about 0.2%."
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.9.",
+     "Chance of a significant fire: about 0.1%."
     ],
     "erc_pct": 19,
     "prob": 0.15,
@@ -3913,7 +3913,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.905
       ]
      ]
     }
@@ -3924,7 +3924,7 @@
     "all_triggers": [],
     "why": [
      "ERC 32.9 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 22,
@@ -3954,7 +3954,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.905
       ]
      ]
     }
@@ -3965,7 +3965,7 @@
     "all_triggers": [],
     "why": [
      "ERC 34.3 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 26,
@@ -3995,7 +3995,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.905
       ]
      ]
     }
@@ -4006,7 +4006,7 @@
     "all_triggers": [],
     "why": [
      "ERC 32.7 (fcst) is about the 22nd percentile: about 0.6% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 22,
@@ -4036,7 +4036,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.905
       ]
      ]
     }
@@ -4047,7 +4047,7 @@
     "all_triggers": [],
     "why": [
      "ERC 34.4 (fcst) is about the 26th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 26,
@@ -4077,7 +4077,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.905
       ]
      ]
     }
@@ -4088,11 +4088,11 @@
     "all_triggers": [],
     "why": [
      "ERC 35.1 (fcst) is about the 28th percentile: about 0.7% on fuels alone.",
-     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.92.",
+     "Then season (winter) x0.35; this PSA's record x0.8; correction learned from past fires x0.9.",
      "Chance of a significant fire: about 0.2%."
     ],
     "erc_pct": 28,
-    "prob": 0.18,
+    "prob": 0.17,
     "prob_raw": 0.19,
     "ev": {
      "erc_pct": 28,
@@ -4118,7 +4118,7 @@
       ],
       [
        "correction learned from past fires",
-       0.921
+       0.905
       ]
      ]
     }
@@ -4127,7 +4127,7 @@
  },
  "discussion": "",
  "auto_discussion": [
-  "An active, windy pattern looks to set up over the next week. Today brings gusts of 35 to 45 mph over the eastern New Mexico plains and afternoon humidity in the mid-teens over southeast Arizona. Temperatures run near normal. Tomorrow looks to bring gusts of 35 to 45 mph over northern New Mexico, west-central Arizona and the south-central New Mexico mountains. Temperatures run a few degrees above normal. Thursday should bring gusts of 30 to 40 mph over northern New Mexico and west-central Arizona. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely.",
+  "An active, windy pattern looks to set up over the next week. Today brings gusts of 35 to 45 mph over the eastern New Mexico plains and west-central Arizona and afternoon humidity in the mid-teens over southeast Arizona. Temperatures run near normal. Tomorrow looks to bring gusts of 35 to 45 mph over parts of Arizona and New Mexico. Temperatures run a few degrees above normal. Thursday should bring gusts of 35 to 45 mph over northern New Mexico, west-central Arizona and the south-central New Mexico mountains. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely.",
   "Friday brings gusts over 50 mph over much of Arizona, afternoon humidity in the single digits to mid-teens over parts of Arizona and New Mexico, and a good chance of wetting rain over western Arizona. Temperatures run well above normal. Moisture starts working in over the southwest Arizona deserts, with dewpoints climbing from the 40s toward the 50s. That early transition is often when dry lightning is most likely. Saturday looks to bring gusts of 45 to 55 mph across the Southwest and a good chance of wetting rain across the Southwest. Temperatures run near normal.",
   "Sunday and Monday should bring gusts over 50 mph over much of New Mexico. Temperatures run a few degrees below normal."
  ],
@@ -4448,11 +4448,11 @@
     "personnel": 15
    }
   ],
-  "created": "2026-12-29T15:18Z"
+  "created": "2026-12-29T20:32Z"
  },
  "official": {
   "issued": "2026-12-28",
-  "fetched": "2026-12-29 08:18 UTC-07:00",
+  "fetched": "2026-12-29 13:32 UTC-07:00",
   "psas": {
    "SW01": [
     {
@@ -5012,7 +5012,7 @@
   }
  },
  "resources": {
-  "checked": "2026-12-29 08:18 MST",
+  "checked": "2026-12-29 13:32 MST",
   "notes": [
    "The crews spreadsheet was last updated 2026-12-16; it is not used until it is updated.",
    "The teams spreadsheet was last updated 2026-12-17; it is not used until it is updated."
@@ -5459,7 +5459,7 @@
   "word": "none"
  },
  "verification": {
-  "updated": "2026-12-29T15:27Z",
+  "updated": "2026-12-29T20:35Z",
   "window_days": 30,
   "vars": {
    "tmax": {
@@ -8463,11 +8463,11 @@
     "sources": [
      "NBM 2026-12-29T13Z",
      "NBM 2026-12-29T13Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z"
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z"
     ],
     "source": "NBM 2026-12-29T13Z"
    },
@@ -8486,11 +8486,11 @@
     "sources": [
      "NBM 2026-12-29T13Z",
      "NBM 2026-12-29T13Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z"
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z"
     ],
     "source": "NBM 2026-12-29T13Z"
    },
@@ -8507,15 +8507,15 @@
      "maps/dlp_d7.png"
     ],
     "sources": [
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z"
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z"
     ],
-    "source": "GFS 2026-12-29T06Z"
+    "source": "GFS 2026-12-29T12Z"
    },
    "qpf": {
     "label": "Precipitation",
@@ -8532,15 +8532,15 @@
     "sources": [
      "NBM 2026-12-29T13Z",
      "NBM 2026-12-29T13Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z",
-     "GFS 2026-12-29T06Z"
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z",
+     "GFS 2026-12-29T12Z"
     ],
     "source": "NBM 2026-12-29T13Z",
     "total": "maps/qpf_total.png",
-    "total_source": "GFS 2026-12-29T06Z"
+    "total_source": "GFS 2026-12-29T12Z"
    }
   },
   "source": "NBM 2026-12-29T13Z",

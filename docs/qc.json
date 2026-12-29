@@ -2,52 +2,14 @@
  "checked": "2026-12-29",
  "flags": [
   {
-   "station": "CNM",
-   "name": "Carlsbad/Cavern Cty",
-   "psa": "SW14N",
-   "date": "2026-12-29",
-   "var": "tmax",
-   "value": 34.0,
-   "reason": "34 vs 58 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "CNM",
-   "name": "Carlsbad/Cavern Cty",
-   "psa": "SW14N",
-   "date": "2026-12-29",
-   "var": "minrh",
-   "value": 63.16,
-   "reason": "63 vs 19 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "CMR",
-   "name": "Williams",
-   "psa": "SW05",
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "psa": "SW06S",
    "date": "2026-12-29",
    "var": "gust",
-   "value": 12.66,
-   "reason": "gust below the sustained wind (15 mph)",
+   "value": 18.41,
+   "reason": "gust below the sustained wind (21 mph)",
    "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "0E0",
-   "name": "Moriarty",
-   "psa": "SW11",
-   "date": "2026-12-29",
-   "var": "minrh",
-   "value": 75.69,
-   "reason": "76 vs 43 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 43.1,
    "net": "ASOS"
   },
   {
@@ -584,6 +546,14 @@
    "psa": "SW12"
   },
   {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "var": "gust",
+   "days": 4,
+   "last": "2026-12-29",
+   "psa": "SW06S"
+  },
+  {
    "station": "21302",
    "name": "Hopkins",
    "var": "minrh",
@@ -610,20 +580,12 @@
   {
    "station": "RYN",
    "name": "Tucson/Ryan Fld",
-   "var": "gust",
-   "days": 3,
-   "last": "2026-12-08",
-   "psa": "SW06S"
-  },
-  {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
    "var": "wind",
    "days": 3,
    "last": "2026-12-08",
    "psa": "SW06S"
   }
  ],
- "n": 44,
+ "n": 41,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
