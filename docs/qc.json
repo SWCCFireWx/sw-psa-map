@@ -2,107 +2,6 @@
  "checked": "2026-12-30",
  "flags": [
   {
-   "station": "RTN",
-   "name": "Raton/Crews Fld",
-   "psa": "SW10",
-   "date": "2026-12-30",
-   "var": "minrh",
-   "value": 76.85,
-   "reason": "77 vs 45 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 45.1,
-   "net": "ASOS"
-  },
-  {
-   "station": "PRC",
-   "name": "Prescott/Love Fld",
-   "psa": "SW02",
-   "date": "2026-12-30",
-   "var": "minrh",
-   "value": 56.84,
-   "reason": "57 vs 13 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-30",
-   "var": "tmax",
-   "value": 32.0,
-   "reason": "32 vs 57 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-30",
-   "var": "minrh",
-   "value": 74.42,
-   "reason": "74 vs 19 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "IFP",
-   "name": "Bull Head City",
-   "psa": "SW02",
-   "date": "2026-12-30",
-   "var": "gust",
-   "value": 13.81,
-   "reason": "gust below the sustained wind (15 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "HMN",
-   "name": "Holloman Afb",
-   "psa": "SW09",
-   "date": "2026-12-30",
-   "var": "tmax",
-   "value": 31.0,
-   "reason": "31 vs 55 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "CNM",
-   "name": "Carlsbad/Cavern Cty",
-   "psa": "SW14N",
-   "date": "2026-12-30",
-   "var": "tmax",
-   "value": 30.0,
-   "reason": "30 vs 56 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "CNM",
-   "name": "Carlsbad/Cavern Cty",
-   "psa": "SW14N",
-   "date": "2026-12-30",
-   "var": "minrh",
-   "value": 65.92,
-   "reason": "66 vs 19 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
    "station": "RYN",
    "name": "Tucson/Ryan Fld",
    "psa": "SW06S",
@@ -645,6 +544,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 46,
+ "n": 38,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
