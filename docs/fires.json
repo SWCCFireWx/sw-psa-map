@@ -1,5 +1,5 @@
 {
- "created": "2026-12-29T20:32Z",
+ "created": "2026-12-30T14:36Z",
  "min_acres": 100.0,
  "counts": {
   "SW01": 0,
@@ -34,7 +34,7 @@
    "acres_24h": 0,
    "new_sig": false,
    "growing": false,
-   "days": 18
+   "days": 19
   }
  ],
  "psa_activity": {
@@ -188,12 +188,6 @@
  },
  "trend": [
   {
-   "date": "2026-12-16",
-   "sig_fires": 1,
-   "acres": 908,
-   "personnel": 42
-  },
-  {
    "date": "2026-12-17",
    "sig_fires": 1,
    "acres": 908,
@@ -267,6 +261,12 @@
   },
   {
    "date": "2026-12-29",
+   "sig_fires": 1,
+   "acres": 908,
+   "personnel": 15
+  },
+  {
+   "date": "2026-12-30",
    "sig_fires": 1,
    "acres": 908,
    "personnel": 15

@@ -1,0 +1,9 @@
+station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
+IFP,Bull Head City,SW02,2026-12-30,gust,13.81,gust below the sustained wind (15 mph),False,,,ASOS,2026-12-30
+CNM,Carlsbad/Cavern Cty,SW14N,2026-12-30,tmax,30.0,30 vs 56 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-30
+HMN,Holloman Afb,SW09,2026-12-30,tmax,31.0,31 vs 55 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-30
+P33,Wilcox,SW06S,2026-12-30,tmax,32.0,32 vs 57 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-30
+CNM,Carlsbad/Cavern Cty,SW14N,2026-12-30,minrh,65.92,66 vs 19 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-30
+P33,Wilcox,SW06S,2026-12-30,minrh,74.42,74 vs 19 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-30
+PRC,Prescott/Love Fld,SW02,2026-12-30,minrh,56.84,57 vs 13 over its own last 7 days (no close neighbors to check),False,,0.0,ASOS,2026-12-30
+RTN,Raton/Crews Fld,SW10,2026-12-30,minrh,76.85,77 vs 45 at 4 nearby stations,False,45.1,,ASOS,2026-12-30

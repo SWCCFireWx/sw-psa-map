@@ -1,5 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-418701,Cedar,SW13,2026-12-24,tmax,40.0,40 vs 65 over its own last 5 days (no close neighbors to check),False,,0.0,,2026-12-29
-293101,Batdraw,SW14N,2026-12-24,erc,0.87,jumped -37 in a day while nearby stations changed +0,False,,,,2026-12-29
-293104,Caprock,SW14N,2026-12-24,erc,38.19,jumped +3 in a day while nearby stations changed -17,False,,,,2026-12-29
-417103,The Bowl,SW12,2026-12-24,wind,0.0,same reading (0) 7 days in a row - sensor may be stuck,False,,,RAWS,2026-12-29
+418701,Cedar,SW13,2026-12-24,tmax,40.0,40 vs 62 over its own last 4 days (no close neighbors to check),False,,0.0,,2026-12-30
+293101,Batdraw,SW14N,2026-12-24,erc,0.87,jumped -37 in a day while nearby stations changed +0,False,,,,2026-12-30
+293104,Caprock,SW14N,2026-12-24,erc,38.19,jumped +3 in a day while nearby stations changed -17,False,,,,2026-12-30
+417103,The Bowl,SW12,2026-12-24,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,,RAWS,2026-12-30

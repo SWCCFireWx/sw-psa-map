@@ -1,5 +1,5 @@
 station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-293101,Batdraw,SW14N,2026-12-28,wind,44.0,44 vs 17 at 7 nearby stations,False,17.0,,,2026-12-29
-ATS,Artesia,SW14N,2026-12-28,gust,16.11,gust below the sustained wind (21 mph),False,,,ASOS,2026-12-29
-20508,Humbug Creek,SW02,2026-12-28,wind,45.0,45 vs 15 at 8 nearby stations,False,15.1,,RAWS,2026-12-29
-20508,Humbug Creek,SW02,2026-12-28,gust,63.0,63 vs 26 at 8 nearby stations,False,25.5,,RAWS,2026-12-29
+293101,Batdraw,SW14N,2026-12-28,wind,44.0,44 vs 17 at 7 nearby stations,False,17.0,,,2026-12-30
+ATS,Artesia,SW14N,2026-12-28,gust,16.11,gust below the sustained wind (21 mph),False,,,ASOS,2026-12-30
+20508,Humbug Creek,SW02,2026-12-28,wind,45.0,45 vs 15 at 8 nearby stations,False,15.1,,RAWS,2026-12-30
+20508,Humbug Creek,SW02,2026-12-28,gust,63.0,63 vs 26 at 8 nearby stations,False,25.5,,RAWS,2026-12-30
