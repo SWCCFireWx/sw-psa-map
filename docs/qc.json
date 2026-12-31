@@ -2,108 +2,6 @@
  "checked": "2026-12-31",
  "flags": [
   {
-   "station": "SJN",
-   "name": "St. Johns Air Park",
-   "psa": "SW08",
-   "date": "2026-12-31",
-   "var": "minrh",
-   "value": 81.15,
-   "reason": "81 vs 50 at 4 nearby stations",
-   "kept": false,
-   "neighbors": 49.8,
-   "net": "ASOS"
-  },
-  {
-   "station": "SAD",
-   "name": "Safford Municipal",
-   "psa": "SW06S",
-   "date": "2026-12-31",
-   "var": "minrh",
-   "value": 59.11,
-   "reason": "59 vs 15 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "PRC",
-   "name": "Prescott/Love Fld",
-   "psa": "SW02",
-   "date": "2026-12-31",
-   "var": "minrh",
-   "value": 76.02,
-   "reason": "76 vs 13 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "PAN",
-   "name": "Payson",
-   "psa": "SW06N",
-   "date": "2026-12-31",
-   "var": "minrh",
-   "value": 69.86,
-   "reason": "70 vs 16 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-31",
-   "var": "tmax",
-   "value": 32.0,
-   "reason": "32 vs 59 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "P33",
-   "name": "Wilcox",
-   "psa": "SW06S",
-   "date": "2026-12-31",
-   "var": "minrh",
-   "value": 86.38,
-   "reason": "86 vs 19 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "GCN",
-   "name": "Grand Canyon Park",
-   "psa": "SW01",
-   "date": "2026-12-31",
-   "var": "minrh",
-   "value": 85.28,
-   "reason": "85 vs 19 over its own last 7 days (no close neighbors to check)",
-   "kept": false,
-   "neighbors": null,
-   "nb": 0,
-   "net": "ASOS"
-  },
-  {
-   "station": "CAO",
-   "name": "Clayton",
-   "psa": "SW13",
-   "date": "2026-12-31",
-   "var": "minrh",
-   "value": 22.65,
-   "reason": "23 vs 54 at 2 nearby stations",
-   "kept": false,
-   "neighbors": 53.9,
-   "net": "ASOS"
-  },
-  {
    "station": "MZJ",
    "name": "Pinal Airpark",
    "psa": "SW06S",
@@ -554,6 +452,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 38,
+ "n": 30,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }
