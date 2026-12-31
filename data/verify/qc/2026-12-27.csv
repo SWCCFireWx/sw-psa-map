@@ -1,5 +1,5 @@
-station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-291408,Sandia Lab,SW11,2026-12-27,gust,143.0,outside the possible range (0 to 100),False,,,RAWS,2026-12-30
-0E0,Moriarty,SW11,2026-12-27,gust,9.21,gust below the sustained wind (14 mph),False,,,ASOS,2026-12-30
-20508,Humbug Creek,SW02,2026-12-27,wind,51.0,51 vs 12 at 8 nearby stations,False,12.5,,RAWS,2026-12-30
-20508,Humbug Creek,SW02,2026-12-27,gust,73.0,73 vs 24 at 8 nearby stations,False,23.5,,RAWS,2026-12-30
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+291408,Sandia Lab,SW11,2026-12-27,gust,143.0,outside the possible range (0 to 100),False,,RAWS,,2026-12-31
+0E0,Moriarty,SW11,2026-12-27,gust,9.21,gust below the sustained wind (14 mph),False,,ASOS,,2026-12-31
+20508,Humbug Creek,SW02,2026-12-27,wind,51.0,51 vs 12 at 8 nearby stations,False,12.5,RAWS,,2026-12-31
+20508,Humbug Creek,SW02,2026-12-27,gust,73.0,73 vs 24 at 8 nearby stations,False,23.5,RAWS,,2026-12-31

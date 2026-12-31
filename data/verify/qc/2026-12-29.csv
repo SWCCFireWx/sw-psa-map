@@ -1,2 +1,2 @@
-station,name,psa,date,var,value,reason,kept,neighbors,nb,net,checked
-RYN,Tucson/Ryan Fld,SW06S,2026-12-29,gust,18.41,gust below the sustained wind (21 mph),False,,,ASOS,2026-12-30
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+RYN,Tucson/Ryan Fld,SW06S,2026-12-29,gust,18.41,gust below the sustained wind (21 mph),False,,ASOS,,2026-12-31
