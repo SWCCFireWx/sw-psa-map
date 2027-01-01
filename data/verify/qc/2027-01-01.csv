@@ -1,0 +1,9 @@
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+BXK,Buckeye,SW03,2027-01-01,gust,19.56,gust below the sustained wind (21 mph),False,,ASOS,,2027-01-01
+P33,Wilcox,SW06S,2027-01-01,tmax,35.6,36 vs 61 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-01
+FMN,Farmington Regional,SW04,2027-01-01,minrh,68.9,69 vs 27 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-01
+GCN,Grand Canyon Park,SW01,2027-01-01,minrh,66.8,67 vs 19 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-01
+P33,Wilcox,SW06S,2027-01-01,minrh,80.49,80 vs 19 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-01
+PRC,Prescott/Love Fld,SW02,2027-01-01,minrh,75.54,76 vs 13 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-01
+SAF,Santa Fe Co. Muni,SW10,2027-01-01,minrh,71.76,72 vs 29 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-01
+SJN,St. Johns Air Park,SW08,2027-01-01,minrh,78.06,78 vs 45 at 4 nearby stations,False,45.2,ASOS,,2027-01-01

@@ -1,3 +1,2 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-MZJ,Pinal Airpark,SW06S,2026-12-30,gust,12.66,gust below the sustained wind (14 mph),False,,ASOS,2026-12-31
-CNM,Carlsbad/Cavern Cty,SW14N,2026-12-30,gust,17.26,gust below the sustained wind (20 mph),False,,ASOS,2026-12-31
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+MZJ,Pinal Airpark,SW06S,2026-12-30,gust,12.66,gust below the sustained wind (14 mph),False,,ASOS,,2027-01-01

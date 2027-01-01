@@ -1,6 +1,107 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "flags": [
+  {
+   "station": "SJN",
+   "name": "St. Johns Air Park",
+   "psa": "SW08",
+   "date": "2027-01-01",
+   "var": "minrh",
+   "value": 78.06,
+   "reason": "78 vs 45 at 4 nearby stations",
+   "kept": false,
+   "neighbors": 45.2,
+   "net": "ASOS"
+  },
+  {
+   "station": "SAF",
+   "name": "Santa Fe Co. Muni",
+   "psa": "SW10",
+   "date": "2027-01-01",
+   "var": "minrh",
+   "value": 71.76,
+   "reason": "72 vs 29 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "PRC",
+   "name": "Prescott/Love Fld",
+   "psa": "SW02",
+   "date": "2027-01-01",
+   "var": "minrh",
+   "value": 75.54,
+   "reason": "76 vs 13 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2027-01-01",
+   "var": "tmax",
+   "value": 35.6,
+   "reason": "36 vs 61 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "P33",
+   "name": "Wilcox",
+   "psa": "SW06S",
+   "date": "2027-01-01",
+   "var": "minrh",
+   "value": 80.49,
+   "reason": "80 vs 19 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "GCN",
+   "name": "Grand Canyon Park",
+   "psa": "SW01",
+   "date": "2027-01-01",
+   "var": "minrh",
+   "value": 66.8,
+   "reason": "67 vs 19 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "FMN",
+   "name": "Farmington Regional",
+   "psa": "SW04",
+   "date": "2027-01-01",
+   "var": "minrh",
+   "value": 68.9,
+   "reason": "69 vs 27 over its own last 7 days (no close neighbors to check)",
+   "kept": false,
+   "neighbors": null,
+   "nb": 0,
+   "net": "ASOS"
+  },
+  {
+   "station": "BXK",
+   "name": "Buckeye",
+   "psa": "SW03",
+   "date": "2027-01-01",
+   "var": "gust",
+   "value": 19.56,
+   "reason": "gust below the sustained wind (21 mph)",
+   "kept": false,
+   "net": "ASOS"
+  },
   {
    "station": "MZJ",
    "name": "Pinal Airpark",
@@ -9,17 +110,6 @@
    "var": "gust",
    "value": 12.66,
    "reason": "gust below the sustained wind (14 mph)",
-   "kept": false,
-   "net": "ASOS"
-  },
-  {
-   "station": "CNM",
-   "name": "Carlsbad/Cavern Cty",
-   "psa": "SW14N",
-   "date": "2026-12-30",
-   "var": "gust",
-   "value": 17.26,
-   "reason": "gust below the sustained wind (20 mph)",
    "kept": false,
    "net": "ASOS"
   },
@@ -320,30 +410,6 @@
    "reason": "90 vs 32 at 7 nearby stations",
    "kept": false,
    "neighbors": 32.0
-  },
-  {
-   "station": "INW",
-   "name": "Winslow (Aut)",
-   "psa": "SW04",
-   "date": "2026-12-21",
-   "var": "wind",
-   "value": 44.0,
-   "reason": "44 vs 15 at 8 nearby stations",
-   "kept": false,
-   "neighbors": 15.0,
-   "net": "ASOS"
-  },
-  {
-   "station": "417103",
-   "name": "The Bowl",
-   "psa": "SW12",
-   "date": "2026-12-21",
-   "var": "wind",
-   "value": 0.0,
-   "reason": "0 vs 23 at 7 nearby stations",
-   "kept": false,
-   "neighbors": 23.0,
-   "net": "RAWS"
   }
  ],
  "repeat": [
@@ -375,7 +441,7 @@
    "station": "291408",
    "name": "Sandia Lab",
    "var": "gust",
-   "days": 7,
+   "days": 6,
    "last": "2026-12-27",
    "psa": "SW11"
   },
@@ -420,14 +486,6 @@
    "psa": "SW12"
   },
   {
-   "station": "RYN",
-   "name": "Tucson/Ryan Fld",
-   "var": "gust",
-   "days": 4,
-   "last": "2026-12-29",
-   "psa": "SW06S"
-  },
-  {
    "station": "21302",
    "name": "Hopkins",
    "var": "minrh",
@@ -438,10 +496,34 @@
   {
    "station": "FMN",
    "name": "Farmington Regional",
+   "var": "minrh",
+   "days": 3,
+   "last": "2027-01-01",
+   "psa": "SW04"
+  },
+  {
+   "station": "FMN",
+   "name": "Farmington Regional",
    "var": "wind",
    "days": 3,
    "last": "2026-12-22",
    "psa": "SW04"
+  },
+  {
+   "station": "GCN",
+   "name": "Grand Canyon Park",
+   "var": "minrh",
+   "days": 3,
+   "last": "2027-01-01",
+   "psa": "SW01"
+  },
+  {
+   "station": "RYN",
+   "name": "Tucson/Ryan Fld",
+   "var": "gust",
+   "days": 3,
+   "last": "2026-12-29",
+   "psa": "SW06S"
   },
   {
    "station": "RYN",
@@ -452,6 +534,6 @@
    "psa": "SW06S"
   }
  ],
- "n": 30,
+ "n": 35,
  "rules": "range, neighbors, own history, stuck sensor, gust spike, lone rain, fuel jumps"
 }

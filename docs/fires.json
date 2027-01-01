@@ -1,5 +1,5 @@
 {
- "created": "2026-12-31T20:44Z",
+ "created": "2027-01-01T15:13Z",
  "min_acres": 100.0,
  "counts": {
   "SW01": 0,
@@ -248,7 +248,7 @@
    "personnel": 15
   },
   {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "sig_fires": 0,
    "acres": 0,
    "personnel": 0
