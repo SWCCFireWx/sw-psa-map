@@ -1,0 +1,7 @@
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+SRR,Ruidoso Regional,SW12,2027-01-02,tmax,52.7,53 vs 34 at 2 nearby stations,False,34.1,ASOS,,2027-01-02
+0E0,Moriarty,SW11,2027-01-02,minrh,72.2,72 vs 36 at 4 nearby stations,False,35.8,ASOS,,2027-01-02
+AXX,Angel Fire,SW10,2027-01-02,minrh,82.44,82 vs 46 at 2 nearby stations,False,46.4,ASOS,,2027-01-02
+GCN,Grand Canyon Park,SW01,2027-01-02,minrh,86.48,86 vs 19 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-02
+PRC,Prescott/Love Fld,SW02,2027-01-02,minrh,85.89,86 vs 18 over its own last 7 days (no close neighbors to check),False,,ASOS,0.0,2027-01-02
+RYN,Tucson/Ryan Fld,SW06S,2027-01-02,minrh,81.6,82 vs 35 at 4 nearby stations,False,34.8,ASOS,,2027-01-02

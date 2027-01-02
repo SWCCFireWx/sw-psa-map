@@ -1,5 +1,6 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-293101,Batdraw,SW14N,2026-12-28,wind,44.0,44 vs 17 at 7 nearby stations,False,17.0,,2027-01-01
-ATS,Artesia,SW14N,2026-12-28,gust,16.0,gust below the sustained wind (18 mph),False,,ASOS,2027-01-01
-20508,Humbug Creek,SW02,2026-12-28,wind,45.0,45 vs 16 at 8 nearby stations,False,15.5,RAWS,2027-01-01
-20508,Humbug Creek,SW02,2026-12-28,gust,63.0,63 vs 26 at 8 nearby stations,False,25.5,RAWS,2027-01-01
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+293101,Batdraw,SW14N,2026-12-28,wind,44.0,44 vs 18 at 6 nearby stations,False,17.5,,,2027-01-02
+ATS,Artesia,SW14N,2026-12-28,gust,16.0,gust below the sustained wind (18 mph),False,,ASOS,,2027-01-02
+20508,Humbug Creek,SW02,2026-12-28,wind,45.0,45 vs 16 at 8 nearby stations,False,15.5,RAWS,,2027-01-02
+417103,The Bowl,SW12,2026-12-28,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,,2027-01-02
+20508,Humbug Creek,SW02,2026-12-28,gust,63.0,63 vs 26 at 8 nearby stations,False,25.5,RAWS,,2027-01-02

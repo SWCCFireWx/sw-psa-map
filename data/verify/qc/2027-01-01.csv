@@ -1,2 +1,5 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-BXK,Buckeye,SW03,2027-01-01,gust,19.56,gust below the sustained wind (21 mph),False,,ASOS,2027-01-01
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+291408,Sandia Lab,SW11,2027-01-01,gust,136.0,outside the possible range (0 to 100),False,,RAWS,,2027-01-02
+P33,Wilcox,SW06S,2027-01-01,gust,18.41,gust below the sustained wind (23 mph),False,,ASOS,,2027-01-02
+417103,The Bowl,SW12,2027-01-01,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,,2027-01-02
+21502,Oatman,SW03,2027-01-01,gust,69.0,69 vs 32 at 7 nearby stations,False,32.0,RAWS,,2027-01-02

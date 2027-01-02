@@ -1,2 +1,3 @@
-station,name,psa,date,var,value,reason,kept,neighbors,net,checked
-RYN,Tucson/Ryan Fld,SW06S,2026-12-29,gust,18.41,gust below the sustained wind (21 mph),False,,ASOS,2027-01-01
+station,name,psa,date,var,value,reason,kept,neighbors,net,nb,checked
+RYN,Tucson/Ryan Fld,SW06S,2026-12-29,gust,18.41,gust below the sustained wind (21 mph),False,,ASOS,,2027-01-02
+417103,The Bowl,SW12,2026-12-29,wind,0.0,same reading (0) 6 days in a row - sensor may be stuck,False,,RAWS,,2027-01-02
